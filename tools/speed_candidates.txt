@@ -1,0 +1,58 @@
+# Cards tried by `optimize adds` as additions to the polymorph list (no creature cards: Griselbrand must stay the only one).
+# mana rocks
+Talisman of Dominance
+Talisman of Indulgence
+Talisman of Creativity
+Dimir Signet
+Rakdos Signet
+Izzet Signet
+Mind Stone
+Manifold Key
+Voltaic Key
+Chromatic Star
+Moonsnare Prototype
+Relic of Legends
+# rituals and untap effects
+Seething Song
+Infernal Plunge
+Dramatic Reversal
+Hidden Strings
+Twiddle
+Dream's Grip
+Snap
+# tutors
+Demonic Consultation
+Grim Tutor
+Infernal Tutor
+Personal Tutor
+Lim-Dûl's Vault
+# more ways to make the attempt
+Necrodominance
+Shifting Shadow
+Proteus Staff
+# card draw
+Ponder
+Preordain
+Gitaxian Probe
+Faithless Looting
+Night's Whisper
+# lands
+Gemstone Mine
+Tarnished Citadel
+Watery Grave
+Undercity Sewers
+Peat Bog
+Saprazzan Skerry
+Svyelunite Temple
+Ebon Stronghold
+Dwarven Ruins
+Mishra's Workshop
+Glimmervoid
+Urza's Saga
+Phyrexian Tower
+Underground River
+Sulfurous Springs
+Shivan Reef
+Morphic Pool
+Darkwater Catacombs
+Talon Gates of Madara

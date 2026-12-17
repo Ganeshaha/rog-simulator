@@ -1,0 +1,84 @@
+research/02_best_list_search/final/list.txt  (98 cards, 2,000 games)
+  T1   8.5   by T2  89.8   by T3  93.8   score  60.3   (win   6.0/ 73.3/ 76.3, Necro   2.5/ 16.6/ 17.5; not found  0.1, free backup by T2  20.9, any backup T1   1.7 by T2  27.2 by T3  27.7)
+
+What each candidate adds in the slot of An Offer You Can't Refuse (against a blank there), percentage points:
+  card                              score    +/-      T1    by T2   by T3    games
+  Jeweled Amulet                    +0.47   0.05   -0.07   +0.45   +0.29   20,000
+  Morphic Pool                      +0.45   0.04   -0.01   +0.56   +0.40   22,000
+  Darkslick Shores                  +0.45   0.04   -0.01   +0.56   +0.40   22,000
+  Arcane Signet                     +0.44   0.04   -0.01   +0.40   +0.32   20,000
+  Fellwar Stone                     +0.44   0.04   -0.01   +0.40   +0.32   20,000
+  Curse of Opulence                 +0.42   0.04   -0.08   +0.37   +0.33   22,000
+  Proteus Staff                     +0.40   0.04   +0.14   +0.67   +0.51   32,000
+  Steam Vents                       +0.38   0.04   -0.03   +0.39   +0.26   24,000
+  Saprazzan Skerry                  +0.37   0.04   -0.07   +0.41   +0.32   22,000
+  Demonic Consultation              +0.37   0.06   +0.08   +0.22   -0.79   60,000
+  Hidden Strings                    +0.36   0.04   -0.01   +0.22   +0.10   16,000
+  Infernal Plunge                   +0.36   0.04   +0.35   +0.28   +0.19   18,000
+  Gamble                            +0.36   0.05   -0.27   -0.01   +0.40   60,000
+  Lim-Dûl's Vault                   +0.36   0.04   -0.07   +0.32   +0.27   24,000
+  Dispel                            +0.35   0.04   +0.01   +0.01   +0.00   12,000
+  Spell Pierce                      +0.35   0.04   +0.01   +0.01   +0.00   12,000
+  Miscast                           +0.35   0.04   +0.01   +0.01   +0.00   12,000
+  Talisman of Indulgence            +0.35   0.04   +0.01   +0.34   +0.27   20,000
+  Talisman of Dominance             +0.35   0.04   -0.05   +0.35   +0.27   22,000
+  Svyelunite Temple                 +0.35   0.04   -0.06   +0.42   +0.31   22,000
+  Relic of Legends                  +0.34   0.04   +0.10   +0.24   +0.19   20,000
+  Moonsnare Prototype               +0.34   0.04   -0.05   +0.23   +0.17   18,000
+  Shivan Reef                       +0.33   0.04   -0.03   +0.39   +0.26   22,000
+  Training Center                   +0.33   0.04   -0.03   +0.39   +0.26   22,000
+  Spirebluff Canal                  +0.33   0.04   -0.03   +0.39   +0.26   22,000
+  Guild Artisan                     +0.30   0.04   -0.04   +0.23   +0.21   16,000
+  Snap                              +0.29   0.04   -0.04   +0.17   +0.08   14,000
+  Darkwater Catacombs               +0.27   0.04   +0.01   +0.34   +0.25   20,000
+  Otawara, Soaring City             +0.26   0.04   -0.01   +0.32   +0.23   18,000
+  Mox Opal                          +0.25   0.04   +0.30   +0.19   +0.11   16,000
+  Talon Gates of Madara             +0.25   0.04   +0.01   +0.33   +0.21   20,000
+  Talisman of Creativity            +0.24   0.04   -0.02   +0.17   +0.15   16,000
+  Gitaxian Probe                    +0.24   0.04   +0.05   +0.02   +0.04   10,000
+  Rakdos Signet                     +0.23   0.04   +0.02   +0.22   +0.19   16,000
+  Dimir Signet                      +0.21   0.04   -0.01   +0.22   +0.19   14,000
+  Commandeer                        +0.21   0.04   +0.01   +0.00   +0.00    8,000
+  Flare of Duplication              +0.20   0.04   +0.12   +0.19   +0.14   14,000
+  Grim Tutor                        +0.20   0.04   -0.01   +0.38   +0.21   20,000
+  Shifting Shadow                   +0.19   0.04   -0.08   +0.34   +0.38   20,000
+  Shallow Grave                     +0.18   0.04   +0.17   +0.18   +0.03   16,000
+  Exhume                            +0.18   0.04   +0.17   +0.18   +0.03   16,000
+  Animate Dead                      +0.17   0.04   +0.16   +0.14   +0.01   16,000
+  Goryo's Vengeance                 +0.17   0.04   +0.16   +0.14   +0.01   16,000
+  Dance of the Dead                 +0.17   0.04   +0.16   +0.14   +0.01   16,000
+  Izzet Signet                      +0.17   0.04   +0.02   +0.12   +0.11   14,000
+  Chromatic Star                    +0.17   0.04   +0.03   +0.17   +0.12   12,000
+  Twiddle                           +0.16   0.04   +0.00   +0.06   +0.01    8,000
+  Dream's Grip                      +0.16   0.04   +0.00   +0.06   +0.01    8,000
+  Dramatic Reversal                 +0.14   0.03   +0.03   +0.04   +0.03    8,000
+  Careful Study                     +0.14   0.04   +0.02   +0.08   +0.05   10,000
+  Infernal Tutor                    +0.13   0.04   +0.14   +0.58   +0.34   20,000
+  Preordain                         +0.13   0.03   +0.02   +0.03   +0.07    6,000
+  Ponder                            +0.12   0.03   +0.02   +0.03   +0.05    6,000
+  Brainstorm                        +0.12   0.04   +0.02   +0.05   +0.07    6,000
+  Chain of Vapor                    +0.12   0.03   +0.02   +0.00   +0.00    6,000
+  Disrupting Shoal                  +0.12   0.03   +0.02   +0.00   +0.00    6,000
+  Mindbreak Trap                    +0.12   0.03   +0.02   +0.00   +0.00    6,000
+  Mystic Remora                     +0.12   0.03   +0.02   +0.00   +0.00    6,000
+  Rhystic Study                     +0.12   0.03   +0.02   +0.00   +0.00    6,000
+  #BLANK_1                          +0.12   0.03   +0.02   +0.00   +0.00    6,000
+  Force of Negation                 +0.11   0.03   +0.02   +0.00   +0.00    6,000
+  Relic of Sauron                   +0.11   0.04   +0.02   +0.02   +0.05    6,000
+  Faithless Looting                 +0.10   0.04   +0.01   +0.11   +0.05   10,000
+  Gilded Lotus                      +0.07   0.03   +0.02   +0.02   +0.02    6,000
+  #BLANK_4                          +0.07   0.03   +0.00   +0.02   +0.00    6,000
+  Undercity Sewers                  +0.06   0.04   +0.00   +0.07   +0.11    8,000
+  Thundering Falls                  +0.06   0.04   +0.01   +0.06   +0.07    8,000
+  Mind Stone                        +0.04   0.04   -0.03   +0.03   +0.04    8,000
+  Manifold Key                      +0.04   0.03   -0.02   +0.05   +0.03    6,000
+  Voltaic Key                       +0.04   0.03   -0.02   +0.05   +0.03    6,000
+  Deadly Rollick                    +0.04   0.02   +0.02   +0.00   +0.00    6,000
+  #BLANK_2                          +0.04   0.02   +0.02   +0.00   +0.00    6,000
+  Night's Whisper                   +0.03   0.02   +0.02   +0.00   +0.02    6,000
+  Necromancy                        +0.03   0.04   +0.11   +0.06   -0.07   12,000
+  Mishra's Workshop                 +0.03   0.04   +0.01   +0.05   -0.01    8,000
+  Basalt Monolith                   +0.01   0.03   +0.00   -0.02   +0.00    6,000
+  Buried Alive                      +0.00   0.04   +0.03   +0.05   -0.05   10,000
+
+(154 s, 1,208,000 games simulated on 20 threads)

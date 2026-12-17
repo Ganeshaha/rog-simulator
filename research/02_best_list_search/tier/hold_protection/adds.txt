@@ -1,0 +1,22 @@
+research/02_best_list_search/final/list.txt  (98 cards, 200,000 games)
+  T1   8.1   by T2  89.0   by T3  93.6   score  61.8   (win   5.8/ 72.0/ 75.2, Necro   2.3/ 17.0/ 18.3; not found  0.1, free backup by T2  23.5, any backup T1   1.6 by T2  30.8 by T3  31.4)
+
+What each candidate adds in the slot of An Offer You Can't Refuse (against a blank there), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Dispel                            +0.52   0.01   +0.00   +0.02   +0.01
+  Morphic Pool                      +0.42   0.01   +0.01   +0.50   +0.36
+  Arcane Signet                     +0.37   0.01   -0.02   +0.39   +0.29
+  Steam Vents                       +0.37   0.01   +0.00   +0.36   +0.24
+  Jeweled Amulet                    +0.37   0.01   -0.08   +0.44   +0.29
+  Curse of Opulence                 +0.34   0.01   -0.07   +0.39   +0.33
+  Lim-Dûl's Vault                   +0.33   0.01   -0.07   +0.32   +0.26
+  Proteus Staff                     +0.32   0.02   +0.12   +0.63   +0.52
+  Hidden Strings                    +0.32   0.01   +0.04   +0.23   +0.14
+  Saprazzan Skerry                  +0.31   0.01   -0.04   +0.36   +0.29
+  Svyelunite Temple                 +0.30   0.01   -0.04   +0.37   +0.27
+  Talisman of Indulgence            +0.29   0.01   -0.02   +0.31   +0.24
+  Infernal Plunge                   +0.25   0.01   +0.28   +0.24   +0.15
+  Gamble                            +0.22   0.03   -0.26   +0.04   +0.42
+  Demonic Consultation              +0.16   0.03   +0.12   +0.12   -0.87
+
+(395 s, 3,400,000 games simulated on 20 threads)

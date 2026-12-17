@@ -1,0 +1,17 @@
+2026-12-17 11:04:38  run started (20 threads)
+2026-12-17 11:04:38  climb a1_best started (from research/09_fast_list_search/start_best.txt, seed 3101)
+2026-12-17 11:08:57  climb a1_best finished: 0 swaps kept
+2026-12-17 11:08:57  climb a2_35 started (from research/09_fast_list_search/start_35.txt, seed 3202)
+2026-12-17 11:13:15  climb a2_35 finished: 0 swaps kept
+2026-12-17 11:13:15  climb a3_fast started (from research/09_fast_list_search/start_fast.txt, seed 3303)
+2026-12-17 11:28:24  climb a3_fast finished: 2 swaps kept
+2026-12-17 11:29:03  held-out check of start_best done
+2026-12-17 11:30:24  held-out check of start_35 done
+2026-12-17 11:31:56  held-out check of start_fast done
+2026-12-17 11:32:36  held-out check of a1_best done
+2026-12-17 11:33:58  held-out check of a2_35 done
+2026-12-17 11:35:25  held-out check of a3_fast done
+2026-12-17 11:35:25  best after exploring: research/09_fast_list_search/a3_fast.txt
+2026-12-17 11:35:25  climb d1_polish started (from research/09_fast_list_search/a3_fast.txt, seed 3707)
+2026-12-17 11:59:20  climb d1_polish finished: 1 swaps kept
+2026-12-17 12:00:38  climbed list: research/09_fast_list_search/d1_polish.txt

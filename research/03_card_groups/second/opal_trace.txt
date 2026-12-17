@@ -1,0 +1,1420 @@
+research/04_recheck/final.txt  (98 cards, 6,000 games)
+  T1   8.0   by T2  89.1   by T3  93.3   score  61.3   (win   5.7/ 71.5/ 74.6, Necro   2.3/ 17.6/ 18.8; not found  0.1, free backup by T2  23.9, any backup T1   1.6 by T2  29.9 by T3  30.5)
+
+research/03_card_groups/second/opal_test.txt
+  T1   8.6   by T2  87.9   by T3  92.4   score  60.5   (win   6.1/ 70.5/ 73.7, Necro   2.5/ 17.4/ 18.8; not found  0.1, free backup by T2  23.4, any backup T1   1.8 by T2  29.3 by T3  29.9)
+
+  second minus first: score -0.75 +/- 0.16   T1 +0.63 +/- 0.16   by T2 -1.13 +/- 0.19   by T3 -0.88 +/- 0.17
+
+  Games by turn of the attempt: rows the first list, columns the second
+                turn 1    turn 2    turn 3      none
+  turn 1           456        21         3         1
+  turn 2            61     4,705        39        58
+  turn 3             2        12       222        18
+  none               0        19         5       378
+  earlier in the second: 99 (1.65%)   later: 140 (2.33%)   same turn: 96.02%
+
+=== game 147: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 0 mull(s): Mana Vault, Bloodstained Mire or Polluted Delta or Scalding Tarn, Bloodstained Mire or Polluted Delta or Scalding Tarn, Blackcleave Cliffs or Luxury Suite or Sulfurous Springs, Cabal Ritual, Lukka, Coppercoat Outcast, Beseech the Mirror
+  pregame: -
+  T1 upkeep: draw
+     drew Dwarven Ruins
+  T1: cast Rograkh
+  T1: land Bloodstained Mire or Polluted Delta or Scalding Tarn -> Underground Sea or Watery Grave
+  T1: cast Mana Vault
+  T1: pass
+  T2 upkeep: draw
+     drew Lion's Eye Diamond
+  T2: cast Lion's Eye Diamond
+  T2: land Bloodstained Mire or Polluted Delta or Scalding Tarn -> Underground Sea or Watery Grave
+  T2: cast Cabal Ritual
+  T2: use Mana Vault
+  T2: WIN: Beseech the Mirror (bargained) -> Polymorph
+     backup in hand: none
+--- second list
+  keep 7 after 0 mull(s): Mana Vault, Bloodstained Mire or Polluted Delta or Scalding Tarn, Bloodstained Mire or Polluted Delta or Scalding Tarn, Urza's Bauble or Mishra's Bauble, Cabal Ritual, Lukka, Coppercoat Outcast, Beseech the Mirror
+  pregame: -
+  T1 upkeep: draw
+     drew Mox Opal
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: cast Urza's Bauble or Mishra's Bauble
+  T1: land Bloodstained Mire or Polluted Delta or Scalding Tarn -> Underground Sea or Watery Grave
+  T1: cast Mana Vault
+  T1: use Mana Vault
+  T1: cast Cabal Ritual
+  T1: WIN: Beseech the Mirror (bargained) -> Polymorph
+     backup in hand: none
+
+=== game 216: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 1 mull(s): Arid Mesa or Wooded Foothills, Wishclaw Talisman, Vampiric Tutor, Lion's Eye Diamond, Polymorph, Griselbrand, Blackcleave Cliffs or Luxury Suite or Sulfurous Springs
+  pregame: -
+  T1 upkeep: draw
+     drew An Offer You Can't Refuse
+  T1: cast Rograkh
+  T1: land Arid Mesa or Wooded Foothills -> Badlands or Blood Crypt
+  T1: cast Lion's Eye Diamond
+  T1: pass
+  T2 upkeep: draw
+     drew Imperial Seal or Scheming Symmetry
+  T2: land Blackcleave Cliffs or Luxury Suite or Sulfurous Springs
+  T2: cast Wishclaw Talisman
+  T2: crack LED
+  T2: tutor with Wishclaw Talisman
+     fetched Reanimate
+  T2: WIN: Reanimate
+     backup in hand: none
+--- second list
+  keep 7 after 1 mull(s): Arid Mesa or Wooded Foothills, Wishclaw Talisman, Vampiric Tutor, Lion's Eye Diamond, Polymorph, Griselbrand, Urza's Bauble or Mishra's Bauble
+  pregame: -
+  T1 upkeep: draw
+     drew An Offer You Can't Refuse
+  T1: cast Rograkh
+  T1: land Arid Mesa or Wooded Foothills -> Volcanic Island
+  T1: cast Lion's Eye Diamond
+  T1: cast Urza's Bauble or Mishra's Bauble, countered by An Offer You Can't Refuse for two Treasures
+  T1: use a Treasure
+  T1: use a Treasure
+  T1: cast Wishclaw Talisman
+  T1: crack LED
+  T1: tutor with Wishclaw Talisman
+     fetched Reanimate
+  T1: WIN: Reanimate
+     backup in hand: none
+
+=== game 356: no attempt first list, turn 2 second list
+--- first list
+  keep 3 after 5 mull(s): a five-colour land, City of Traitors, Entomb
+  pregame: -
+  T1 upkeep: draw
+     drew Vexing Bauble
+  T1: cast Rograkh
+  T1: land a five-colour land
+  T1: cast Entomb: Griselbrand goes to the graveyard
+  T1: pass
+  T2 upkeep: draw
+     drew a five-colour land
+  T2: land a five-colour land
+  T2: pass
+  T3 upkeep: draw
+     drew Arid Mesa or Wooded Foothills
+--- second list
+  keep 5 after 3 mull(s): Peat Bog, Mox Opal, Imperial Seal or Scheming Symmetry, Urza's Bauble or Mishra's Bauble, Lion's Eye Diamond
+  pregame: -
+  T1 upkeep: draw
+     drew Entomb
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: cast Lion's Eye Diamond
+  T1: cast Urza's Bauble or Mishra's Bauble
+  T1: land Peat Bog
+  T1: tutor with Imperial Seal or Scheming Symmetry
+     fetched Reanimate
+  T1: pass
+  T2 upkeep: draw
+     drew Reanimate
+  T2: cast Entomb: Griselbrand goes to the graveyard
+  T2: use Peat Bog
+  T2: WIN: Reanimate
+     backup in hand: none
+
+=== game 379: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 0 mull(s): a five-colour land, Polymorph, Sol Ring, Misdirection, Flusterstorm or Swan Song, Blackcleave Cliffs or Luxury Suite or Sulfurous Springs, Personal Tutor
+  pregame: -
+  T1 upkeep: draw
+     drew Dark Ritual
+  T1: cast Rograkh
+  T1: land a five-colour land
+  T1: cast Sol Ring
+  T1: pass
+  T2 upkeep: draw
+     drew Sandstone Needle
+  T2: land Blackcleave Cliffs or Luxury Suite or Sulfurous Springs
+  T2: WIN: Polymorph
+     backup in hand: Misdirection
+--- second list
+  keep 7 after 1 mull(s): Defense Grid, Springleaf Drum, Urza's Bauble or Mishra's Bauble, Underground Sea or Watery Grave, Mana Vault, Reality Scramble, Rite of Flame
+  pregame: -
+  T1 upkeep: draw
+     drew Badlands or Blood Crypt
+  T1: cast Rograkh
+  T1: cast Urza's Bauble or Mishra's Bauble
+  T1: land Underground Sea or Watery Grave
+  T1: cast Mana Vault
+  T1: use Mana Vault
+  T1: cast Springleaf Drum
+  T1: cast Rite of Flame
+  T1: WIN: Reality Scramble
+     backup in hand: none
+
+=== game 395: no attempt first list, turn 2 second list
+--- first list
+  keep 7 after 0 mull(s): Vampiric Tutor, Ebon Stronghold, Mana Vault, Desperate Ritual or Pyretic Ritual, Tainted Pact, Serum Powder, Blackcleave Cliffs or Luxury Suite or Sulfurous Springs
+  pregame: -
+  T1 upkeep: draw
+     drew Mental Misstep
+  T1: cast Rograkh
+  T1: land Ebon Stronghold
+  T1: pass
+  T2 upkeep: draw
+     drew Rain of Filth
+  T2: land Blackcleave Cliffs or Luxury Suite or Sulfurous Springs
+  T2: use Ebon Stronghold
+  T2: cast Rain of Filth
+  T2: cast Mana Vault
+  T2: use Mana Vault
+  T2: cast Desperate Ritual or Pyretic Ritual
+  T2: tutor with Tainted Pact
+     Tainted Pact exiled Griselbrand and found no Necropotence to cast by next turn: the game is lost
+--- second list
+  keep 7 after 0 mull(s): Mental Misstep, Rain of Filth, Misdirection, Mystical Tutor, a five-colour land, Reanimate, Phyrexian Tower
+  pregame: -
+  T1 upkeep: draw
+     drew Culling the Weak
+  T1: cast Rograkh
+  T1: land a five-colour land
+  T1: pass
+  T2 upkeep: tutor with Mystical Tutor
+     fetched Entomb
+  T2 upkeep: draw
+     drew Entomb
+  T2: land Phyrexian Tower
+  T2: use Phyrexian Tower (sac)
+  T2: cast Rain of Filth
+  T2: cast Rograkh
+  T2: cast Culling the Weak
+  T2: cast Entomb: Griselbrand goes to the graveyard
+  T2: WIN: Reanimate
+     backup in hand: Misdirection, Mental Misstep
+
+=== game 442: turn 2 first list, turn 1 second list
+--- first list
+  keep 4 after 4 mull(s): Marsh Flats or Verdant Catacombs, Lotus Petal, Chaos Mutation, Mana Vault [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Dwarven Ruins
+  T1: cast Rograkh
+  T1: cast Lotus Petal
+  T1: land Marsh Flats or Verdant Catacombs -> Underground Sea or Watery Grave
+  T1: cast Mana Vault
+  T1: pass
+  T2 upkeep: draw
+     drew Demonic Tutor
+  T2: land Dwarven Ruins
+  T2: use Lotus Petal
+  T2: use Mana Vault
+  T2: WIN: Chaos Mutation
+     backup in hand: none
+--- second list
+  keep 4 after 4 mull(s): Marsh Flats or Verdant Catacombs, Lotus Petal, Chaos Mutation, Mana Vault [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Mox Opal
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: cast Lotus Petal
+  T1: land Marsh Flats or Verdant Catacombs -> Underground Sea or Watery Grave
+  T1: cast Mana Vault
+  T1: use Lotus Petal
+  T1: use Mana Vault
+  T1: WIN: Chaos Mutation
+     backup in hand: none
+
+=== game 462: turn 3 first list, turn 2 second list
+--- first list
+  keep 3 after 5 mull(s): Chaos Mutation, Mystical Tutor, Divergent Transformations
+  pregame: -
+  T1 upkeep: draw
+     drew Marsh Flats or Verdant Catacombs
+  T1: cast Rograkh
+  T1: land Marsh Flats or Verdant Catacombs -> Underground Sea or Watery Grave
+  T1: pass
+  T2 upkeep: draw
+     drew Thran Quarry
+  T2: land Thran Quarry
+  T2: tutor with Mystical Tutor
+     fetched Dark Ritual
+  T2: pass
+  T3 upkeep: draw
+     drew Dark Ritual
+  T3: cast Dark Ritual
+  T3: WIN: Divergent Transformations
+     backup in hand: none
+--- second list
+  keep 7 after 1 mull(s): Urza's Bauble or Mishra's Bauble, Divergent Transformations, Beseech the Mirror, Rain of Filth, Arid Mesa or Wooded Foothills, Badlands or Blood Crypt, Phyrexian Tower
+  pregame: -
+  T1 upkeep: draw
+     drew Tainted Pact
+  T1: cast Rograkh
+  T1: cast Urza's Bauble or Mishra's Bauble
+  T1: land Badlands or Blood Crypt
+  T1: pass
+  T2 upkeep: draw
+     drew Bloodstained Mire or Polluted Delta or Scalding Tarn
+  T2: land Phyrexian Tower
+  T2: use Phyrexian Tower (sac)
+  T2: cast Rain of Filth
+  T2: CAST NECRO: Beseech the Mirror (bargained) -> Necropotence
+     backup in hand: none
+
+=== game 472: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 0 mull(s): Beseech the Mirror, Serum Powder, Mox Diamond, Blackcleave Cliffs or Luxury Suite or Sulfurous Springs, Phyrexian Tower, City of Traitors, Necropotence
+  pregame: -
+  T1 upkeep: draw
+     drew Final Fortune or Underworld Breach
+  T1: cast Rograkh
+  T1: land City of Traitors
+  T1: cast Mox Diamond [Blackcleave Cliffs or Luxury Suite or Sulfurous Springs]
+  T1: cast Serum Powder
+  T1: pass
+  T2 upkeep: draw
+     drew Flooded Strand or Misty Rainforest
+  T2: land Phyrexian Tower
+  T2: use Phyrexian Tower (sac)
+  T2: cast Rograkh
+  T2: WIN: Beseech the Mirror (bargained) -> Polymorph
+     backup in hand: none
+--- second list
+  keep 7 after 0 mull(s): Beseech the Mirror, Serum Powder, Mox Diamond, Urza's Bauble or Mishra's Bauble, Phyrexian Tower, City of Traitors, Necropotence
+  pregame: -
+  T1 upkeep: draw
+     drew Final Fortune or Underworld Breach
+  T1: cast Rograkh
+  T1: cast Urza's Bauble or Mishra's Bauble
+  T1: land Phyrexian Tower
+  T1: cast Mox Diamond [City of Traitors]
+  T1: use Phyrexian Tower (sac)
+  T1: CAST NECRO: Necropotence
+     backup in hand: none
+
+=== game 490: turn 2 first list, turn 1 second list
+--- first list
+  keep 6 after 2 mull(s): Crystal Vein, Arid Mesa or Wooded Foothills, Underground Sea or Watery Grave, Transmogrify, Mystical Tutor, Blackcleave Cliffs or Luxury Suite or Sulfurous Springs
+  pregame: -
+  T1 upkeep: draw
+     drew Mox Diamond
+  T1: cast Rograkh
+  T1: land Underground Sea or Watery Grave
+  T1: cast Mox Diamond [Crystal Vein]
+  T1: pass
+  T2 upkeep: tutor with Mystical Tutor
+     fetched Dark Ritual
+  T2 upkeep: draw
+     drew Dark Ritual
+  T2: land Arid Mesa or Wooded Foothills -> Badlands or Blood Crypt
+  T2: cast Dark Ritual
+  T2: WIN: Transmogrify
+     backup in hand: none
+--- second list
+  keep 6 after 2 mull(s): Crystal Vein, Mox Amber, Arid Mesa or Wooded Foothills, Underground Sea or Watery Grave, Transmogrify, Mystical Tutor
+  pregame: -
+  T1 upkeep: draw
+     drew Mox Diamond
+  T1: cast Rograkh
+  T1: cast Mox Amber
+  T1: land Crystal Vein
+  T1: cast Mox Diamond [Underground Sea or Watery Grave]
+  T1: use Crystal Vein (sac)
+  T1: WIN: Transmogrify
+     backup in hand: none
+
+=== game 508: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 1 mull(s): Springleaf Drum, Dwarven Ruins, City of Traitors, Final Fortune or Underworld Breach, Mana Vault, Dark Ritual, Demonic Tutor
+  pregame: -
+  T1 upkeep: draw
+     drew Marsh Flats or Verdant Catacombs
+  T1: cast Rograkh
+  T1: land Marsh Flats or Verdant Catacombs -> Underground Sea or Watery Grave
+  T1: cast Mana Vault
+  T1: pass
+  T2 upkeep: draw
+     drew Bloodstained Mire or Polluted Delta or Scalding Tarn
+  T2: land Bloodstained Mire or Polluted Delta or Scalding Tarn -> Underground Sea or Watery Grave
+  T2: cast Springleaf Drum
+  T2: cast Dark Ritual
+  T2: use Mana Vault
+  T2: tutor with Demonic Tutor
+     fetched Polymorph
+  T2: WIN: Polymorph
+     backup in hand: none
+--- second list
+  keep 7 after 1 mull(s): Springleaf Drum, Mox Opal, City of Traitors, Final Fortune or Underworld Breach, Mana Vault, Dark Ritual, Demonic Tutor
+  pregame: -
+  T1 upkeep: draw
+     drew Marsh Flats or Verdant Catacombs
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: land Marsh Flats or Verdant Catacombs -> Underground Sea or Watery Grave
+  T1: cast Mana Vault
+  T1: use Mana Vault
+  T1: cast Springleaf Drum
+  T1: cast Dark Ritual
+  T1: tutor with Demonic Tutor
+     fetched Polymorph
+  T1: WIN: Polymorph
+     backup in hand: none
+
+=== game 532: turn 3 first list, turn 1 second list
+--- first list
+  keep 6 after 2 mull(s): Fierce Guardianship, Mana Vault, Blackcleave Cliffs or Luxury Suite or Sulfurous Springs, Diabolic Intent, a five-colour land, Transmogrify [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Exotic Orchard
+  T1: cast Rograkh
+  T1: land a five-colour land
+  T1: cast Mana Vault
+  T1: pass
+  T2 upkeep: draw
+     drew Griselbrand
+  T2: land Exotic Orchard
+  T2: use Mana Vault
+  T2: tutor with Diabolic Intent
+     fetched Necropotence
+  T2: cast Rograkh
+  T2: pass
+  T3 upkeep: draw
+     drew Badlands or Blood Crypt
+  T3: land Badlands or Blood Crypt
+  T3: CAST NECRO: Necropotence
+     backup in hand: Fierce Guardianship
+--- second list
+  keep 6 after 2 mull(s): Mana Vault, An Offer You Can't Refuse, Urza's Bauble or Mishra's Bauble, Diabolic Intent, a five-colour land, Transmogrify [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Exotic Orchard
+  T1: cast Rograkh
+  T1: land a five-colour land
+  T1: cast Urza's Bauble or Mishra's Bauble, countered by An Offer You Can't Refuse for two Treasures
+  T1: use a Treasure
+  T1: cast Mana Vault
+  T1: use a Treasure
+  T1: use Mana Vault
+  T1: WIN: Transmogrify
+     backup in hand: none
+
+=== game 608: no attempt first list, turn 3 second list
+--- first list
+  keep 3 after 5 mull(s): Tainted Pact, Blackcleave Cliffs or Luxury Suite or Sulfurous Springs, Lotus Petal
+  pregame: -
+  T1 upkeep: draw
+     drew Diabolic Intent
+  T1: cast Rograkh
+  T1: cast Lotus Petal
+  T1: land Blackcleave Cliffs or Luxury Suite or Sulfurous Springs
+  T1: use Lotus Petal
+  T1: tutor with Diabolic Intent
+     fetched Lion's Eye Diamond
+  T1: cast Lion's Eye Diamond
+  T1: pass
+  T2 upkeep: draw
+     drew Griselbrand
+  T2: pass
+  T3 upkeep: draw
+     drew Springleaf Drum
+--- second list
+  keep 3 after 5 mull(s): Tainted Pact, Lotus Petal, Crystal Vein
+  pregame: -
+  T1 upkeep: draw
+     drew Diabolic Intent
+  T1: cast Rograkh
+  T1: cast Lotus Petal
+  T1: land Crystal Vein
+  T1: pass
+  T2 upkeep: draw
+     drew Pyroblast or Red Elemental Blast or Redirect Lightning
+  T2: pass
+  T3 upkeep: draw
+     drew Underground Sea or Watery Grave
+  T3: land Underground Sea or Watery Grave
+  T3: use Lotus Petal
+  T3: use Crystal Vein (sac)
+  T3: tutor with Diabolic Intent
+     fetched Lion's Eye Diamond
+  T3: cast Lion's Eye Diamond
+  T3: tutor with Tainted Pact (LED in response)
+     Griselbrand is exiled: only Necropotence is left
+     exiled 67 cards from the top, Griselbrand among them
+     fetched Necropotence
+  T3: CAST NECRO: Necropotence
+     backup in hand: none
+
+=== game 610: turn 3 first list, turn 2 second list
+--- first list
+  keep 3 after 5 mull(s): Tainted Pact, Gemstone Caverns, Flooded Strand or Misty Rainforest
+  pregame: -
+  T1 upkeep: draw
+     drew Desperate Ritual or Pyretic Ritual
+  T1: cast Rograkh
+  T1: land Flooded Strand or Misty Rainforest -> Underground Sea or Watery Grave
+  T1: pass
+  T2 upkeep: draw
+     drew Bloodstained Mire or Polluted Delta or Scalding Tarn
+  T2: land Bloodstained Mire or Polluted Delta or Scalding Tarn -> Badlands or Blood Crypt
+  T2: tutor with Tainted Pact
+     exiled 5 cards from the top
+     fetched Polymorph
+  T2: pass
+  T3 upkeep: draw
+     drew Final Fortune or Underworld Breach
+  T3: land Gemstone Caverns
+  T3: cast Desperate Ritual or Pyretic Ritual
+  T3: WIN: Polymorph
+     backup in hand: none
+--- second list
+  keep 6 after 2 mull(s): An Offer You Can't Refuse, Lukka, Coppercoat Outcast, Urza's Bauble or Mishra's Bauble, Bloodstained Mire or Polluted Delta or Scalding Tarn, Exotic Orchard, Jeska's Will
+  pregame: -
+  T1 upkeep: draw
+     drew Imperial Seal or Scheming Symmetry
+  T1: cast Rograkh
+  T1: land Exotic Orchard
+  T1: cast Urza's Bauble or Mishra's Bauble
+  T1: tutor with Imperial Seal or Scheming Symmetry
+     fetched Ancient Tomb
+  T1: pass
+  T2 upkeep: draw
+     drew Ancient Tomb
+     Urza's Bauble or Mishra's Bauble drew Mox Opal
+  T2: land Ancient Tomb
+  T2: cast Mox Opal
+  T2: cast Jeska's Will
+  T2: WIN: Lukka, Coppercoat Outcast
+     backup in hand: none
+
+=== game 722: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 0 mull(s): Glimmervoid, Culling the Weak, Mnemonic Betrayal, Mox Diamond, Marsh Flats or Verdant Catacombs, Tainted Pact, Divergent Transformations [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Blackcleave Cliffs or Luxury Suite or Sulfurous Springs
+  T1: cast Rograkh
+  T1: land Glimmervoid
+  T1: cast Mox Diamond [Marsh Flats or Verdant Catacombs]
+  T1: pass
+  T2 upkeep: draw
+     drew Blackcleave Cliffs or Luxury Suite or Sulfurous Springs
+  T2: land Blackcleave Cliffs or Luxury Suite or Sulfurous Springs
+  T2: cast Culling the Weak
+  T2: cast Rograkh
+  T2: WIN: Divergent Transformations
+     backup in hand: none
+--- second list
+  keep 7 after 0 mull(s): Glimmervoid, Culling the Weak, Mnemonic Betrayal, Mox Diamond, Marsh Flats or Verdant Catacombs, Tainted Pact, Divergent Transformations [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Urza's Bauble or Mishra's Bauble
+  T1: cast Rograkh
+  T1: cast Urza's Bauble or Mishra's Bauble
+  T1: land Glimmervoid
+  T1: cast Mox Diamond [Marsh Flats or Verdant Catacombs]
+  T1: cast Culling the Weak
+  T1: tutor with Tainted Pact
+     Griselbrand is exiled: only Necropotence is left
+     exiled 24 cards from the top, Griselbrand among them
+     fetched Necropotence
+  T1: CAST NECRO: Necropotence
+     backup in hand: none
+
+=== game 740: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 1 mull(s): Thran Quarry, Beseech the Mirror, Mana Vault, Dwarven Ruins, Transmogrify, Entomb, An Offer You Can't Refuse [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Daze
+  T1: cast Rograkh
+  T1: land Dwarven Ruins
+  T1: pass
+  T2 upkeep: draw
+     drew Glimmervoid
+  T2: land Glimmervoid
+  T2: use Dwarven Ruins (sac)
+  T2: cast Mana Vault
+  T2: use Mana Vault
+  T2: WIN: Transmogrify
+     backup in hand: 1-mana blue counter
+--- second list
+  keep 7 after 1 mull(s): Thran Quarry, Beseech the Mirror, Mana Vault, Mox Opal, Transmogrify, Entomb, An Offer You Can't Refuse [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Daze
+  T1: cast Rograkh
+  T1: land Thran Quarry
+  T1: cast Mox Opal, countered by An Offer You Can't Refuse for two Treasures
+  T1: use a Treasure
+  T1: cast Mana Vault
+  T1: use a Treasure
+  T1: use Mana Vault
+  T1: WIN: Transmogrify
+     backup in hand: none
+
+=== game 825: no attempt first list, turn 2 second list
+--- first list
+  keep 3 after 5 mull(s): Mox Diamond, Flooded Strand or Misty Rainforest, Transmogrify
+  pregame: -
+  T1 upkeep: draw
+     drew Badlands or Blood Crypt
+  T1: cast Rograkh
+  T1: land Badlands or Blood Crypt
+  T1: pass
+  T2 upkeep: draw
+     drew Polymorph
+  T2: land Flooded Strand or Misty Rainforest -> Underground Sea or Watery Grave
+  T2: pass
+  T3 upkeep: draw
+     drew Arid Mesa or Wooded Foothills
+--- second list
+  keep 7 after 1 mull(s): Urza's Bauble or Mishra's Bauble, Bloodstained Mire or Polluted Delta or Scalding Tarn, a five-colour land, Dark Ritual, Beseech the Mirror, a five-colour land, Arid Mesa or Wooded Foothills
+  pregame: -
+  T1 upkeep: draw
+     drew Volcanic Island
+  T1: cast Rograkh
+  T1: cast Urza's Bauble or Mishra's Bauble
+  T1: land a five-colour land
+  T1: pass
+  T2 upkeep: draw
+     drew Thran Quarry
+  T2: land a five-colour land
+  T2: cast Dark Ritual
+  T2: WIN: Beseech the Mirror (bargained) -> Polymorph
+     backup in hand: none
+
+=== game 908: no attempt first list, turn 3 second list
+--- first list
+  keep 3 after 5 mull(s): Sandstone Needle, Reality Scramble, Bloodstained Mire or Polluted Delta or Scalding Tarn
+  pregame: -
+  T1 upkeep: draw
+     drew Flusterstorm or Swan Song
+  T1: cast Rograkh
+  T1: land Sandstone Needle
+  T1: pass
+  T2 upkeep: draw
+     drew Pact of Negation
+  T2: land Bloodstained Mire or Polluted Delta or Scalding Tarn -> Underground Sea or Watery Grave
+  T2: pass
+  T3 upkeep: draw
+     drew Lion's Eye Diamond
+--- second list
+  keep 5 after 3 mull(s): Divergent Transformations, Marsh Flats or Verdant Catacombs, Urza's Bauble or Mishra's Bauble, a five-colour land, An Offer You Can't Refuse
+  pregame: -
+  T1 upkeep: draw
+     drew Tainted Pact
+  T1: cast Rograkh
+  T1: land a five-colour land
+  T1: cast Urza's Bauble or Mishra's Bauble, countered by An Offer You Can't Refuse for two Treasures
+  T1: pass
+  T2 upkeep: draw
+     drew Griselbrand
+  T2: land Marsh Flats or Verdant Catacombs -> Underground Sea or Watery Grave
+  T2: use a Treasure
+  T2: tutor with Tainted Pact
+     exiled 60 cards from the top
+     fetched Necropotence
+  T2: pass
+  T3 upkeep: draw
+     drew Desperate Ritual or Pyretic Ritual
+  T3: use a Treasure
+  T3: CAST NECRO: Necropotence
+     backup in hand: none
+
+=== game 925: no attempt first list, turn 2 second list
+--- first list
+  keep 3 after 5 mull(s): Dwarven Ruins, City of Traitors, Thran Quarry [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Rain of Filth
+  T1: cast Rograkh
+  T1: land Thran Quarry
+  T1: pass
+  T2 upkeep: draw
+     drew Mental Misstep
+  T2: land City of Traitors
+  T2: pass
+  T3 upkeep: draw
+     drew Lukka, Coppercoat Outcast
+--- second list
+  keep 7 after 1 mull(s): a five-colour land, An Offer You Can't Refuse, Underground Sea or Watery Grave, Mox Opal, Bloodstained Mire or Polluted Delta or Scalding Tarn, Pact of Negation, Reality Scramble [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Mental Misstep
+  T1: cast Rograkh
+  T1: land a five-colour land
+  T1: cast Mox Opal (in response: Pact of Negation on it, An Offer You Can't Refuse counters that for two Treasures)
+  T1: pass
+  T2 upkeep: draw
+     drew Flooded Strand or Misty Rainforest
+  T2: land Underground Sea or Watery Grave
+  T2: use a Treasure
+  T2: WIN: Reality Scramble
+     backup in hand: Mental Misstep
+
+=== game 1030: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 1 mull(s): Blackcleave Cliffs or Luxury Suite or Sulfurous Springs, Marsh Flats or Verdant Catacombs, Dwarven Ruins, Daze, Chrome Mox, Underground Sea or Watery Grave, Divergent Transformations
+  pregame: -
+  T1 upkeep: draw
+     drew Seething Song
+  T1: cast Rograkh
+  T1: land Dwarven Ruins
+  T1: cast Chrome Mox [Seething Song]
+  T1: pass
+  T2 upkeep: draw
+     drew Desperate Ritual or Pyretic Ritual
+  T2: land Underground Sea or Watery Grave
+  T2: cast Desperate Ritual or Pyretic Ritual
+  T2: use Dwarven Ruins
+  T2: WIN: Divergent Transformations
+     backup in hand: Daze
+--- second list
+  keep 7 after 1 mull(s): Urza's Bauble or Mishra's Bauble, Marsh Flats or Verdant Catacombs, Mox Opal, Daze, Chrome Mox, Underground Sea or Watery Grave, Divergent Transformations
+  pregame: -
+  T1 upkeep: draw
+     drew Seething Song
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: cast Urza's Bauble or Mishra's Bauble
+  T1: land Underground Sea or Watery Grave
+  T1: cast Chrome Mox [Daze]
+  T1: cast Seething Song
+  T1: WIN: Divergent Transformations
+     backup in hand: none
+
+=== game 1107: turn 2 first list, turn 1 second list
+--- first list
+  keep 3 after 5 mull(s): Jeska's Will, Dark Ritual, Lukka, Coppercoat Outcast [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew City of Traitors
+  T1: cast Rograkh
+  T1: land City of Traitors
+  T1: pass
+  T2 upkeep: draw
+     drew a five-colour land
+  T2: land a five-colour land
+  T2: cast Jeska's Will
+  T2: WIN: Lukka, Coppercoat Outcast
+     backup in hand: none
+--- second list
+  keep 7 after 0 mull(s): Mox Opal, Bloodstained Mire or Polluted Delta or Scalding Tarn, Marsh Flats or Verdant Catacombs, Entomb, Necropotence, Exotic Orchard, An Offer You Can't Refuse [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Mox Diamond
+  T1: cast Rograkh
+  T1: land Exotic Orchard
+  T1: cast Mox Diamond [Bloodstained Mire or Polluted Delta or Scalding Tarn]
+  T1: cast Mox Opal, countered by An Offer You Can't Refuse for two Treasures
+  T1: use a Treasure
+  T1: use a Treasure
+  T1: CAST NECRO: Necropotence
+     backup in hand: none
+
+=== game 1157: turn 2 first list, turn 1 second list
+--- first list
+  keep 6 after 2 mull(s): Reality Scramble, Sol Ring, Dwarven Ruins, Mox Amber, Vampiric Tutor, Pact of Negation
+  pregame: -
+  T1 upkeep: draw
+     drew City of Traitors
+  T1: cast Rograkh
+  T1: cast Mox Amber
+  T1: land Dwarven Ruins
+  T1: cast Sol Ring
+  T1: pass
+  T2 upkeep: draw
+     drew Cabal Ritual
+  T2: land City of Traitors
+  T2: use Dwarven Ruins
+  T2: WIN: Reality Scramble
+     backup in hand: Pact of Negation
+--- second list
+  keep 6 after 2 mull(s): Reality Scramble, Sol Ring, Mox Opal, Mox Amber, Vampiric Tutor, Pact of Negation
+  pregame: -
+  T1 upkeep: draw
+     drew City of Traitors
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: cast Mox Amber
+  T1: land City of Traitors
+  T1: cast Sol Ring
+  T1: WIN: Reality Scramble
+     backup in hand: Pact of Negation
+
+=== game 1457: no attempt first list, turn 2 second list
+--- first list
+  keep 6 after 2 mull(s): Dwarven Ruins, Divergent Transformations, Vampiric Tutor, Arid Mesa or Wooded Foothills, City of Traitors, Chrome Mox
+  pregame: -
+  T1 upkeep: draw
+     drew Griselbrand
+  T1: cast Rograkh
+  T1: land Arid Mesa or Wooded Foothills -> Badlands or Blood Crypt
+  T1: cast Chrome Mox [Griselbrand]
+  T1: pass
+  T2 upkeep: draw
+     drew Flusterstorm or Swan Song
+  T2: land City of Traitors
+  T2: pass
+  T3 upkeep: draw
+     drew An Offer You Can't Refuse
+--- second list
+  keep 6 after 2 mull(s): Mox Opal, Springleaf Drum, Divergent Transformations, Vampiric Tutor, City of Traitors, Chrome Mox
+  pregame: -
+  T1 upkeep: draw
+     drew Griselbrand
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: land City of Traitors
+  T1: cast Chrome Mox [Griselbrand]
+  T1: cast Springleaf Drum
+  T1: cast Silas Renn
+  T1: tutor with Vampiric Tutor
+     fetched Necropotence
+  T1: pass
+  T2 upkeep: draw
+     drew Necropotence
+  T2: CAST NECRO: Necropotence
+     backup in hand: none
+
+=== game 1593: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 1 mull(s): Blackcleave Cliffs or Luxury Suite or Sulfurous Springs, Demonic Tutor, Mox Amber, Volcanic Island, Defense Grid, Fierce Guardianship, Imperial Seal or Scheming Symmetry
+  pregame: -
+  T1 upkeep: draw
+     drew a five-colour land
+  T1: cast Rograkh
+  T1: cast Mox Amber
+  T1: land a five-colour land
+  T1: tutor with Demonic Tutor
+     fetched Mox Diamond
+  T1: cast Mox Diamond [Volcanic Island]
+  T1: tutor with Imperial Seal or Scheming Symmetry
+     fetched Polymorph
+  T1: pass
+  T2 upkeep: draw
+     drew Polymorph
+  T2: land Blackcleave Cliffs or Luxury Suite or Sulfurous Springs
+  T2: WIN: Polymorph
+     backup in hand: Fierce Guardianship
+--- second list
+  keep 6 after 2 mull(s): Gemstone Caverns, Mana Vault, Dark Ritual, Entomb, Bloodstained Mire or Polluted Delta or Scalding Tarn, Demonic Tutor
+  pregame: Gemstone Caverns, exile Mana Vault
+  T1 upkeep: draw
+     drew Sulfurous Springs
+  T1: cast Rograkh
+  T1: land Bloodstained Mire or Polluted Delta or Scalding Tarn -> Underground Sea or Watery Grave
+  T1: cast Dark Ritual
+  T1: cast Entomb: Griselbrand goes to the graveyard
+  T1: tutor with Demonic Tutor
+     fetched Reanimate
+  T1: WIN: Reanimate
+     backup in hand: none
+
+=== game 1596: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 0 mull(s): Blackcleave Cliffs or Luxury Suite or Sulfurous Springs, Culling the Weak, Dark Ritual, Imperial Seal or Scheming Symmetry, Beseech the Mirror, Dwarven Ruins, Volcanic Island
+  pregame: -
+  T1 upkeep: draw
+     drew Borne Upon a Wind or Brain Freeze
+  T1: cast Rograkh
+  T1: land Blackcleave Cliffs or Luxury Suite or Sulfurous Springs
+  T1: cast Dark Ritual
+  T1: cast Culling the Weak
+  T1: tutor with Beseech the Mirror
+     fetched Sol Ring
+  T1: cast Sol Ring
+  T1: cast Rograkh
+  T1: tutor with Imperial Seal or Scheming Symmetry
+     fetched Polymorph
+  T1: pass
+  T2 upkeep: draw
+     drew Polymorph
+  T2: land Volcanic Island
+  T2: WIN: Polymorph
+     backup in hand: none
+--- second list
+  keep 7 after 0 mull(s): Sulfurous Springs, Culling the Weak, Dark Ritual, Imperial Seal or Scheming Symmetry, Beseech the Mirror, Mox Opal, Volcanic Island
+  pregame: -
+  T1 upkeep: draw
+     drew Borne Upon a Wind or Brain Freeze
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: land Sulfurous Springs
+  T1: cast Dark Ritual
+  T1: cast Culling the Weak
+  T1: cast Rograkh
+  T1: WIN: Beseech the Mirror (bargained) -> Polymorph
+     backup in hand: none
+
+=== game 1668: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 1 mull(s): Glimmervoid, Demonic Tutor, a five-colour land, Reality Scramble, Grim Monolith, Springleaf Drum, Mystical Tutor [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Badlands or Blood Crypt
+  T1: cast Rograkh
+  T1: land a five-colour land
+  T1: cast Springleaf Drum
+  T1: pass
+  T2 upkeep: tutor with Mystical Tutor
+     fetched Dark Ritual
+  T2 upkeep: draw
+     drew Dark Ritual
+  T2: land Glimmervoid
+  T2: cast Dark Ritual
+  T2: cast Grim Monolith
+  T2: use Grim Monolith
+  T2: tutor with Demonic Tutor
+     fetched Lotus Petal
+  T2: cast Lotus Petal
+  T2: use Lotus Petal
+  T2: WIN: Reality Scramble
+     backup in hand: none
+--- second list
+  keep 7 after 0 mull(s): Pact of Negation, Culling the Weak, Beseech the Mirror, Borne Upon a Wind or Brain Freeze, Desperate Ritual or Pyretic Ritual, a five-colour land, Urza's Bauble or Mishra's Bauble [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Force of Will
+  T1: cast Rograkh
+  T1: cast Urza's Bauble or Mishra's Bauble
+  T1: land a five-colour land
+  T1: cast Culling the Weak
+  T1: CAST NECRO: Beseech the Mirror (bargained) -> Necropotence
+     backup in hand: Force of Will, Pact of Negation
+
+=== game 1726: turn 2 first list, turn 1 second list
+--- first list
+  keep 6 after 2 mull(s): Mana Vault, Peat Bog, Pyroblast or Red Elemental Blast or Redirect Lightning, Dwarven Ruins, Wishclaw Talisman, Lion's Eye Diamond
+  pregame: -
+  T1 upkeep: draw
+     drew Mox Amber
+  T1: cast Rograkh
+  T1: cast Mox Amber
+  T1: cast Lion's Eye Diamond
+  T1: land Peat Bog
+  T1: cast Mana Vault
+  T1: pass
+  T2 upkeep: draw
+     drew a five-colour land
+  T2: land a five-colour land
+  T2: cast Wishclaw Talisman
+  T2: crack LED
+  T2: use Peat Bog
+  T2: use Mana Vault
+  T2: tutor with Wishclaw Talisman
+     fetched Beseech the Mirror
+  T2: WIN: Beseech the Mirror (bargained) -> Polymorph
+     backup in hand: none
+--- second list
+  keep 6 after 2 mull(s): Mana Vault, Peat Bog, Pyroblast or Red Elemental Blast or Redirect Lightning, Mox Opal, Wishclaw Talisman, Lion's Eye Diamond
+  pregame: -
+  T1 upkeep: draw
+     drew Mox Amber
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: cast Mox Amber
+  T1: cast Lion's Eye Diamond
+  T1: land Peat Bog
+  T1: cast Mana Vault
+  T1: use Mana Vault
+  T1: cast Wishclaw Talisman
+  T1: crack LED
+  T1: tutor with Wishclaw Talisman
+     fetched Beseech the Mirror
+  T1: WIN: Beseech the Mirror (bargained) -> Polymorph
+     backup in hand: none
+
+=== game 1728: turn 3 first list, turn 2 second list
+--- first list
+  keep 3 after 5 mull(s): Personal Tutor, Exotic Orchard, Chaos Mutation [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Sol Ring
+  T1: cast Rograkh
+  T1: land Exotic Orchard
+  T1: cast Sol Ring
+  T1: pass
+  T2 upkeep: draw
+     drew Demonic Tutor
+  T2: tutor with Demonic Tutor
+     fetched Sandstone Needle
+  T2: land Sandstone Needle
+  T2: pass
+  T3 upkeep: draw
+     drew Ancient Tomb
+  T3: land Ancient Tomb
+  T3: use Sandstone Needle
+  T3: WIN: Chaos Mutation
+     backup in hand: none
+--- second list
+  keep 6 after 2 mull(s): Glimmervoid, Dark Ritual, Underground Sea or Watery Grave, Beseech the Mirror, Jeska's Will, Urza's Bauble or Mishra's Bauble [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew City of Traitors
+  T1: cast Rograkh
+  T1: cast Urza's Bauble or Mishra's Bauble
+  T1: land Glimmervoid
+  T1: pass
+  T2 upkeep: draw
+     drew Sulfurous Springs
+  T2: land Underground Sea or Watery Grave
+  T2: cast Dark Ritual
+  T2: WIN: Beseech the Mirror (bargained) -> Polymorph
+     backup in hand: none
+
+=== game 1772: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 1 mull(s): Chaos Mutation, Mox Diamond, a five-colour land, Mox Amber, Sol Ring, Thran Quarry, a five-colour land
+  pregame: -
+  T1 upkeep: draw
+     drew Dwarven Ruins
+  T1: cast Rograkh
+  T1: cast Mox Amber
+  T1: land a five-colour land
+  T1: cast Mox Diamond [a five-colour land]
+  T1: cast Sol Ring
+  T1: cast Silas Renn
+  T1: pass
+  T2 upkeep: draw
+     drew City of Traitors
+  T2: WIN: Chaos Mutation
+     backup in hand: none
+--- second list
+  keep 7 after 1 mull(s): Chaos Mutation, Mox Diamond, a five-colour land, Mox Amber, Sol Ring, Thran Quarry, a five-colour land
+  pregame: -
+  T1 upkeep: draw
+     drew Mox Opal
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: cast Mox Amber
+  T1: land a five-colour land
+  T1: cast Mox Diamond [a five-colour land]
+  T1: cast Sol Ring
+  T1: WIN: Chaos Mutation
+     backup in hand: none
+
+=== game 1878: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 0 mull(s): Springleaf Drum, Transmogrify, Lotus Petal, Entomb, Chrome Mox, Lion's Eye Diamond, a five-colour land
+  pregame: -
+  T1 upkeep: draw
+     drew Dwarven Ruins
+  T1: cast Rograkh
+  T1: cast Lotus Petal
+  T1: cast Lion's Eye Diamond
+  T1: land a five-colour land
+  T1: cast Chrome Mox [Entomb]
+  T1: cast Springleaf Drum
+  T1: pass
+  T2 upkeep: draw
+     drew Beseech the Mirror
+  T2: land Dwarven Ruins
+  T2: use Lotus Petal
+  T2: WIN: Beseech the Mirror (bargained) -> Polymorph
+     backup in hand: none
+--- second list
+  keep 7 after 0 mull(s): Springleaf Drum, Transmogrify, Lotus Petal, Entomb, Chrome Mox, Lion's Eye Diamond, a five-colour land
+  pregame: -
+  T1 upkeep: draw
+     drew Mox Opal
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: cast Lotus Petal
+  T1: cast Lion's Eye Diamond
+  T1: land a five-colour land
+  T1: cast Chrome Mox [Entomb]
+  T1: cast Springleaf Drum
+  T1: use Lotus Petal
+  T1: WIN: Transmogrify
+     backup in hand: none
+
+=== game 2062: no attempt first list, turn 2 second list
+--- first list
+  keep 7 after 0 mull(s): Reality Scramble, Pyroblast or Red Elemental Blast or Redirect Lightning, Volcanic Island, Personal Tutor, Mystical Tutor, Desperate Ritual or Pyretic Ritual, Dwarven Ruins
+  pregame: -
+  T1 upkeep: draw
+     drew Griselbrand
+  T1: cast Rograkh
+  T1: land Volcanic Island
+  T1: pass
+  T2 upkeep: draw
+     drew Jeska's Will
+  T2: land Dwarven Ruins
+  T2: pass
+  T3 upkeep: draw
+     drew Flusterstorm or Swan Song
+--- second list
+  keep 4 after 4 mull(s): Ebon Stronghold, Marsh Flats or Verdant Catacombs, Cabal Ritual, Transmogrify
+  pregame: -
+  T1 upkeep: draw
+     drew Chaos Mutation
+  T1: cast Rograkh
+  T1: land Ebon Stronghold
+  T1: pass
+  T2 upkeep: draw
+     drew a five-colour land
+  T2: land a five-colour land
+  T2: use Ebon Stronghold (sac)
+  T2: cast Cabal Ritual
+  T2: WIN: Transmogrify
+     backup in hand: none
+
+=== game 2103: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 0 mull(s): Transmogrify, Divergent Transformations, Marsh Flats or Verdant Catacombs, Rite of Flame, Grim Monolith, Springleaf Drum, Marsh Flats or Verdant Catacombs
+  pregame: -
+  T1 upkeep: draw
+     drew Dwarven Ruins
+  T1: cast Rograkh
+  T1: land Marsh Flats or Verdant Catacombs -> Underground Sea or Watery Grave
+  T1: cast Springleaf Drum
+  T1: pass
+  T2 upkeep: draw
+     drew Gemstone Caverns
+  T2: land Marsh Flats or Verdant Catacombs -> Underground Sea or Watery Grave
+  T2: cast Grim Monolith
+  T2: cast Rite of Flame
+  T2: use Grim Monolith
+  T2: WIN: Transmogrify
+     backup in hand: none
+--- second list
+  keep 7 after 0 mull(s): Transmogrify, Divergent Transformations, Marsh Flats or Verdant Catacombs, Rite of Flame, Grim Monolith, Springleaf Drum, Marsh Flats or Verdant Catacombs
+  pregame: -
+  T1 upkeep: draw
+     drew Mox Opal
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: land Marsh Flats or Verdant Catacombs -> Underground Sea or Watery Grave
+  T1: cast Springleaf Drum
+  T1: cast Rite of Flame
+  T1: cast Grim Monolith
+  T1: use Grim Monolith
+  T1: WIN: Transmogrify
+     backup in hand: none
+
+=== game 2111: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 1 mull(s): Dwarven Ruins, Divergent Transformations, Chrome Mox, Serum Powder, Desperate Ritual or Pyretic Ritual, Lion's Eye Diamond, Imperial Seal or Scheming Symmetry
+  pregame: -
+  T1 upkeep: draw
+     drew Bloodstained Mire or Polluted Delta or Scalding Tarn
+  T1: cast Rograkh
+  T1: cast Lion's Eye Diamond
+  T1: land Bloodstained Mire or Polluted Delta or Scalding Tarn -> Underground Sea or Watery Grave
+  T1: cast Chrome Mox [Desperate Ritual or Pyretic Ritual]
+  T1: tutor with Imperial Seal or Scheming Symmetry
+     fetched Ancient Tomb
+  T1: pass
+  T2 upkeep: draw
+     drew Ancient Tomb
+  T2: land Ancient Tomb
+  T2: WIN: Divergent Transformations
+     backup in hand: none
+--- second list
+  keep 7 after 1 mull(s): Mox Opal, Divergent Transformations, Chrome Mox, Serum Powder, Desperate Ritual or Pyretic Ritual, Lion's Eye Diamond, Imperial Seal or Scheming Symmetry
+  pregame: -
+  T1 upkeep: draw
+     drew Bloodstained Mire or Polluted Delta or Scalding Tarn
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: cast Lion's Eye Diamond
+  T1: land Bloodstained Mire or Polluted Delta or Scalding Tarn -> Underground Sea or Watery Grave
+  T1: cast Chrome Mox [Imperial Seal or Scheming Symmetry]
+  T1: cast Desperate Ritual or Pyretic Ritual
+  T1: WIN: Divergent Transformations
+     backup in hand: none
+
+=== game 2192: turn 3 first list, turn 2 second list
+--- first list
+  keep 3 after 5 mull(s): Culling the Weak, Exotic Orchard, Demonic Tutor
+  pregame: -
+  T1 upkeep: draw
+     drew Transmogrify
+  T1: cast Rograkh
+  T1: land Exotic Orchard
+  T1: cast Culling the Weak
+  T1: cast Rograkh
+  T1: tutor with Demonic Tutor
+     fetched Mana Vault
+  T1: pass
+  T2 upkeep: draw
+     drew Reality Scramble
+  T2: cast Mana Vault
+  T2: pass
+  T3 upkeep: draw
+     drew Dark Ritual
+  T3: use Mana Vault
+  T3: WIN: Transmogrify
+     backup in hand: none
+--- second list
+  keep 7 after 1 mull(s): Lotus Petal, Ebon Stronghold, Mental Misstep, Urza's Bauble or Mishra's Bauble, Marsh Flats or Verdant Catacombs, Ancient Tomb, Beseech the Mirror
+  pregame: -
+  T1 upkeep: draw
+     drew Diabolic Intent
+  T1: cast Rograkh
+  T1: cast Lotus Petal
+  T1: cast Urza's Bauble or Mishra's Bauble
+  T1: land Ebon Stronghold
+  T1: pass
+  T2 upkeep: draw
+     drew Arid Mesa or Wooded Foothills
+  T2: land Ancient Tomb
+  T2: use Lotus Petal
+  T2: use Ebon Stronghold (sac)
+  T2: WIN: Beseech the Mirror (bargained) -> Polymorph
+     backup in hand: Mental Misstep
+
+=== game 2223: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 0 mull(s): Pyroblast or Red Elemental Blast or Redirect Lightning, Dwarven Ruins, Wishclaw Talisman, Lotus Petal, Culling the Weak, Blackcleave Cliffs or Luxury Suite or Sulfurous Springs, Demonic Tutor
+  pregame: -
+  T1 upkeep: draw
+     drew Mox Amber
+  T1: cast Rograkh
+  T1: cast Mox Amber
+  T1: cast Lotus Petal
+  T1: land Dwarven Ruins
+  T1: pass
+  T2 upkeep: draw
+     drew Daze
+  T2: land Blackcleave Cliffs or Luxury Suite or Sulfurous Springs
+  T2: cast Wishclaw Talisman
+  T2: use Lotus Petal
+  T2: cast Culling the Weak
+  T2: use Dwarven Ruins (sac)
+  T2: tutor with Demonic Tutor
+     fetched Entomb
+  T2: cast Entomb: Griselbrand goes to the graveyard
+  T2: tutor with Wishclaw Talisman
+     fetched Reanimate
+  T2: WIN: Reanimate
+     backup in hand: Pyroblast/REB
+--- second list
+  keep 7 after 0 mull(s): Pyroblast or Red Elemental Blast or Redirect Lightning, Mox Opal, Wishclaw Talisman, Lotus Petal, Culling the Weak, Sulfurous Springs, Demonic Tutor
+  pregame: -
+  T1 upkeep: draw
+     drew Mox Amber
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: cast Mox Amber
+  T1: cast Lotus Petal
+  T1: land Sulfurous Springs
+  T1: cast Wishclaw Talisman
+  T1: cast Culling the Weak
+  T1: use Lotus Petal
+  T1: tutor with Demonic Tutor
+     fetched Entomb
+  T1: cast Entomb: Griselbrand goes to the graveyard
+  T1: tutor with Wishclaw Talisman
+     fetched Reanimate
+  T1: WIN: Reanimate
+     backup in hand: none
+
+=== game 2236: no attempt first list, turn 3 second list
+--- first list
+  keep 3 after 5 mull(s): Blackcleave Cliffs or Luxury Suite or Sulfurous Springs, Diabolic Intent, Jeska's Will [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew An Offer You Can't Refuse
+  T1: cast Rograkh
+  T1: land Blackcleave Cliffs or Luxury Suite or Sulfurous Springs
+  T1: pass
+  T2 upkeep: draw
+     drew Badlands or Blood Crypt
+  T2: land Badlands or Blood Crypt
+  T2: tutor with Diabolic Intent
+     fetched Transmogrify
+  T2: pass
+  T3 upkeep: draw
+     drew Fierce Guardianship
+--- second list
+  keep 3 after 5 mull(s): Diabolic Intent, Crystal Vein, Jeska's Will [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew An Offer You Can't Refuse
+  T1: cast Rograkh
+  T1: land Crystal Vein
+  T1: pass
+  T2 upkeep: draw
+     drew Badlands or Blood Crypt
+  T2: land Badlands or Blood Crypt
+  T2: use Crystal Vein
+  T2: tutor with Diabolic Intent
+     fetched Transmogrify
+  T2: pass
+  T3 upkeep: draw
+     drew Springleaf Drum
+  T3: use Crystal Vein (sac)
+  T3: cast Jeska's Will
+  T3: cast Springleaf Drum
+  T3: cast Rograkh
+  T3: WIN: Transmogrify
+     backup in hand: none
+
+=== game 2280: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 1 mull(s): Grim Monolith, Mox Amber, Jeska's Will, Dwarven Ruins, Lion's Eye Diamond, Badlands or Blood Crypt, Wishclaw Talisman [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Mental Misstep
+  T1: cast Rograkh
+  T1: cast Mox Amber
+  T1: cast Lion's Eye Diamond
+  T1: land Badlands or Blood Crypt
+  T1: cast Grim Monolith
+  T1: pass
+  T2 upkeep: draw
+     drew Defense Grid
+  T2: land Dwarven Ruins
+  T2: use Grim Monolith
+  T2: cast Wishclaw Talisman
+  T2: cast Jeska's Will
+  T2: cast Defense Grid
+  T2: crack LED
+  T2: tutor with Wishclaw Talisman
+     fetched Transmogrify
+  T2: WIN: Transmogrify
+     backup in hand: Defense Grid (in play)
+--- second list
+  keep 7 after 1 mull(s): Grim Monolith, Mox Amber, Jeska's Will, Mox Opal, Lion's Eye Diamond, Badlands or Blood Crypt, Wishclaw Talisman [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Mental Misstep
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: cast Mox Amber
+  T1: cast Lion's Eye Diamond
+  T1: land Badlands or Blood Crypt
+  T1: cast Grim Monolith
+  T1: use Grim Monolith
+  T1: cast Wishclaw Talisman
+  T1: crack LED
+  T1: tutor with Wishclaw Talisman
+     fetched Beseech the Mirror
+  T1: WIN: Beseech the Mirror (bargained) -> Polymorph
+     backup in hand: none
+
+=== game 2384: turn 2 first list, turn 1 second list
+--- first list
+  keep 6 after 2 mull(s): Chaos Mutation, Diabolic Intent, Blackcleave Cliffs or Luxury Suite or Sulfurous Springs, Necropotence, Flooded Strand or Misty Rainforest, Mox Amber
+  pregame: -
+  T1 upkeep: draw
+     drew a five-colour land
+  T1: cast Rograkh
+  T1: cast Mox Amber
+  T1: land a five-colour land
+  T1: pass
+  T2 upkeep: draw
+     drew Badlands or Blood Crypt
+  T2: land Badlands or Blood Crypt
+  T2: tutor with Diabolic Intent
+     fetched Dark Ritual
+  T2: cast Dark Ritual
+  T2: CAST NECRO: Necropotence
+     backup in hand: none
+--- second list
+  keep 6 after 2 mull(s): Diabolic Intent, Urza's Bauble or Mishra's Bauble, An Offer You Can't Refuse, Necropotence, Flooded Strand or Misty Rainforest, Mox Amber
+  pregame: -
+  T1 upkeep: draw
+     drew a five-colour land
+  T1: cast Rograkh
+  T1: land a five-colour land
+  T1: cast Mox Amber
+  T1: cast Urza's Bauble or Mishra's Bauble, countered by An Offer You Can't Refuse for two Treasures
+  T1: use a Treasure
+  T1: use a Treasure
+  T1: tutor with Diabolic Intent
+     fetched Dark Ritual
+  T1: cast Dark Ritual
+  T1: CAST NECRO: Necropotence
+     backup in hand: none
+
+=== game 2434: turn 2 first list, turn 1 second list
+--- first list
+  keep 6 after 2 mull(s): An Offer You Can't Refuse, Pact of Negation, Dwarven Ruins, Ebon Stronghold, Necropotence, Underground Sea or Watery Grave
+  pregame: -
+  T1 upkeep: draw
+     drew Jeska's Will
+  T1: cast Rograkh
+  T1: land Ebon Stronghold
+  T1: pass
+  T2 upkeep: draw
+     drew a five-colour land
+  T2: land a five-colour land
+  T2: use Ebon Stronghold (sac)
+  T2: CAST NECRO: Necropotence
+     backup in hand: Pact of Negation
+--- second list
+  keep 6 after 2 mull(s): An Offer You Can't Refuse, Pact of Negation, Mox Opal, Ebon Stronghold, Necropotence, Underground Sea or Watery Grave
+  pregame: -
+  T1 upkeep: draw
+     drew Jeska's Will
+  T1: cast Rograkh
+  T1: land Underground Sea or Watery Grave
+  T1: cast Mox Opal (in response: Pact of Negation on it, An Offer You Can't Refuse counters that for two Treasures)
+  T1: use a Treasure
+  T1: use a Treasure
+  T1: CAST NECRO: Necropotence
+     backup in hand: none
+
+=== game 2480: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 1 mull(s): Ancient Tomb, Bloodstained Mire or Polluted Delta or Scalding Tarn, Reality Scramble, Dark Ritual, Necropotence, Force of Will, Dwarven Ruins
+  pregame: -
+  T1 upkeep: draw
+     drew Divergent Transformations
+  T1: cast Rograkh
+  T1: land Dwarven Ruins
+  T1: pass
+  T2 upkeep: draw
+     drew a five-colour land
+  T2: land Ancient Tomb
+  T2: use Dwarven Ruins (sac)
+  T2: WIN: Reality Scramble
+     backup in hand: none
+--- second list
+  keep 7 after 1 mull(s): Ancient Tomb, Bloodstained Mire or Polluted Delta or Scalding Tarn, Reality Scramble, Dark Ritual, Necropotence, Force of Will, Mox Opal
+  pregame: -
+  T1 upkeep: draw
+     drew Divergent Transformations
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: land Bloodstained Mire or Polluted Delta or Scalding Tarn -> Underground Sea or Watery Grave
+  T1: cast Dark Ritual
+  T1: CAST NECRO: Necropotence
+     backup in hand: none
+
+=== game 2491: turn 2 first list, turn 1 second list
+--- first list
+  keep 7 after 0 mull(s): Lotus Petal, a five-colour land, Glimmervoid, Tainted Pact, Polymorph, Dwarven Ruins, Mox Amber
+  pregame: -
+  T1 upkeep: draw
+     drew Lion's Eye Diamond
+  T1: cast Rograkh
+  T1: cast Mox Amber
+  T1: cast Lotus Petal
+  T1: cast Lion's Eye Diamond
+  T1: land a five-colour land
+  T1: pass
+  T2 upkeep: draw
+     drew Demonic Tutor
+  T2: land Glimmervoid
+  T2: use Lotus Petal
+  T2: WIN: Polymorph
+     backup in hand: none
+--- second list
+  keep 7 after 0 mull(s): Lotus Petal, a five-colour land, Glimmervoid, Tainted Pact, Polymorph, Mox Opal, Mox Amber
+  pregame: -
+  T1 upkeep: draw
+     drew Lion's Eye Diamond
+  T1: cast Rograkh
+  T1: cast Mox Opal
+  T1: cast Mox Amber
+  T1: cast Lotus Petal
+  T1: cast Lion's Eye Diamond
+  T1: land a five-colour land
+  T1: use Lotus Petal
+  T1: WIN: Polymorph
+     backup in hand: none
+
+(2 s, 12,000 games simulated on 20 threads)

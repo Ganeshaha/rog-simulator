@@ -1,0 +1,16 @@
+research/05_land_count/lands_37.txt  (98 cards, 40,000 games)
+  T1   8.1   by T2  88.9   by T3  93.4   score  61.1   (win   5.8/ 71.8/ 75.0, Necro   2.2/ 17.1/ 18.4; not found  0.0, free backup by T2  23.5, any backup T1   1.5 by T2  29.6 by T3  30.2)
+
+What each candidate adds in the slot of Glimmervoid (against a blank there), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Ricochet Trap                     +0.57   0.03   +0.01   +0.01   +0.01
+  Dispel                            +0.40   0.02   +0.01   +0.01   +0.01
+  Spell Pierce                      +0.40   0.02   +0.01   +0.01   +0.01
+  Miscast                           +0.40   0.02   +0.01   +0.01   +0.01
+  Mystical Dispute                  +0.40   0.02   +0.01   +0.01   +0.01
+  Commandeer                        +0.18   0.02   +0.01   +0.01   +0.01
+  Force of Negation                 +0.13   0.01   +0.01   +0.01   +0.01
+  Mindbreak Trap                    +0.12   0.01   +0.01   +0.01   +0.01
+  Conqueror's Flail                 +0.09   0.01   +0.00   +0.01   +0.01
+
+(50 s, 440,000 games simulated on 20 threads)

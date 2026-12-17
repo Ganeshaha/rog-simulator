@@ -1,0 +1,709 @@
+{
+ "Enlightened Tutor": {
+  "name": "Enlightened Tutor",
+  "type_line": "Instant",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Search your library for an artifact or enchantment card, reveal it, then shuffle and put that card on top."
+ },
+ "Esper Sentinel": {
+  "name": "Esper Sentinel",
+  "type_line": "Artifact Creature — Human Soldier",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is this creature's power."
+ },
+ "Faerie Mastermind": {
+  "name": "Faerie Mastermind",
+  "type_line": "Creature — Faerie Rogue",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Flash\nFlying\nWhenever an opponent draws their second card each turn, you draw a card.\n{3}{U}: Each player draws a card."
+ },
+ "Gleaming Splendor": {
+  "name": "Gleaming Splendor",
+  "type_line": "Enchantment",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Whenever an opponent draws their second card each turn, you create a Treasure token.\n{2}{W}: Two target players each draw a card."
+ },
+ "Lavinia, Azorius Renegade": {
+  "name": "Lavinia, Azorius Renegade",
+  "type_line": "Legendary Creature — Human Soldier",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "Each opponent can't cast noncreature spells with mana value greater than the number of lands that player controls.\nWhenever an opponent casts a spell, if no mana was spent to cast it, counter that spell."
+ },
+ "Lotho, Corrupt Shirriff": {
+  "name": "Lotho, Corrupt Shirriff",
+  "type_line": "Legendary Creature — Halfling Rogue",
+  "mana_cost": "{W}{B}",
+  "cmc": 2.0,
+  "colors": [
+   "B",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "oracle_text": "Whenever a player casts their second spell each turn, you lose 1 life and create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+ },
+ "Memnite": {
+  "name": "Memnite",
+  "type_line": "Artifact Creature — Construct",
+  "mana_cost": "{0}",
+  "cmc": 0.0,
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": ""
+ },
+ "Mockingbird": {
+  "name": "Mockingbird",
+  "type_line": "Creature — Bird Bard",
+  "mana_cost": "{X}{U}",
+  "cmc": 1.0,
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Flying\nYou may have this creature enter as a copy of any creature on the battlefield with mana value less than or equal to the amount of mana spent to cast this creature, except it's a Bird in addition to its other types and it has flying."
+ },
+ "Orim's Chant": {
+  "name": "Orim's Chant",
+  "type_line": "Instant",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Kicker {W} (You may pay an additional {W} as you cast this spell.)\nTarget player can't cast spells this turn. If this spell was kicked, creatures can't attack this turn."
+ },
+ "Plateau": {
+  "name": "Plateau",
+  "type_line": "Land — Mountain Plains",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "colors": [],
+  "color_identity": [
+   "R",
+   "W"
+  ],
+  "oracle_text": "({T}: Add {R} or {W}.)"
+ },
+ "Ranger-Captain of Eos": {
+  "name": "Ranger-Captain of Eos",
+  "type_line": "Creature — Human Soldier Ranger",
+  "mana_cost": "{1}{W}{W}",
+  "cmc": 3.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "When this creature enters, you may search your library for a creature card with mana value 1 or less, reveal it, put it into your hand, then shuffle.\nSacrifice this creature: Your opponents can't cast noncreature spells this turn."
+ },
+ "Scrubland": {
+  "name": "Scrubland",
+  "type_line": "Land — Plains Swamp",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "colors": [],
+  "color_identity": [
+   "B",
+   "W"
+  ],
+  "oracle_text": "({T}: Add {W} or {B}.)"
+ },
+ "Silence": {
+  "name": "Silence",
+  "type_line": "Instant",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Your opponents can't cast spells this turn."
+ },
+ "Tataru Taru": {
+  "name": "Tataru Taru",
+  "type_line": "Legendary Creature — Dwarf Advisor",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "When Tataru Taru enters, you draw a card and target opponent may draw a card.\nScions' Secretary — Whenever an opponent draws a card, if it isn't that player's turn, create a tapped Treasure token. This ability triggers only once each turn."
+ },
+ "Tundra": {
+  "name": "Tundra",
+  "type_line": "Land — Plains Island",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "({T}: Add {W} or {U}.)"
+ },
+ "Voice of Victory": {
+  "name": "Voice of Victory",
+  "type_line": "Creature — Human Bard",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Mobilize 2 (Whenever this creature attacks, create two tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)\nYour opponents can't cast spells during your turn."
+ },
+ "Windswept Heath": {
+  "name": "Windswept Heath",
+  "type_line": "Land",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Forest or Plains card, put it onto the battlefield, then shuffle."
+ },
+ "Cavern of Souls": {
+  "name": "Cavern of Souls",
+  "type_line": "Land",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "As this land enters, choose a creature type.\n{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type, and that spell can't be countered."
+ },
+ "Cursed Totem": {
+  "name": "Cursed Totem",
+  "type_line": "Artifact",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "Activated abilities of creatures can't be activated."
+ },
+ "Grand Abolisher": {
+  "name": "Grand Abolisher",
+  "type_line": "Creature — Human Cleric",
+  "mana_cost": "{W}{W}",
+  "cmc": 2.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "During your turn, your opponents can't cast spells or activate abilities of artifacts, creatures, or enchantments."
+ },
+ "Intuition": {
+  "name": "Intuition",
+  "type_line": "Instant",
+  "mana_cost": "{2}{U}",
+  "cmc": 3.0,
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Search your library for three cards and reveal them. Target opponent chooses one. Put that card into your hand and the rest into your graveyard. Then shuffle."
+ },
+ "Sevinne's Reclamation": {
+  "name": "Sevinne's Reclamation",
+  "type_line": "Sorcery",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell was cast from a graveyard, you may copy this spell and may choose a new target for the copy.\nFlashback {4}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+ },
+ "Smothering Tithe": {
+  "name": "Smothering Tithe",
+  "type_line": "Enchantment",
+  "mana_cost": "{3}{W}",
+  "cmc": 4.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Whenever an opponent draws a card, that player may pay {2}. If the player doesn't, you create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+ },
+ "The Queen of Dale": {
+  "name": "The Queen of Dale",
+  "type_line": "Legendary Creature — Human Noble",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Whenever an opponent casts their first noncreature spell each turn, you recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)"
+ },
+ "Delney, Streetwise Lookout": {
+  "name": "Delney, Streetwise Lookout",
+  "type_line": "Legendary Creature — Human Scout",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Creatures you control with power 2 or less can't be blocked by creatures with power 3 or greater.\nIf a triggered ability of a creature you control with power 2 or less triggers, that ability triggers an additional time."
+ },
+ "Gifts Ungiven": {
+  "name": "Gifts Ungiven",
+  "type_line": "Instant",
+  "mana_cost": "{3}{U}",
+  "cmc": 4.0,
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Search your library for up to four cards with different names and reveal them. Target opponent chooses two of those cards. Put the chosen cards into your graveyard and the rest into your hand. Then shuffle."
+ },
+ "Mayhem Devil": {
+  "name": "Mayhem Devil",
+  "type_line": "Creature — Devil",
+  "mana_cost": "{1}{B}{R}",
+  "cmc": 3.0,
+  "colors": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "oracle_text": "Whenever a player sacrifices a permanent, this creature deals 1 damage to any target."
+ },
+ "Mistrise Village": {
+  "name": "Mistrise Village",
+  "type_line": "Land",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "This land enters tapped unless you control a Mountain or a Forest.\n{T}: Add {U}.\n{U}, {T}: The next spell you cast this turn can't be countered."
+ },
+ "Professional Face-Breaker": {
+  "name": "Professional Face-Breaker",
+  "type_line": "Creature — Human Warrior",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "oracle_text": "Menace\nWhenever one or more creatures you control deal combat damage to a player, create a Treasure token.\nSacrifice a Treasure: Exile the top card of your library. You may play that card this turn."
+ },
+ "Birgi, God of Storytelling // Harnfel, Horn of Bounty": {
+  "name": "Birgi, God of Storytelling // Harnfel, Horn of Bounty",
+  "type_line": "Legendary Creature — God // Legendary Artifact",
+  "mana_cost": "{2}{R}",
+  "cmc": 3.0,
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "oracle_text": "Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end.\nCreatures you control can boast twice during each of your turns rather than once."
+ },
+ "Firestorm": {
+  "name": "Firestorm",
+  "type_line": "Instant",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "oracle_text": "As an additional cost to cast this spell, discard X cards.\nFirestorm deals X damage to each of X targets."
+ },
+ "Mirrormade": {
+  "name": "Mirrormade",
+  "type_line": "Enchantment",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "You may have this enchantment enter as a copy of any artifact or enchantment on the battlefield."
+ },
+ "Permission Denied": {
+  "name": "Permission Denied",
+  "type_line": "Instant",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "Counter target noncreature spell. Your opponents can't cast noncreature spells this turn."
+ },
+ "Sink into Stupor // Soporific Springs": {
+  "name": "Sink into Stupor // Soporific Springs",
+  "type_line": "Instant // Land",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3.0,
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Return target spell or nonland permanent an opponent controls to its owner's hand."
+ },
+ "Sudden Substitution": {
+  "name": "Sudden Substitution",
+  "type_line": "Instant",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4.0,
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nExchange control of target noncreature spell and target creature. Then the spell's controller may choose new targets for it."
+ },
+ "Trickbind": {
+  "name": "Trickbind",
+  "type_line": "Instant",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nCounter target activated or triggered ability. If a permanent's ability is countered this way, activated abilities of that permanent can't be activated this turn. (Mana abilities can't be targeted.)"
+ },
+ "Twincast": {
+  "name": "Twincast",
+  "type_line": "Instant",
+  "mana_cost": "{U}{U}",
+  "cmc": 2.0,
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Copy target instant or sorcery spell. You may choose new targets for the copy."
+ },
+ "Dragon's Rage Channeler": {
+  "name": "Dragon's Rage Channeler",
+  "type_line": "Creature — Human Shaman",
+  "mana_cost": "{R}",
+  "cmc": 1.0,
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "oracle_text": "Whenever you cast a noncreature spell, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\nDelirium — As long as there are four or more card types among cards in your graveyard, this creature gets +2/+2, has flying, and attacks each combat if able."
+ },
+ "Fblthp, Impossibly Lost": {
+  "name": "Fblthp, Impossibly Lost",
+  "type_line": "Legendary Creature — Homunculus",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "When one or more of your opponents are dealt combat damage during your turn, draw two cards. If your library has no cards in it, you win the game. Fblthp's owner shuffles him into their library. (If you draw from an empty library this way, you still win the game.)"
+ },
+ "Swords to Plowshares": {
+  "name": "Swords to Plowshares",
+  "type_line": "Instant",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Exile target creature. Its controller gains life equal to its power."
+ },
+ "Gilded Drake": {
+  "name": "Gilded Drake",
+  "type_line": "Creature — Drake",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Flying\nWhen this creature enters, exchange control of this creature and up to one target creature an opponent controls. If you don't or can't make an exchange, sacrifice this creature. This ability still resolves if its target becomes illegal."
+ },
+ "Containment Priest": {
+  "name": "Containment Priest",
+  "type_line": "Creature — Human Cleric",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Flash\nIf a nontoken creature would enter and it wasn't cast, exile it instead."
+ },
+ "Snuff Out": {
+  "name": "Snuff Out",
+  "type_line": "Instant",
+  "mana_cost": "{3}{B}",
+  "cmc": 4.0,
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "oracle_text": "If you control a Swamp, you may pay 4 life rather than pay this spell's mana cost.\nDestroy target nonblack creature. It can't be regenerated."
+ },
+ "Toxic Deluge": {
+  "name": "Toxic Deluge",
+  "type_line": "Sorcery",
+  "mana_cost": "{2}{B}",
+  "cmc": 3.0,
+  "colors": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ],
+  "oracle_text": "As an additional cost to cast this spell, pay X life.\nAll creatures get -X/-X until end of turn."
+ },
+ "Cyclonic Rift": {
+  "name": "Cyclonic Rift",
+  "type_line": "Instant",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Return target nonland permanent you don't control to its owner's hand.\nOverload {6}{U} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")"
+ },
+ "Dovin's Veto": {
+  "name": "Dovin's Veto",
+  "type_line": "Instant",
+  "mana_cost": "{W}{U}",
+  "cmc": 2.0,
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "This spell can't be countered.\nCounter target noncreature spell."
+ },
+ "Drannith Magistrate": {
+  "name": "Drannith Magistrate",
+  "type_line": "Creature — Human Wizard",
+  "mana_cost": "{1}{W}",
+  "cmc": 2.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Your opponents can't cast spells from anywhere other than their hands."
+ },
+ "Hallowed Fountain": {
+  "name": "Hallowed Fountain",
+  "type_line": "Land — Plains Island",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "({T}: Add {W} or {U}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped."
+ },
+ "Path to Exile": {
+  "name": "Path to Exile",
+  "type_line": "Instant",
+  "mana_cost": "{W}",
+  "cmc": 1.0,
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+ },
+ "Supreme Verdict": {
+  "name": "Supreme Verdict",
+  "type_line": "Sorcery",
+  "mana_cost": "{1}{W}{W}{U}",
+  "cmc": 4.0,
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "This spell can't be countered.\nDestroy all creatures."
+ },
+ "Talisman of Progress": {
+  "name": "Talisman of Progress",
+  "type_line": "Artifact",
+  "mana_cost": "{2}",
+  "cmc": 2.0,
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {W} or {U}. This artifact deals 1 damage to you."
+ },
+ "Teferi, Time Raveler": {
+  "name": "Teferi, Time Raveler",
+  "type_line": "Legendary Planeswalker — Teferi",
+  "mana_cost": "{1}{W}{U}",
+  "cmc": 3.0,
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "Each opponent can cast spells only any time they could cast a sorcery.\n+1: Until your next turn, you may cast sorcery spells as though they had flash.\n−3: Return up to one target artifact, creature, or enchantment to its owner's hand. Draw a card."
+ },
+ "Blasphemous Act": {
+  "name": "Blasphemous Act",
+  "type_line": "Sorcery",
+  "mana_cost": "{8}{R}",
+  "cmc": 9.0,
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "oracle_text": "This spell costs {1} less to cast for each creature on the battlefield.\nBlasphemous Act deals 13 damage to each creature."
+ },
+ "Sea of Clouds": {
+  "name": "Sea of Clouds",
+  "type_line": "Land",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "colors": [],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "This land enters tapped unless you have two or more opponents.\n{T}: Add {W} or {U}."
+ },
+ "King T'Challa // Black Panther, Hope Enduring": {
+  "name": "King T'Challa // Black Panther, Hope Enduring",
+  "type_line": "Legendary Creature — Human Noble Hero // Legendary Creature — Human Warrior Hero",
+  "mana_cost": "{1}{W}{U}",
+  "cmc": 3.0,
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "Flash\nWhenever a player draws their second card each turn, you draw a card.\n{4}{W}{U}: Transform King T'Challa. Activate only as a sorcery."
+ }
+}

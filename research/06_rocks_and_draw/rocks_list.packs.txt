@@ -1,0 +1,10 @@
+add Curse of Opulence (for Glimmervoid): Glimmervoid => Curse of Opulence
+add Guild Artisan (for Glimmervoid): Glimmervoid => Guild Artisan
+add Talisman of Indulgence (for Glimmervoid): Glimmervoid => Talisman of Indulgence
+add Talisman of Dominance (for Glimmervoid): Glimmervoid => Talisman of Dominance
+add Talisman of Creativity (for Glimmervoid): Glimmervoid => Talisman of Creativity
+add Arcane Signet (for Glimmervoid): Glimmervoid => Arcane Signet
+add Fellwar Stone (for Glimmervoid): Glimmervoid => Fellwar Stone
+add Jeweled Amulet (for Glimmervoid): Glimmervoid => Jeweled Amulet
+cut Burst lands, against Curse of Opulence + Guild Artisan + Talisman of Indulgence + Arcane Signet: Sandstone Needle; Dwarven Ruins; Ebon Stronghold; Peat Bog => Curse of Opulence; Guild Artisan; Talisman of Indulgence; Arcane Signet
+cut Burst lands, against Morphic Pool + Darkslick Shores + Steam Vents + Shivan Reef: Sandstone Needle; Dwarven Ruins; Ebon Stronghold; Peat Bog => Morphic Pool; Darkslick Shores; Steam Vents; Shivan Reef

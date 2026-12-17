@@ -1,0 +1,90 @@
+## land quality, standard scoring
+research/04_recheck/final.txt  (98 cards, 100,000 games)
+  T1   8.3   by T2  88.8   by T3  93.4   score  61.2   (win   6.0/ 71.8/ 75.1, Necro   2.3/ 16.9/ 18.2; not found  0.0, free backup by T2  23.6, any backup T1   1.7 by T2  29.8 by T3  30.4)
+
+What each group is worth (the list with it, minus the list without it), percentage points.
+backup: share of games with an attempt by turn 2 that has protection.
+  group                                                       score    +/-      T1    by T2   by T3   backup   earlier    later
+  Morphic Pool for Dwarven Ruins                              -0.04   0.02   +0.06   -0.03   +0.01    -0.07      0.57     0.55
+  Darkslick Shores for Dwarven Ruins                          -0.04   0.02   +0.06   -0.03   +0.01    -0.07      0.57     0.55
+  Shivan Reef for Dwarven Ruins                               -0.13   0.02   +0.05   -0.16   -0.13    -0.13      0.35     0.50
+  Training Center for Dwarven Ruins                           -0.13   0.02   +0.05   -0.16   -0.13    -0.13      0.35     0.50
+  Steam Vents for Dwarven Ruins                               -0.09   0.02   +0.06   -0.15   -0.13    -0.04      0.36     0.51
+
+(117 s, 600,000 games simulated on 20 threads)
+## sens noBackup 0.5
+research/04_recheck/final.txt  (98 cards, 100,000 games)
+  T1   8.1   by T2  88.9   by T3  93.3   score  61.2   (win   5.9/ 71.9/ 75.1, Necro   2.3/ 17.0/ 18.2; not found  0.1, free backup by T2  23.6, any backup T1   1.6 by T2  29.8 by T3  30.4)
+
+What each group is worth (the list with it, minus the list without it), percentage points.
+backup: share of games with an attempt by turn 2 that has protection.
+  group                                                       score    +/-      T1    by T2   by T3   backup   earlier    later
+  Swan Song -> Ricochet Trap                                  +0.14   0.01   +0.01   +0.01   +0.00    +0.27      0.02     0.01
+  Glimmervoid -> Ricochet Trap                                +0.10   0.03   +0.01   -0.57   -0.40    +0.70      0.21     0.81
+  Luxury Suite -> Ricochet Trap                               +0.13   0.03   +0.03   -0.53   -0.40    +0.73      0.23     0.79
+  Flusterstorm -> Morphic Pool                                -0.06   0.02   +0.00   +0.48   +0.37    -0.57      0.72     0.19
+  Swan Song -> Morphic Pool                                   +0.01   0.03   +0.01   +0.52   +0.39    -0.46      0.73     0.16
+  Vexing Bauble -> Strike It Rich                             -0.17   0.03   -0.01   +0.46   +0.34    -0.76      0.65     0.16
+  Flusterstorm -> Strike It Rich                              -0.06   0.02   -0.02   +0.45   +0.33    -0.52      0.63     0.17
+  Luxury Suite -> Dispel                                      -0.04   0.03   +0.01   -0.54   -0.40    +0.42      0.22     0.79
+  Glimmervoid + Luxury Suite -> Ricochet Trap + Dispel        -0.00   0.04   +0.02   -1.15   -0.83    +1.04      0.42     1.64
+  Flusterstorm + Swan Song -> Ricochet Trap + Morphic Pool    +0.14   0.03   +0.01   +0.52   +0.39    -0.20      0.74     0.17
+
+(223 s, 1,100,000 games simulated on 20 threads)
+## sens noBackup 0.75
+research/04_recheck/final.txt  (98 cards, 100,000 games)
+  T1   8.1   by T2  88.9   by T3  93.3   score  76.6   (win   5.9/ 71.9/ 75.1, Necro   2.3/ 17.0/ 18.2; not found  0.1, free backup by T2  23.6, any backup T1   1.6 by T2  29.8 by T3  30.4)
+
+What each group is worth (the list with it, minus the list without it), percentage points.
+backup: share of games with an attempt by turn 2 that has protection.
+  group                                                       score    +/-      T1    by T2   by T3   backup   earlier    later
+  Swan Song -> Ricochet Trap                                  +0.08   0.01   +0.01   +0.01   +0.00    +0.27      0.02     0.01
+  Glimmervoid -> Ricochet Trap                                -0.21   0.02   +0.01   -0.57   -0.40    +0.70      0.21     0.81
+  Luxury Suite -> Ricochet Trap                               -0.18   0.02   +0.03   -0.53   -0.40    +0.73      0.23     0.79
+  Flusterstorm -> Morphic Pool                                +0.19   0.02   +0.00   +0.48   +0.37    -0.57      0.72     0.19
+  Swan Song -> Morphic Pool                                   +0.25   0.02   +0.01   +0.52   +0.39    -0.46      0.73     0.16
+  Vexing Bauble -> Strike It Rich                             +0.13   0.02   -0.01   +0.46   +0.34    -0.76      0.65     0.16
+  Flusterstorm -> Strike It Rich                              +0.18   0.02   -0.02   +0.45   +0.33    -0.52      0.63     0.17
+  Luxury Suite -> Dispel                                      -0.27   0.02   +0.01   -0.54   -0.40    +0.42      0.22     0.79
+  Glimmervoid + Luxury Suite -> Ricochet Trap + Dispel        -0.53   0.03   +0.02   -1.15   -0.83    +1.04      0.42     1.64
+  Flusterstorm + Swan Song -> Ricochet Trap + Morphic Pool    +0.31   0.02   +0.01   +0.52   +0.39    -0.20      0.74     0.17
+
+(225 s, 1,100,000 games simulated on 20 threads)
+## sens noBackup 0.33
+research/04_recheck/final.txt  (98 cards, 100,000 games)
+  T1   8.1   by T2  88.9   by T3  93.3   score  50.7   (win   5.9/ 71.9/ 75.1, Necro   2.3/ 17.0/ 18.2; not found  0.1, free backup by T2  23.6, any backup T1   1.6 by T2  29.8 by T3  30.4)
+
+What each group is worth (the list with it, minus the list without it), percentage points.
+backup: share of games with an attempt by turn 2 that has protection.
+  group                                                       score    +/-      T1    by T2   by T3   backup   earlier    later
+  Swan Song -> Ricochet Trap                                  +0.19   0.02   +0.01   +0.01   +0.00    +0.27      0.02     0.01
+  Glimmervoid -> Ricochet Trap                                +0.31   0.03   +0.01   -0.57   -0.40    +0.70      0.21     0.81
+  Luxury Suite -> Ricochet Trap                               +0.34   0.03   +0.03   -0.53   -0.40    +0.73      0.23     0.79
+  Flusterstorm -> Morphic Pool                                -0.24   0.03   +0.00   +0.48   +0.37    -0.57      0.72     0.19
+  Swan Song -> Morphic Pool                                   -0.16   0.03   +0.01   +0.52   +0.39    -0.46      0.73     0.16
+  Vexing Bauble -> Strike It Rich                             -0.38   0.03   -0.01   +0.46   +0.34    -0.76      0.65     0.16
+  Flusterstorm -> Strike It Rich                              -0.23   0.03   -0.02   +0.45   +0.33    -0.52      0.63     0.17
+  Luxury Suite -> Dispel                                      +0.12   0.03   +0.01   -0.54   -0.40    +0.42      0.22     0.79
+  Glimmervoid + Luxury Suite -> Ricochet Trap + Dispel        +0.36   0.04   +0.02   -1.15   -0.83    +1.04      0.42     1.64
+  Flusterstorm + Swan Song -> Ricochet Trap + Morphic Pool    +0.02   0.03   +0.01   +0.52   +0.39    -0.20      0.74     0.17
+
+(226 s, 1,100,000 games simulated on 20 threads)
+## sens weights 1,1,0.25 noBackup 0.5
+research/04_recheck/final.txt  (98 cards, 100,000 games)
+  T1   8.1   by T2  88.9   by T3  93.3   score  59.9   (win   5.9/ 71.9/ 75.1, Necro   2.3/ 17.0/ 18.2; not found  0.1, free backup by T2  23.6, any backup T1   1.6 by T2  29.8 by T3  30.4)
+
+What each group is worth (the list with it, minus the list without it), percentage points.
+backup: share of games with an attempt by turn 2 that has protection.
+  group                                                       score    +/-      T1    by T2   by T3   backup   earlier    later
+  Swan Song -> Ricochet Trap                                  +0.14   0.01   +0.01   +0.01   +0.00    +0.27      0.02     0.01
+  Glimmervoid -> Ricochet Trap                                +0.09   0.03   +0.01   -0.57   -0.40    +0.70      0.21     0.81
+  Luxury Suite -> Ricochet Trap                               +0.12   0.03   +0.03   -0.53   -0.40    +0.73      0.23     0.79
+  Flusterstorm -> Morphic Pool                                -0.06   0.02   +0.00   +0.48   +0.37    -0.57      0.72     0.19
+  Swan Song -> Morphic Pool                                   +0.01   0.03   +0.01   +0.52   +0.39    -0.46      0.73     0.16
+  Vexing Bauble -> Strike It Rich                             -0.17   0.03   -0.01   +0.46   +0.34    -0.76      0.65     0.16
+  Flusterstorm -> Strike It Rich                              -0.06   0.02   -0.02   +0.45   +0.33    -0.52      0.63     0.17
+  Luxury Suite -> Dispel                                      -0.04   0.03   +0.01   -0.54   -0.40    +0.42      0.22     0.79
+  Glimmervoid + Luxury Suite -> Ricochet Trap + Dispel        -0.01   0.04   +0.02   -1.15   -0.83    +1.04      0.42     1.64
+  Flusterstorm + Swan Song -> Ricochet Trap + Morphic Pool    +0.14   0.03   +0.01   +0.52   +0.39    -0.20      0.74     0.17
+
+(224 s, 1,100,000 games simulated on 20 threads)

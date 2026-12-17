@@ -1,0 +1,65 @@
+Every list on the same 200,000 games, which no search used. Score = 1.25 x turn 1 + 1 x by turn 2 share + 0.25 x turn 3,
+an attempt without protection counting half (main measure), 0.75 or 0.33. "vs light" is paired: same shuffles.
+
+
+list               score  vs light   +/-      T1  by T2  by T3 free bk T2   score .75 score .33   changed cards
+a1_light           60.77     +1.08  0.04     8.1   89.0   93.5       22.3       76.41     50.01   6
+a3_fast            60.65     +0.96  0.04     8.3   89.2   93.7       21.9       76.46     49.77   5
+b2_backup          60.55     +0.86  0.05     8.1   87.5   92.3       22.1       75.63     50.28   7
+a2_protected       60.55     +0.85  0.04     8.1   88.4   93.2       20.9       76.09     49.89   7
+start_protected    60.26     +0.57  0.04     8.0   88.2   93.0       20.7       75.92     49.72   7
+b1_speed           59.98     +0.29  0.01     8.1   90.9   94.9       21.0       76.78     48.21   1
+start_light        59.69     +0.00  0.00     8.2   90.6   94.6       20.8       76.66     48.15   0
+start_fast         57.93     -1.76  0.03     8.5   91.6   95.3       20.8       76.38     45.55   5
+
+Best on the main measure: a1_light
+
+start_fast vs start_light
+  out: Darkslick Shores, Glimmervoid, Pyroblast, Red Elemental Blast, Redirect Lightning
+  in:  Arcane Signet, Infernal Tutor, Mox Opal, Peat Bog, Spire of Industry
+
+start_protected vs start_light
+  out: Chaos Mutation, City of Brass, Darkslick Shores, Glimmervoid, Grim Monolith, Jeweled Amulet, Proteus Staff
+  in:  An Offer You Can't Refuse, Dispel, Flusterstorm, Peat Bog, Spell Pierce, Spire of Industry, Swan Song
+
+a1_light vs start_light
+  out: Curse of Opulence, Darkslick Shores, Jeweled Amulet, Morphic Pool, Otawara, Soaring City, Proteus Staff
+  in:  An Offer You Can't Refuse, Defense Grid, Dwarven Ruins, Flusterstorm, Peat Bog, Swan Song
+
+a2_protected vs start_light
+  out: Chaos Mutation, City of Brass, Darkslick Shores, Glimmervoid, Jeweled Amulet, Otawara, Soaring City, Proteus Staff
+  in:  An Offer You Can't Refuse, Dispel, Flusterstorm, Peat Bog, Spell Pierce, Spire of Industry, Swan Song
+
+a3_fast vs start_light
+  out: Curse of Opulence, Darkslick Shores, Glimmervoid, Otawara, Soaring City, Strike It Rich
+  in:  An Offer You Can't Refuse, Defense Grid, Flusterstorm, Peat Bog, Swan Song
+
+b1_speed vs start_light
+  out: Otawara, Soaring City
+  in:  Peat Bog
+
+b2_backup vs start_light
+  out: Blood Crypt, Curse of Opulence, Luxury Suite, Morphic Pool, Otawara, Soaring City, Proteus Staff, Wishclaw Talisman
+  in:  An Offer You Can't Refuse, Defense Grid, Dispel, Flusterstorm, Peat Bog, Spell Pierce, Swan Song
+
+In all 5 searched lists: 88 cards. In some but not all: 20:
+  An Offer You Can't Refuse          in a1_light, a2_protected, a3_fast, b2_backup
+  Blood Crypt                        in a1_light, a2_protected, a3_fast, b1_speed
+  Chaos Mutation                     in a1_light, a3_fast, b1_speed, b2_backup
+  City of Brass                      in a1_light, a3_fast, b1_speed, b2_backup
+  Curse of Opulence                  in a2_protected, b1_speed
+  Darkslick Shores                   in b1_speed, b2_backup
+  Defense Grid                       in a1_light, a3_fast, b2_backup
+  Dispel                             in a2_protected, b2_backup
+  Dwarven Ruins                      in a1_light
+  Flusterstorm                       in a1_light, a2_protected, a3_fast, b2_backup
+  Glimmervoid                        in a1_light, b1_speed, b2_backup
+  Jeweled Amulet                     in a3_fast, b1_speed, b2_backup
+  Luxury Suite                       in a1_light, a2_protected, a3_fast, b1_speed
+  Morphic Pool                       in a2_protected, a3_fast, b1_speed
+  Proteus Staff                      in a3_fast, b1_speed
+  Spell Pierce                       in a2_protected, b2_backup
+  Spire of Industry                  in a2_protected
+  Strike It Rich                     in a1_light, a2_protected, b1_speed, b2_backup
+  Swan Song                          in a1_light, a2_protected, a3_fast, b2_backup
+  Wishclaw Talisman                  in a1_light, a2_protected, a3_fast, b1_speed

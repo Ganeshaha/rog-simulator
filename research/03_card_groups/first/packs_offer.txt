@@ -1,0 +1,15 @@
+cut All protection (14 cards), against blanks: Pact of Negation; Fierce Guardianship; Force of Will; Misdirection; Daze; Mental Misstep; Deflecting Swat; Red Elemental Blast; Pyroblast; Redirect Lightning; Flusterstorm; Swan Song; An Offer You Can't Refuse; Defense Grid
+cut One-mana blue counters (3), against blanks: Flusterstorm; Swan Song; An Offer You Can't Refuse
+cut One-mana blue counters, against three other cards: Flusterstorm; Swan Song; An Offer You Can't Refuse => Morphic Pool; Jeweled Amulet; Arcane Signet
+cut Red blasts, against three other cards: Red Elemental Blast; Pyroblast; Redirect Lightning => Morphic Pool; Jeweled Amulet; Arcane Signet
+cut Paid protection (3 blue + 3 red + Defense Grid), against blanks: Flusterstorm; Swan Song; An Offer You Can't Refuse; Red Elemental Blast; Pyroblast; Redirect Lightning; Defense Grid
+cut Paid protection, against seven other cards: Flusterstorm; Swan Song; An Offer You Can't Refuse; Red Elemental Blast; Pyroblast; Redirect Lightning; Defense Grid => Morphic Pool; Jeweled Amulet; Arcane Signet; Darkslick Shores; Fellwar Stone; Curse of Opulence; Proteus Staff
+cut Red rituals, against six other cards: Rite of Flame; Pyretic Ritual; Desperate Ritual; Seething Song; Jeska's Will; Strike It Rich => Morphic Pool; Jeweled Amulet; Arcane Signet; Darkslick Shores; Fellwar Stone; Dispel
+cut Three-mana red rituals (Pyretic + Desperate + Seething Song), against three other cards: Pyretic Ritual; Desperate Ritual; Seething Song => Morphic Pool; Jeweled Amulet; Arcane Signet
+cut Creature-tap mana, against two other cards: Springleaf Drum; Paradise Mantle => Jeweled Amulet; Arcane Signet
+cut An Offer You Can't Refuse alone, against a blank: An Offer You Can't Refuse
+cut An Offer You Can't Refuse, against a plain one-mana counter: An Offer You Can't Refuse => Dispel
+add Jeweled Amulet (for Strike It Rich): Strike It Rich => Jeweled Amulet
+add Deadly Rollick (for Strike It Rich): Strike It Rich => Deadly Rollick
+add Offer package, Jeweled Amulet + Deadly Rollick (for Strike It Rich + Glimmervoid): Strike It Rich; Glimmervoid => Jeweled Amulet; Deadly Rollick
+cut Offer + Paradise Mantle, against blanks: An Offer You Can't Refuse; Paradise Mantle

@@ -1,0 +1,44 @@
+research/04_recheck/final.txt  (98 cards, 200,000 games)
+  T1   8.3   by T2  88.9   by T3  93.5   score  61.2   (win   5.9/ 72.0/ 75.3, Necro   2.4/ 16.9/ 18.2; not found  0.1, free backup by T2  23.5, any backup T1   1.6 by T2  29.8 by T3  30.4)
+
+What each group is worth (the list with it, minus the list without it), percentage points.
+backup: share of games with an attempt by turn 2 that has protection.
+  group                                                       score    +/-      T1    by T2   by T3   backup   earlier    later
+  Twiddle (for Dwarven Ruins)                                 -0.32   0.02   +0.08   -0.49   -0.38    -0.21      0.28     0.75
+  Hidden Strings (for Dwarven Ruins)                          -0.13   0.02   +0.12   -0.31   -0.26    -0.01      0.48     0.72
+  Dramatic Reversal (for Dwarven Ruins)                       -0.35   0.02   +0.12   -0.53   -0.41    -0.24      0.26     0.74
+  Voltaic Key (for Dwarven Ruins)                             -0.40   0.02   +0.09   -0.50   -0.38    -0.36      0.27     0.74
+  Basalt Monolith (for Dwarven Ruins)                         -0.42   0.01   +0.07   -0.50   -0.38    -0.38      0.22     0.71
+  Twiddle + Dream's Grip (for two weak lands)                 -0.72   0.02   +0.07   -1.03   -0.78    -0.48      0.49     1.54
+  Twiddle + Dream's Grip + Hidden Strings (for three weak lands)  -0.94   0.03   +0.10   -1.44   -1.12    -0.56      0.93     2.40
+  Twiddle + Dream's Grip + Hidden Strings + Voltaic Key (for four weak lands)  -1.44   0.03   +0.09   -2.10   -1.63    -0.93      1.13     3.30
+  Basalt Monolith + Twiddle + Dream's Grip (for three weak lands)  -1.23   0.03   +0.05   -1.64   -1.24    -0.93      0.65     2.37
+  Mana Vault + Grim Monolith, against blanks                  +2.62   0.03   +1.08   +2.62   +1.79    +2.49      4.38     0.69
+  Twiddle + Dream's Grip for two weak lands, with Mana Vault + Grim Monolith blank  -3.41   0.04   -1.01   -3.80   -2.72    -2.97      1.12     5.98
+  Mox Opal (for Dwarven Ruins)                                -0.19   0.02   +0.42   -0.30   -0.25    -0.21      0.72     0.68
+  Mishra's Bauble (for Dwarven Ruins)                         -0.30   0.02   +0.13   -0.47   -0.34    -0.19      0.37     0.74
+  Mishra's Bauble + Urza's Bauble (for two weak lands)        -0.63   0.02   +0.15   -0.96   -0.69    -0.41      0.68     1.54
+  Mox Opal + Jeweled Amulet (for two weak lands)              -0.22   0.02   +0.36   -0.35   -0.30    -0.21      1.30     1.36
+  Mox Opal + Mishra's Bauble + Urza's Bauble (for three weak lands)  -0.85   0.03   +0.49   -1.29   -0.95    -0.65      1.37     2.27
+  Mox Opal + Jeweled Amulet + Mishra's Bauble + Urza's Bauble (for four weak lands)  -0.92   0.03   +0.43   -1.43   -1.10    -0.63      1.90     3.00
+  Mox Opal + Jeweled Amulet + Arcane Signet + Talisman of Dominance (for four weak lands)  -0.51   0.03   +0.30   -0.78   -0.64    -0.36      2.07     2.64
+  Jeweled Amulet for Sandstone Needle                         -0.06   0.02   +0.02   -0.03   -0.08    -0.08      0.48     0.54
+  Jeweled Amulet for Peat Bog                                 -0.16   0.02   +0.02   -0.18   -0.29    -0.11      0.42     0.73
+  Jeweled Amulet for Dwarven Ruins                            +0.01   0.02   +0.04   +0.01   -0.02    +0.01      0.51     0.49
+  Jeweled Amulet for Ebon Stronghold                          -0.12   0.02   +0.01   -0.15   -0.20    -0.08      0.43     0.68
+  Curse of Opulence for Dwarven Ruins                         -0.06   0.01   +0.01   -0.09   -0.03    -0.05      0.45     0.51
+  Guild Artisan for Dwarven Ruins                             -0.21   0.01   +0.06   -0.32   -0.19    -0.15      0.34     0.60
+  Talisman of Dominance for Dwarven Ruins                     -0.09   0.02   +0.05   -0.14   -0.12    -0.06      0.53     0.65
+  Talisman of Indulgence for Dwarven Ruins                    -0.12   0.02   +0.08   -0.16   -0.14    -0.10      0.49     0.61
+  Arcane Signet for Dwarven Ruins                             -0.04   0.02   +0.08   -0.10   -0.09    -0.01      0.56     0.61
+  Rock package instead of all four burst lands (Amulet + Curse + Artisan + Talisman of Dominance)  -0.79   0.03   +0.14   -1.04   -0.97    -0.60      1.56     2.72
+  Mix, Amulet + Arcane Signet for Needle + Ruins              -0.11   0.02   +0.10   -0.14   -0.18    -0.09      1.02     1.14
+  Mix, Amulet + Curse of Opulence for Needle + Ruins          -0.13   0.02   +0.03   -0.14   -0.11    -0.14      0.90     1.04
+  Mix, Amulet + Talisman of Dominance for Needle + Ruins      -0.16   0.02   +0.07   -0.19   -0.21    -0.15      0.98     1.18
+  Both, Amulet for Luxury Suite                               -0.05   0.02   -0.08   -0.06   -0.06    -0.02      0.57     0.71
+  Both, Amulet + Arcane Signet for Luxury Suite + Blackcleave Cliffs  -0.19   0.02   -0.10   -0.25   -0.20    -0.10      1.00     1.37
+  Both, Amulet + Curse + Artisan + Talisman of Dominance for four weak lands  -0.70   0.03   -0.27   -0.96   -0.58    -0.46      1.74     2.92
+  Both, Amulet for Pyretic Ritual                             -0.10   0.02   -0.31   -0.03   +0.01    -0.09      0.44     0.77
+  Both, Amulet for Flusterstorm                               -0.03   0.02   -0.05   +0.51   +0.35    -0.49      0.68     0.19
+
+(922 s, 7,400,000 games simulated on 20 threads)

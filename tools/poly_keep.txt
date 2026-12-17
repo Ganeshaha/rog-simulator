@@ -1,0 +1,10 @@
+# Cards the polymorph list keeps whatever they are worth for speed: the ways to win once Griselbrand is in play or
+# Necropotence has resolved (Final Fortune and Borne Upon a Wind are for Necropotence).
+# Used by: optimize climb --keep tools/poly_keep.txt   (Griselbrand is always kept.)
+Underworld Breach
+Brain Freeze
+Lion's Eye Diamond
+Mnemonic Betrayal
+Praetor's Grasp
+Final Fortune
+Borne Upon a Wind

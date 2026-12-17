@@ -1,0 +1,11 @@
+research/04_recheck/final.txt  (98 cards, 200,000 games)
+  T1   8.3   by T2  88.8   by T3  93.4   score  61.1   (win   6.0/ 71.8/ 75.1, Necro   2.3/ 17.0/ 18.3; not found  0.1, free backup by T2  23.4, any backup T1   1.7 by T2  29.6 by T3  30.2)
+
+What each group is worth (the list with it, minus the list without it), percentage points.
+backup: share of games with an attempt by turn 2 that has protection.
+  group                                                       score    +/-      T1    by T2   by T3   backup
+  Mystic Remora (for Glimmervoid)                             -0.32   0.02   -0.01   -0.55   -0.32    -0.15
+  Rhystic Study (for Glimmervoid)                             -0.35   0.02   -0.01   -0.54   -0.35    -0.21
+  Mystic Remora + Rhystic Study (for Glimmervoid + Luxury Suite)  -0.70   0.02   -0.03   -1.13   -0.76    -0.37
+
+(90 s, 800,000 games simulated on 20 threads)

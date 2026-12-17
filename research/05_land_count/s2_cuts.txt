@@ -1,0 +1,34 @@
+26 cards measured, 72 kept without measuring
+research/05_land_count/lands_36.txt  (98 cards, 40,000 games)
+  T1   8.2   by T2  88.3   by T3  93.0   score  61.2   (win   5.9/ 71.2/ 74.6, Necro   2.3/ 17.0/ 18.4; not found  0.0, free backup by T2  23.2, any backup T1   1.7 by T2  30.3 by T3  31.0)
+
+What each card adds (the list as it is, minus the list with that card replaced by a blank), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Phyrexian Tower                   +1.06   0.05   +0.24   +1.51   +1.03
+  Crystal Vein                      +0.84   0.04   +0.17   +0.91   +0.70
+  Volcanic Island                   +0.82   0.04   -0.07   +0.69   +0.48
+  Marsh Flats                       +0.68   0.04   +0.04   +0.69   +0.48
+  Scalding Tarn                     +0.66   0.04   +0.03   +0.70   +0.52
+  Misty Rainforest                  +0.66   0.04   +0.02   +0.70   +0.57
+  Bloodstained Mire                 +0.66   0.04   -0.03   +0.78   +0.53
+  Peat Bog                          +0.64   0.04   -0.05   +0.73   +0.69
+  Verdant Catacombs                 +0.61   0.04   +0.01   +0.63   +0.48
+  Watery Grave                      +0.61   0.04   -0.03   +0.67   +0.52
+  Polluted Delta                    +0.61   0.04   -0.03   +0.63   +0.49
+  Flooded Strand                    +0.60   0.04   +0.01   +0.64   +0.47
+  Wooded Foothills                  +0.60   0.04   -0.03   +0.65   +0.48
+  Ebon Stronghold                   +0.58   0.04   -0.11   +0.65   +0.60
+  Tarnished Citadel                 +0.56   0.04   +0.01   +0.71   +0.53
+  Thran Quarry                      +0.55   0.04   -0.01   +0.60   +0.51
+  Arid Mesa                         +0.54   0.04   -0.01   +0.57   +0.43
+  Blood Crypt                       +0.53   0.04   -0.01   +0.65   +0.49
+  Underground Sea                   +0.51   0.04   -0.02   +0.58   +0.43
+  Badlands                          +0.51   0.04   +0.02   +0.63   +0.42
+  Blackcleave Cliffs                +0.51   0.03   -0.02   +0.56   +0.42
+  Sandstone Needle                  +0.50   0.04   -0.12   +0.57   +0.49
+  Underground River                 +0.49   0.04   -0.02   +0.63   +0.48
+  Dwarven Ruins                     +0.48   0.04   -0.07   +0.58   +0.48
+  Luxury Suite                      +0.48   0.04   +0.04   +0.59   +0.41
+  Sulfurous Springs                 +0.41   0.03   -0.00   +0.52   +0.34
+
+(116 s, 1,080,000 games simulated on 20 threads)

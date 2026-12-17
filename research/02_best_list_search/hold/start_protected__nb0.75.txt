@@ -1,0 +1,5 @@
+research/02_best_list_search/start_protected.txt  (98 cards, 200,000 games)
+  T1   8.1   by T2  88.3   by T3  93.1   score  75.9   (win   5.6/ 69.8/ 73.1, Necro   2.4/ 18.5/ 20.0; not found  0.1, free backup by T2  20.7, any backup T1   1.5 by T2  28.6 by T3  29.2)
+
+
+(24 s, 200,000 games simulated on 20 threads)

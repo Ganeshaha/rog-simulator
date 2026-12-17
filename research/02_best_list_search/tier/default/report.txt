@@ -1,0 +1,69 @@
+setting: default  
+
+Weak cards against a blank (score, +/-, by turn 2):
+  Chaos Mutation                   +0.33 +/- 0.01   by T2 +0.31
+  Strike It Rich                   +0.43 +/- 0.01   by T2 +0.45
+  Glimmervoid                      +0.44 +/- 0.01   by T2 +0.54
+  Luxury Suite                     +0.45 +/- 0.01   by T2 +0.52
+  Blackcleave Cliffs               +0.47 +/- 0.01   by T2 +0.57
+  Dwarven Ruins                    +0.47 +/- 0.01   by T2 +0.54
+  Badlands                         +0.47 +/- 0.02   by T2 +0.57
+  An Offer You Can't Refuse        +0.48 +/- 0.01   by T2 +0.01
+  Underground River                +0.48 +/- 0.01   by T2 +0.54
+  Swan Song                        +0.49 +/- 0.01   by T2 +0.01
+  Flusterstorm                     +0.49 +/- 0.01   by T2 +0.01
+  Sulfurous Springs                +0.49 +/- 0.01   by T2 +0.56
+  Blood Crypt                      +0.49 +/- 0.02   by T2 +0.59
+  Underground Sea                  +0.50 +/- 0.02   by T2 +0.54
+  Thran Quarry                     +0.50 +/- 0.02   by T2 +0.61
+  Sandstone Needle                 +0.50 +/- 0.02   by T2 +0.56
+  Diabolic Intent                  +0.52 +/- 0.02   by T2 +1.02
+  Rain of Filth                    +0.52 +/- 0.02   by T2 +0.65
+  Wishclaw Talisman                +0.53 +/- 0.02   by T2 +0.85
+  Watery Grave                     +0.53 +/- 0.02   by T2 +0.58
+  Desperate Ritual                 +0.53 +/- 0.02   by T2 +0.50
+  Pyretic Ritual                   +0.54 +/- 0.02   by T2 +0.53
+  Ebon Stronghold                  +0.55 +/- 0.02   by T2 +0.66
+  Misty Rainforest                 +0.55 +/- 0.02   by T2 +0.59
+  Tarnished Citadel                +0.55 +/- 0.02   by T2 +0.64
+  Bloodstained Mire                +0.55 +/- 0.02   by T2 +0.58
+  Defense Grid                     +0.55 +/- 0.01   by T2 +0.01
+  Flooded Strand                   +0.56 +/- 0.02   by T2 +0.61
+  Verdant Catacombs                +0.57 +/- 0.02   by T2 +0.61
+  Marsh Flats                      +0.58 +/- 0.02   by T2 +0.64
+  Polluted Delta                   +0.58 +/- 0.02   by T2 +0.63
+  Paradise Mantle                  +0.59 +/- 0.02   by T2 +0.61
+  Tainted Pact                     +0.65 +/- 0.02   by T2 +0.97
+  Redirect Lightning               +0.65 +/- 0.01   by T2 +0.02
+  Rite of Flame                    +0.67 +/- 0.02   by T2 +0.66
+
+Candidates against a blank, in the slot of An Offer You Can't Refuse:
+  Dispel                           +0.48 +/- 0.01   by T2 +0.01
+  Morphic Pool                     +0.40 +/- 0.01   by T2 +0.50
+  Arcane Signet                    +0.36 +/- 0.01   by T2 +0.39
+  Jeweled Amulet                   +0.36 +/- 0.01   by T2 +0.44
+  Steam Vents                      +0.34 +/- 0.01   by T2 +0.36
+  Proteus Staff                    +0.33 +/- 0.02   by T2 +0.63
+  Curse of Opulence                +0.32 +/- 0.01   by T2 +0.39
+  Hidden Strings                   +0.31 +/- 0.01   by T2 +0.23
+  Lim-DÃ»l's Vault                 +0.30 +/- 0.01   by T2 +0.32
+  Saprazzan Skerry                 +0.29 +/- 0.01   by T2 +0.36
+  Gamble                           +0.28 +/- 0.03   by T2 +0.05
+  Talisman of Indulgence           +0.28 +/- 0.01   by T2 +0.31
+  Svyelunite Temple                +0.27 +/- 0.01   by T2 +0.37
+  Infernal Plunge                  +0.23 +/- 0.01   by T2 +0.24
+  Demonic Consultation             +0.21 +/- 0.03   by T2 +0.13
+
+The ten swaps predicted best, each played out on 300,000 other games (second minus first):
+  Chaos Mutation               -> Dispel                 predicted +0.15   measured +0.13 +/- 0.01   by T2 -0.29   z +9.6
+  Chaos Mutation               -> Morphic Pool           predicted +0.07   measured +0.06 +/- 0.02   by T2 +0.21   z +3.8
+  Strike It Rich               -> Dispel                 predicted +0.05   measured -0.01 +/- 0.01   by T2 -0.48   z -0.4
+  Glimmervoid                  -> Dispel                 predicted +0.04   measured +0.00 +/- 0.01   by T2 -0.51   z +0.1
+  Chaos Mutation               -> Arcane Signet          predicted +0.03   measured +0.02 +/- 0.01   by T2 +0.08   z +1.5
+  Chaos Mutation               -> Jeweled Amulet         predicted +0.03   measured +0.02 +/- 0.02   by T2 +0.13   z +1.6
+  Luxury Suite                 -> Dispel                 predicted +0.03   measured -0.03 +/- 0.02   by T2 -0.57   z -1.7
+  Chaos Mutation               -> Steam Vents            predicted +0.01   measured +0.01 +/- 0.02   by T2 +0.08   z +0.6
+  Blackcleave Cliffs           -> Dispel                 predicted +0.01   measured -0.03 +/- 0.02   by T2 -0.56   z -2.2
+  Dwarven Ruins                -> Dispel                 predicted +0.01   measured +0.00 +/- 0.01   by T2 -0.51   z +0.2
+  => no swap of a cuttable card beats the list twice.
+done

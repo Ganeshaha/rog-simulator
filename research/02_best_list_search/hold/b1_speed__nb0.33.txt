@@ -1,0 +1,5 @@
+research/02_best_list_search/b1_speed.txt  (98 cards, 200,000 games)
+  T1   8.1   by T2  90.7   by T3  94.9   score  48.2   (win   6.0/ 74.7/ 77.6, Necro   2.1/ 16.1/ 17.2; not found  0.1, free backup by T2  20.7, any backup T1   1.4 by T2  25.3 by T3  25.8)
+
+
+(24 s, 200,000 games simulated on 20 threads)

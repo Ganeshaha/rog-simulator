@@ -1,0 +1,84 @@
+# Cards the simulator plays that are not in decks/poly_rog.txt (no creature cards: Griselbrand must stay the only one).
+# Used by: optimize adds / optimize climb.
+# mana rocks
+Talisman of Dominance
+Talisman of Indulgence
+Talisman of Creativity
+Dimir Signet
+Rakdos Signet
+Izzet Signet
+Mind Stone
+Basalt Monolith
+Gilded Lotus
+Manifold Key
+Voltaic Key
+Chromatic Star
+Moonsnare Prototype
+Relic of Legends
+Relic of Sauron
+# rituals and untap effects
+Seething Song
+Infernal Plunge
+Flare of Duplication
+Dramatic Reversal
+Hidden Strings
+Twiddle
+Dream's Grip
+Snap
+# tutors
+Demonic Consultation
+Grim Tutor
+Infernal Tutor
+Personal Tutor
+Lim-Dûl's Vault
+# more ways to make the attempt
+Necrodominance
+Shifting Shadow
+Proteus Staff
+# card draw
+Ponder
+Preordain
+Gitaxian Probe
+Faithless Looting
+Night's Whisper
+# lands
+Gemstone Mine
+Tarnished Citadel
+Watery Grave
+Undercity Sewers
+Thundering Falls
+Urborg, Tomb of Yawgmoth
+Peat Bog
+Saprazzan Skerry
+Svyelunite Temple
+Ebon Stronghold
+Dwarven Ruins
+Mishra's Workshop
+Glimmervoid
+Urza's Saga
+Phyrexian Tower
+Underground River
+Sulfurous Springs
+Shivan Reef
+Morphic Pool
+Luxury Suite
+Training Center
+Darkwater Catacombs
+Talon Gates of Madara
+Thran Quarry
+Blackcleave Cliffs
+Darkslick Shores
+Spirebluff Canal
+Vault of Whispers
+Sulfur Vent
+# reanimation: Griselbrand to the graveyard, and back from it
+Entomb
+Buried Alive
+Reanimate
+Animate Dead
+Dance of the Dead
+Goryo's Vengeance
+Exhume
+Shallow Grave
+Necromancy
+Careful Study

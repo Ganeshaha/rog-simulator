@@ -1,0 +1,41 @@
+# --- untap effects with Mana Vault / Grim Monolith
+add Twiddle (for Dwarven Ruins): Dwarven Ruins => Twiddle
+add Hidden Strings (for Dwarven Ruins): Dwarven Ruins => Hidden Strings
+add Dramatic Reversal (for Dwarven Ruins): Dwarven Ruins => Dramatic Reversal
+add Voltaic Key (for Dwarven Ruins): Dwarven Ruins => Voltaic Key
+add Basalt Monolith (for Dwarven Ruins): Dwarven Ruins => Basalt Monolith
+add Twiddle + Dream's Grip (for two weak lands): Dwarven Ruins; Luxury Suite => Twiddle; Dream's Grip
+add Twiddle + Dream's Grip + Hidden Strings (for three weak lands): Dwarven Ruins; Luxury Suite; Blackcleave Cliffs => Twiddle; Dream's Grip; Hidden Strings
+add Twiddle + Dream's Grip + Hidden Strings + Voltaic Key (for four weak lands): Dwarven Ruins; Luxury Suite; Blackcleave Cliffs; Underground River => Twiddle; Dream's Grip; Hidden Strings; Voltaic Key
+add Basalt Monolith + Twiddle + Dream's Grip (for three weak lands): Dwarven Ruins; Luxury Suite; Blackcleave Cliffs => Basalt Monolith; Twiddle; Dream's Grip
+cut Mana Vault + Grim Monolith, against blanks: Mana Vault; Grim Monolith
+add Twiddle + Dream's Grip for two weak lands, with Mana Vault + Grim Monolith blank: Dwarven Ruins; Luxury Suite; Mana Vault; Grim Monolith => Twiddle; Dream's Grip; #BLANK_0; #BLANK_0
+# --- Mox Opal with more artifacts
+add Mox Opal (for Dwarven Ruins): Dwarven Ruins => Mox Opal
+add Mishra's Bauble (for Dwarven Ruins): Dwarven Ruins => Mishra's Bauble
+add Mishra's Bauble + Urza's Bauble (for two weak lands): Dwarven Ruins; Luxury Suite => Mishra's Bauble; Urza's Bauble
+add Mox Opal + Jeweled Amulet (for two weak lands): Dwarven Ruins; Luxury Suite => Mox Opal; Jeweled Amulet
+add Mox Opal + Mishra's Bauble + Urza's Bauble (for three weak lands): Dwarven Ruins; Luxury Suite; Blackcleave Cliffs => Mox Opal; Mishra's Bauble; Urza's Bauble
+add Mox Opal + Jeweled Amulet + Mishra's Bauble + Urza's Bauble (for four weak lands): Dwarven Ruins; Luxury Suite; Blackcleave Cliffs; Underground River => Mox Opal; Jeweled Amulet; Mishra's Bauble; Urza's Bauble
+add Mox Opal + Jeweled Amulet + Arcane Signet + Talisman of Dominance (for four weak lands): Dwarven Ruins; Luxury Suite; Blackcleave Cliffs; Underground River => Mox Opal; Jeweled Amulet; Arcane Signet; Talisman of Dominance
+# --- burst lands against rocks, one for one
+add Jeweled Amulet for Sandstone Needle: Sandstone Needle => Jeweled Amulet
+add Jeweled Amulet for Peat Bog: Peat Bog => Jeweled Amulet
+add Jeweled Amulet for Dwarven Ruins: Dwarven Ruins => Jeweled Amulet
+add Jeweled Amulet for Ebon Stronghold: Ebon Stronghold => Jeweled Amulet
+add Curse of Opulence for Dwarven Ruins: Dwarven Ruins => Curse of Opulence
+add Guild Artisan for Dwarven Ruins: Dwarven Ruins => Guild Artisan
+add Talisman of Dominance for Dwarven Ruins: Dwarven Ruins => Talisman of Dominance
+add Talisman of Indulgence for Dwarven Ruins: Dwarven Ruins => Talisman of Indulgence
+add Arcane Signet for Dwarven Ruins: Dwarven Ruins => Arcane Signet
+add Rock package instead of all four burst lands (Amulet + Curse + Artisan + Talisman of Dominance): Sandstone Needle; Peat Bog; Dwarven Ruins; Ebon Stronghold => Jeweled Amulet; Curse of Opulence; Guild Artisan; Talisman of Dominance
+# --- mixes: two burst lands stay (Peat Bog, Ebon Stronghold), two rocks come in
+add Mix, Amulet + Arcane Signet for Needle + Ruins: Sandstone Needle; Dwarven Ruins => Jeweled Amulet; Arcane Signet
+add Mix, Amulet + Curse of Opulence for Needle + Ruins: Sandstone Needle; Dwarven Ruins => Jeweled Amulet; Curse of Opulence
+add Mix, Amulet + Talisman of Dominance for Needle + Ruins: Sandstone Needle; Dwarven Ruins => Jeweled Amulet; Talisman of Dominance
+# --- both packages: all four burst lands stay, rocks take other weak slots
+add Both, Amulet for Luxury Suite: Luxury Suite => Jeweled Amulet
+add Both, Amulet + Arcane Signet for Luxury Suite + Blackcleave Cliffs: Luxury Suite; Blackcleave Cliffs => Jeweled Amulet; Arcane Signet
+add Both, Amulet + Curse + Artisan + Talisman of Dominance for four weak lands: Luxury Suite; Blackcleave Cliffs; Underground River; Glimmervoid => Jeweled Amulet; Curse of Opulence; Guild Artisan; Talisman of Dominance
+add Both, Amulet for Pyretic Ritual: Pyretic Ritual => Jeweled Amulet
+add Both, Amulet for Flusterstorm: Flusterstorm => Jeweled Amulet

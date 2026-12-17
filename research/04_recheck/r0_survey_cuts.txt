@@ -1,0 +1,105 @@
+research/04_recheck/list0.txt  (98 cards, 48,000 games)
+  T1   8.0   by T2  88.9   by T3  93.4   score  60.9   (win   5.8/ 72.0/ 75.2, Necro   2.2/ 16.9/ 18.3; not found  0.1, free backup by T2  22.6, any backup T1   1.6 by T2  29.2 by T3  29.8)
+
+What each card adds (the list as it is, minus the list with that card replaced by a blank), percentage points:
+  card                              score    +/-      T1    by T2   by T3    games
+  Griselbrand                      +49.71   0.81   +5.70  +72.50  +75.55    2,000
+  Necropotence                      +7.34   0.50   +1.95  +11.00   +8.40    2,000
+  Dark Ritual                       +2.22   0.19   +1.75   +2.30   +1.15    4,000
+  Imperial Seal                     +2.14   0.17   -0.55   +2.90   +1.88    6,000
+  Divergent Transformations         +2.06   0.17   +0.87   +2.08   +1.23    6,000
+  Vampiric Tutor                    +2.06   0.20   -0.57   +2.57   +1.73    4,000
+  Deflecting Swat                   +2.00   0.16   +0.00   +0.00   +0.00    4,000
+  Culling the Weak                  +1.86   0.16   +1.63   +2.17   +1.27    6,000
+  Scheming Symmetry                 +1.86   0.17   -0.70   +2.78   +1.85    6,000
+  Mana Vault                        +1.82   0.16   +0.98   +1.82   +1.22    6,000
+  Mental Misstep                    +1.78   0.15   +0.03   -0.05   +0.00    4,000
+  Fierce Guardianship               +1.69   0.15   -0.03   -0.03   +0.00    4,000
+  Mox Amber                         +1.62   0.14   +0.82   +1.27   +0.97    6,000
+  Pact of Negation                  +1.58   0.14   +0.07   +0.03   +0.00    4,000
+  Mystical Tutor                    +1.57   0.15   -0.28   +2.22   +1.63    6,000
+  Transmogrify                      +1.53   0.13   +0.55   +1.59   +0.94    8,000
+  Lotus Petal                       +1.45   0.14   +1.52   +1.57   +0.90    6,000
+  Reality Scramble                  +1.38   0.12   +0.53   +1.25   +0.76    8,000
+  Entomb                            +1.32   0.12   +0.35   +1.29   +1.00    8,000
+  Demonic Tutor                     +1.29   0.11   +0.19   +1.73   +1.51   10,000
+  Polymorph                         +1.22   0.12   +0.26   +1.29   +0.86    8,000
+  Springleaf Drum                   +1.20   0.11   +0.13   +1.13   +0.76    8,000
+  Reanimate                         +1.19   0.11   +0.36   +1.21   +0.98   10,000
+  Mox Diamond                       +1.02   0.10   +0.82   +1.00   +0.66   10,000
+  Phyrexian Tower                   +1.01   0.09   +0.33   +1.25   +1.06   10,000
+  Chrome Mox                        +1.00   0.09   +0.86   +0.97   +0.55   12,000
+  Gemstone Caverns                  +1.00   0.09   +0.63   +1.27   +0.68   12,000
+  Sol Ring                          +1.00   0.09   +0.02   +1.00   +0.67   12,000
+  Jeska's Will                      +0.97   0.09   +0.47   +0.61   +0.43   10,000
+  Daze                              +0.94   0.09   -0.02   +0.02   +0.02    6,000
+  Personal Tutor                    +0.93   0.09   -0.23   +1.11   +0.83   12,000
+  Ancient Tomb                      +0.84   0.08   +0.12   +0.88   +0.61   12,000
+  Serum Powder                      +0.83   0.08   +0.17   +0.89   +0.42   32,000
+  City of Traitors                  +0.78   0.08   +0.08   +0.77   +0.50   12,000
+  Volcanic Island                   +0.76   0.07   +0.02   +0.66   +0.48   12,000
+  Rite of Flame                     +0.72   0.07   +0.48   +0.71   +0.46   14,000
+  Force of Will                     +0.71   0.06   +0.00   +0.00   -0.01   10,000
+  Marsh Flats                       +0.70   0.07   +0.08   +0.69   +0.46   14,000
+  Crystal Vein                      +0.69   0.07   +0.17   +0.72   +0.49   14,000
+  Beseech the Mirror                +0.69   0.07   +0.28   +0.69   +0.29   14,000
+  Redirect Lightning                +0.68   0.07   +0.04   +0.04   +0.01    8,000
+  Red Elemental Blast               +0.67   0.07   +0.01   +0.00   -0.01    8,000
+  Cabal Ritual                      +0.65   0.06   +0.28   +0.66   +0.44   16,000
+  Lukka, Coppercoat Outcast         +0.64   0.06   +0.11   +0.64   +0.26   18,000
+  Pyroblast                         +0.63   0.06   +0.01   +0.00   +0.01    8,000
+  Wooded Foothills                  +0.63   0.06   -0.08   +0.69   +0.45   16,000
+  City of Brass                     +0.62   0.06   -0.01   +0.66   +0.38   14,000
+  Ebon Stronghold                   +0.61   0.06   -0.07   +0.68   +0.65   14,000
+  Misdirection                      +0.60   0.05   +0.00   +0.00   +0.00   12,000
+  Peat Bog                          +0.60   0.06   -0.15   +0.60   +0.61   16,000
+  Seething Song                     +0.59   0.06   +0.31   +0.40   +0.24   14,000
+  Polluted Delta                    +0.59   0.06   -0.03   +0.69   +0.35   12,000
+  An Offer You Can't Refuse         +0.58   0.05   +0.13   +0.20   +0.16   14,000
+  Defense Grid                      +0.57   0.05   +0.00   +0.02   +0.00   10,000
+  Watery Grave                      +0.56   0.05   -0.01   +0.65   +0.47   16,000
+  Desperate Ritual                  +0.56   0.05   +0.25   +0.49   +0.30   18,000
+  Bloodstained Mire                 +0.55   0.05   -0.02   +0.63   +0.41   18,000
+  Paradise Mantle                   +0.55   0.05   -0.08   +0.61   +0.48   18,000
+  Mana Confluence                   +0.55   0.05   +0.05   +0.58   +0.46   18,000
+  Verdant Catacombs                 +0.55   0.05   -0.06   +0.63   +0.44   20,000
+  Starting Town                     +0.55   0.05   +0.03   +0.61   +0.43   18,000
+  Scalding Tarn                     +0.54   0.05   -0.07   +0.54   +0.43   18,000
+  Flusterstorm                      +0.54   0.05   -0.02   +0.04   +0.01   10,000
+  Tarnished Citadel                 +0.54   0.05   -0.01   +0.65   +0.47   22,000
+  Underground Sea                   +0.53   0.05   +0.00   +0.60   +0.46   20,000
+  Thran Quarry                      +0.52   0.05   +0.01   +0.63   +0.41   18,000
+  Blackcleave Cliffs                +0.52   0.05   +0.04   +0.61   +0.43   20,000
+  Forbidden Orchard                 +0.51   0.05   -0.03   +0.57   +0.41   18,000
+  Luxury Suite                      +0.51   0.05   +0.01   +0.61   +0.47   18,000
+  Arid Mesa                         +0.51   0.05   +0.03   +0.52   +0.43   20,000
+  Tainted Pact                      +0.50   0.05   +0.05   +0.81   +0.77   38,000
+  Misty Rainforest                  +0.50   0.05   -0.02   +0.52   +0.35   22,000
+  Badlands                          +0.50   0.05   +0.05   +0.56   +0.43   20,000
+  Blood Crypt                       +0.50   0.05   +0.01   +0.55   +0.41   20,000
+  Sandstone Needle                  +0.50   0.05   -0.10   +0.51   +0.30   20,000
+  Pyretic Ritual                    +0.49   0.05   +0.27   +0.51   +0.34   20,000
+  Sulfurous Springs                 +0.49   0.05   -0.07   +0.54   +0.42   18,000
+  Gemstone Mine                     +0.49   0.05   +0.04   +0.55   +0.55   20,000
+  Exotic Orchard                    +0.49   0.05   -0.01   +0.52   +0.44   22,000
+  Diabolic Intent                   +0.48   0.05   -0.03   +1.02   +0.79   30,000
+  Wishclaw Talisman                 +0.48   0.05   -0.05   +0.80   +0.60   26,000
+  Command Tower                     +0.48   0.05   -0.05   +0.57   +0.46   22,000
+  Flooded Strand                    +0.48   0.05   -0.05   +0.52   +0.37   22,000
+  Grim Monolith                     +0.47   0.05   +0.14   +0.50   +0.30   22,000
+  Swan Song                         +0.47   0.05   +0.01   +0.00   +0.00   12,000
+  Dwarven Ruins                     +0.47   0.05   -0.08   +0.50   +0.41   22,000
+  Rain of Filth                     +0.43   0.04   -0.06   +0.57   +0.38   24,000
+  Glimmervoid                       +0.42   0.04   -0.03   +0.48   +0.30   24,000
+  Underground River                 +0.39   0.04   +0.02   +0.52   +0.36   26,000
+  Strike It Rich                    +0.39   0.04   -0.03   +0.43   +0.28   28,000
+  Chaos Mutation                    +0.25   0.04   -0.06   +0.22   +0.07   26,000
+  Lion's Eye Diamond                +0.16   0.04   +0.27   +1.27   +0.54   48,000
+  Brain Freeze                      +0.14   0.03   +0.01   +0.04   +0.03    8,000
+  Mnemonic Betrayal                 +0.12   0.04   +0.00   +0.08   +0.05    6,000
+  Borne Upon a Wind                 +0.05   0.02   +0.00   +0.00   +0.00    6,000
+  Praetor's Grasp                   +0.02   0.02   +0.02   +0.00   +0.00    6,000
+  Underworld Breach                 +0.02   0.02   +0.00   +0.00   +0.00    6,000
+  Final Fortune                     -0.01   0.01   +0.02   +0.00   +0.00    6,000
+
+(215 s, 1,442,000 games simulated on 20 threads)

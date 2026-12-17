@@ -1,0 +1,43 @@
+35 cards measured, 63 kept without measuring
+research/02_best_list_search/final/list.txt  (98 cards, 200,000 games)
+  T1   8.1   by T2  89.0   by T3  93.6   score  61.8   (win   5.8/ 72.0/ 75.2, Necro   2.3/ 17.0/ 18.3; not found  0.1, free backup by T2  23.5, any backup T1   1.6 by T2  30.8 by T3  31.4)
+
+What each card adds (the list as it is, minus the list with that card replaced by a blank), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Redirect Lightning                +0.72   0.01   +0.01   +0.02   +0.01
+  Rite of Flame                     +0.67   0.02   +0.49   +0.67   +0.41
+  Tainted Pact                      +0.63   0.02   +0.01   +0.96   +0.79
+  Marsh Flats                       +0.60   0.02   -0.01   +0.63   +0.46
+  Verdant Catacombs                 +0.60   0.02   +0.00   +0.61   +0.46
+  Paradise Mantle                   +0.60   0.02   -0.11   +0.61   +0.45
+  Polluted Delta                    +0.60   0.02   -0.00   +0.63   +0.46
+  Flooded Strand                    +0.58   0.02   -0.02   +0.61   +0.44
+  Bloodstained Mire                 +0.58   0.02   -0.02   +0.58   +0.42
+  Misty Rainforest                  +0.58   0.02   -0.00   +0.59   +0.44
+  Ebon Stronghold                   +0.57   0.02   -0.09   +0.66   +0.56
+  Tarnished Citadel                 +0.57   0.02   -0.01   +0.64   +0.47
+  Pyretic Ritual                    +0.55   0.02   +0.25   +0.53   +0.34
+  Watery Grave                      +0.55   0.02   +0.00   +0.58   +0.44
+  Defense Grid                      +0.55   0.01   -0.00   +0.01   +0.01
+  Desperate Ritual                  +0.55   0.02   +0.25   +0.50   +0.31
+  Swan Song                         +0.54   0.01   -0.00   +0.01   +0.01
+  Flusterstorm                      +0.54   0.01   +0.01   +0.01   +0.01
+  Thran Quarry                      +0.53   0.02   +0.00   +0.61   +0.45
+  Wishclaw Talisman                 +0.52   0.02   -0.03   +0.84   +0.70
+  Rain of Filth                     +0.52   0.02   -0.03   +0.65   +0.41
+  Sandstone Needle                  +0.52   0.02   -0.08   +0.56   +0.46
+  An Offer You Can't Refuse         +0.52   0.01   +0.00   +0.02   +0.01
+  Blood Crypt                       +0.51   0.02   +0.01   +0.59   +0.43
+  Underground Sea                   +0.51   0.02   -0.00   +0.54   +0.41
+  Sulfurous Springs                 +0.51   0.02   -0.00   +0.56   +0.40
+  Diabolic Intent                   +0.51   0.02   +0.04   +1.02   +0.82
+  Dwarven Ruins                     +0.50   0.02   -0.07   +0.54   +0.42
+  Badlands                          +0.49   0.02   -0.01   +0.57   +0.43
+  Underground River                 +0.49   0.01   -0.02   +0.54   +0.40
+  Blackcleave Cliffs                +0.49   0.02   +0.01   +0.56   +0.41
+  Luxury Suite                      +0.46   0.01   -0.01   +0.52   +0.39
+  Glimmervoid                       +0.45   0.02   +0.00   +0.55   +0.39
+  Strike It Rich                    +0.44   0.01   -0.02   +0.45   +0.32
+  Chaos Mutation                    +0.36   0.01   -0.03   +0.31   +0.12
+
+(787 s, 7,200,000 games simulated on 20 threads)

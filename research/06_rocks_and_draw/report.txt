@@ -1,0 +1,66 @@
+A. Mana that costs a card and pays back later, in the slot of Glimmervoid.
+
+The list as it is (burst lands: Sandstone Needle, Dwarven Ruins, Ebon Stronghold, Peat Bog):
+research/04_recheck/final.txt  (98 cards, 200,000 games)
+  T1   8.3   by T2  88.8   by T3  93.4   score  61.1   (win   6.0/ 71.8/ 75.1, Necro   2.3/ 17.0/ 18.3; not found  0.1, free backup by T2  23.4, any backup T1   1.7 by T2  29.6 by T3  30.2)
+  group                                                       score    +/-      T1    by T2   by T3   backup
+  Curse of Opulence (for Glimmervoid)                         -0.09   0.02   -0.09   -0.12   +0.03    -0.07
+  Guild Artisan (for Glimmervoid)                             -0.23   0.02   -0.05   -0.34   -0.14    -0.16
+  Talisman of Indulgence (for Glimmervoid)                    -0.13   0.02   -0.03   -0.20   -0.11    -0.08
+  Talisman of Dominance (for Glimmervoid)                     -0.10   0.02   -0.06   -0.17   -0.09    -0.04
+  Talisman of Creativity (for Glimmervoid)                    -0.22   0.02   -0.01   -0.30   -0.18    -0.17
+  Arcane Signet (for Glimmervoid)                             -0.06   0.02   -0.02   -0.13   -0.07    +0.00
+  Fellwar Stone (for Glimmervoid)                             -0.06   0.02   -0.02   -0.13   -0.07    +0.00
+  Jeweled Amulet (for Glimmervoid)                            -0.04   0.02   -0.07   -0.06   -0.01    -0.02
+  Burst lands, against Curse of Opulence + Guild Artisan + Talisman of Indulgence + Arcane Signet  +0.93   0.03   -0.17   +1.26   +1.10    +0.68
+  Burst lands, against Morphic Pool + Darkslick Shores + Steam Vents + Shivan Reef  +0.68   0.03   -0.32   +0.86   +0.95    +0.55
+
+The same list with Morphic Pool, Darkslick Shores, Steam Vents, Shivan Reef in place of the burst lands:
+research/06_rocks_and_draw/no_burst.txt  (98 cards, 200,000 games)
+  T1   8.6   by T2  88.0   by T3  92.4   score  60.4   (win   6.2/ 71.0/ 74.1, Necro   2.4/ 16.9/ 18.3; not found  0.1, free backup by T2  22.9, any backup T1   1.7 by T2  29.1 by T3  29.6)
+  group                                                       score    +/-      T1    by T2   by T3   backup
+  Curse of Opulence (for Glimmervoid)                         +0.00   0.02   -0.10   -0.01   +0.10    +0.01
+  Guild Artisan (for Glimmervoid)                             -0.17   0.02   -0.06   -0.27   -0.10    -0.10
+  Talisman of Indulgence (for Glimmervoid)                    -0.07   0.02   -0.03   -0.13   -0.07    -0.02
+  Talisman of Dominance (for Glimmervoid)                     -0.04   0.02   -0.06   -0.10   -0.05    +0.02
+  Talisman of Creativity (for Glimmervoid)                    -0.18   0.02   -0.00   -0.26   -0.17    -0.12
+  Arcane Signet (for Glimmervoid)                             +0.01   0.02   -0.02   -0.06   -0.02    +0.07
+  Fellwar Stone (for Glimmervoid)                             +0.01   0.02   -0.02   -0.06   -0.02    +0.07
+  Jeweled Amulet (for Glimmervoid)                            +0.07   0.02   -0.08   +0.08   +0.08    +0.08
+
+
+B. Mystic Remora and Rhystic Study in place of the weakest lands.
+
+As the sim normally sees them (blue cards that do nothing but be pitched): what the slots cost.
+research/04_recheck/final.txt  (98 cards, 200,000 games)
+  T1   8.3   by T2  88.8   by T3  93.4   score  61.1   (win   6.0/ 71.8/ 75.1, Necro   2.3/ 17.0/ 18.3; not found  0.1, free backup by T2  23.4, any backup T1   1.7 by T2  29.6 by T3  30.2)
+  group                                                       score    +/-      T1    by T2   by T3   backup
+  Mystic Remora (for Glimmervoid)                             -0.35   0.02   -0.01   -0.54   -0.35    -0.22
+  Rhystic Study (for Glimmervoid)                             -0.35   0.02   -0.01   -0.54   -0.35    -0.22
+  Mystic Remora + Rhystic Study (for Glimmervoid + Luxury Suite)  -0.73   0.02   -0.03   -1.12   -0.79    -0.43
+
+What if Remora draws 2 cards before our next turn (then is let go) and Rhystic Study 1 per turn cycle; each is only cast with mana that would go unused:
+research/04_recheck/final.txt  (98 cards, 200,000 games)
+  T1   8.3   by T2  88.8   by T3  93.4   score  61.1   (win   6.0/ 71.8/ 75.1, Necro   2.3/ 17.0/ 18.3; not found  0.1, free backup by T2  23.4, any backup T1   1.7 by T2  29.6 by T3  30.2)
+  group                                                       score    +/-      T1    by T2   by T3   backup
+  Mystic Remora (for Glimmervoid)                             -0.32   0.02   -0.01   -0.55   -0.32    -0.15
+  Rhystic Study (for Glimmervoid)                             -0.35   0.02   -0.01   -0.54   -0.35    -0.21
+  Mystic Remora + Rhystic Study (for Glimmervoid + Luxury Suite)  -0.70   0.02   -0.03   -1.13   -0.76    -0.37
+
+What if Remora draws 3 cards before our next turn (then is let go) and Rhystic Study 2 per turn cycle; each is only cast with mana that would go unused:
+research/04_recheck/final.txt  (98 cards, 200,000 games)
+  T1   8.3   by T2  88.8   by T3  93.4   score  61.1   (win   6.0/ 71.8/ 75.1, Necro   2.3/ 17.0/ 18.3; not found  0.1, free backup by T2  23.4, any backup T1   1.7 by T2  29.6 by T3  30.2)
+  group                                                       score    +/-      T1    by T2   by T3   backup
+  Mystic Remora (for Glimmervoid)                             -0.30   0.02   -0.01   -0.54   -0.31    -0.12
+  Rhystic Study (for Glimmervoid)                             -0.35   0.02   -0.01   -0.54   -0.35    -0.21
+  Mystic Remora + Rhystic Study (for Glimmervoid + Luxury Suite)  -0.68   0.02   -0.03   -1.12   -0.75    -0.33
+
+What if Remora draws 4 cards before our next turn (then is let go) and Rhystic Study 3 per turn cycle; each is only cast with mana that would go unused:
+research/04_recheck/final.txt  (98 cards, 200,000 games)
+  T1   8.3   by T2  88.8   by T3  93.4   score  61.1   (win   6.0/ 71.8/ 75.1, Necro   2.3/ 17.0/ 18.3; not found  0.1, free backup by T2  23.4, any backup T1   1.7 by T2  29.6 by T3  30.2)
+  group                                                       score    +/-      T1    by T2   by T3   backup
+  Mystic Remora (for Glimmervoid)                             -0.27   0.02   -0.01   -0.54   -0.31    -0.07
+  Rhystic Study (for Glimmervoid)                             -0.35   0.02   -0.01   -0.54   -0.35    -0.21
+  Mystic Remora + Rhystic Study (for Glimmervoid + Luxury Suite)  -0.65   0.02   -0.03   -1.12   -0.74    -0.29
+
+done

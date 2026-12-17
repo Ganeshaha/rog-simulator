@@ -1,0 +1,200 @@
+{
+ "A": {
+  "games": 10005,
+  "turn": [
+   2300,
+   683,
+   6255,
+   767,
+   0,
+   0
+  ],
+  "necroT": [
+   0,
+   465,
+   3289,
+   498,
+   0,
+   0
+  ],
+  "kept": {
+   "3": 3134,
+   "4": 632,
+   "5": 959,
+   "6": 1442,
+   "7 (free)": 1659,
+   "7 (first)": 2179
+  },
+  "keptPlan": 7075,
+  "win": {
+   "NECRO": 4252,
+   "ADN": 3243,
+   "ORACLE": 210
+  },
+  "beseech": 484,
+  "consult": 70,
+  "gambleMiss": 189,
+  "grisStuck": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "budget": 14,
+  "fallbacks": 9351,
+  "powder": 0,
+  "mulls": 25618,
+  "cards": 52243,
+  "nodes": 334920292,
+  "bkFree": [
+   0,
+   95,
+   1181,
+   61,
+   0,
+   0
+  ],
+  "bkAny": [
+   0,
+   102,
+   1449,
+   80,
+   0,
+   0
+  ],
+  "bkFreeWin": [
+   0,
+   20,
+   456,
+   15,
+   0,
+   0
+  ],
+  "bkAnyWin": [
+   0,
+   20,
+   574,
+   18,
+   0,
+   0
+  ],
+  "piece": {
+   "Misdirection": 172,
+   "Fierce Guardianship": 186,
+   "Daze": 179,
+   "Mental Misstep": 267,
+   "Pyroblast/REB": 149,
+   "Pact of Negation": 290,
+   "1-mana blue counter": 164,
+   "Force of Will": 174,
+   "Deflecting Swat": 149,
+   "Commandeer": 57,
+   "Force of Negation (hard cast)": 2
+  },
+  "keptFree": 1413,
+  "keptAny": 2406
+ },
+ "B": {
+  "games": 10005,
+  "turn": [
+   1379,
+   813,
+   7153,
+   660,
+   0,
+   0
+  ],
+  "necroT": [
+   0,
+   259,
+   1291,
+   132,
+   0,
+   0
+  ],
+  "kept": {
+   "3": 2009,
+   "4": 499,
+   "5": 957,
+   "6": 1427,
+   "7 (first)": 3011,
+   "7 (free)": 2102
+  },
+  "keptPlan": 8114,
+  "win": {
+   "TRANSMOG": 1687,
+   "POLY": 3032,
+   "SCRAMBLE": 693,
+   "LUKKA": 368,
+   "CHAOS": 292,
+   "NECRO": 1682,
+   "DIVERGENT": 872
+  },
+  "beseech": 705,
+  "consult": 0,
+  "gambleMiss": 164,
+  "grisStuck": [
+   0,
+   17,
+   250,
+   22,
+   0,
+   0
+  ],
+  "budget": 7,
+  "fallbacks": 5742,
+  "powder": 1516,
+  "mulls": 19868,
+  "cards": 57161,
+  "nodes": 149372442,
+  "bkFree": [
+   0,
+   132,
+   1697,
+   75,
+   0,
+   0
+  ],
+  "bkAny": [
+   0,
+   148,
+   2100,
+   95,
+   0,
+   0
+  ],
+  "bkFreeWin": [
+   0,
+   84,
+   1394,
+   62,
+   0,
+   0
+  ],
+  "bkAnyWin": [
+   0,
+   94,
+   1734,
+   80,
+   0,
+   0
+  ],
+  "piece": {
+   "Mental Misstep": 332,
+   "Deflecting Swat": 388,
+   "Misdirection": 200,
+   "Pact of Negation": 380,
+   "1-mana blue counter": 237,
+   "Pyroblast/REB": 251,
+   "Force of Will": 226,
+   "Fierce Guardianship": 368,
+   "Commandeer": 57,
+   "Daze": 186,
+   "Force of Negation (hard cast)": 4
+  },
+  "keptFree": 1686,
+  "keptAny": 2830
+ }
+}

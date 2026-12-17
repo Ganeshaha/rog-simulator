@@ -1,0 +1,5 @@
+research/02_best_list_search/start_fast.txt  (98 cards, 200,000 games)
+  T1   8.5   by T2  91.7   by T3  95.4   score  76.4   (win   6.4/ 75.9/ 78.6, Necro   2.0/ 15.7/ 16.8; not found  0.1, free backup by T2  20.9, any backup T1   1.3 by T2  20.9 by T3  21.3)
+
+
+(25 s, 200,000 games simulated on 20 threads)

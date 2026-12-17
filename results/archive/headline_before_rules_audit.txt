@@ -1,0 +1,35 @@
+
+=== Deck A  Ad Nauseam / Necro   (10,005 games)
+                      real win    cast Necro    either      |  either, with backup in hand:   free      free or paid
+  on turn 1             2.2%         4.6%      6.8%      |                                 0.9%       1.0%
+  by turn 2            31.8%        37.5%     69.3%      |                                12.8%      15.5%   (either +/- 0.46)
+  by turn 3            34.5%        42.5%     77.0%      |                                13.4%      16.3%   (either +/- 0.42)
+  real win with backup (free / free or paid):   turn 1: 0.2% / 0.2%   by turn 2: 4.8% / 5.9%   by turn 3: 4.9% / 6.1%
+  share of attempts that had free backup:   turn 1: 14%   turn 2: 19%   turn 3: 8%     (real wins by turn 2: 15%, Necros by turn 2: 21%)
+  kept hand:                    7 (first): 21.8%   7 (free): 16.6%   6: 14.4%   5: 9.6%   4: 6.3%   3: 31.3%
+  average cards kept:           5.22     hands that had a guaranteed line when kept: 70.7%
+  what was cast:                NECRO 55.2%  ADN 42.1%  ORACLE 2.7%   (via Beseech: 6.3%)
+  backup available at the attempt: Pact of Negation 3.8%  Mental Misstep 3.5%  Fierce Guardianship 2.4%  Daze 2.3%  Force of Will 2.3%  Misdirection 2.2%  1-mana blue counter 2.1%  Pyroblast/REB 1.9%  Deflecting Swat 1.9%  Commandeer 0.7%  Force of Negation (hard cast) 0.0%   (% of attempts)
+  kept hand held a free backup piece: 14.1%   any backup piece: 24.0%
+  notes:                        Consultation exiled its target: 0.7%; Gamble discarded its target: 1.9%; search budget hit: 14
+
+=== Deck B  Polymorph (THE BIG G)   (10,005 games)
+                      real win    cast Necro    either      |  either, with backup in hand:   free      free or paid
+  on turn 1             5.5%         2.6%      8.1%      |                                 1.3%       1.5%
+  by turn 2            64.1%        15.5%     79.6%      |                                18.3%      22.5%   (either +/- 0.40)
+  by turn 3            69.4%        16.8%     86.2%      |                                19.0%      23.4%   (either +/- 0.34)
+  real win with backup (free / free or paid):   turn 1: 0.8% / 0.9%   by turn 2: 14.8% / 18.3%   by turn 3: 15.4% / 19.1%
+  share of attempts that had free backup:   turn 1: 16%   turn 2: 24%   turn 3: 11%     (real wins by turn 2: 23%, Necros by turn 2: 23%)
+  kept hand:                    7 (first): 30.1%   7 (free): 21.0%   6: 14.3%   5: 9.6%   4: 5.0%   3: 20.1%
+  average cards kept:           5.71     hands that had a guaranteed line when kept: 81.1%
+  what was cast:                POLY 35.1%  TRANSMOG 19.6%  NECRO 19.5%  DIVERGENT 10.1%  SCRAMBLE 8.0%  LUKKA 4.3%  CHAOS 3.4%   (via Beseech: 8.2%)
+  backup available at the attempt: Deflecting Swat 4.5%  Pact of Negation 4.4%  Fierce Guardianship 4.3%  Mental Misstep 3.8%  Pyroblast/REB 2.9%  1-mana blue counter 2.7%  Force of Will 2.6%  Misdirection 2.3%  Daze 2.2%  Commandeer 0.7%  Force of Negation (hard cast) 0.0%   (% of attempts)
+  kept hand held a free backup piece: 16.9%   any backup piece: 28.3%
+  notes:                        Gamble discarded its target: 1.6%; polymorph cast with Griselbrand not in library: 2.9% of games; Serum Powder used: 15.2%; search budget hit: 7
+
+=== Difference (A minus B, percentage points)
+  either:                  turn 1:   -1.3     by turn 2:  -10.3     by turn 3:   -9.2
+  real win:                turn 1:   -3.4     by turn 2:  -32.3     by turn 3:  -34.9
+  either with free backup: turn 1:   -0.4     by turn 2:   -5.5     by turn 3:   -5.7
+
+(480.7 s on 15 threads)

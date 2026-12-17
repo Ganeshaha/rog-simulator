@@ -1,0 +1,5 @@
+add Glimmervoid -> Ricochet Trap: Glimmervoid => Ricochet Trap
+add Luxury Suite -> Ricochet Trap: Luxury Suite => Ricochet Trap
+add Flusterstorm -> Ricochet Trap: Flusterstorm => Ricochet Trap
+add Swan Song -> Ricochet Trap: Swan Song => Ricochet Trap
+add Flusterstorm+Swan Song -> Ricochet Trap+Mystical Dispute(check): Flusterstorm => Mystical Dispute

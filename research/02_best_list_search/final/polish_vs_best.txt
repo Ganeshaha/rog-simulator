@@ -1,0 +1,9 @@
+research/02_best_list_search/a1_light.txt  (98 cards, 300,000 games)
+  T1   8.1   by T2  89.0   by T3  93.6   score  60.8   (win   5.8/ 72.0/ 75.3, Necro   2.3/ 17.0/ 18.3; not found  0.1, free backup by T2  22.4, any backup T1   1.6 by T2  28.9 by T3  29.5)
+
+research/02_best_list_search/d1_polish.txt
+  T1   8.1   by T2  89.0   by T3  93.6   score  60.8   (win   5.8/ 72.0/ 75.3, Necro   2.3/ 17.0/ 18.3; not found  0.1, free backup by T2  22.4, any backup T1   1.6 by T2  28.9 by T3  29.5)
+
+  second minus first: score +0.00 +/- 0.00   T1 +0.00 +/- 0.00   by T2 +0.00 +/- 0.00   by T3 +0.00 +/- 0.00
+
+(34 s, 300,000 games simulated on 20 threads)

@@ -1,0 +1,27 @@
+2026-12-16 23:39:28  run started (20 threads, scale 1)
+2026-12-16 23:39:28  climb a1_light started (from research/02_best_list_search/start_light.txt, unprotected attempt counts 0.5, seed 1101)
+2026-12-16 23:50:28  climb a1_light finished: 8 swaps kept
+2026-12-16 23:50:28  climb a2_protected started (from research/02_best_list_search/start_protected.txt, unprotected attempt counts 0.5, seed 1202)
+2026-12-16 23:55:23  climb a2_protected finished: 1 swaps kept
+2026-12-16 23:55:23  climb a3_fast started (from research/02_best_list_search/start_fast.txt, unprotected attempt counts 0.5, seed 1303)
+2026-12-17 00:03:01  climb a3_fast finished: 7 swaps kept
+2026-12-17 00:03:01  climb b1_speed started (from research/02_best_list_search/start_light.txt, unprotected attempt counts 0.75, seed 1505)
+2026-12-17 00:09:14  climb b1_speed finished: 1 swaps kept
+2026-12-17 00:09:14  climb b2_backup started (from research/02_best_list_search/start_light.txt, unprotected attempt counts 0.33, seed 1606)
+2026-12-17 00:17:38  climb b2_backup finished: 8 swaps kept
+2026-12-17 00:18:54  held-out check of start_light done
+2026-12-17 00:20:30  held-out check of start_protected done
+2026-12-17 00:22:10  held-out check of start_fast done
+2026-12-17 00:23:44  held-out check of a1_light done
+2026-12-17 00:25:21  held-out check of a2_protected done
+2026-12-17 00:26:56  held-out check of a3_fast done
+2026-12-17 00:28:35  held-out check of b1_speed done
+2026-12-17 00:30:09  held-out check of b2_backup done
+2026-12-17 00:30:09  best after exploring: research/02_best_list_search/a1_light.txt
+2026-12-17 00:30:09  climb d1_polish started (from research/02_best_list_search/a1_light.txt, unprotected attempt counts 0.5, seed 2707)
+2026-12-17 00:40:44  climb d1_polish finished: 0 swaps kept
+2026-12-17 00:41:17  final list: research/02_best_list_search/d1_polish.txt
+2026-12-17 00:45:17  final numbers done
+2026-12-17 00:48:02  card values done
+2026-12-17 01:18:55  swap and pair checks done
+2026-12-17 01:20:28  all done

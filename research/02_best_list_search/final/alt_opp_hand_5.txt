@@ -1,0 +1,5 @@
+research/02_best_list_search/final/list.txt  (98 cards, 200,000 games)
+  T1   8.0   by T2  89.0   by T3  93.6   score  60.5   (win   5.7/ 71.8/ 75.0, Necro   2.3/ 17.2/ 18.5; not found  0.1, free backup by T2  22.0, any backup T1   1.5 by T2  28.4 by T3  28.9)
+
+
+(23 s, 200,000 games simulated on 20 threads)

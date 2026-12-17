@@ -1,0 +1,334 @@
+{
+ "mode": "climb",
+ "deck": "research/02_best_list_search/start_light.txt",
+ "games": 8000,
+ "seed": 1606,
+ "base": {
+  "n": 40000,
+  "by": [
+   0.08165,
+   0.904825,
+   0.94505
+  ],
+  "win": [
+   0.061175,
+   0.7458,
+   0.77395
+  ],
+  "necro": [
+   0.020475,
+   0.159025,
+   0.1711
+  ],
+  "stuck": [
+   0,
+   0.00065,
+   0.00065
+  ],
+  "free": [
+   0.01255,
+   0.20805,
+   0.21195
+  ],
+  "fail": 0.00315,
+  "score": 0.4801083125001233
+ },
+ "final": {
+  "n": 40000,
+  "by": [
+   0.0814,
+   0.872875,
+   0.921175
+  ],
+  "win": [
+   0.057675,
+   0.69825,
+   0.73155
+  ],
+  "necro": [
+   0.023725,
+   0.174625,
+   0.189625
+  ],
+  "stuck": [
+   0,
+   0.00065,
+   0.00065
+  ],
+  "free": [
+   0.014125,
+   0.222625,
+   0.227325
+  ],
+  "fail": 0.004325,
+  "score": 0.5027305000001445
+ },
+ "diff": {
+  "d": 0.022622187499999006,
+  "se": 0.0012485531336457547,
+  "by": [
+   -0.00025,
+   -0.03195,
+   -0.023875
+  ],
+  "seBy": [
+   0.0007549824087354619,
+   0.001112757807206941,
+   0.0009728178706083683
+  ]
+ },
+ "swaps": [
+  {
+   "round": 1,
+   "out": "Otawara, Soaring City",
+   "in": "Defense Grid",
+   "x": {
+    "d": 0.007164562499999952,
+    "se": 0.00047203760808683357,
+    "by": [
+     -0.000025,
+     -0.002675,
+     -0.0018
+    ],
+    "seBy": [
+     0.00020155640494660544,
+     0.00029231166479461607,
+     0.0002596516897691983
+    ]
+   }
+  },
+  {
+   "round": 1,
+   "out": "Watery Grave",
+   "in": "An Offer You Can't Refuse",
+   "x": {
+    "d": 0.0025570625000000094,
+    "se": 0.00047382197738499485,
+    "by": [
+     -0.0001,
+     -0.00465,
+     -0.003175
+    ],
+    "seBy": [
+     0.0002549504853888299,
+     0.00037176529894545024,
+     0.00030679469417674093
+    ]
+   }
+  },
+  {
+   "round": 1,
+   "out": "Luxury Suite",
+   "in": "Flusterstorm",
+   "x": {
+    "d": 0.0024508750000000116,
+    "se": 0.0004901556614799611,
+    "by": [
+     0.000125,
+     -0.005675,
+     -0.00415
+    ],
+    "seBy": [
+     0.00024109045890495127,
+     0.00039347154836785845,
+     0.0003511686738591585
+    ]
+   }
+  },
+  {
+   "round": 1,
+   "out": "Blood Crypt",
+   "in": "Swan Song",
+   "x": {
+    "d": 0.0024496250000000104,
+    "se": 0.0005002823802578728,
+    "by": [
+     -0.00015,
+     -0.00525,
+     -0.00415
+    ],
+    "seBy": [
+     0.00027386025177086214,
+     0.0004068918007284,
+     0.00036512934352089533
+    ]
+   }
+  },
+  {
+   "round": 1,
+   "out": "Morphic Pool",
+   "in": "Dispel",
+   "x": {
+    "d": 0.001204562500000009,
+    "se": 0.0005096845025462697,
+    "by": [
+     0.00035,
+     -0.007425,
+     -0.0054
+    ],
+    "seBy": [
+     0.0002806188473713054,
+     0.0004477686170054797,
+     0.0003895779767902698
+    ]
+   }
+  },
+  {
+   "round": 1,
+   "out": "Proteus Staff",
+   "in": "Spell Pierce",
+   "x": {
+    "d": 0.002783437500000018,
+    "se": 0.000497974313956894,
+    "by": [
+     -0.00085,
+     -0.006725,
+     -0.00645
+    ],
+    "seBy": [
+     0.00033908986640712225,
+     0.00045906901373867523,
+     0.00042155656500640577
+    ]
+   }
+  },
+  {
+   "round": 1,
+   "out": "Curse of Opulence",
+   "in": "Peat Bog",
+   "x": {
+    "d": 0.0022586875000000003,
+    "se": 0.00039709575709227253,
+    "by": [
+     -0.00025,
+     0.00345,
+     0.003675
+    ],
+    "seBy": [
+     0.00021794136252671268,
+     0.000438408984282941,
+     0.00040035903808331843
+    ]
+   }
+  },
+  {
+   "round": 2,
+   "out": "Wishclaw Talisman",
+   "in": "Watery Grave",
+   "x": {
+    "d": 0.0017533750000000058,
+    "se": 0.0005363002902085117,
+    "by": [
+     0.00065,
+     -0.003,
+     -0.002425
+    ],
+    "seBy": [
+     0.000413810871655156,
+     0.000607062599737457,
+     0.0005705067785530686
+    ]
+   }
+  }
+ ],
+ "list": [
+  "Ancient Tomb",
+  "Arid Mesa",
+  "Badlands",
+  "Beseech the Mirror",
+  "Blackcleave Cliffs",
+  "Swan Song",
+  "Bloodstained Mire",
+  "Borne Upon a Wind",
+  "Brain Freeze",
+  "Cabal Ritual",
+  "Chaos Mutation",
+  "Chrome Mox",
+  "City of Brass",
+  "City of Traitors",
+  "Command Tower",
+  "Crystal Vein",
+  "Culling the Weak",
+  "Peat Bog",
+  "Dark Ritual",
+  "Daze",
+  "Deflecting Swat",
+  "Demonic Tutor",
+  "Desperate Ritual",
+  "Diabolic Intent",
+  "Divergent Transformations",
+  "Ebon Stronghold",
+  "Entomb",
+  "Exotic Orchard",
+  "Fierce Guardianship",
+  "Final Fortune",
+  "Flooded Strand",
+  "Forbidden Orchard",
+  "Force of Will",
+  "Gemstone Caverns",
+  "Gemstone Mine",
+  "Grim Monolith",
+  "Griselbrand",
+  "Imperial Seal",
+  "Jeska's Will",
+  "Jeweled Amulet",
+  "Lion's Eye Diamond",
+  "Lotus Petal",
+  "Lukka, Coppercoat Outcast",
+  "Flusterstorm",
+  "Mana Confluence",
+  "Mana Vault",
+  "Marsh Flats",
+  "Mental Misstep",
+  "Misdirection",
+  "Misty Rainforest",
+  "Mnemonic Betrayal",
+  "Dispel",
+  "Mox Amber",
+  "Mox Diamond",
+  "Mystical Tutor",
+  "Defense Grid",
+  "Necropotence",
+  "Pact of Negation",
+  "Paradise Mantle",
+  "Darkslick Shores",
+  "Personal Tutor",
+  "Phyrexian Tower",
+  "Polluted Delta",
+  "Polymorph",
+  "Praetor's Grasp",
+  "Spell Pierce",
+  "Pyretic Ritual",
+  "Pyroblast",
+  "Rain of Filth",
+  "Reality Scramble",
+  "Reanimate",
+  "Red Elemental Blast",
+  "Redirect Lightning",
+  "Rite of Flame",
+  "Sandstone Needle",
+  "Scalding Tarn",
+  "Scheming Symmetry",
+  "Seething Song",
+  "Serum Powder",
+  "Sol Ring",
+  "Springleaf Drum",
+  "Starting Town",
+  "Strike It Rich",
+  "Sulfurous Springs",
+  "Tainted Pact",
+  "Tarnished Citadel",
+  "Thran Quarry",
+  "Transmogrify",
+  "Underground River",
+  "Underground Sea",
+  "Underworld Breach",
+  "Glimmervoid",
+  "Vampiric Tutor",
+  "Verdant Catacombs",
+  "Volcanic Island",
+  "An Offer You Can't Refuse",
+  "Watery Grave",
+  "Wooded Foothills"
+ ]
+}

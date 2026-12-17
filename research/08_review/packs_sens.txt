@@ -1,0 +1,10 @@
+add Swan Song -> Ricochet Trap: Swan Song => Ricochet Trap
+add Glimmervoid -> Ricochet Trap: Glimmervoid => Ricochet Trap
+add Luxury Suite -> Ricochet Trap: Luxury Suite => Ricochet Trap
+add Flusterstorm -> Morphic Pool: Flusterstorm => Morphic Pool
+add Swan Song -> Morphic Pool: Swan Song => Morphic Pool
+add Vexing Bauble -> Strike It Rich: Vexing Bauble => Strike It Rich
+add Flusterstorm -> Strike It Rich: Flusterstorm => Strike It Rich
+add Luxury Suite -> Dispel: Luxury Suite => Dispel
+add Glimmervoid + Luxury Suite -> Ricochet Trap + Dispel: Glimmervoid; Luxury Suite => Ricochet Trap; Dispel
+add Flusterstorm + Swan Song -> Ricochet Trap + Morphic Pool: Flusterstorm; Swan Song => Ricochet Trap; Morphic Pool

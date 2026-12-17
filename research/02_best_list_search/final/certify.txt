@@ -1,0 +1,67 @@
+Weakest cards that may be cut (what the list loses when the card becomes a blank; score points, by turn 2):
+  An Offer You Can't Refuse        +0.35 +/- 0.04   by T2 +0.01
+  Glimmervoid                      +0.42 +/- 0.04   by T2 +0.57
+  Blackcleave Cliffs               +0.42 +/- 0.04   by T2 +0.53
+  Dwarven Ruins                    +0.43 +/- 0.04   by T2 +0.47
+  Strike It Rich                   +0.43 +/- 0.04   by T2 +0.54
+  Sulfurous Springs                +0.44 +/- 0.04   by T2 +0.49
+  Luxury Suite                     +0.46 +/- 0.05   by T2 +0.53
+  Sandstone Needle                 +0.47 +/- 0.05   by T2 +0.52
+  Tarnished Citadel                +0.48 +/- 0.05   by T2 +0.55
+  Swan Song                        +0.49 +/- 0.05   by T2 +0.02
+  Underground River                +0.50 +/- 0.05   by T2 +0.64
+  Underground Sea                  +0.50 +/- 0.05   by T2 +0.46
+
+Best candidates in the slot of An Offer You Can't Refuse (worth +0.35 there):
+  Jeweled Amulet                   +0.47 +/- 0.05   by T2 +0.45
+  Morphic Pool                     +0.45 +/- 0.04   by T2 +0.56
+  Darkslick Shores                 +0.45 +/- 0.04   by T2 +0.56
+  Arcane Signet                    +0.44 +/- 0.04   by T2 +0.40
+  Fellwar Stone                    +0.44 +/- 0.04   by T2 +0.40
+  Curse of Opulence                +0.42 +/- 0.04   by T2 +0.37
+  Proteus Staff                    +0.40 +/- 0.04   by T2 +0.67
+  Steam Vents                      +0.38 +/- 0.04   by T2 +0.39
+  Saprazzan Skerry                 +0.37 +/- 0.04   by T2 +0.41
+  Demonic Consultation             +0.37 +/- 0.06   by T2 +0.22
+  Hidden Strings                   +0.36 +/- 0.04   by T2 +0.22
+  Infernal Plunge                  +0.36 +/- 0.04   by T2 +0.28
+  Gamble                           +0.36 +/- 0.05   by T2 -0.01
+  Lim-Dûl's Vault                 +0.36 +/- 0.04   by T2 +0.32
+  Dispel                           +0.35 +/- 0.04   by T2 +0.01
+  (#BLANK_1 / _2 / _4: a blue / black / red card that does nothing but be pitched or imprinted)
+
+Single swaps the card values predict to be best, each against the list on 200,000 other games (second minus first):
+  An Offer You Can't Refuse    -> Jeweled Amulet               predicted +0.12   measured -0.09 +/- 0.02   by T2 +0.45 +/- 0.02   z -5.2
+  An Offer You Can't Refuse    -> Morphic Pool                 predicted +0.09   measured -0.06 +/- 0.02   by T2 +0.50 +/- 0.02   z -3.6
+  An Offer You Can't Refuse    -> Darkslick Shores             predicted +0.09   measured -0.06 +/- 0.02   by T2 +0.50 +/- 0.02   z -3.6
+  An Offer You Can't Refuse    -> Arcane Signet                predicted +0.09   measured -0.10 +/- 0.02   by T2 +0.41 +/- 0.02   z -6.0
+  An Offer You Can't Refuse    -> Fellwar Stone                predicted +0.09   measured -0.10 +/- 0.02   by T2 +0.41 +/- 0.02   z -6.0
+  An Offer You Can't Refuse    -> Curse of Opulence            predicted +0.07   measured -0.12 +/- 0.02   by T2 +0.40 +/- 0.02   z -7.2
+  An Offer You Can't Refuse    -> Proteus Staff                predicted +0.05   measured -0.14 +/- 0.02   by T2 +0.61 +/- 0.02   z -7.1
+  An Offer You Can't Refuse    -> Steam Vents                  predicted +0.02   measured -0.11 +/- 0.02   by T2 +0.38 +/- 0.02   z -6.4
+  An Offer You Can't Refuse    -> Saprazzan Skerry             predicted +0.02   measured -0.16 +/- 0.02   by T2 +0.34 +/- 0.02   z -9.5
+  Glimmervoid                  -> Jeweled Amulet               predicted +0.05   measured -0.05 +/- 0.02   by T2 -0.06 +/- 0.02   z -3.2
+  Glimmervoid                  -> Morphic Pool                 predicted +0.03   measured +0.01 +/- 0.01   by T2 +0.03 +/- 0.01   z +0.7
+  Glimmervoid                  -> Darkslick Shores             predicted +0.03   measured +0.01 +/- 0.01   by T2 +0.03 +/- 0.01   z +0.7
+  => NO single swap beats the list by more than two standard errors.
+
+Pairs (two in for two out), 40,000 games each; "extra" is what the pair gains beyond the two single swaps added up:
+  out: An Offer You Can't Refuse + Glimmervoid
+    Jeweled Amulet             + Morphic Pool               -0.14 +/- 0.04   extra -0.00
+    Jeweled Amulet             + Darkslick Shores           -0.14 +/- 0.04   extra -0.00
+    Morphic Pool               + Darkslick Shores           -0.14 +/- 0.04   extra -0.00
+    Jeweled Amulet             + Steam Vents                -0.15 +/- 0.04   extra +0.00
+    Morphic Pool               + Steam Vents                -0.15 +/- 0.04   extra +0.01
+    Darkslick Shores           + Steam Vents                -0.15 +/- 0.04   extra +0.01
+    Jeweled Amulet             + Arcane Signet              -0.16 +/- 0.05   extra -0.01
+    Jeweled Amulet             + Fellwar Stone              -0.16 +/- 0.05   extra -0.01
+  out: Entomb + Reanimate
+    Proteus Staff              + Jeweled Amulet             -0.13 +/- 0.06   extra +1.15
+    Morphic Pool               + Jeweled Amulet             -0.14 +/- 0.06   extra +1.16
+    Darkslick Shores           + Jeweled Amulet             -0.14 +/- 0.06   extra +1.16
+    Arcane Signet              + Jeweled Amulet             -0.14 +/- 0.06   extra +1.16
+    Fellwar Stone              + Jeweled Amulet             -0.14 +/- 0.06   extra +1.16
+    Steam Vents                + Jeweled Amulet             -0.15 +/- 0.06   extra +1.17
+    Proteus Staff              + Arcane Signet              -0.16 +/- 0.06   extra +1.14
+    Proteus Staff              + Fellwar Stone              -0.16 +/- 0.06   extra +1.14
+  => NO pair beats the list by more than two standard errors.

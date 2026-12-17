@@ -1,0 +1,18 @@
+research/04_recheck/final.txt  (98 cards, 200,000 games)
+  T1   8.3   by T2  88.8   by T3  93.4   score  61.1   (win   6.0/ 71.8/ 75.1, Necro   2.3/ 17.0/ 18.3; not found  0.1, free backup by T2  23.4, any backup T1   1.7 by T2  29.6 by T3  30.2)
+
+What each group is worth (the list with it, minus the list without it), percentage points.
+backup: share of games with an attempt by turn 2 that has protection.
+  group                                                       score    +/-      T1    by T2   by T3   backup
+  Curse of Opulence (for Glimmervoid)                         -0.09   0.02   -0.09   -0.12   +0.03    -0.07
+  Guild Artisan (for Glimmervoid)                             -0.23   0.02   -0.05   -0.34   -0.14    -0.16
+  Talisman of Indulgence (for Glimmervoid)                    -0.13   0.02   -0.03   -0.20   -0.11    -0.08
+  Talisman of Dominance (for Glimmervoid)                     -0.10   0.02   -0.06   -0.17   -0.09    -0.04
+  Talisman of Creativity (for Glimmervoid)                    -0.22   0.02   -0.01   -0.30   -0.18    -0.17
+  Arcane Signet (for Glimmervoid)                             -0.06   0.02   -0.02   -0.13   -0.07    +0.00
+  Fellwar Stone (for Glimmervoid)                             -0.06   0.02   -0.02   -0.13   -0.07    +0.00
+  Jeweled Amulet (for Glimmervoid)                            -0.04   0.02   -0.07   -0.06   -0.01    -0.02
+  Burst lands, against Curse of Opulence + Guild Artisan + Talisman of Indulgence + Arcane Signet  +0.93   0.03   -0.17   +1.26   +1.10    +0.68
+  Burst lands, against Morphic Pool + Darkslick Shores + Steam Vents + Shivan Reef  +0.68   0.03   -0.32   +0.86   +0.95    +0.55
+
+(258 s, 2,200,000 games simulated on 20 threads)

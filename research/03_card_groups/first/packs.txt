@@ -1,0 +1,76 @@
+# Groups of cards in the best list (decks/custom/poly_rog_best.txt), measured together.
+# "cut Name: A; B" = the list against the list with those cards blank; "=> X; Y" = against the list with X and Y instead.
+# "add Name: A; B => X; Y" = the list with X and Y instead of A and B, against the list as it is.
+
+# --- reanimation
+cut Reanimation (Entomb + Reanimate), against blanks: Entomb; Reanimate
+cut Reanimation, against the two best other cards: Entomb; Reanimate => Morphic Pool; Dispel
+cut Entomb alone, against a blank: Entomb
+cut Reanimate alone, against a blank: Reanimate
+
+# --- Necropotence and the win pile
+cut Necropotence line (Necro + Final Fortune + Borne Upon a Wind): Necropotence; Final Fortune; Borne Upon a Wind
+cut Necropotence line, against three other cards: Necropotence; Final Fortune; Borne Upon a Wind => Morphic Pool; Dispel; Arcane Signet
+cut Breach win pile (5 cards), against blanks: Underworld Breach; Brain Freeze; Lion's Eye Diamond; Mnemonic Betrayal; Praetor's Grasp
+cut Breach win pile, against five other cards: Underworld Breach; Brain Freeze; Lion's Eye Diamond; Mnemonic Betrayal; Praetor's Grasp => Morphic Pool; Dispel; Arcane Signet; Darkslick Shores; Spell Pierce
+
+# --- polymorph effects
+cut Six polymorph effects, against blanks: Polymorph; Transmogrify; Reality Scramble; Divergent Transformations; Lukka, Coppercoat Outcast; Chaos Mutation
+cut The two dearest polymorphs (Lukka + Chaos Mutation), against blanks: Lukka, Coppercoat Outcast; Chaos Mutation
+cut The two dearest polymorphs, against two other cards: Lukka, Coppercoat Outcast; Chaos Mutation => Morphic Pool; Dispel
+cut Four-mana polymorphs beyond the first (Transmogrify + Reality Scramble + Divergent), against blanks: Transmogrify; Reality Scramble; Divergent Transformations
+
+# --- protection
+cut All protection (14 cards), against blanks: Pact of Negation; Fierce Guardianship; Force of Will; Misdirection; Daze; Mental Misstep; Deflecting Swat; Red Elemental Blast; Pyroblast; Redirect Lightning; Flusterstorm; Swan Song; An Offer You Can't Refuse; Defense Grid
+cut Free counterspells (7), against blanks: Pact of Negation; Fierce Guardianship; Force of Will; Misdirection; Daze; Mental Misstep; Deflecting Swat
+cut Pitch counters (Force of Will + Misdirection), against blanks: Force of Will; Misdirection
+cut Pitch counters, against two other cards: Force of Will; Misdirection => Dispel; Spell Pierce
+cut One-mana blue counters (3), against blanks: Flusterstorm; Swan Song; An Offer You Can't Refuse
+cut One-mana blue counters, against three other cards: Flusterstorm; Swan Song; An Offer You Can't Refuse => Morphic Pool; Jeweled Amulet; Arcane Signet
+cut Red blasts (3), against blanks: Red Elemental Blast; Pyroblast; Redirect Lightning
+cut Red blasts, against three other cards: Red Elemental Blast; Pyroblast; Redirect Lightning => Morphic Pool; Jeweled Amulet; Arcane Signet
+cut Paid protection (3 blue + 3 red + Defense Grid), against blanks: Flusterstorm; Swan Song; An Offer You Can't Refuse; Red Elemental Blast; Pyroblast; Redirect Lightning; Defense Grid
+cut Paid protection, against seven other cards: Flusterstorm; Swan Song; An Offer You Can't Refuse; Red Elemental Blast; Pyroblast; Redirect Lightning; Defense Grid => Morphic Pool; Jeweled Amulet; Arcane Signet; Darkslick Shores; Fellwar Stone; Curse of Opulence; Proteus Staff
+cut Defense Grid alone, against a blank: Defense Grid
+
+# --- tutors
+cut All ten tutors, against blanks: Vampiric Tutor; Imperial Seal; Demonic Tutor; Mystical Tutor; Personal Tutor; Scheming Symmetry; Diabolic Intent; Beseech the Mirror; Wishclaw Talisman; Tainted Pact
+cut One-mana tutors to the top (Vampiric + Imperial Seal + Mystical + Personal + Scheming Symmetry), against blanks: Vampiric Tutor; Imperial Seal; Mystical Tutor; Personal Tutor; Scheming Symmetry
+cut Dearer tutors (Demonic + Diabolic Intent + Beseech + Wishclaw + Tainted Pact), against blanks: Demonic Tutor; Diabolic Intent; Beseech the Mirror; Wishclaw Talisman; Tainted Pact
+cut The three weakest tutors (Wishclaw + Diabolic Intent + Tainted Pact), against three other cards: Wishclaw Talisman; Diabolic Intent; Tainted Pact => Morphic Pool; Dispel; Arcane Signet
+
+# --- mana
+cut Black rituals (Dark Ritual + Cabal Ritual + Culling the Weak), against blanks: Dark Ritual; Cabal Ritual; Culling the Weak
+cut Red rituals (Rite of Flame + Pyretic + Desperate + Seething Song + Jeska's Will + Strike It Rich), against blanks: Rite of Flame; Pyretic Ritual; Desperate Ritual; Seething Song; Jeska's Will; Strike It Rich
+cut Red rituals, against six other cards: Rite of Flame; Pyretic Ritual; Desperate Ritual; Seething Song; Jeska's Will; Strike It Rich => Morphic Pool; Jeweled Amulet; Arcane Signet; Darkslick Shores; Fellwar Stone; Dispel
+cut Three-mana red rituals (Pyretic + Desperate + Seething Song), against three other cards: Pyretic Ritual; Desperate Ritual; Seething Song => Morphic Pool; Jeweled Amulet; Arcane Signet
+cut Zero-mana artifacts (Petal + Chrome Mox + Mox Diamond + Mox Amber), against blanks: Lotus Petal; Chrome Mox; Mox Diamond; Mox Amber
+cut Big rocks (Sol Ring + Mana Vault + Grim Monolith), against blanks: Sol Ring; Mana Vault; Grim Monolith
+cut Creature-tap mana (Springleaf Drum + Paradise Mantle), against blanks: Springleaf Drum; Paradise Mantle
+cut Creature-tap mana, against two other cards: Springleaf Drum; Paradise Mantle => Jeweled Amulet; Arcane Signet
+cut Rain of Filth + Strike It Rich, against two other cards: Rain of Filth; Strike It Rich => Morphic Pool; Dispel
+cut Serum Powder, against a blank: Serum Powder
+
+# --- lands
+cut Two-mana lands that stay (Ancient Tomb + City of Traitors + Crystal Vein + Phyrexian Tower), against blanks: Ancient Tomb; City of Traitors; Crystal Vein; Phyrexian Tower
+cut Burst lands (Sandstone Needle + Dwarven Ruins + Ebon Stronghold + Peat Bog), against blanks: Sandstone Needle; Dwarven Ruins; Ebon Stronghold; Peat Bog
+cut Burst lands, against four two-colour lands: Sandstone Needle; Dwarven Ruins; Ebon Stronghold; Peat Bog => Morphic Pool; Darkslick Shores; Steam Vents; Shivan Reef
+cut Nine fetch lands, against blanks: Polluted Delta; Bloodstained Mire; Scalding Tarn; Flooded Strand; Marsh Flats; Verdant Catacombs; Misty Rainforest; Arid Mesa; Wooded Foothills
+cut The four off-colour fetches (Flooded Strand + Arid Mesa + Wooded Foothills + Verdant Catacombs), against four two-colour lands: Flooded Strand; Arid Mesa; Wooded Foothills; Verdant Catacombs => Morphic Pool; Darkslick Shores; Steam Vents; Shivan Reef
+cut Four weakest lands (Glimmervoid + Luxury Suite + Blackcleave Cliffs + Badlands), against blanks: Glimmervoid; Luxury Suite; Blackcleave Cliffs; Badlands
+cut Four weakest lands, against four counters: Glimmervoid; Luxury Suite; Blackcleave Cliffs; Badlands => Dispel; Spell Pierce; Miscast; Force of Negation
+
+# --- An Offer You Can't Refuse and things for it to counter
+cut An Offer You Can't Refuse alone, against a blank: An Offer You Can't Refuse
+cut An Offer You Can't Refuse, against a plain one-mana counter: An Offer You Can't Refuse => Dispel
+add Jeweled Amulet (for Strike It Rich): Strike It Rich => Jeweled Amulet
+add Deadly Rollick (for Strike It Rich): Strike It Rich => Deadly Rollick
+add Offer package, Jeweled Amulet + Deadly Rollick (for Strike It Rich + Glimmervoid): Strike It Rich; Glimmervoid => Jeweled Amulet; Deadly Rollick
+cut Offer + Paradise Mantle, against blanks: An Offer You Can't Refuse; Paradise Mantle
+
+# --- protection that sits on the battlefield
+add Vexing Bauble (for Strike It Rich): Strike It Rich => Vexing Bauble
+add Vexing Bauble (for Defense Grid): Defense Grid => Vexing Bauble
+add Conqueror's Flail (for Strike It Rich): Strike It Rich => Conqueror's Flail
+add Conqueror's Flail (for Defense Grid): Defense Grid => Conqueror's Flail
+add Vexing Bauble + Conqueror's Flail (for Strike It Rich + Glimmervoid): Strike It Rich; Glimmervoid => Vexing Bauble; Conqueror's Flail

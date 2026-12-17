@@ -1,0 +1,30 @@
+22 cards measured, 76 kept without measuring
+research/05_land_count/lands_32.txt  (98 cards, 40,000 games)
+  T1   8.2   by T2  85.7   by T3  91.2   score  60.3   (win   5.8/ 68.4/ 72.3, Necro   2.3/ 17.3/ 18.9; not found  0.0, free backup by T2  22.1, any backup T1   1.7 by T2  31.0 by T3  31.7)
+
+What each card adds (the list as it is, minus the list with that card replaced by a blank), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Underground Sea                   +1.61   0.06   -0.03   +1.73   +1.48
+  Phyrexian Tower                   +1.32   0.05   +0.25   +1.79   +1.28
+  Volcanic Island                   +1.15   0.05   -0.03   +1.13   +0.81
+  Crystal Vein                      +0.99   0.05   +0.26   +1.13   +0.81
+  Scalding Tarn                     +0.83   0.04   -0.03   +0.91   +0.75
+  Blood Crypt                       +0.82   0.04   +0.05   +0.94   +0.84
+  Polluted Delta                    +0.80   0.04   +0.00   +0.97   +0.76
+  Arid Mesa                         +0.79   0.04   +0.00   +0.94   +0.76
+  Peat Bog                          +0.78   0.04   -0.14   +0.94   +0.88
+  Ebon Stronghold                   +0.78   0.04   -0.10   +0.95   +0.88
+  Verdant Catacombs                 +0.77   0.04   -0.01   +0.84   +0.68
+  Misty Rainforest                  +0.77   0.04   +0.00   +0.87   +0.66
+  Marsh Flats                       +0.76   0.04   -0.05   +0.88   +0.66
+  Flooded Strand                    +0.73   0.04   -0.02   +0.85   +0.68
+  Sandstone Needle                  +0.73   0.04   -0.08   +0.79   +0.61
+  Thran Quarry                      +0.73   0.04   -0.01   +0.90   +0.63
+  Wooded Foothills                  +0.72   0.04   +0.01   +0.83   +0.73
+  Bloodstained Mire                 +0.71   0.04   -0.02   +0.83   +0.66
+  Underground River                 +0.71   0.04   +0.02   +0.83   +0.67
+  Tarnished Citadel                 +0.71   0.04   +0.03   +0.82   +0.69
+  Badlands                          +0.68   0.04   -0.01   +0.79   +0.67
+  Blackcleave Cliffs                +0.67   0.04   -0.03   +0.82   +0.63
+
+(99 s, 920,000 games simulated on 20 threads)

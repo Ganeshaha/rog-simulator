@@ -1,0 +1,17 @@
+research/09_fast_list_search/a3_fast.txt  (98 cards, 300,000 games)
+  T1   8.3   by T2  88.2   by T3  92.8   score  63.0   (win   5.9/ 70.5/ 73.7, Necro   2.4/ 17.7/ 19.1; not found  0.1, free backup by T2  24.1, any backup T1   1.8 by T2  32.2 by T3  32.8)
+
+research/09_fast_list_search/d1_polish.txt
+  T1   8.2   by T2  88.8   by T3  93.3   score  63.1   (win   5.9/ 71.4/ 74.6, Necro   2.4/ 17.4/ 18.7; not found  0.1, free backup by T2  24.4, any backup T1   1.8 by T2  31.9 by T3  32.4)
+
+  second minus first: score +0.08 +/- 0.02   T1 -0.09 +/- 0.01   by T2 +0.58 +/- 0.02   by T3 +0.47 +/- 0.01
+
+  Games by turn of the attempt: rows the first list, columns the second
+                turn 1    turn 2    turn 3      none
+  turn 1        24,560       427         3         7
+  turn 2           125   239,252       144       109
+  turn 3            13       754    12,948       103
+  none              32     1,210       392    19,921
+  earlier in the second: 2,526 (0.84%)   later: 793 (0.26%)   same turn: 98.89%
+
+(78 s, 600,000 games simulated on 20 threads)

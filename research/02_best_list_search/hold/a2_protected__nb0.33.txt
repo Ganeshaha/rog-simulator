@@ -1,0 +1,5 @@
+research/02_best_list_search/a2_protected.txt  (98 cards, 200,000 games)
+  T1   8.2   by T2  88.4   by T3  93.3   score  49.9   (win   5.8/ 70.6/ 74.0, Necro   2.4/ 17.8/ 19.2; not found  0.1, free backup by T2  20.8, any backup T1   1.5 by T2  28.8 by T3  29.4)
+
+
+(24 s, 200,000 games simulated on 20 threads)

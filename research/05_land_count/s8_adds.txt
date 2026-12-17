@@ -1,0 +1,9 @@
+research/05_land_count/lands_30.txt  (98 cards, 40,000 games)
+  T1   8.3   by T2  84.1   by T3  89.7   score  59.2   (win   5.7/ 66.9/ 71.1, Necro   2.7/ 17.2/ 18.7; not found  0.1, free backup by T2  21.8, any backup T1   1.7 by T2  30.1 by T3  30.9)
+
+What each candidate adds in the slot of Sandstone Needle (against a blank there), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Mindbreak Trap                    +0.10   0.01   +0.00   +0.01   +0.01
+  Conqueror's Flail                 +0.05   0.01   -0.00   +0.00   +0.00
+
+(18 s, 160,000 games simulated on 20 threads)

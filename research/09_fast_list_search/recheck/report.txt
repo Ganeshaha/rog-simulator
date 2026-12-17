@@ -1,0 +1,35 @@
+=== round 1: research/09_fast_list_search/recheck/list0.txt
+Weak cards against a blank, 120,000 games each (score, +/-, by turn 2):
+  Chaos Mutation                   +0.36 +/- 0.02   by T2 +0.30   (never cut)
+  Glimmervoid                      +0.48 +/- 0.02   by T2 +0.53
+  Jeweled Amulet                   +0.49 +/- 0.02   by T2 +0.55
+  Defense Grid                     +0.51 +/- 0.01   by T2 +0.00
+  Flusterstorm                     +0.51 +/- 0.02   by T2 +0.02
+  Underground River                +0.51 +/- 0.02   by T2 +0.59
+  Sulfurous Springs                +0.52 +/- 0.02   by T2 +0.57
+  Wishclaw Talisman                +0.52 +/- 0.02   by T2 +0.83
+  Badlands                         +0.54 +/- 0.02   by T2 +0.61
+  Blackcleave Cliffs               +0.54 +/- 0.02   by T2 +0.59
+  Underground Sea                  +0.54 +/- 0.02   by T2 +0.58
+  Luxury Suite                     +0.55 +/- 0.02   by T2 +0.58
+  Thran Quarry                     +0.55 +/- 0.02   by T2 +0.62
+  Diabolic Intent                  +0.56 +/- 0.02   by T2 +1.02
+Candidates against a blank in the slot of Jeweled Amulet, 120,000 games each:
+  Dwarven Ruins                    +0.53 +/- 0.02   by T2 +0.60
+  Swan Song                        +0.49 +/- 0.02   by T2 +0.01
+  Dispel                           +0.49 +/- 0.02   by T2 +0.01
+  Spell Pierce                     +0.49 +/- 0.02   by T2 +0.01
+  Miscast                          +0.49 +/- 0.02   by T2 +0.01
+  Mystical Dispute                 +0.49 +/- 0.02   by T2 +0.01
+  Morphic Pool                     +0.48 +/- 0.02   by T2 +0.57
+  Darkslick Shores                 +0.48 +/- 0.02   by T2 +0.57
+  Strike It Rich                   +0.46 +/- 0.02   by T2 +0.50
+  Arcane Signet                    +0.45 +/- 0.02   by T2 +0.46
+  Fellwar Stone                    +0.45 +/- 0.02   by T2 +0.46
+  Proteus Staff                    +0.42 +/- 0.02   by T2 +0.70
+  Hidden Strings                   +0.38 +/- 0.02   by T2 +0.26
+  Mox Opal                         +0.34 +/- 0.02   by T2 +0.28
+The ten swaps predicted best, each on 300,000 other games (second minus first):
+  Glimmervoid                  -> Dwarven Ruins          predicted +0.05   measured -0.02 +/- 0.01   by T2 -0.03   z -1.7
+  Jeweled Amulet               -> Dwarven Ruins          predicted +0.04   measured +0.02 +/- 0.01   by T2 +0.00   z +1.9
+  Defense Grid                 -> Dwarven Ruins          predicted +0.03   measured -0.06 +/- 0.02   by T2 +0.53   z -4.0

@@ -1,0 +1,31 @@
+23 cards measured, 75 kept without measuring
+research/05_land_count/lands_33.txt  (98 cards, 40,000 games)
+  T1   8.3   by T2  86.7   by T3  91.9   score  60.9   (win   5.9/ 69.3/ 73.1, Necro   2.4/ 17.3/ 18.8; not found  0.1, free backup by T2  22.4, any backup T1   1.7 by T2  31.2 by T3  31.9)
+
+What each card adds (the list as it is, minus the list with that card replaced by a blank), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Underground Sea                   +1.60   0.06   +0.01   +1.68   +1.37
+  Phyrexian Tower                   +1.20   0.05   +0.34   +1.60   +1.15
+  Volcanic Island                   +0.93   0.04   -0.06   +0.86   +0.66
+  Crystal Vein                      +0.87   0.05   +0.19   +0.98   +0.69
+  Polluted Delta                    +0.81   0.04   +0.02   +0.88   +0.66
+  Peat Bog                          +0.79   0.04   -0.14   +0.99   +1.00
+  Misty Rainforest                  +0.77   0.04   -0.04   +0.84   +0.59
+  Scalding Tarn                     +0.76   0.04   -0.02   +0.85   +0.57
+  Marsh Flats                       +0.74   0.04   +0.04   +0.81   +0.59
+  Blackcleave Cliffs                +0.73   0.04   -0.01   +0.83   +0.65
+  Wooded Foothills                  +0.73   0.04   +0.04   +0.82   +0.66
+  Thran Quarry                      +0.72   0.04   -0.01   +0.87   +0.66
+  Verdant Catacombs                 +0.70   0.04   -0.04   +0.80   +0.62
+  Bloodstained Mire                 +0.70   0.04   -0.03   +0.79   +0.69
+  Arid Mesa                         +0.69   0.04   -0.03   +0.74   +0.59
+  Tarnished Citadel                 +0.69   0.04   +0.01   +0.76   +0.60
+  Blood Crypt                       +0.65   0.04   +0.01   +0.78   +0.68
+  Sandstone Needle                  +0.65   0.04   -0.07   +0.71   +0.62
+  Underground River                 +0.63   0.04   +0.02   +0.80   +0.61
+  Flooded Strand                    +0.63   0.04   -0.03   +0.72   +0.55
+  Ebon Stronghold                   +0.62   0.04   -0.09   +0.80   +0.71
+  Badlands                          +0.62   0.04   +0.02   +0.78   +0.66
+  Luxury Suite                      +0.59   0.04   -0.01   +0.74   +0.57
+
+(108 s, 960,000 games simulated on 20 threads)

@@ -1,0 +1,14 @@
+research/05_land_count/lands_35.txt  (98 cards, 40,000 games)
+  T1   8.1   by T2  87.9   by T3  92.7   score  61.4   (win   6.0/ 71.1/ 74.5, Necro   2.1/ 16.8/ 18.2; not found  0.0, free backup by T2  23.3, any backup T1   1.7 by T2  31.1 by T3  31.8)
+
+What each candidate adds in the slot of Dwarven Ruins (against a blank there), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Spell Pierce                      +0.40   0.02   +0.00   +0.01   +0.01
+  Miscast                           +0.40   0.02   +0.00   +0.01   +0.01
+  Mystical Dispute                  +0.40   0.02   +0.00   +0.01   +0.01
+  Commandeer                        +0.20   0.02   +0.00   +0.01   +0.01
+  Force of Negation                 +0.11   0.01   +0.00   +0.01   +0.01
+  Mindbreak Trap                    +0.10   0.01   +0.00   +0.01   +0.01
+  Conqueror's Flail                 +0.07   0.01   -0.00   +0.01   +0.01
+
+(39 s, 360,000 games simulated on 20 threads)

@@ -1,0 +1,5 @@
+research/02_best_list_search/b2_backup.txt  (98 cards, 200,000 games)
+  T1   8.2   by T2  87.4   by T3  92.3   score  50.3   (win   5.8/ 70.3/ 73.8, Necro   2.4/ 17.2/ 18.6; not found  0.1, free backup by T2  22.0, any backup T1   1.6 by T2  29.8 by T3  30.4)
+
+
+(23 s, 200,000 games simulated on 20 threads)

@@ -1,0 +1,5 @@
+research/02_best_list_search/a3_fast.txt  (98 cards, 200,000 games)
+  T1   8.1   by T2  89.2   by T3  93.8   score  76.5   (win   6.0/ 72.9/ 76.4, Necro   2.1/ 16.2/ 17.4; not found  0.1, free backup by T2  21.8, any backup T1   1.4 by T2  28.3 by T3  28.9)
+
+
+(23 s, 200,000 games simulated on 20 threads)

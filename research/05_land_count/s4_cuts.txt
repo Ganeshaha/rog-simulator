@@ -1,0 +1,32 @@
+24 cards measured, 74 kept without measuring
+research/05_land_count/lands_34.txt  (98 cards, 40,000 games)
+  T1   8.6   by T2  87.3   by T3  92.2   score  61.2   (win   6.0/ 69.5/ 73.0, Necro   2.6/ 17.8/ 19.2; not found  0.0, free backup by T2  22.9, any backup T1   1.8 by T2  31.1 by T3  31.7)
+
+What each card adds (the list as it is, minus the list with that card replaced by a blank), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Phyrexian Tower                   +1.15   0.05   +0.23   +1.57   +1.03
+  Volcanic Island                   +0.89   0.04   -0.06   +0.77   +0.52
+  Crystal Vein                      +0.88   0.04   +0.21   +0.98   +0.65
+  Thran Quarry                      +0.73   0.04   -0.06   +0.83   +0.62
+  Ebon Stronghold                   +0.71   0.04   -0.06   +0.91   +0.77
+  Flooded Strand                    +0.71   0.04   +0.03   +0.82   +0.59
+  Misty Rainforest                  +0.70   0.04   -0.06   +0.83   +0.61
+  Wooded Foothills                  +0.70   0.04   +0.01   +0.73   +0.51
+  Scalding Tarn                     +0.70   0.04   -0.02   +0.78   +0.60
+  Marsh Flats                       +0.70   0.04   +0.03   +0.77   +0.56
+  Peat Bog                          +0.69   0.04   -0.05   +0.78   +0.76
+  Verdant Catacombs                 +0.69   0.04   +0.02   +0.82   +0.59
+  Bloodstained Mire                 +0.68   0.04   -0.01   +0.75   +0.55
+  Polluted Delta                    +0.67   0.04   +0.02   +0.75   +0.52
+  Tarnished Citadel                 +0.66   0.04   -0.00   +0.83   +0.59
+  Sandstone Needle                  +0.65   0.04   -0.12   +0.72   +0.60
+  Blackcleave Cliffs                +0.65   0.04   -0.01   +0.80   +0.58
+  Arid Mesa                         +0.65   0.04   +0.01   +0.71   +0.53
+  Underground River                 +0.64   0.04   +0.07   +0.76   +0.60
+  Blood Crypt                       +0.63   0.04   +0.02   +0.70   +0.57
+  Underground Sea                   +0.61   0.04   +0.03   +0.66   +0.50
+  Badlands                          +0.61   0.04   +0.04   +0.71   +0.53
+  Luxury Suite                      +0.59   0.04   +0.01   +0.69   +0.52
+  Watery Grave                      +0.55   0.04   +0.00   +0.64   +0.50
+
+(107 s, 1,000,000 games simulated on 20 threads)

@@ -1,0 +1,104 @@
+# Poly Rog - 28 lands (land test: lands cut for protection)
+~~Commanders~~
+1 Silas Renn, Seeker Adept
+1 Rograkh, Son of Rohgahh
+
+~~Mainboard~~
+1 An Offer You Can't Refuse
+1 Ancient Tomb
+1 Arid Mesa
+1 Beseech the Mirror
+1 Blood Crypt
+1 Bloodstained Mire
+1 Borne Upon a Wind
+1 Brain Freeze
+1 Cabal Ritual
+1 Chaos Mutation
+1 Chrome Mox
+1 City of Brass
+1 City of Traitors
+1 Command Tower
+1 Commandeer
+1 Conqueror's Flail
+1 Crystal Vein
+1 Culling the Weak
+1 Dark Ritual
+1 Daze
+1 Defense Grid
+1 Deflecting Swat
+1 Demonic Tutor
+1 Desperate Ritual
+1 Diabolic Intent
+1 Dispel
+1 Divergent Transformations
+1 Ebon Stronghold
+1 Entomb
+1 Exotic Orchard
+1 Fierce Guardianship
+1 Final Fortune
+1 Flooded Strand
+1 Flusterstorm
+1 Forbidden Orchard
+1 Force of Negation
+1 Force of Will
+1 Gemstone Caverns
+1 Gemstone Mine
+1 Grim Monolith
+1 Griselbrand
+1 Imperial Seal
+1 Jeska's Will
+1 Lion's Eye Diamond
+1 Lotus Petal
+1 Lukka, Coppercoat Outcast
+1 Mana Confluence
+1 Mana Vault
+1 Marsh Flats
+1 Mental Misstep
+1 Mindbreak Trap
+1 Miscast
+1 Misdirection
+1 Misty Rainforest
+1 Mnemonic Betrayal
+1 Mox Amber
+1 Mox Diamond
+1 Mystical Dispute
+1 Mystical Tutor
+1 Necropotence
+1 Pact of Negation
+1 Paradise Mantle
+1 Peat Bog
+1 Personal Tutor
+1 Phyrexian Tower
+1 Polluted Delta
+1 Polymorph
+1 Praetor's Grasp
+1 Pyretic Ritual
+1 Pyroblast
+1 Rain of Filth
+1 Reality Scramble
+1 Reanimate
+1 Red Elemental Blast
+1 Redirect Lightning
+1 Ricochet Trap
+1 Rite of Flame
+1 Scalding Tarn
+1 Scheming Symmetry
+1 Seething Song
+1 Serum Powder
+1 Sol Ring
+1 Spell Pierce
+1 Springleaf Drum
+1 Starting Town
+1 Swan Song
+1 Tainted Pact
+1 Tarnished Citadel
+1 Thran Quarry
+1 Transmogrify
+1 Underground Sea
+1 Underworld Breach
+1 Vampiric Tutor
+1 Verdant Catacombs
+1 Vexing Bauble
+1 Volcanic Island
+1 Wishclaw Talisman
+1 Wooded Foothills

@@ -1,0 +1,17 @@
+{
+  "name": "rog-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Goldfish simulators for cEDH lists: how often a win attempt is cast on turn 1, 2 and 3, and a local page for testing card changes.",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "gui": "node gui/server.js",
+    "test": "cargo test --release",
+    "tables": "node tools/gen_tables.js > src/sim/tables.rs",
+    "headline": "cargo run --release --quiet --bin run -- --games 10005 --seed 777 --chunk 667 --json results/headline.json",
+    "dack": "cargo run --release --quiet --bin run_dack -- --games 10005 --seed 777 --chunk 667",
+    "chart": "cargo run --release --quiet --bin chart_csv",
+    "import": "node tools/import_edhtop16.js"
+  }
+}

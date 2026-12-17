@@ -1,0 +1,201 @@
+{
+ "mode": "climb",
+ "deck": "research/09_fast_list_search/a3_fast.txt",
+ "games": 30000,
+ "seed": 3707,
+ "base": {
+  "n": 300000,
+  "by": [
+   0.08233666666666667,
+   0.8821133333333333,
+   0.9286166666666666
+  ],
+  "win": [
+   0.058973333333333336,
+   0.70547,
+   0.7373033333333333
+  ],
+  "necro": [
+   0.023363333333333333,
+   0.17664333333333335,
+   0.19131333333333334
+  ],
+  "stuck": [
+   0,
+   0.0006333333333333333,
+   0.0006333333333333333
+  ],
+  "free": [
+   0.015253333333333334,
+   0.24292333333333332,
+   0.24750333333333333
+  ],
+  "fail": 0.0036466666666666665,
+  "score": 0.6298098333332643
+ },
+ "final": {
+  "n": 300000,
+  "by": [
+   0.08149,
+   0.8878,
+   0.9332033333333334
+  ],
+  "win": [
+   0.05878333333333333,
+   0.7148433333333334,
+   0.74671
+  ],
+  "necro": [
+   0.022706666666666667,
+   0.17295666666666668,
+   0.18649333333333334
+  ],
+  "stuck": [
+   0,
+   0.0005933333333333333,
+   0.0005933333333333333
+  ],
+  "free": [
+   0.015036666666666667,
+   0.24509666666666666,
+   0.24970333333333333
+  ],
+  "fail": 0.00363,
+  "score": 0.6308014999999337
+ },
+ "diff": {
+  "d": 0.0009916666666666578,
+  "se": 0.00016247307398002558,
+  "by": [
+   -0.0008466666666666667,
+   0.005686666666666666,
+   0.004586666666666667
+  ],
+  "seBy": [
+   0.00008575060392833437,
+   0.00015607329284903534,
+   0.00014125189267824055
+  ]
+ },
+ "swaps": [
+  {
+   "round": 1,
+   "out": "Swan Song",
+   "in": "Sandstone Needle",
+   "x": {
+    "d": 0.0009916666666666578,
+    "se": 0.00016247307398002558,
+    "by": [
+     -0.0008466666666666667,
+     0.005686666666666666,
+     0.004586666666666667
+    ],
+    "seBy": [
+     0.00008575060392833437,
+     0.00015607329284903534,
+     0.00014125189267824055
+    ]
+   }
+  }
+ ],
+ "list": [
+  "An Offer You Can't Refuse",
+  "Ancient Tomb",
+  "Arid Mesa",
+  "Badlands",
+  "Beseech the Mirror",
+  "Blackcleave Cliffs",
+  "Blood Crypt",
+  "Bloodstained Mire",
+  "Borne Upon a Wind",
+  "Brain Freeze",
+  "Cabal Ritual",
+  "Chaos Mutation",
+  "Chrome Mox",
+  "City of Brass",
+  "City of Traitors",
+  "Command Tower",
+  "Crystal Vein",
+  "Culling the Weak",
+  "Dark Ritual",
+  "Daze",
+  "Defense Grid",
+  "Deflecting Swat",
+  "Demonic Tutor",
+  "Desperate Ritual",
+  "Diabolic Intent",
+  "Divergent Transformations",
+  "Ebon Stronghold",
+  "Entomb",
+  "Exotic Orchard",
+  "Fierce Guardianship",
+  "Final Fortune",
+  "Flooded Strand",
+  "Flusterstorm",
+  "Forbidden Orchard",
+  "Force of Will",
+  "Gemstone Caverns",
+  "Gemstone Mine",
+  "Glimmervoid",
+  "Grim Monolith",
+  "Griselbrand",
+  "Imperial Seal",
+  "Jeska's Will",
+  "Jeweled Amulet",
+  "Lion's Eye Diamond",
+  "Lotus Petal",
+  "Lukka, Coppercoat Outcast",
+  "Luxury Suite",
+  "Mana Confluence",
+  "Mana Vault",
+  "Marsh Flats",
+  "Mental Misstep",
+  "Misdirection",
+  "Misty Rainforest",
+  "Mnemonic Betrayal",
+  "Mox Amber",
+  "Mox Diamond",
+  "Mystical Tutor",
+  "Necropotence",
+  "Pact of Negation",
+  "Paradise Mantle",
+  "Peat Bog",
+  "Personal Tutor",
+  "Phyrexian Tower",
+  "Polluted Delta",
+  "Polymorph",
+  "Praetor's Grasp",
+  "Pyretic Ritual",
+  "Pyroblast",
+  "Rain of Filth",
+  "Reality Scramble",
+  "Reanimate",
+  "Red Elemental Blast",
+  "Redirect Lightning",
+  "Ricochet Trap",
+  "Rite of Flame",
+  "Scalding Tarn",
+  "Scheming Symmetry",
+  "Seething Song",
+  "Serum Powder",
+  "Sol Ring",
+  "Springleaf Drum",
+  "Starting Town",
+  "Sulfurous Springs",
+  "Sandstone Needle",
+  "Tainted Pact",
+  "Tarnished Citadel",
+  "Thran Quarry",
+  "Transmogrify",
+  "Underground River",
+  "Underground Sea",
+  "Underworld Breach",
+  "Vampiric Tutor",
+  "Verdant Catacombs",
+  "Vexing Bauble",
+  "Volcanic Island",
+  "Watery Grave",
+  "Wishclaw Talisman",
+  "Wooded Foothills"
+ ]
+}

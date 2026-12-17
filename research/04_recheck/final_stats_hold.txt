@@ -1,0 +1,5 @@
+research/04_recheck/final.txt  (98 cards, 300,000 games)
+  T1   8.2   by T2  88.8   by T3  93.3   score  62.1   (win   5.8/ 71.7/ 75.0, Necro   2.3/ 17.1/ 18.4; not found  0.1, free backup by T2  24.8, any backup T1   1.7 by T2  31.7 by T3  32.3)
+
+
+(34 s, 300,000 games simulated on 20 threads)

@@ -1,0 +1,100 @@
+# Dack Fayden, Helping Hand - mono-white artifact ramp
+~~Commanders~~
+1 Dack Fayden, Helping Hand
+
+~~Mainboard~~
+1 Boonweaver Giant
+1 Preston, the Vanisher
+1 Roaming Throne
+1 Abeyance
+1 Bovine Intervention
+1 Calamity's Wake
+1 Enlightened Tutor
+1 Flare of Fortitude
+1 Kozilek's Command
+1 Mana Tithe
+1 Orim's Chant
+1 Razorgrass Ambush // Razorgrass Field
+1 Reprieve
+1 Silence
+1 Soul Partition
+1 Swords to Plowshares
+1 Warping Wail
+1 Emeria's Call // Emeria, Shattered Skyclave
+1 Arcane Signet
+1 Basalt Monolith
+1 Brainstone
+1 Bucknard's Everfull Purse
+1 Chrome Mox
+1 Coalition Relic
+1 Cursed Totem
+1 Defense Grid
+1 Disruptor Flute
+1 Expedition Map
+1 Grim Monolith
+1 Jeweled Amulet
+1 Lion's Eye Diamond
+1 Lotus Petal
+1 Mana Vault
+1 Manifold Key
+1 Moonsilver Key
+1 Mox Diamond
+1 Mox Opal
+1 Pearl Medallion
+1 Portable Hole
+1 Prismatic Lens
+1 Sol Ring
+1 Sphere of Resistance
+1 Tooth of Ramos
+1 Trinisphere
+1 Vexing Bauble
+1 Void Mirror
+1 Voltaic Key
+1 Blind Obedience
+1 Bound by Moonsilver
+1 Chains of Custody
+1 Charitable Levy
+1 Deafening Silence
+1 Floating Shield
+1 Gift of Immortality
+1 Gleaming Splendor
+1 Idolized
+1 Lunarch Mantle
+1 Mantle of the Ancients
+1 Minimus Containment
+1 Out of Time
+1 Paladin Class
+1 Pentarch Ward
+1 Sheltered by Ghosts
+1 Smothering Tithe
+1 Static Prison
+1 Super State
+1 Suppression Field
+1 Touch the Spirit Realm
+1 Twinblade Blessing
+1 Tezzeret, Cruel Captain
+1 Abstergo Entertainment
+1 Ancient Den
+1 Ancient Tomb
+1 Blast Zone
+1 Cavern of Souls
+1 City of Traitors
+1 Command Beacon
+1 Crystal Vein
+1 Eiganjo, Seat of the Empire
+1 Emergence Zone
+1 Fomori Vault
+1 Gemstone Caverns
+1 Great Hall of the Citadel
+1 Homeward Path
+1 Inventors' Fair
+1 Mishra's Workshop
+1 Mouth of Ronom
+1 Remote Farm
+1 Ruins of Trokair
+5 Snow-Covered Plains
+1 Talon Gates of Madara
+1 The Mycosynth Gardens
+1 The Tabernacle at Pendrell Vale
+1 Urza's Cave
+1 Urza's Saga

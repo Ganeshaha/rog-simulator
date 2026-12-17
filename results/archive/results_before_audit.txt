@@ -1,0 +1,26 @@
+
+=== Deck A  Ad Nauseam / Necro   (10,005 games)
+                      real win    cast Necro    either
+  on turn 1             2.1%         4.9%      7.0%
+  by turn 2            31.5%        38.1%     69.6%   (+/- 0.46)
+  by turn 3            34.0%        42.6%     76.7%   (+/- 0.42)
+  kept hand:                    7 (first): 21.9%   7 (free): 16.9%   6: 14.0%   5: 10.0%   4: 5.6%   3: 31.7%
+  average cards kept:           5.23     hands that had a guaranteed line when kept: 70.3%
+  what was cast:                NECRO 55.6%  ADN 42.0%  ORACLE 2.4%   (via Beseech: 6.1%)
+  notes:                        Consultation exiled its target: 0.8%; Gamble discarded its target: 1.0%; search budget hit: 6
+
+=== Deck B  Polymorph (THE BIG G)   (10,005 games)
+                      real win    cast Necro    either
+  on turn 1             5.5%         2.4%      7.9%
+  by turn 2            63.6%        15.4%     79.0%   (+/- 0.41)
+  by turn 3            68.8%        16.9%     85.7%   (+/- 0.35)
+  kept hand:                    7 (first): 30.7%   7 (free): 20.6%   6: 14.0%   5: 9.2%   4: 4.2%   3: 21.4%
+  average cards kept:           5.69     hands that had a guaranteed line when kept: 79.6%
+  what was cast:                POLY 35.9%  NECRO 19.7%  TRANSMOG 18.7%  DIVERGENT 9.7%  SCRAMBLE 7.8%  LUKKA 4.5%  CHAOS 3.6%   (via Beseech: 8.3%)
+  notes:                        Gamble discarded its target: 1.0%; polymorph cast with Griselbrand not in library: 2.7% of games; Serum Powder used: 15.5%
+
+=== Difference (A minus B, percentage points)
+  either,   by turn 2: -9.4     by turn 3: -9.0
+  real win, by turn 2: -32.1     by turn 3: -34.8
+
+(240.6 s on 15 threads)

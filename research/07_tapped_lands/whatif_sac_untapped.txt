@@ -1,0 +1,15 @@
+decks/custom/poly_rog_best.txt  (98 cards, 200,000 games)
+  as set:      T1   8.2   by T2  89.2   by T3  93.7   score  60.9   (win   5.9/ 72.4/ 75.6, Necro   2.3/ 16.8/ 18.1; not found  0.1, free backup by T2  22.3, any backup T1   1.5 by T2  28.9 by T3  29.4)
+  tappedLands=1:  T1   9.5   by T2  90.6   by T3  94.5   score  62.4   (win   7.1/ 74.7/ 77.4, Necro   2.3/ 16.0/ 17.1; not found  0.1, free backup by T2  23.2, any backup T1   1.8 by T2  30.2 by T3  30.7)
+
+  second minus first: score +1.51 +/- 0.02   T1 +1.30 +/- 0.03   by T2 +1.44 +/- 0.03   by T3 +0.84 +/- 0.02
+
+  Games by turn of the attempt: rows as set, columns tappedLands=1
+                turn 1    turn 2    turn 3      none
+  turn 1        15,824       519         3         2
+  turn 2         3,058   158,757        84        80
+  turn 3            25     1,426     7,527        36
+  none              42     1,566       183    10,868
+  earlier in the second: 6,300 (3.15%)   later: 724 (0.36%)   same turn: 96.49%
+
+(251 s, 400,000 games simulated on 4 threads)

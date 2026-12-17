@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rograkh / Silas deck lab</title>
+<style>
+  :root {
+    color-scheme: light;
+    --plane: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,.10); --wash: rgba(11,11,11,.05);
+    --s1: #257de0; --s2: #f47230; --mute: #c2c2c2; --up: #006c10; --down: #c5282a; --btn: #1b64be; --btn-ink: #ffffff; --warn-bg: #fff4d6; --warn-ink: #5c4300;
+    --o1: #0e3d7e; --o2: #1757ac; --o3: #2370cd; --o4: #338ced; --o5: #6aabf1; --o6: #84b9f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --axis: #474747; --border: rgba(255,255,255,.10); --wash: rgba(255,255,255,.06);
+      --s1: #338ced; --s2: #e76624; --mute: #474747; --up: #53c556; --down: #eb6263; --btn: #338ced; --btn-ink: #0b0b0b; --warn-bg: #3d3214; --warn-ink: #f1d98a;
+      --o1: #cce3fd; --o2: #9dc8f7; --o3: #6aabf1; --o4: #338ced; --o5: #2370cd; --o6: #1757ac;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --axis: #474747; --border: rgba(255,255,255,.10); --wash: rgba(255,255,255,.06);
+    --s1: #338ced; --s2: #e76624; --mute: #474747; --up: #53c556; --down: #eb6263; --btn: #338ced; --btn-ink: #0b0b0b; --warn-bg: #3d3214; --warn-ink: #f1d98a;
+    --o1: #cce3fd; --o2: #9dc8f7; --o3: #6aabf1; --o4: #338ced; --o5: #2370cd; --o6: #1757ac;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--plane); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 12px 20px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  h1 { font-size: 18px; margin: 0; }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+  h3 { font-size: 14px; margin: 22px 0 2px; }
+  .sub { color: var(--ink2); font-size: 12.5px; margin: 0 0 8px; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px; }
+  button, select, input, textarea { font: inherit; color: var(--ink); }
+  nav button, .btn { border: 1px solid var(--border); background: transparent; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+  nav button:hover, .btn:hover { background: var(--wash); }
+  nav button[aria-pressed="true"], .btn.primary { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .spacer { flex: 1 1 auto; }
+  main { padding: 14px 20px 48px; max-width: 1320px; margin: 0 auto; }
+  .pick { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 12px; }
+  select, input[type=text], textarea { background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 8px; max-width: 100%; }
+  #deck { min-width: min(480px, 100%); }
+  .meta { color: var(--ink2); }
+  .cols { display: grid; grid-template-columns: minmax(290px, 410px) minmax(0, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 880px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+  .add { position: relative; margin-bottom: 8px; }
+  .add input, #find { width: 100%; }
+  #sugg { position: absolute; z-index: 5; left: 0; right: 0; margin: 2px 0 0; padding: 4px; list-style: none; background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+  #sugg li { padding: 5px 8px; border-radius: 5px; cursor: pointer; }
+  #sugg li.on, #sugg li:hover { background: var(--wash); }
+  .msg { margin: 8px 0; padding: 8px 10px; border-radius: 6px; background: var(--warn-bg); color: var(--warn-ink); }
+  .changes { border: 1px dashed var(--axis); border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
+  .changes p { margin: 0 0 4px; color: var(--ink2); }
+  .row { display: flex; align-items: center; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--grid); }
+  .row:last-child { border-bottom: 0; }
+  .row .nm { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+  .note { display: block; color: var(--ink2); font-size: 12px; }
+  .row button { border: 1px solid var(--border); background: transparent; color: var(--ink2); border-radius: 5px; cursor: pointer; padding: 0 7px; line-height: 20px; }
+  .row button:hover { color: var(--ink); border-color: var(--ink2); }
+  .sign { font-weight: 700; width: 12px; }
+  .plus { color: var(--up); } .minus { color: var(--down); }
+  .pips { display: inline-flex; gap: 2px; white-space: nowrap; }
+  .pip { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; font-size: 10px; font-weight: 700; color: #111; background: #d4d4d4; }
+  .pip.U { background: #a9d3f5; } .pip.B { background: #b5aba6; } .pip.R { background: #f3a48a; } .pip.W { background: #f3ecc9; } .pip.G { background: #a6d3ae; }
+  details.grp { border-top: 1px solid var(--grid); padding: 6px 0; }
+  details.grp summary { cursor: pointer; font-weight: 600; }
+  details.grp summary span { color: var(--ink2); font-weight: 400; }
+  .hint { color: var(--ink2); font-size: 12.5px; margin: 4px 0 6px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px 16px; margin-bottom: 12px; }
+  .settings label { display: flex; flex-direction: column; gap: 3px; color: var(--ink2); font-size: 12.5px; min-width: 0; }
+  .settings label.chk { flex-direction: row; align-items: center; gap: 6px; color: var(--ink); font-size: 14px; }
+  .settings select { width: 100%; }
+  .runbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0; }
+  progress { flex: 1 1 160px; height: 8px; accent-color: var(--s1); }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0 4px; }
+  @media (max-width: 560px) { .tiles { grid-template-columns: minmax(0, 1fr); } }
+  .tile { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .tile .lab { color: var(--ink2); font-size: 12.5px; }
+  .tile .val { font-size: 28px; font-weight: 600; line-height: 1.15; }
+  .tile .was { color: var(--ink2); font-size: 12.5px; }
+  .up { color: var(--up); font-weight: 600; } .down { color: var(--down); font-weight: 600; } .flat { color: var(--ink2); }
+  /* charts */
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ink2); font-size: 12.5px; margin: 2px 0 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+  .c1 { background: var(--s1); } .c2 { background: var(--s2); } .cm { background: var(--mute); }
+  .o1 { background: var(--o1); } .o2 { background: var(--o2); } .o3 { background: var(--o3); } .o4 { background: var(--o4); } .o5 { background: var(--o5); } .o6 { background: var(--o6); }
+  .chart { --lab: 150px; --end: 58px; }
+  .chart.wide { --lab: 300px; }
+  @media (max-width: 700px) { .chart, .chart.wide { --lab: 110px; } }
+  .gtitle { font-size: 12.5px; font-weight: 600; margin: 10px 0 2px; }
+  .brow { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr); align-items: center; gap: 8px; min-height: 26px; }
+  .blabel { color: var(--ink2); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .blabel b { color: var(--ink); font-weight: 600; }
+  .plot { position: relative; display: flex; align-items: center; height: 26px; }
+  .plot::before { content: ""; position: absolute; inset: 0 var(--end) 0 0; background: linear-gradient(to right, var(--axis) 0 1px, transparent 1px) left / 100% 100% no-repeat, repeating-linear-gradient(to right, transparent 0 calc(25% - 1px), var(--grid) calc(25% - 1px) 25%); }
+  .bar { position: relative; display: flex; gap: 2px; height: 18px; }
+  .seg { min-width: 1px; }
+  .seg:last-child { border-radius: 0 4px 4px 0; }
+  .seg:hover, .seg:focus-visible, .dot:hover, .dot:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .end { position: relative; padding-left: 6px; font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .axis { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr); gap: 8px; }
+  .ticks { position: relative; height: 18px; margin-right: var(--end); color: var(--ink2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .ticks span { position: absolute; top: 2px; transform: translateX(-50%); white-space: nowrap; }
+  .ticks span:first-child { transform: none; }
+  .frow { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr) 118px; align-items: center; gap: 8px; min-height: 24px; }
+  .fplot { position: relative; height: 24px; }
+  .zero { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--axis); }
+  .whisk { position: absolute; top: 11px; height: 2px; background: var(--ink2); }
+  .dot { position: absolute; top: 6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--s1); box-shadow: 0 0 0 2px var(--surface); }
+  .dot.noise { background: var(--surface); border: 2px solid var(--ink2); }
+  .fval { font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .faxis { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr) 118px; gap: 8px; }
+  .faxis .ticks { margin-right: 0; }
+  .faxis .ticks span:first-child { transform: translateX(-50%); }
+  .segbar { display: flex; gap: 2px; height: 24px; }
+  .segbar .seg { border-radius: 4px; }
+  #tip { position: fixed; z-index: 20; pointer-events: none; max-width: 300px; padding: 6px 9px; border-radius: 6px; background: var(--ink); color: var(--surface); font-size: 12.5px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  #cardimg { position: fixed; z-index: 15; pointer-events: none; width: 244px; height: 340px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.4); background: var(--wash); }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { color: var(--ink2); font-weight: 600; font-size: 12.5px; border-bottom: 1px solid var(--axis); vertical-align: bottom; }
+  tbody.turn tr:first-child th { text-align: left; padding-top: 12px; font-size: 13px; border-bottom: 1px solid var(--axis); }
+  .tablewrap { overflow-x: auto; }
+  details.more { margin-top: 14px; }
+  details.more > summary { cursor: pointer; color: var(--ink2); }
+  .verdict { margin: 10px 0 2px; padding: 8px 10px; border-radius: 6px; background: var(--wash); }
+  .save { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .save input { flex: 1 1 200px; }
+  a { color: var(--s1); }
+  ul.plain { margin: 6px 0; padding-left: 18px; color: var(--ink2); }
+  .seg-ctl { display: inline-flex; border: 1px solid var(--axis); border-radius: 6px; overflow: hidden; }
+  .seg-ctl button { border: 0; background: transparent; padding: 5px 10px; cursor: pointer; }
+  .seg-ctl button[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); }
+  .game { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+  .game h4 { margin: 0 0 6px; font-size: 14px; }
+  .game ol { margin: 0; padding: 0; list-style: none; font-size: 13px; }
+  .game li { padding: 1px 0; overflow-wrap: anywhere; }
+  .game li.in { padding-left: 22px; color: var(--ink2); }
+  .game li.hit { font-weight: 600; color: var(--ink); }
+  dialog { border: 1px solid var(--axis); border-radius: 10px; background: var(--surface); color: var(--ink); width: min(560px, 92vw); }
+  dialog textarea { width: 100%; height: 260px; }
+  dialog input { width: 100%; margin-bottom: 8px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Rograkh / Silas deck lab</h1>
+  <nav id="tabs">
+    <button data-tab="test" aria-pressed="true">Test a list</button>
+    <button data-tab="impact" aria-pressed="false">Card impact</button>
+    <button data-tab="games" aria-pressed="false">Sample games</button>
+    <button data-tab="compare" aria-pressed="false">Compare lists</button>
+  </nav>
+  <span class="spacer"></span>
+  <button class="btn" id="theme" title="Switch between light and dark">Theme: auto</button>
+</header>
+
+<main>
+  <div class="pick" id="pick">
+    <label for="deck">List</label>
+    <select id="deck"></select>
+    <span class="meta" id="meta"></span>
+  </div>
+
+  <!-- ============================== Test a list -->
+  <div id="view-test" class="cols">
+    <section class="panel" id="left">
+      <h2>Cards <span class="meta" id="count"></span></h2>
+      <div class="add">
+        <input type="text" id="addq" placeholder="Add a card: type a name (searches Scryfall)" autocomplete="off" aria-label="Add a card">
+        <ul id="sugg" hidden></ul>
+      </div>
+      <div id="addmsg" class="msg" hidden></div>
+      <input type="text" id="find" placeholder="Find in this list" autocomplete="off" aria-label="Find in this list">
+      <div id="changes"></div>
+      <div id="groups"></div>
+      <div class="tools">
+        <button class="btn" id="copy">Copy list as text</button>
+        <button class="btn" id="importBtn">New list from text…</button>
+        <button class="btn" id="del" hidden>Delete this saved list</button>
+      </div>
+    </section>
+
+    <section class="panel" id="right">
+      <h2>Settings</h2>
+      <div class="settings">
+        <label>Games per list
+          <select id="games"><option>1000</option><option selected>2500</option><option>5000</option><option>10000</option></select></label>
+        <label>Wheel of Fortune, Windfall, Timetwister
+          <select id="wheel">
+            <option value="0">Never cast</option>
+            <option value="1" selected>Cast when no guaranteed line</option>
+            <option value="2">Always cast when affordable</option>
+          </select></label>
+        <label>Mulligans: keep a hand because it can wheel
+          <select id="wheelKeep">
+            <option value="0" selected>No</option>
+            <option value="1">Yes, if it wheels on turn 1</option>
+            <option value="2">Yes, if it wheels by turn 2</option>
+          </select></label>
+        <label>Jeska's Will makes
+          <select id="jeska"><option value="4">4 red</option><option value="5">5 red</option><option value="6">6 red</option><option value="7">7 red</option></select></label>
+        <label>Compare with
+          <select id="baseline">
+            <option value="same" selected>the original list, same settings</option>
+            <option value="nowheel">the original list, wheels never cast</option>
+            <option value="nopowder">the original list, Serum Powder not used</option>
+          </select></label>
+        <label class="chk"><input type="checkbox" id="usePowder" checked> Use Serum Powder in mulligans</label>
+        <label class="chk"><input type="checkbox" id="intentLED" checked> Lion's Eye Diamond in response to Diabolic Intent</label>
+      </div>
+      <div class="runbar">
+        <button class="btn primary" id="run">Run simulation</button>
+        <button class="btn" id="stop" hidden>Stop</button>
+        <progress id="prog" max="1" value="0" hidden></progress>
+        <span class="meta" id="status"></span>
+      </div>
+      <div id="results"></div>
+      <div class="save" id="saveBox" hidden>
+        <input type="text" id="saveName" placeholder="Name for the edited list" aria-label="Name for the edited list">
+        <button class="btn" id="save">Save edited list</button>
+      </div>
+      <details class="more" id="histBox" hidden><summary>Earlier runs on this computer</summary><div class="tablewrap"><table id="hist"></table></div><button class="btn" id="histClear" style="margin-top:8px">Clear this list of runs</button></details>
+      <details class="more">
+        <summary>What is counted</summary>
+        <ul class="plain">
+          <li><b>Win</b>: Ad Nauseam or a polymorph spell is cast, or Thassa's Oracle with Demonic Consultation or Tainted Pact.</li>
+          <li><b>Shifting Shadow and Proteus Staff</b> are polymorphs too: the Shadow counts in the upkeep after it is cast, the Staff when it is activated.</li>
+          <li><b>Card draw</b> (Brainstorm, Ponder, Preordain, Gitaxian Probe, Faithless Looting, Night's Whisper) is cast with mana that would otherwise go unused, just before a turn is passed, and on the last turn when the hand has no line. A hand is never kept because of it.</li>
+          <li><b>Polymorphs</b> count as a win when they are cast, and find Griselbrand whenever he is in the library. The results also say how often he was not there (in hand, or exiled to Chrome Mox or Gemstone Caverns).</li>
+          <li><b>Tainted Pact and Demonic Consultation</b> as tutors exile every card they dig past and do not shuffle. A line never counts on finding anything else in the library after one of them.</li>
+          <li><b>Tainted Pact in a polymorph list</b>: it stops at the first polymorph or Necropotence that can be cast by next turn. If it exiles Griselbrand on the way down, the polymorphs are dead: the game goes on only if the dig then reaches a Necropotence that can be cast by next turn, otherwise it is lost and no attempt is counted.</li>
+        </ul>
+      </details>
+    </section>
+  </div>
+
+  <!-- ============================== Card impact -->
+  <section id="view-impact" class="panel" hidden>
+    <h2>Card impact</h2>
+    <p class="sub">What each card is worth to the list as it stands (your edits included): the card is swapped for a blank of the same colour and the same games are played again. A card that scores near zero is one the list would not miss for speed. Uses the settings on "Test a list" (<span class="setsum"></span>).</p>
+    <div class="runbar">
+      <label class="meta">Games per card <select id="impGames"><option>500</option><option selected>1000</option><option>2500</option></select></label>
+      <label class="meta">Show <select id="impMetric">
+        <option value="att:1" selected>win or Necropotence by turn 2</option><option value="att:2">win or Necropotence by turn 3</option><option value="att:0">win or Necropotence on turn 1</option>
+        <option value="win:1">win by turn 2</option><option value="win:2">win by turn 3</option><option value="solid:1">win by turn 2, not counting polymorphs that miss Griselbrand</option><option value="bk:1">attempt with backup by turn 2</option></select></label>
+      <button class="btn primary" id="impRun">Measure every card</button>
+      <button class="btn" id="impStop" hidden>Stop</button>
+      <progress id="impProg" max="1" value="0" hidden></progress>
+      <span class="meta" id="impStatus"></span>
+    </div>
+    <div id="impOut"></div>
+  </section>
+
+  <!-- ============================== Sample games -->
+  <section id="view-games" class="panel" hidden>
+    <h2>Sample games</h2>
+    <p class="sub">Whole games, line by line, for the list as it stands (your edits included), to check that the simulator plays the way you would. Cards that share a role are named together ("Badlands or Blood Crypt"). Uses the settings on "Test a list" (<span class="setsum"></span>).</p>
+    <div class="runbar">
+      <label class="meta">Show games <select id="gFilter">
+        <option value="any">in order, whatever happens</option><option value="t1">with an attempt on turn 1</option><option value="t2">with an attempt on turn 2</option><option value="t3">with an attempt on turn 3</option>
+        <option value="none">with no attempt by turn 3</option><option value="win">ending in a win</option><option value="necro">ending in Necropotence</option><option value="nogris">where a polymorph misses Griselbrand</option><option value="pactloss">lost to Tainted Pact exiling Griselbrand</option>
+        <option value="wheel">where a wheel is cast</option><option value="mull">kept on five cards or fewer</option><option value="powder">where Serum Powder is used</option></select></label>
+      <button class="btn primary" id="gRun">Show games</button>
+      <button class="btn" id="gMore" hidden>Show more</button>
+      <span class="meta" id="gStatus"></span>
+    </div>
+    <div id="gOut"></div>
+  </section>
+
+  <!-- ============================== Compare lists -->
+  <section id="view-compare" class="panel" hidden>
+    <h2>All lists</h2>
+    <p class="sub">The latest finished run of each list under the settings on "Test a list" (<span class="setsum"></span>). Tournament lists lean on cards that are not simulated (see the last column), so they read lower than they play.</p>
+    <div class="runbar">
+      <span class="seg-ctl" id="cmpTurn"><button data-v="0" aria-pressed="false">Turn 1</button><button data-v="1" aria-pressed="true">By turn 2</button><button data-v="2" aria-pressed="false">By turn 3</button></span>
+      <label class="meta">Order <select id="cmpSort"><option value="fast" selected>fastest first</option><option value="given">my lists, then by finish</option></select></label>
+      <button class="btn primary" id="runAll">Run the lists that have no result yet</button>
+      <button class="btn" id="stopAll" hidden>Stop</button>
+      <span class="meta" id="cmpStatus"></span>
+    </div>
+    <div id="cmpChart"></div>
+    <details class="more" open><summary>All figures</summary><div class="tablewrap"><table id="cmp"></table></div></details>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <h2>New list from text</h2>
+  <p class="sub">Paste a decklist, one card per line ("1 Dark Ritual"). A Moxfield or Archidekt text export works; the two commanders are skipped. Unknown cards are looked up on Scryfall.</p>
+  <input type="text" id="impTitle" placeholder="Name for the list" aria-label="Name for the list">
+  <textarea id="impText" aria-label="Decklist"></textarea>
+  <div id="impMsg" class="msg" hidden></div>
+  <div class="runbar"><button class="btn primary" id="impOk">Create list</button><button class="btn" id="impCancel">Cancel</button></div>
+</dialog>
+<div id="tip" role="tooltip" hidden></div>
+<img id="cardimg" alt="" hidden>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const el = (tag, props, ...kids) => { const e = document.createElement(tag); if (props) for (const k in props) { if (k === 'class') e.className = props[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), props[k]); else if (k === 'text') e.textContent = props[k]; else e.setAttribute(k, props[k]); } for (const c of kids) if (c != null) e.append(c); return e; };
+const api = async (path, body) => {
+  const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);
+  const j = await r.json().catch(() => ({ error: 'The server sent something unreadable.' }));
+  if (!r.ok) throw new Error(j.error || 'Request failed'); return j;
+};
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const pct = (x, n) => n ? (100 * x / n).toFixed(1) + '%' : '–';
+const pts = (x) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(1);
+const ord = (n) => n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3rd' : n + 'th';
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } } };
+
+// ---------------------------------------------------------------- tooltip, card preview, theme
+const tipBox = $('tip');
+function tipOn(node, text) {
+  node.tabIndex = 0;
+  const show = (x, y) => { tipBox.textContent = text; tipBox.hidden = false; const w = tipBox.offsetWidth, h = tipBox.offsetHeight; tipBox.style.left = Math.max(4, Math.min(innerWidth - w - 4, x + 12)) + 'px'; tipBox.style.top = (y + h + 20 > innerHeight ? y - h - 10 : y + 16) + 'px'; };
+  node.addEventListener('mousemove', (e) => show(e.clientX, e.clientY));
+  node.addEventListener('mouseleave', () => { tipBox.hidden = true; });
+  node.addEventListener('focus', () => { const r = node.getBoundingClientRect(); show(r.left + r.width / 2, r.bottom - 12); });
+  node.addEventListener('blur', () => { tipBox.hidden = true; });
+  return node;
+}
+let imgTimer = 0;
+function previewOn(node, name) {
+  if (name.startsWith('[')) return;
+  node.addEventListener('mouseenter', (e) => { clearTimeout(imgTimer); const x = e.clientX, y = e.clientY; imgTimer = setTimeout(() => {
+    const im = $('cardimg'); im.src = 'https://api.scryfall.com/cards/named?format=image&version=normal&exact=' + encodeURIComponent(name);
+    im.style.left = (x + 280 > innerWidth ? Math.max(4, x - 264) : x + 24) + 'px'; im.style.top = Math.max(4, Math.min(innerHeight - 348, y - 120)) + 'px'; im.hidden = false; }, 350); });
+  node.addEventListener('mouseleave', () => { clearTimeout(imgTimer); $('cardimg').hidden = true; });
+}
+function setTheme(t) { if (!['auto', 'light', 'dark'].includes(t)) t = 'auto'; if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; $('theme').textContent = 'Theme: ' + t; $('theme').dataset.t = t; }
+$('theme').addEventListener('click', () => { const t = { auto: 'light', light: 'dark', dark: 'auto' }[$('theme').dataset.t]; setTheme(t); store.set('rog.theme', t); });
+
+// ---------------------------------------------------------------- chart pieces
+const legend = (items) => el('div', { class: 'legend' }, ...items.map(([cls, text]) => el('span', null, el('i', { class: cls }), text)));
+const niceMax = (v) => { for (const m of [4, 8, 20, 40, 60, 80, 100]) if (v <= m) return m; return 100; };
+/** Horizontal stacked bars. groups: [{ title, rows: [{ label, strong, parts: [{ v, cls, name }], n, end }] }], all on one 0..max% axis. */
+function barChart(groups, max, wide) {
+  const box = el('div', { class: 'chart' + (wide ? ' wide' : '') });
+  for (const g of groups) {
+    if (g.title) box.append(el('div', { class: 'gtitle', text: g.title }));
+    for (const r of g.rows) {
+      const lab = el('div', { class: 'blabel', title: r.label }); lab.append(r.strong ? el('b', { text: r.label }) : r.label);
+      const plot = el('div', { class: 'plot' });
+      if (r.n) {
+        const total = r.parts.reduce((a, p) => a + p.v, 0), bar = el('div', { class: 'bar' });
+        bar.style.width = `calc((100% - var(--end)) * ${Math.min(1, 100 * total / r.n / max).toFixed(4)})`;
+        for (const p of r.parts) { if (!p.v) continue; const seg = el('div', { class: 'seg ' + p.cls }); seg.style.flex = p.v + ' 0 0'; bar.append(tipOn(seg, `${g.tip || g.title ? (g.tip || g.title) + ', ' : ''}${r.label}: ${p.name} ${pct(p.v, r.n)}`)); }
+        plot.append(bar, el('span', { class: 'end', text: r.end }));
+      } else plot.append(el('span', { class: 'end meta', text: r.end || 'no result yet' }));
+      box.append(el('div', { class: 'brow' }, lab, plot));
+    }
+  }
+  const ticks = el('div', { class: 'ticks' }); for (let i = 0; i <= 4; i++) { const s = el('span', { text: (max * i / 4) + '%' }); s.style.left = (25 * i) + '%'; ticks.append(s); }
+  box.append(el('div', { class: 'axis' }, el('div'), ticks));
+  return box;
+}
+/** Change with its 95% margin, on an axis that always includes zero. rows: [{ label, group, d, moe, name, preview }] in points. */
+function forest(rows, wide) {
+  const box = el('div', { class: 'chart' + (wide ? ' wide' : '') });
+  let lo = -0.5, hi = 0.5; for (const r of rows) { lo = Math.min(lo, r.d - r.moe); hi = Math.max(hi, r.d + r.moe); }
+  const step = [0.5, 1, 2, 5, 10, 20, 25, 50].find(t => (Math.ceil(hi / t) - Math.floor(lo / t)) <= 6) || 50;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = (v) => (100 * (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)).toFixed(2) + '%';
+  let group = null;
+  for (const r of rows) {
+    if (r.group && r.group !== group) { group = r.group; box.append(el('div', { class: 'gtitle', text: group })); }
+    const clear = Math.abs(r.d) > r.moe && Math.abs(r.d) >= 0.05;
+    const plot = el('div', { class: 'fplot' }), zero = el('div', { class: 'zero' }), w = el('div', { class: 'whisk' }), dot = el('div', { class: 'dot' + (clear ? '' : ' noise') });
+    zero.style.left = x(0); w.style.left = x(r.d - r.moe); w.style.width = `calc(${x(r.d + r.moe)} - ${x(r.d - r.moe)})`; dot.style.left = x(r.d);
+    plot.append(zero, w, tipOn(dot, `${r.name || r.label}: ${pts(r.d)} points, margin ±${r.moe.toFixed(1)}. ${clear ? 'Bigger than the margin: a real difference.' : 'Within the margin: could be chance.'}`));
+    const lab = el('div', { class: 'blabel', title: r.label, text: r.label });
+    if (r.preview) previewOn(lab, r.preview);
+    box.append(el('div', { class: 'frow' }, lab, plot, el('div', { class: 'fval ' + (clear ? (r.d > 0 ? 'up' : 'down') : 'flat'), text: `${pts(r.d)} ±${r.moe.toFixed(1)}` + (clear ? (r.d > 0 ? ' ▲' : ' ▼') : '') })));
+  }
+  const ticks = el('div', { class: 'ticks' });
+  for (let v = lo; v <= hi + 1e-9; v += step) { const s = el('span', { text: (v > 1e-9 ? '+' : v < -1e-9 ? '−' : '') + String(Math.abs(Math.round(v * 10) / 10)) }); s.style.left = x(v); ticks.append(s); }
+  box.append(el('div', { class: 'faxis' }, el('div'), ticks, el('div', { class: 'meta', style: 'font-size:11.5px;padding-left:16px', text: 'points' })));
+  return box;
+}
+const KEPT = [['o1', 'first seven'], ['o2', 'seven after the free mulligan'], ['o3', 'six'], ['o4', 'five'], ['o5', 'four'], ['o6', 'three']];
+
+// ---------------------------------------------------------------- list and edits
+const ROLES = [
+  ['necro', 'Necropotence', ''], ['win', 'Win cards', ''], ['tutor', 'Tutors', ''], ['wheel', 'Wheels', 'Cast according to the wheel setting; nothing about the new hand is known in advance.'],
+  ['mana', 'Fast mana: rituals and rocks', ''], ['land', 'Lands', ''], ['backup', 'Backup', 'Never a reason to keep or mulligan a hand; only noted when the attempt is cast.'],
+  ['other', 'Other cards the simulator plays', ''],
+  ['blank', 'Not simulated', 'These only fill a slot (they keep their colour for Chrome Mox and Force of Will). Swapping one of these for another one changes nothing in the numbers.'],
+];
+const IMP_HINT = 'Not measured yet. This plays the list once per card, so expect five to fifteen minutes at 1,000 games; results are remembered, and a second visit is instant.';
+let decks = [], deck = null, removed = [], added = [], job = null, stopFlag = false, tab = 'test';
+const closed = new Set(['blank', 'land']); // card groups the reader has folded away
+
+async function loadDecks(selectId) {
+  const first = !decks.length;
+  const r = await api('/api/decks'); decks = r.decks;
+  if (first) $('jeska').value = String(r.defaults.jeska);
+  const sel = $('deck'); sel.textContent = '';
+  for (const g of ['My lists', 'Saved edits', 'Tournament lists']) {
+    const items = decks.filter(d => d.group === g); if (!items.length) continue;
+    const og = el('optgroup', { label: g === 'Tournament lists' ? 'Tournament lists, last three months (EDHTop16)' : g === 'Saved edits' ? 'Saved here' : g });
+    for (const d of items) og.append(el('option', { value: d.id, text: d.title }));
+    sel.append(og);
+  }
+  sel.value = selectId && decks.find(d => d.id === selectId) ? selectId : (decks.find(d => d.id === 'mine:B') ? 'mine:B' : decks[0].id);
+  await loadDeck();
+}
+async function loadDeck() {
+  deck = await api('/api/deck?id=' + encodeURIComponent($('deck').value));
+  removed = []; added = [];
+  const m = deck.meta, meta = $('meta'); meta.textContent = '';
+  if (m) meta.append(`${m.event} · ${m.wins}-${m.losses}-${m.draws} · `, el('a', { href: m.url, target: '_blank', rel: 'noopener', text: 'list on EDHTop16' }));
+  $('results').textContent = ''; $('results').append(el('p', { class: 'hint', text: 'Change cards if you like, then press "Run simulation". With no changes you get this list\'s own numbers; with changes, the original and the edited list side by side on the same shuffles.' }));
+  $('saveBox').hidden = true; $('del').hidden = deck.group !== 'Saved edits'; $('find').value = ''; $('status').textContent = '';
+  $('impOut').textContent = ''; $('impOut').append(el('p', { class: 'hint', text: IMP_HINT })); impRows = []; $('impStatus').textContent = '';
+  $('gOut').textContent = ''; $('gMore').hidden = true; $('gStatus').textContent = '';
+  renderCards();
+}
+const liveCards = () => { const gone = removed.slice(); return deck.cards.filter(c => { const i = gone.indexOf(c.name); if (i >= 0) { gone.splice(i, 1); return false; } return true; }).concat(added); };
+const current = () => liveCards().map(c => c.name);
+const edited = () => removed.length > 0 || added.length > 0;
+function pips(cost) {
+  const box = el('span', { class: 'pips', 'aria-label': cost ? 'cost ' + cost.replace(/[{}]/g, '') : 'no cost' });
+  for (const m of cost.match(/\{[^}]+\}/g) || []) { const s = m.slice(1, -1); box.append(el('span', { class: 'pip ' + (/^[WUBRG]$/.test(s) ? s : ''), text: s })); }
+  return box;
+}
+function nameCell(c) {
+  const notes = [];
+  if (c.how === 'auto') notes.push('read from its rules text as ' + c.note); else if (c.note) notes.push(c.note);
+  if (c.offColour) notes.push('outside Rograkh/Silas colours');
+  if (c._new) notes.push('simulated as: ' + (c.role === 'blank' ? 'nothing (fills a slot)' : ROLES.find(r => r[0] === c.role)[1].toLowerCase()));
+  const cell = el('span', { class: 'nm' }, c.name, notes.length ? el('span', { class: 'note', text: notes.join('; ') }) : null);
+  previewOn(cell, c.name); return cell;
+}
+function renderCards() {
+  const total = deck.cards.length - removed.length + added.length;
+  $('count').textContent = `${total} cards` + (total === deck.cards.length ? '' : ` (the original has ${deck.cards.length})`);
+  const ch = $('changes'); ch.textContent = '';
+  if (edited()) {
+    const box = el('div', { class: 'changes' }, el('p', { text: 'Your changes' }));
+    for (const c of added) box.append(el('div', { class: 'row' }, el('span', { class: 'sign plus', text: '+' }), nameCell(c), el('button', { title: 'Take it out again', text: 'undo', onclick: () => { added.splice(added.indexOf(c), 1); renderCards(); } })));
+    for (const n of removed) box.append(el('div', { class: 'row' }, el('span', { class: 'sign minus', text: '−' }), el('span', { class: 'nm', text: n }), el('button', { title: 'Put it back', text: 'undo', onclick: () => { removed.splice(removed.indexOf(n), 1); renderCards(); } })));
+    if (total !== deck.cards.length) box.append(el('div', { class: 'msg', text: total < deck.cards.length ? `Add ${deck.cards.length - total} more to keep the deck the same size. A smaller deck finds its cards more often, which flatters the edit.` : `Remove ${total - deck.cards.length} to keep the deck the same size. A bigger deck finds its cards less often.` }));
+    box.append(el('button', { class: 'btn', text: 'Discard all changes', onclick: () => { removed = []; added = []; renderCards(); } }));
+    ch.append(box);
+  }
+  const groups = $('groups'); groups.textContent = '';
+  const q = $('find').value.trim().toLowerCase();
+  const live = liveCards().filter(c => !added.includes(c) && (!q || c.name.toLowerCase().includes(q)));
+  for (const [role, title, hint] of ROLES) {
+    const cards = live.filter(c => c.role === role).sort((a, b) => a.name.localeCompare(b.name)); if (!cards.length) continue;
+    const d = el('details', { class: 'grp' }, el('summary', null, title + ' ', el('span', { text: '(' + cards.length + ')' })));
+    d.open = q ? true : !closed.has(role);
+    if (!q) d.addEventListener('toggle', () => { if (d.open) closed.delete(role); else closed.add(role); });
+    if (hint) d.append(el('p', { class: 'hint', text: hint }));
+    for (const c of cards) d.append(el('div', { class: 'row' }, nameCell(c), pips(c.cost), el('button', { title: 'Remove ' + c.name, 'aria-label': 'Remove ' + c.name, text: '×', onclick: () => { removed.push(c.name); renderCards(); } })));
+    groups.append(d);
+  }
+  if (q && !groups.children.length) groups.append(el('p', { class: 'hint', text: 'Nothing in this list matches.' }));
+}
+$('find').addEventListener('input', renderCards);
+$('deck').addEventListener('change', () => loadDeck().catch(e => { $('status').textContent = e.message; }));
+$('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(current().map(n => '1 ' + n).join('\n')); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Copying is blocked here'; } setTimeout(() => { $('copy').textContent = 'Copy list as text'; }, 1500); });
+$('del').addEventListener('click', async () => { if (!confirm(`Delete the saved list "${deck.title}"? This cannot be undone.`)) return; try { await api('/api/delete', { deckId: deck.id }); await loadDecks(); } catch (e) { $('status').textContent = e.message; } });
+$('importBtn').addEventListener('click', () => { $('impMsg').hidden = true; $('dlg').showModal(); });
+$('impCancel').addEventListener('click', () => $('dlg').close());
+$('impOk').addEventListener('click', async () => {
+  const m = $('impMsg'); m.hidden = true; $('impOk').disabled = true;
+  try { const r = await api('/api/import', { title: $('impTitle').value, text: $('impText').value }); $('dlg').close(); $('impTitle').value = ''; $('impText').value = ''; await loadDecks(r.id); }
+  catch (e) { m.textContent = e.message; m.hidden = false; }
+  $('impOk').disabled = false;
+});
+
+// ---------------------------------------------------------------- add a card
+let suggTimer = 0, suggIdx = -1, suggSeq = 0;
+function showSugg(names) {
+  const ul = $('sugg'); ul.textContent = ''; suggIdx = -1;
+  for (const n of names) ul.append(el('li', { text: n, onmousedown: (e) => { e.preventDefault(); addCard(n); } }));
+  ul.hidden = !names.length;
+}
+$('addq').addEventListener('input', () => {
+  clearTimeout(suggTimer); const q = $('addq').value.trim(); $('addmsg').hidden = true;
+  if (q.length < 2) return showSugg([]);
+  suggTimer = setTimeout(async () => { const seq = ++suggSeq; try { const r = await api('/api/suggest?q=' + encodeURIComponent(q)); if (seq === suggSeq) showSugg(r.names); } catch (e) { /* suggestions are optional */ } }, 180);
+});
+$('addq').addEventListener('keydown', (e) => {
+  const items = [...$('sugg').children];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!items.length) return; suggIdx = (suggIdx + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; items.forEach((li, i) => li.classList.toggle('on', i === suggIdx)); }
+  else if (e.key === 'Enter') { e.preventDefault(); addCard(suggIdx >= 0 ? items[suggIdx].textContent : $('addq').value.trim()); }
+  else if (e.key === 'Escape') showSugg([]);
+});
+$('addq').addEventListener('blur', () => setTimeout(() => showSugg([]), 150));
+async function addCard(name) {
+  if (!name) return; showSugg([]); const msg = $('addmsg'); msg.hidden = true;
+  try {
+    const { card } = await api('/api/card', { name });
+    if (current().includes(card.name) && !/Basic/.test(card.type)) { msg.textContent = `${card.name} is already in the list.`; msg.hidden = false; return; }
+    card._new = true;
+    const back = removed.indexOf(card.name); if (back >= 0) removed.splice(back, 1); else added.push(card);
+    $('addq').value = ''; renderCards();
+  } catch (e) { msg.textContent = e.message; msg.hidden = false; }
+}
+
+// ---------------------------------------------------------------- settings
+const SET_IDS = ['games', 'wheel', 'wheelKeep', 'jeska', 'baseline'];
+const settings = () => ({ wheel: +$('wheel').value, wheelKeep: +$('wheelKeep').value, jeska: +$('jeska').value, intentLED: $('intentLED').checked, usePowder: $('usePowder').checked });
+function syncSettings() {
+  $('wheelKeep').disabled = $('wheel').value === '0';
+  const s = settings(), text = `wheels: ${$('wheel').selectedOptions[0].textContent.toLowerCase()}` + (s.wheel && s.wheelKeep ? `, ${$('wheelKeep').selectedOptions[0].textContent.toLowerCase().replace('yes, if it wheels', 'keeping hands that wheel')}` : '') + `; Jeska's Will ${s.jeska}` + (s.usePowder ? '' : '; no Serum Powder') + (s.intentLED ? '' : '; no LED with Diabolic Intent');
+  for (const n of document.querySelectorAll('.setsum')) n.textContent = text;
+}
+for (const id of SET_IDS.concat(['usePowder', 'intentLED'])) $(id).addEventListener('change', syncSettings);
+
+// ---------------------------------------------------------------- run and results
+async function poll(j, onTick) { for (;;) { onTick(j); if (j.status !== 'running') return j; await sleep(700); j = await api('/api/job?id=' + j.id); } }
+async function run() {
+  $('run').disabled = true; $('stop').hidden = false; $('prog').hidden = false; $('prog').value = 0; $('status').textContent = 'starting…';
+  try {
+    const wasEdited = edited();
+    job = await api('/api/run', { deckId: deck.id, cards: wasEdited ? current() : null, games: +$('games').value, settings: settings(), baseline: $('baseline').value });
+    job = await poll(job, (j) => { job = j; renderJob(j); });
+    $('saveBox').hidden = !wasEdited;
+    if (job.status === 'done') remember(job);
+  } catch (e) { $('status').textContent = e.message; }
+  $('run').disabled = false; $('stop').hidden = true; $('prog').hidden = true;
+}
+$('run').addEventListener('click', run);
+$('stop').addEventListener('click', () => { if (job) api('/api/stop', { id: job.id }); });
+function renderJob(j) {
+  $('prog').value = j.total ? j.done / j.total : 1;
+  const n = j.stats.sides[0].n;
+  const eta = j.status === 'running' && j.done > 0 ? `, about ${Math.max(1, Math.round(j.elapsed * (j.total - j.done) / j.done))} s left` : '';
+  $('status').textContent = j.status === 'running' ? `${n.toLocaleString()} of ${j.n.toLocaleString()} games${eta}` : j.status === 'stopped' ? `stopped at ${n.toLocaleString()} games` : `${n.toLocaleString()} games` + (j.total ? ` in ${j.elapsed.toFixed(0)} s` : ' (from an earlier run)');
+  if (j.errors) $('status').textContent += ` · ${j.errors} games failed: ${j.firstError}`;
+  if (n) renderResults(j.stats);
+}
+const METRICS = [['att', 'Win or Necropotence'], ['win', 'Win'], ['necro', 'Necropotence only'], ['bk', 'Either, with backup']];
+const TURNS = ['On turn 1', 'By turn 2', 'By turn 3'];
+const isClear = (d) => Math.abs(100 * d.d) > 196 * d.se && Math.abs(100 * d.d) >= 0.05;
+const arrow = (d) => isClear(d) ? (d.d > 0 ? ' ▲' : ' ▼') : '';
+const tone = (d) => isClear(d) ? (d.d > 0 ? 'up' : 'down') : 'flat';
+function renderResults(st) {
+  const box = $('results'); box.textContent = '';
+  const two = st.sides.length === 2, A = st.sides[0], B = st.sides[1], S = two ? B : A;
+  // headline tiles: the list being tested, and what changed
+  const tiles = el('div', { class: 'tiles' });
+  TURNS.forEach((tn, i) => {
+    const t = el('div', { class: 'tile' }, el('div', { class: 'lab', text: 'Win or Necropotence, ' + tn.toLowerCase() }), el('div', { class: 'val', text: pct(S.att[i], S.n) }));
+    if (two) { const d = st.diff.att[i]; t.append(el('div', { class: tone(d), text: `${pts(100 * d.d)} ±${(196 * d.se).toFixed(1)} points` + (isClear(d) ? arrow(d) : ' (within the margin)') }), el('div', { class: 'was', text: `${A.label}: ${pct(A.att[i], A.n)}` })); }
+    else t.append(el('div', { class: 'was', text: `win ${pct(S.win[i], S.n)} · Necropotence ${pct(S.necro[i], S.n)}` }));
+    tiles.append(t);
+  });
+  box.append(el('p', { class: 'sub', text: `${A.n.toLocaleString()} games` + (two ? ` each, on the same shuffles. Big numbers: ${B.label}.` : '.') }), tiles);
+  if (two) {
+    const d = st.diff.att[1], p = 100 * d.d, moe = 196 * d.se;
+    box.append(el('div', { class: 'verdict', text: isClear(d)
+      ? `By turn 2, "${B.label}" is ${Math.abs(p).toFixed(1)} points ${p > 0 ? 'faster' : 'slower'} than "${A.label}" (margin ±${moe.toFixed(1)}). ` + (Math.abs(p) > 1.5 * moe ? 'That is a real difference.' : 'That is only just outside the margin; more games would settle it.')
+      : `By turn 2 the difference is ${pts(p)} points with a margin of ±${moe.toFixed(1)}: too small to call at this sample size.` + (A.n < 5000 ? ' More games narrow the margin.' : '') }));
+  }
+  // what has been cast
+  const sides = st.sides, name = (s) => two ? s.label : 'This list';
+  const misses = sides.some(s => s.noGris[2]), MET = misses ? METRICS.concat([['solid', 'Win, Griselbrand found']]) : METRICS;
+  if (two && misses && isClear(st.diff.solid[1]) && Math.abs(B.noGris[1] / B.n - A.noGris[1] / A.n) >= 0.01)
+    box.append(el('div', { class: 'verdict', text: `Polymorphs that would not find Griselbrand go from ${pct(A.noGris[1], A.n)} of games ("${A.label}") to ${pct(B.noGris[1], B.n)} ("${B.label}") by turn 2. Leaving those out, wins change by ${pts(100 * st.diff.solid[1].d)} points (margin ±${(196 * st.diff.solid[1].se).toFixed(1)}).` }));
+  box.append(el('h3', { text: 'What has been cast, by turn' }), el('p', { class: 'sub', text: 'Share of games. The number at the end of a bar is win and Necropotence together.' }),
+    legend([['c1', 'Win (Ad Nauseam, polymorph, Oracle)'], ['c2', 'Necropotence only']]),
+    barChart(TURNS.map((tn, i) => ({ title: tn, rows: sides.map(s => ({ label: name(s), n: s.n, end: pct(s.att[i], s.n), parts: [{ v: s.win[i], cls: 'c1', name: 'win' }, { v: s.necro[i], cls: 'c2', name: 'Necropotence only' }] })) })), 100));
+  if (misses) {
+    const li = sides.map(s => `${name(s)}: ${pct(s.noGris[1], s.n)} of games by turn 2, ${pct(s.noGris[2], s.n)} by turn 3` + (s.win[2] ? ` (${pct(s.noGris[2], s.win[2])} of its wins)` : '')).join(' · ');
+    box.append(el('p', { class: 'sub', text: 'Counted as a win above, but the polymorph would not have found Griselbrand (in hand or exiled). ' + li + '.' }));
+  }
+  if (sides.some(s => s.pactLoss)) box.append(el('p', { class: 'sub', text: 'Games lost because Tainted Pact exiled Griselbrand and no castable Necropotence followed (no attempt counted): ' + sides.map(s => `${name(s)}: ${pct(s.pactLoss, s.n)}`).join(' · ') + '.' }));
+  if (two) box.append(el('h3', { text: 'The change, with its margin' }), el('p', { class: 'sub', text: `"${B.label}" minus "${A.label}", in percentage points. The line is the 95% margin. A filled dot is clear of zero; a hollow one could be chance.` }),
+    forest(TURNS.flatMap((tn, i) => MET.map(([m, label]) => ({ group: tn, label, name: `${tn}, ${label.toLowerCase()}`, d: 100 * st.diff[m][i].d, moe: 196 * st.diff[m][i].se })))));
+  // backup
+  const bmax = niceMax(Math.max(...sides.map(s => 100 * s.att[2] / s.n)));
+  box.append(el('h3', { text: 'How much of that had backup, by turn' }), el('p', { class: 'sub', text: 'Each bar is every attempt; the coloured part was cast with usable protection still in hand. The number at the end is the coloured part.' }),
+    legend([['c1', 'Win, with backup'], ['c2', 'Necropotence, with backup'], ['cm', 'Cast without backup']]),
+    barChart(TURNS.map((tn, i) => ({ title: tn, rows: sides.map(s => ({ label: name(s), n: s.n, end: pct(s.bk[i], s.n), parts: [{ v: s.bkWin[i], cls: 'c1', name: 'win with backup' }, { v: s.bkNecro[i], cls: 'c2', name: 'Necropotence with backup' }, { v: s.att[i] - s.bk[i], cls: 'cm', name: 'cast without backup' }] })) })), bmax));
+  // mulligans
+  box.append(el('h3', { text: 'Hand kept' }), el('p', { class: 'sub', text: sides.map(s => `${name(s)}: ${(s.kept / s.n).toFixed(2)} cards on average` + (s.powder ? `, Serum Powder used in ${pct(s.powder, s.n)} of games` : '')).join(' · ') }), legend(KEPT));
+  const kc = el('div', { class: 'chart' });
+  for (const s of sides) { const bar = el('div', { class: 'segbar' }); s.keptDist.forEach((v, i) => { if (!v) return; const seg = el('div', { class: 'seg ' + KEPT[i][0] }); seg.style.flex = v + ' 0 0'; bar.append(tipOn(seg, `${name(s)}: kept ${KEPT[i][1]} in ${pct(v, s.n)} of games`)); }); kc.append(el('div', { class: 'brow' }, el('div', { class: 'blabel', text: name(s), title: name(s) }), bar)); }
+  box.append(kc);
+  for (const s of sides) if (s.wheelGames) box.append(wheelBlock(s, two));
+  // table view of everything above
+  const tbl = el('table'), head = el('tr', null, el('th', { text: 'Share of games' }), el('th', { text: two ? A.label : 'This list' }));
+  if (two) head.append(el('th', { text: B.label }), el('th', { text: 'Change (points)' }));
+  tbl.append(el('thead', null, head));
+  TURNS.forEach((tn, i) => {
+    const tb = el('tbody', { class: 'turn' }, el('tr', null, el('th', { colspan: two ? 4 : 2, scope: 'rowgroup', text: tn })));
+    for (const [m, label] of MET) { const tr = el('tr', null, el('td', { text: label }), el('td', { text: pct(A[m][i], A.n) })); if (two) { const d = st.diff[m][i]; tr.append(el('td', { text: pct(B[m][i], B.n) }), el('td', { class: tone(d), text: `${pts(100 * d.d)} ±${(196 * d.se).toFixed(1)}` + arrow(d) })); } tb.append(tr); }
+    tbl.append(tb);
+  });
+  const kb = el('tbody', { class: 'turn' }, el('tr', null, el('th', { colspan: two ? 4 : 2, scope: 'rowgroup', text: 'Hand kept' })));
+  KEPT.forEach(([, label], i) => { const tr = el('tr', null, el('td', { text: label[0].toUpperCase() + label.slice(1) }), el('td', { text: pct(A.keptDist[i], A.n) })); if (two) tr.append(el('td', { text: pct(B.keptDist[i], B.n) }), el('td')); kb.append(tr); });
+  tbl.append(kb);
+  box.append(el('details', { class: 'more' }, el('summary', { text: 'All figures as a table' }), el('div', { class: 'tablewrap' }, tbl)));
+}
+function wheelBlock(s, two) {
+  const w = s.wheel, wrap = el('div');
+  wrap.append(el('h3', { text: 'When a wheel is cast' + (two ? ': ' + s.label : '') }), el('p', { class: 'sub', text: 'Of the games where the first wheel was cast on that turn: how many reached a win or Necropotence by turn 3, against the same games with the wheel left in hand.' }),
+    legend([['c1', 'Wheel cast'], ['cm', 'Same games, wheel held']]));
+  const groups = [];
+  [0, 1, 2].forEach(i => { if (w.cast[i]) groups.push({ tip: `First wheel on turn ${i + 1}`, title: `First wheel on turn ${i + 1} (${pct(w.cast[i], s.n)} of games; ${pct(w.same[i], w.cast[i])} of them win or cast Necropotence that same turn)`, rows: [
+    { label: 'Wheel cast', n: w.cast[i], end: pct(w.by3[i], w.cast[i]), parts: [{ v: w.by3[i], cls: 'c1', name: 'attempt by turn 3' }] },
+    { label: 'Wheel held', n: w.cast[i], end: pct(w.cfBy3[i], w.cast[i]), parts: [{ v: w.cfBy3[i], cls: 'cm', name: 'attempt by turn 3' }] }] }); });
+  wrap.append(barChart(groups, 100));
+  const gain = [0, 1, 2].map(i => 100 * (s.att[i] - s.noWheel[i]) / s.n);
+  wrap.append(el('p', { class: 'hint', text: `Across all games, casting the wheels moved "win or Necropotence" by ${pts(gain[0])} points on turn 1, ${pts(gain[1])} by turn 2 and ${pts(gain[2])} by turn 3, against holding them in the same kept hands.` + (s.keptForWheel ? ` ${pct(s.keptForWheel, s.n)} of games were hands kept only because they could wheel; to see what keeping those costs or gains, compare with "the original list, wheels never cast".` : '') }));
+  return wrap;
+}
+$('save').addEventListener('click', async () => {
+  try { const r = await api('/api/save', { title: $('saveName').value, cards: current() }); $('saveName').value = ''; await loadDecks(r.id); $('status').textContent = 'Saved. It is now under "Saved here".'; }
+  catch (e) { $('status').textContent = e.message; }
+});
+
+// ---------------------------------------------------------------- earlier runs
+function remember(j) {
+  const st = j.stats, A = st.sides[0], B = st.sides[1];
+  const h = store.get('rog.runs', []);
+  h.unshift({ when: Date.now(), deckId: deck.id, title: deck.title, removed: removed.slice(), added: added.map(c => c.name), set: Object.fromEntries(SET_IDS.map(id => [id, $(id).value])), powder: $('usePowder').checked, led: $('intentLED').checked,
+    n: A.n, a: A.att.map(x => x / A.n), b: B ? B.att.map(x => x / B.n) : null, d: B ? st.diff.att.map(x => [x.d, x.se]) : null, label: B ? B.label : '' });
+  store.set('rog.runs', h.slice(0, 40)); renderHistory();
+}
+function renderHistory() {
+  const h = store.get('rog.runs', []), t = $('hist'); $('histBox').hidden = !h.length; t.textContent = '';
+  t.append(el('thead', null, el('tr', null, ...['Run', 'Games', 'By turn 2', 'Change by turn 2', 'Change by turn 3', ''].map(x => el('th', { text: x })))));
+  const tb = el('tbody');
+  for (const r of h) {
+    const what = el('td', null, r.title, el('span', { class: 'note', text: (r.added.length || r.removed.length ? [...r.added.map(n => '+' + n), ...r.removed.map(n => '−' + n)].join(', ') : 'no changes') + (r.label && r.label !== 'Edited' ? ` · ${r.label}` : '') }));
+    const chg = (i) => { if (!r.d) return el('td', { text: '' }); const d = { d: r.d[i][0], se: r.d[i][1] }; return el('td', { class: tone(d), text: `${pts(100 * d.d)} ±${(196 * d.se).toFixed(1)}` + arrow(d) }); };
+    tb.append(el('tr', null, what, el('td', { text: r.n.toLocaleString() }), el('td', { text: (100 * (r.b || r.a)[1]).toFixed(1) + '%' }), chg(1), chg(2), el('td', null, el('button', { class: 'btn', text: 'Load', onclick: () => restore(r) }))));
+  }
+  t.append(tb);
+}
+async function restore(r) {
+  if (!decks.find(d => d.id === r.deckId)) { $('status').textContent = 'That list is no longer here.'; return; }
+  $('deck').value = r.deckId; await loadDeck();
+  for (const id of SET_IDS) if (r.set[id] != null) $(id).value = r.set[id];
+  $('usePowder').checked = r.powder !== false; $('intentLED').checked = r.led !== false; syncSettings();
+  for (const n of r.removed) if (current().includes(n)) removed.push(n);
+  for (const n of r.added) await addCard(n);
+  renderCards(); showTab('test'); scrollTo({ top: 0 });
+}
+$('histClear').addEventListener('click', () => { store.set('rog.runs', []); renderHistory(); });
+
+// ---------------------------------------------------------------- card impact
+let impRows = [], impStop = false;
+async function runImpact() {
+  impStop = false; impRows = []; $('impRun').disabled = true; $('impStop').hidden = false; $('impProg').hidden = false; $('impProg').value = 0;
+  const base = current(), n = +$('impGames').value, st = settings(), t0 = Date.now();
+  const seen = new Set(), list = liveCards().filter(c => c.role !== 'blank' && !seen.has(c.name) && seen.add(c.name));
+  try {
+    for (let i = 0; i < list.length && !impStop; i++) {
+      const c = list[i], cards = base.slice(); cards[cards.indexOf(c.name)] = c.blank;
+      let j = await api('/api/run', { deckId: deck.id, baseCards: base, cards, games: n, settings: st, baseline: 'same' });
+      j = await poll(j, (x) => { if (impStop && x.status === 'running') api('/api/stop', { id: x.id }); });
+      if (j.status === 'done' && j.stats.diff) impRows.push({ card: c, n: j.stats.sides[0].n, diff: j.stats.diff });
+      $('impProg').value = (i + 1) / list.length;
+      const left = (Date.now() - t0) / (i + 1) * (list.length - i - 1) / 1000;
+      $('impStatus').textContent = `${i + 1} of ${list.length} cards` + (left > 3 ? `, about ${left > 90 ? Math.round(left / 60) + ' min' : Math.round(left) + ' s'} left` : '');
+      if (i % 3 === 2) renderImpact();
+    }
+    renderImpact(); $('impStatus').textContent = impStop ? `stopped after ${impRows.length} cards` : `${impRows.length} cards, ${n.toLocaleString()} games each`;
+  } catch (e) { $('impStatus').textContent = e.message; }
+  $('impRun').disabled = false; $('impStop').hidden = true; $('impProg').hidden = true;
+}
+function renderImpact() {
+  const out = $('impOut'); if (!impRows.length) return; out.textContent = '';
+  const [m, ti] = $('impMetric').value.split(':'), i = +ti, what = $('impMetric').selectedOptions[0].textContent;
+  // the run measures "list without the card minus list with it"; what the card adds is the opposite sign
+  const rows = impRows.map(r => ({ r, d: -100 * r.diff[m][i].d, moe: 196 * r.diff[m][i].se })).sort((a, b) => b.d - a.d);
+  out.append(el('h3', { text: 'Points each card adds to ' + what }), el('p', { class: 'sub', text: 'Sorted from most to least. The line is the 95% margin; a hollow dot could be chance. Cards that depend on each other share the credit: taking out either one of a pair shows the whole pair\'s worth. Backup cards never change whether an attempt is cast; choose "attempt with backup" above to see what they add.' }),
+    forest(rows.map(x => ({ label: x.r.card.name, preview: x.r.card.name, d: x.d, moe: x.moe })), true));
+  const tbl = el('table'); tbl.append(el('thead', null, el('tr', null, ...['Card', 'Turn 1', 'By turn 2', 'By turn 3', 'Win by turn 2', 'With backup by turn 2'].map(x => el('th', { text: x })))));
+  const tb = el('tbody'), cell = (d) => { const inv = { d: -d.d, se: d.se }; return el('td', { class: tone(inv), text: `${pts(100 * inv.d)} ±${(196 * d.se).toFixed(1)}` }); };
+  for (const x of rows) tb.append(el('tr', null, el('td', { text: x.r.card.name }), cell(x.r.diff.att[0]), cell(x.r.diff.att[1]), cell(x.r.diff.att[2]), cell(x.r.diff.win[1]), cell(x.r.diff.bk[1])));
+  tbl.append(tb); out.append(el('details', { class: 'more' }, el('summary', { text: 'All figures as a table (points the card adds)' }), el('div', { class: 'tablewrap' }, tbl)));
+}
+$('impRun').addEventListener('click', runImpact);
+$('impStop').addEventListener('click', () => { impStop = true; });
+$('impMetric').addEventListener('change', renderImpact);
+
+// ---------------------------------------------------------------- sample games
+let gNext = 0;
+async function showGames(more) {
+  if (!more) { gNext = 0; $('gOut').textContent = ''; }
+  $('gRun').disabled = true; $('gStatus').textContent = 'playing…';
+  try {
+    const r = await api('/api/trace', { deckId: deck.id, cards: current(), settings: settings(), filter: $('gFilter').value, count: 4, start: gNext });
+    const from = gNext + 1; gNext = r.next;
+    for (const g of r.games) {
+      const head = `Game ${g.game}: ` + (g.turn ? `${g.necro ? 'Necropotence' : g.what} on turn ${g.turn}` : 'no attempt by turn 3') + ` · kept ${g.kept} after ${g.mulls} mulligan${g.mulls === 1 ? '' : 's'}` + (g.wheelTurn ? ` · without the wheel: ${g.noWheelTurn ? 'attempt on turn ' + g.noWheelTurn : 'no attempt'}` : '');
+      const ol = el('ol');
+      for (const line of g.lines) ol.append(el('li', { class: (/^\s{2,}/.test(line) ? 'in' : '') + (/WIN|NECRO|WHEEL/.test(line) ? ' hit' : ''), text: line.trim() }));
+      $('gOut').append(el('div', { class: 'game' }, el('h4', { text: head }), ol));
+    }
+    $('gStatus').textContent = r.games.length ? `looked through games ${from === 1 ? 1 : from} to ${r.next}` : `none in games ${from} to ${r.next}`;
+    $('gMore').hidden = !r.games.length && r.scanned < 1500;
+  } catch (e) { $('gStatus').textContent = e.message; }
+  $('gRun').disabled = false;
+}
+$('gRun').addEventListener('click', () => showGames(false));
+$('gMore').addEventListener('click', () => showGames(true));
+
+// ---------------------------------------------------------------- compare all lists
+let cmpRows = [], cmpTurn = 1;
+async function refreshCompare() { cmpRows = (await api('/api/summary', { settings: settings() })).rows; renderCompare(); }
+function renderCompare() {
+  const i = cmpTurn, val = (r) => r.n ? r.att[i] / r.n : -1;
+  const rows = $('cmpSort').value === 'fast' ? cmpRows.slice().sort((a, b) => val(b) - val(a)) : cmpRows;
+  const short = (r) => r.meta ? `${r.meta.player} (${ord(r.meta.standing)} of ${r.meta.players})` : r.title;
+  const c = $('cmpChart'); c.textContent = '';
+  c.append(legend([['c1', 'Win'], ['c2', 'Necropotence only']]),
+    barChart([{ title: '', tip: TURNS[i], rows: rows.map(r => ({ label: short(r), strong: !r.meta, n: r.n, end: r.n ? pct(r.att[i], r.n) : '', parts: r.n ? [{ v: r.win[i], cls: 'c1', name: 'win' }, { v: r.necro[i], cls: 'c2', name: 'Necropotence only' }] : [] })) }], 100, true),
+    el('p', { class: 'hint', text: `${TURNS[i]}, share of games. Your own lists are in bold.` }));
+  const t = $('cmp'); t.textContent = '';
+  t.append(el('thead', null, el('tr', null, ...['List', 'Games', 'Turn 1', 'By turn 2', 'By turn 3', 'Win by turn 2', 'Win by turn 3', 'With backup by turn 2', 'Cards kept', 'Not simulated'].map(h => el('th', { text: h })))));
+  const tb = el('tbody');
+  for (const r of rows) {
+    const name = el('td', null, r.title, r.meta ? el('span', { class: 'note', text: r.meta.event }) : null);
+    const cells = r.n ? [r.n.toLocaleString(), pct(r.att[0], r.n), pct(r.att[1], r.n), pct(r.att[2], r.n), pct(r.win[1], r.n), pct(r.win[2], r.n), pct(r.bk[1], r.n), (r.kept / r.n).toFixed(2)] : ['–', '', '', '', '', '', '', ''];
+    tb.append(el('tr', null, name, ...cells.map(x => el('td', { text: x })), el('td', { text: r.blank != null ? `${r.blank} of ${r.cards}` : '' })));
+  }
+  t.append(tb);
+}
+for (const b of $('cmpTurn').children) b.addEventListener('click', () => { cmpTurn = +b.dataset.v; for (const x of $('cmpTurn').children) x.setAttribute('aria-pressed', String(x === b)); renderCompare(); });
+$('cmpSort').addEventListener('change', renderCompare);
+$('runAll').addEventListener('click', async () => {
+  stopFlag = false; $('runAll').disabled = true; $('stopAll').hidden = false;
+  const n = +$('games').value, todo = cmpRows.filter(r => r.n < n);
+  let i = 0;
+  for (const r of todo) {
+    if (stopFlag) break; i++;
+    try {
+      const j = await api('/api/run', { deckId: r.id, cards: null, games: n, settings: settings(), baseline: 'same' });
+      await poll(j, (x) => { $('cmpStatus').textContent = `list ${i} of ${todo.length}: ${x.stats.sides[0].n.toLocaleString()} of ${x.n.toLocaleString()} games`; if (stopFlag && x.status === 'running') api('/api/stop', { id: x.id }); });
+    } catch (e) { $('cmpStatus').textContent = e.message; break; }
+    await refreshCompare();
+  }
+  $('cmpStatus').textContent = stopFlag ? 'stopped' : todo.length ? 'done' : `every list already has ${n.toLocaleString()} games for these settings`;
+  $('runAll').disabled = false; $('stopAll').hidden = true;
+});
+$('stopAll').addEventListener('click', () => { stopFlag = true; });
+
+// ---------------------------------------------------------------- tabs and start
+function showTab(t) {
+  if (!['test', 'impact', 'games', 'compare'].includes(t)) t = 'test';
+  tab = t;
+  for (const b of $('tabs').children) b.setAttribute('aria-pressed', String(b.dataset.tab === t));
+  for (const v of ['test', 'impact', 'games', 'compare']) $('view-' + v).hidden = v !== t;
+  $('pick').hidden = t === 'compare';
+  if (t === 'compare') refreshCompare().catch(e => { $('cmpStatus').textContent = e.message; });
+}
+for (const b of $('tabs').children) b.addEventListener('click', () => showTab(b.dataset.tab));
+// A link can carry a starting point: #deck=mine:B&remove=Card A|Card B&add=Card C&wheelKeep=2&baseline=nowheel&run  (also &tab=compare, &theme=light)
+async function start() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  setTheme(p.get('theme') || store.get('rog.theme', 'auto'));
+  await loadDecks(p.get('deck'));
+  for (const id of SET_IDS.concat(['impGames', 'impMetric', 'gFilter'])) if (p.get(id) && [...$(id).options].some(o => o.value === p.get(id))) $(id).value = p.get(id);
+  syncSettings(); renderHistory();
+  for (const n of (p.get('remove') || '').split('|').filter(Boolean)) if (current().includes(n)) removed.push(n);
+  for (const n of (p.get('add') || '').split('|').filter(Boolean)) await addCard(n);
+  renderCards();
+  if (p.get('tab')) showTab(p.get('tab'));
+  if (p.has('cmpTurn')) { const b = [...$('cmpTurn').children].find(x => x.dataset.v === p.get('cmpTurn')); if (b) b.click(); }
+  if (p.has('run')) { if (tab === 'impact') runImpact(); else if (tab === 'games') showGames(false); else if (tab === 'test') run(); }
+}
+start().catch(e => { $('results').textContent = e.message; });
+</script>
+</body>
+</html>

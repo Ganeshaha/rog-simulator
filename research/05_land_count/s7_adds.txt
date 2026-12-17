@@ -1,0 +1,10 @@
+research/05_land_count/lands_31.txt  (98 cards, 40,000 games)
+  T1   8.6   by T2  84.9   by T3  90.6   score  59.8   (win   6.1/ 67.1/ 71.1, Necro   2.6/ 17.8/ 19.4; not found  0.0, free backup by T2  21.9, any backup T1   1.7 by T2  30.5 by T3  31.2)
+
+What each candidate adds in the slot of Underground River (against a blank there), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Force of Negation                 +0.11   0.01   +0.00   +0.01   +0.01
+  Mindbreak Trap                    +0.11   0.01   +0.00   +0.01   +0.01
+  Conqueror's Flail                 +0.07   0.01   -0.00   +0.01   +0.01
+
+(24 s, 200,000 games simulated on 20 threads)

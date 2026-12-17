@@ -1,0 +1,15 @@
+research/05_land_count/lands_36.txt  (98 cards, 40,000 games)
+  T1   8.2   by T2  88.3   by T3  93.0   score  61.2   (win   5.9/ 71.2/ 74.6, Necro   2.3/ 17.0/ 18.4; not found  0.0, free backup by T2  23.2, any backup T1   1.7 by T2  30.3 by T3  31.0)
+
+What each candidate adds in the slot of Sulfurous Springs (against a blank there), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Dispel                            +0.37   0.02   -0.00   +0.03   +0.02
+  Spell Pierce                      +0.37   0.02   -0.00   +0.03   +0.02
+  Miscast                           +0.37   0.02   -0.00   +0.03   +0.02
+  Mystical Dispute                  +0.37   0.02   -0.00   +0.03   +0.02
+  Commandeer                        +0.15   0.01   +0.00   +0.02   +0.02
+  Force of Negation                 +0.10   0.01   +0.00   +0.02   +0.02
+  Mindbreak Trap                    +0.10   0.01   +0.00   +0.02   +0.02
+  Conqueror's Flail                 +0.08   0.01   -0.01   +0.01   +0.01
+
+(45 s, 400,000 games simulated on 20 threads)

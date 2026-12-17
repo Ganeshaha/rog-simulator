@@ -1,0 +1,7 @@
+research/05_land_count/lands_28.txt  (98 cards, 40,000 games)
+  T1   8.4   by T2  82.2   by T3  88.0   score  58.0   (win   5.8/ 64.3/ 68.5, Necro   2.7/ 17.9/ 19.5; not found  0.1, free backup by T2  21.5, any backup T1   1.8 by T2  29.5 by T3  30.3)
+
+What each candidate adds in the slot of Thran Quarry (against a blank there), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+
+(9 s, 80,000 games simulated on 20 threads)

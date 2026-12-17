@@ -1,0 +1,33 @@
+25 cards measured, 73 kept without measuring
+research/05_land_count/lands_35.txt  (98 cards, 40,000 games)
+  T1   8.1   by T2  87.9   by T3  92.7   score  61.4   (win   6.0/ 71.1/ 74.5, Necro   2.1/ 16.8/ 18.2; not found  0.0, free backup by T2  23.3, any backup T1   1.7 by T2  31.1 by T3  31.8)
+
+What each card adds (the list as it is, minus the list with that card replaced by a blank), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Phyrexian Tower                   +1.11   0.05   +0.20   +1.57   +1.17
+  Volcanic Island                   +0.89   0.04   -0.03   +0.78   +0.53
+  Crystal Vein                      +0.89   0.05   +0.22   +0.99   +0.67
+  Flooded Strand                    +0.72   0.04   +0.03   +0.79   +0.56
+  Scalding Tarn                     +0.71   0.04   -0.01   +0.82   +0.59
+  Bloodstained Mire                 +0.70   0.04   +0.03   +0.74   +0.50
+  Polluted Delta                    +0.69   0.04   +0.05   +0.76   +0.56
+  Peat Bog                          +0.69   0.04   -0.07   +0.78   +0.69
+  Tarnished Citadel                 +0.68   0.04   +0.02   +0.80   +0.61
+  Misty Rainforest                  +0.67   0.04   -0.01   +0.74   +0.54
+  Arid Mesa                         +0.67   0.04   +0.01   +0.73   +0.51
+  Verdant Catacombs                 +0.67   0.04   +0.02   +0.73   +0.57
+  Marsh Flats                       +0.66   0.04   -0.02   +0.73   +0.53
+  Underground River                 +0.66   0.04   +0.05   +0.74   +0.59
+  Sandstone Needle                  +0.65   0.04   -0.08   +0.66   +0.56
+  Watery Grave                      +0.65   0.04   -0.04   +0.73   +0.52
+  Badlands                          +0.62   0.04   +0.02   +0.69   +0.51
+  Luxury Suite                      +0.62   0.04   +0.00   +0.67   +0.46
+  Blood Crypt                       +0.61   0.04   +0.02   +0.73   +0.55
+  Thran Quarry                      +0.61   0.04   +0.01   +0.74   +0.52
+  Wooded Foothills                  +0.60   0.04   -0.04   +0.64   +0.50
+  Ebon Stronghold                   +0.58   0.04   -0.06   +0.67   +0.62
+  Underground Sea                   +0.56   0.04   +0.01   +0.66   +0.55
+  Blackcleave Cliffs                +0.52   0.03   +0.03   +0.60   +0.46
+  Dwarven Ruins                     +0.50   0.03   -0.10   +0.58   +0.44
+
+(109 s, 1,040,000 games simulated on 20 threads)

@@ -1,0 +1,28 @@
+20 cards measured, 78 kept without measuring
+research/05_land_count/lands_30.txt  (98 cards, 40,000 games)
+  T1   8.3   by T2  84.1   by T3  89.7   score  59.2   (win   5.7/ 66.9/ 71.1, Necro   2.7/ 17.2/ 18.7; not found  0.1, free backup by T2  21.8, any backup T1   1.7 by T2  30.1 by T3  30.9)
+
+What each card adds (the list as it is, minus the list with that card replaced by a blank), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Underground Sea                   +2.04   0.06   +0.13   +2.28   +2.00
+  Phyrexian Tower                   +1.38   0.05   +0.31   +1.88   +1.47
+  Volcanic Island                   +1.24   0.05   -0.07   +1.18   +0.91
+  Crystal Vein                      +0.96   0.05   +0.18   +1.19   +0.86
+  Marsh Flats                       +0.95   0.04   +0.03   +1.08   +0.89
+  Bloodstained Mire                 +0.95   0.05   -0.01   +1.08   +0.92
+  Wooded Foothills                  +0.94   0.04   -0.01   +1.06   +0.86
+  Verdant Catacombs                 +0.93   0.05   +0.04   +1.12   +0.92
+  Scalding Tarn                     +0.91   0.04   -0.03   +1.02   +0.77
+  Flooded Strand                    +0.90   0.04   -0.01   +1.03   +0.83
+  Peat Bog                          +0.90   0.04   -0.14   +1.07   +1.13
+  Misty Rainforest                  +0.90   0.04   +0.03   +1.08   +0.83
+  Tarnished Citadel                 +0.85   0.04   +0.04   +1.03   +0.83
+  Blood Crypt                       +0.83   0.04   +0.03   +0.95   +0.77
+  Polluted Delta                    +0.82   0.04   -0.01   +1.04   +0.84
+  Arid Mesa                         +0.81   0.04   +0.02   +1.01   +0.76
+  Ebon Stronghold                   +0.80   0.04   -0.13   +0.94   +0.92
+  Thran Quarry                      +0.80   0.04   +0.01   +0.95   +0.80
+  Badlands                          +0.73   0.04   -0.02   +0.96   +0.80
+  Sandstone Needle                  +0.72   0.04   -0.12   +0.80   +0.73
+
+(88 s, 840,000 games simulated on 20 threads)

@@ -1,0 +1,222 @@
+decks/custom/poly_rog_best.txt  (98 cards, 200,000 games)
+  as set:      T1   8.2   by T2  89.2   by T3  93.7   score  60.9   (win   5.9/ 72.4/ 75.6, Necro   2.3/ 16.8/ 18.1; not found  0.1, free backup by T2  22.3, any backup T1   1.5 by T2  28.9 by T3  29.4)
+  tappedLands=0:  T1  10.4   by T2  92.2   by T3  95.4   score  64.2   (win   8.1/ 77.3/ 79.4, Necro   2.3/ 15.0/ 16.0; not found  0.1, free backup by T2  24.6, any backup T1   2.0 by T2  32.1 by T3  32.5)
+
+  second minus first: score +3.31 +/- 0.04   T1 +2.24 +/- 0.04   by T2 +3.07 +/- 0.04   by T3 +1.73 +/- 0.03
+
+  Games by turn of the attempt: rows as set, columns tappedLands=0
+                turn 1    turn 2    turn 3      none
+  turn 1        15,087     1,241         7        13
+  turn 2         5,595   156,102       143       139
+  turn 3            52     3,037     5,853        72
+  none              87     3,269       326     8,977
+  earlier in the second: 12,366 (6.18%)   later: 1,615 (0.81%)   same turn: 93.01%
+
+=== game 27: turn 2 as set, turn 1 with tappedLands=0
+--- as set
+  keep 7 after 0 mull(s): Gemstone Caverns, Dwarven Ruins, Crystal Vein, Transmogrify, Mental Misstep, Flooded Strand or Misty Rainforest, Badlands or Blood Crypt
+  pregame: Gemstone Caverns, exile Crystal Vein
+  T1 upkeep: draw
+     drew Seething Song
+  T1: cast Rograkh
+  T1: land Badlands or Blood Crypt
+  T1: pass
+  T2 upkeep: draw
+     drew Divergent Transformations
+  T2: land Flooded Strand or Misty Rainforest -> Underground Sea or Watery Grave
+  T2: cast Seething Song
+  T2: WIN: Transmogrify
+     backup in hand: Mental Misstep
+--- tappedLands=0
+  keep 7 after 0 mull(s): Gemstone Caverns, Dwarven Ruins, Crystal Vein, Transmogrify, Mental Misstep, Flooded Strand or Misty Rainforest, Badlands or Blood Crypt
+  pregame: Gemstone Caverns, exile Crystal Vein
+  T1 upkeep: draw
+     drew Seething Song
+  T1: cast Rograkh
+  T1: land Dwarven Ruins
+  T1: use Dwarven Ruins (sac)
+  T1: cast Seething Song
+  T1: WIN: Transmogrify
+     backup in hand: Mental Misstep
+
+=== game 40: turn 2 as set, turn 1 with tappedLands=0
+--- as set
+  keep 7 after 0 mull(s): Paradise Mantle, Dark Ritual, Peat Bog, Mox Amber, Necropotence, Final Fortune or Underworld Breach, City of Traitors [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Pyroblast or Red Elemental Blast or Redirect Lightning
+  T1: cast Rograkh
+  T1: cast Mox Amber
+  T1: cast Paradise Mantle
+  T1: land Peat Bog
+  T1: equip Paradise Mantle
+  T1: pass
+  T2 upkeep: draw
+     drew Phyrexian Tower
+  T2: land Phyrexian Tower
+  T2: cast Dark Ritual
+  T2: CAST NECRO: Necropotence
+     backup in hand: Pyroblast/REB
+--- tappedLands=0
+  keep 7 after 0 mull(s): Paradise Mantle, Dark Ritual, Peat Bog, Mox Amber, Necropotence, Final Fortune or Underworld Breach, City of Traitors [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Pyroblast or Red Elemental Blast or Redirect Lightning
+  T1: cast Rograkh
+  T1: cast Mox Amber
+  T1: cast Paradise Mantle
+  T1: land Peat Bog
+  T1: use Peat Bog
+  T1: equip Paradise Mantle
+  T1: cast Dark Ritual
+  T1: CAST NECRO: Necropotence
+     backup in hand: Pyroblast/REB
+
+=== game 51: turn 3 as set, turn 2 with tappedLands=0
+--- as set
+  keep 3 after 5 mull(s): Mystical Tutor, Ebon Stronghold, Volcanic Island [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Wishclaw Talisman
+  T1: cast Rograkh
+  T1: land Volcanic Island
+  T1: pass
+  T2 upkeep: draw
+     drew Mana Vault
+  T2: land Ebon Stronghold
+  T2: cast Mana Vault
+  T2: pass
+  T3 upkeep: tutor with Mystical Tutor
+     fetched Dark Ritual
+  T3 upkeep: draw
+     drew Dark Ritual
+  T3: use Ebon Stronghold (sac)
+  T3: cast Dark Ritual
+  T3: use Mana Vault
+  T3: cast Wishclaw Talisman
+  T3: tutor with Wishclaw Talisman
+     fetched Beseech the Mirror
+  T3: WIN: Beseech the Mirror (bargained) -> Polymorph
+     backup in hand: none
+--- tappedLands=0
+  keep 3 after 5 mull(s): Mystical Tutor, Ebon Stronghold, Bloodstained Mire or Polluted Delta or Scalding Tarn [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Divergent Transformations
+  T1: cast Rograkh
+  T1: land Bloodstained Mire or Polluted Delta or Scalding Tarn -> Volcanic Island
+  T1: tutor with Mystical Tutor
+     fetched Rite of Flame
+  T1: pass
+  T2 upkeep: draw
+     drew Rite of Flame
+  T2: land Ebon Stronghold
+  T2: cast Rite of Flame
+  T2: use Ebon Stronghold (sac)
+  T2: WIN: Divergent Transformations
+     backup in hand: none
+
+=== game 79: turn 2 as set, turn 1 with tappedLands=0
+--- as set
+  keep 6 after 2 mull(s): Lion's Eye Diamond, Mox Diamond, Peat Bog, Seething Song, Wishclaw Talisman, Badlands or Blood Crypt
+  pregame: -
+  T1 upkeep: draw
+     drew Marsh Flats or Verdant Catacombs
+  T1: cast Rograkh
+  T1: cast Lion's Eye Diamond
+  T1: land Peat Bog
+  T1: cast Mox Diamond [Badlands or Blood Crypt]
+  T1: pass
+  T2 upkeep: draw
+     drew Flusterstorm or Swan Song
+  T2: land Marsh Flats or Verdant Catacombs -> Underground Sea or Watery Grave
+  T2: cast Wishclaw Talisman
+  T2: crack LED
+  T2: use Peat Bog
+  T2: tutor with Wishclaw Talisman
+     fetched Beseech the Mirror
+  T2: WIN: Beseech the Mirror (bargained) -> Polymorph
+     backup in hand: none
+--- tappedLands=0
+  keep 6 after 2 mull(s): Lion's Eye Diamond, Mox Diamond, Peat Bog, Wishclaw Talisman, Badlands or Blood Crypt, Desperate Ritual or Pyretic Ritual
+  pregame: -
+  T1 upkeep: draw
+     drew Marsh Flats or Verdant Catacombs
+  T1: cast Rograkh
+  T1: cast Lion's Eye Diamond
+  T1: land Peat Bog
+  T1: cast Mox Diamond [Badlands or Blood Crypt]
+  T1: use Peat Bog
+  T1: cast Desperate Ritual or Pyretic Ritual
+  T1: cast Wishclaw Talisman
+  T1: crack LED
+  T1: tutor with Wishclaw Talisman
+     fetched Transmogrify
+  T1: WIN: Transmogrify
+     backup in hand: none
+
+=== game 88: turn 2 as set, turn 1 with tappedLands=0
+--- as set
+  keep 7 after 1 mull(s): Dark Ritual, a five-colour land, Dwarven Ruins, Cabal Ritual, Lotus Petal, Mystical Tutor, Fierce Guardianship
+  pregame: -
+  T1 upkeep: draw
+     drew Reality Scramble
+  T1: cast Rograkh
+  T1: cast Lotus Petal
+  T1: land a five-colour land
+  T1: tutor with Mystical Tutor
+     fetched Beseech the Mirror
+  T1: pass
+  T2 upkeep: draw
+     drew Beseech the Mirror
+  T2: land Dwarven Ruins
+  T2: cast Dark Ritual
+  T2: cast Cabal Ritual
+  T2: WIN: Beseech the Mirror (bargained) -> Polymorph
+     backup in hand: Fierce Guardianship
+--- tappedLands=0
+  keep 7 after 1 mull(s): Dark Ritual, a five-colour land, Dwarven Ruins, Cabal Ritual, Lotus Petal, Mystical Tutor, Fierce Guardianship
+  pregame: -
+  T1 upkeep: draw
+     drew Reality Scramble
+  T1: cast Rograkh
+  T1: cast Lotus Petal
+  T1: land Dwarven Ruins
+  T1: use Lotus Petal
+  T1: cast Dark Ritual
+  T1: cast Cabal Ritual
+  T1: use Dwarven Ruins (sac)
+  T1: WIN: Reality Scramble
+     backup in hand: Fierce Guardianship
+
+=== game 107: turn 2 as set, turn 1 with tappedLands=0
+--- as set
+  keep 7 after 1 mull(s): Sol Ring, Reality Scramble, Peat Bog, Marsh Flats or Verdant Catacombs, Tainted Pact, Mox Amber, Springleaf Drum
+  pregame: -
+  T1 upkeep: draw
+     drew Arid Mesa or Wooded Foothills
+  T1: cast Rograkh
+  T1: cast Mox Amber
+  T1: land Peat Bog
+  T1: cast Sol Ring
+  T1: cast Springleaf Drum
+  T1: pass
+  T2 upkeep: draw
+     drew Thran Quarry
+  T2: WIN: Reality Scramble
+     backup in hand: none
+--- tappedLands=0
+  keep 7 after 1 mull(s): Sol Ring, Reality Scramble, Peat Bog, Marsh Flats or Verdant Catacombs, Tainted Pact, Mox Amber, Springleaf Drum
+  pregame: -
+  T1 upkeep: draw
+     drew Arid Mesa or Wooded Foothills
+  T1: cast Rograkh
+  T1: cast Mox Amber
+  T1: land Peat Bog
+  T1: use Peat Bog
+  T1: cast Sol Ring
+  T1: cast Springleaf Drum
+  T1: WIN: Reality Scramble
+     backup in hand: none
+
+(257 s, 400,000 games simulated on 4 threads)

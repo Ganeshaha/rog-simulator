@@ -1,0 +1,290 @@
+[
+ {
+  "file": "01_2026-10-24_1of150.txt",
+  "date": "2026-10-24",
+  "standing": 1,
+  "players": 150
+ },
+ {
+  "file": "02_2026-12-13_1of133.txt",
+  "date": "2026-12-13",
+  "standing": 1,
+  "players": 133
+ },
+ {
+  "file": "03_2026-11-21_1of108.txt",
+  "date": "2026-11-21",
+  "standing": 1,
+  "players": 108
+ },
+ {
+  "file": "04_2026-11-21_1of104.txt",
+  "date": "2026-11-21",
+  "standing": 1,
+  "players": 104
+ },
+ {
+  "file": "05_2026-12-05_1of92.txt",
+  "date": "2026-12-05",
+  "standing": 1,
+  "players": 92
+ },
+ {
+  "file": "06_2026-11-08_1of86.txt",
+  "date": "2026-11-08",
+  "standing": 1,
+  "players": 86
+ },
+ {
+  "file": "07_2026-10-24_1of72.txt",
+  "date": "2026-10-24",
+  "standing": 1,
+  "players": 72
+ },
+ {
+  "file": "08_2026-12-12_1of68.txt",
+  "date": "2026-12-12",
+  "standing": 1,
+  "players": 68
+ },
+ {
+  "file": "09_2026-11-20_1of68.txt",
+  "date": "2026-11-20",
+  "standing": 1,
+  "players": 68
+ },
+ {
+  "file": "10_2026-10-31_1of65.txt",
+  "date": "2026-10-31",
+  "standing": 1,
+  "players": 65
+ },
+ {
+  "file": "11_2026-10-24_1of65.txt",
+  "date": "2026-10-24",
+  "standing": 1,
+  "players": 65
+ },
+ {
+  "file": "12_2026-11-14_1of64.txt",
+  "date": "2026-11-14",
+  "standing": 1,
+  "players": 64
+ },
+ {
+  "file": "13_2026-11-14_1of62.txt",
+  "date": "2026-11-14",
+  "standing": 1,
+  "players": 62
+ },
+ {
+  "file": "14_2026-10-03_1of62.txt",
+  "date": "2026-10-03",
+  "standing": 1,
+  "players": 62
+ },
+ {
+  "file": "15_2026-10-03_1of62.txt",
+  "date": "2026-10-03",
+  "standing": 1,
+  "players": 62
+ },
+ {
+  "file": "16_2026-11-28_1of60.txt",
+  "date": "2026-11-28",
+  "standing": 1,
+  "players": 60
+ },
+ {
+  "file": "17_2026-11-28_1of60.txt",
+  "date": "2026-11-28",
+  "standing": 1,
+  "players": 60
+ },
+ {
+  "file": "18_2026-11-29_1of59.txt",
+  "date": "2026-11-29",
+  "standing": 1,
+  "players": 59
+ },
+ {
+  "file": "19_2026-11-21_1of59.txt",
+  "date": "2026-11-21",
+  "standing": 1,
+  "players": 59
+ },
+ {
+  "file": "20_2026-09-19_1of59.txt",
+  "date": "2026-09-19",
+  "standing": 1,
+  "players": 59
+ },
+ {
+  "file": "21_2026-11-15_1of57.txt",
+  "date": "2026-11-15",
+  "standing": 1,
+  "players": 57
+ },
+ {
+  "file": "22_2026-10-18_1of54.txt",
+  "date": "2026-10-18",
+  "standing": 1,
+  "players": 54
+ },
+ {
+  "file": "23_2026-10-24_1of53.txt",
+  "date": "2026-10-24",
+  "standing": 1,
+  "players": 53
+ },
+ {
+  "file": "24_2026-11-08_1of52.txt",
+  "date": "2026-11-08",
+  "standing": 1,
+  "players": 52
+ },
+ {
+  "file": "25_2026-12-12_1of51.txt",
+  "date": "2026-12-12",
+  "standing": 1,
+  "players": 51
+ },
+ {
+  "file": "26_2026-10-10_1of50.txt",
+  "date": "2026-10-10",
+  "standing": 1,
+  "players": 50
+ },
+ {
+  "file": "27_2026-10-03_1of50.txt",
+  "date": "2026-10-03",
+  "standing": 1,
+  "players": 50
+ },
+ {
+  "file": "28_2026-11-07_2of134.txt",
+  "date": "2026-11-07",
+  "standing": 2,
+  "players": 134
+ },
+ {
+  "file": "29_2026-12-13_2of133.txt",
+  "date": "2026-12-13",
+  "standing": 2,
+  "players": 133
+ },
+ {
+  "file": "30_2026-12-05_2of100.txt",
+  "date": "2026-12-05",
+  "standing": 2,
+  "players": 100
+ },
+ {
+  "file": "31_2026-10-17_2of91.txt",
+  "date": "2026-10-17",
+  "standing": 2,
+  "players": 91
+ },
+ {
+  "file": "32_2026-12-05_2of89.txt",
+  "date": "2026-12-05",
+  "standing": 2,
+  "players": 89
+ },
+ {
+  "file": "33_2026-12-12_2of77.txt",
+  "date": "2026-12-12",
+  "standing": 2,
+  "players": 77
+ },
+ {
+  "file": "34_2026-12-12_2of75.txt",
+  "date": "2026-12-12",
+  "standing": 2,
+  "players": 75
+ },
+ {
+  "file": "35_2026-11-01_2of74.txt",
+  "date": "2026-11-01",
+  "standing": 2,
+  "players": 74
+ },
+ {
+  "file": "36_2026-10-10_2of67.txt",
+  "date": "2026-10-10",
+  "standing": 2,
+  "players": 67
+ },
+ {
+  "file": "37_2026-10-10_2of66.txt",
+  "date": "2026-10-10",
+  "standing": 2,
+  "players": 66
+ },
+ {
+  "file": "38_2026-09-19_2of63.txt",
+  "date": "2026-09-19",
+  "standing": 2,
+  "players": 63
+ },
+ {
+  "file": "39_2026-11-28_2of60.txt",
+  "date": "2026-11-28",
+  "standing": 2,
+  "players": 60
+ },
+ {
+  "file": "40_2026-09-26_2of59.txt",
+  "date": "2026-09-26",
+  "standing": 2,
+  "players": 59
+ },
+ {
+  "file": "41_2026-12-12_2of57.txt",
+  "date": "2026-12-12",
+  "standing": 2,
+  "players": 57
+ },
+ {
+  "file": "42_2026-11-15_2of57.txt",
+  "date": "2026-11-15",
+  "standing": 2,
+  "players": 57
+ },
+ {
+  "file": "43_2026-12-05_2of54.txt",
+  "date": "2026-12-05",
+  "standing": 2,
+  "players": 54
+ },
+ {
+  "file": "44_2026-09-26_2of54.txt",
+  "date": "2026-09-26",
+  "standing": 2,
+  "players": 54
+ },
+ {
+  "file": "45_2026-10-24_2of53.txt",
+  "date": "2026-10-24",
+  "standing": 2,
+  "players": 53
+ },
+ {
+  "file": "46_2026-09-19_2of50.txt",
+  "date": "2026-09-19",
+  "standing": 2,
+  "players": 50
+ },
+ {
+  "file": "47_2026-10-31_3of105.txt",
+  "date": "2026-10-31",
+  "standing": 3,
+  "players": 105
+ },
+ {
+  "file": "48_2026-11-21_3of100.txt",
+  "date": "2026-11-21",
+  "standing": 3,
+  "players": 100
+ }
+]

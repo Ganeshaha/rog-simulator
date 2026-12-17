@@ -1,0 +1,27 @@
+19 cards measured, 79 kept without measuring
+research/05_land_count/lands_29.txt  (98 cards, 40,000 games)
+  T1   8.2   by T2  83.2   by T3  88.9   score  58.8   (win   5.7/ 65.3/ 69.4, Necro   2.5/ 17.9/ 19.6; not found  0.1, free backup by T2  21.9, any backup T1   1.8 by T2  30.2 by T3  30.9)
+
+What each card adds (the list as it is, minus the list with that card replaced by a blank), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Underground Sea                   +2.03   0.06   +0.03   +2.33   +1.95
+  Phyrexian Tower                   +1.60   0.06   +0.30   +2.16   +1.71
+  Volcanic Island                   +1.20   0.05   -0.04   +1.20   +0.92
+  Crystal Vein                      +1.07   0.05   +0.23   +1.27   +0.94
+  Scalding Tarn                     +1.04   0.05   -0.00   +1.18   +0.92
+  Polluted Delta                    +1.03   0.05   +0.03   +1.20   +0.95
+  Peat Bog                          +1.02   0.05   -0.10   +1.24   +1.23
+  Bloodstained Mire                 +1.00   0.05   +0.04   +1.16   +0.94
+  Arid Mesa                         +0.99   0.05   -0.01   +1.10   +0.88
+  Flooded Strand                    +0.96   0.05   +0.05   +1.14   +0.91
+  Wooded Foothills                  +0.93   0.04   +0.00   +1.04   +0.85
+  Misty Rainforest                  +0.93   0.05   -0.01   +1.13   +0.92
+  Verdant Catacombs                 +0.89   0.04   -0.03   +1.04   +0.87
+  Ebon Stronghold                   +0.88   0.04   -0.09   +1.08   +1.00
+  Thran Quarry                      +0.87   0.05   +0.04   +1.06   +0.83
+  Marsh Flats                       +0.87   0.04   +0.03   +1.07   +0.92
+  Blood Crypt                       +0.86   0.04   +0.03   +1.06   +0.95
+  Tarnished Citadel                 +0.86   0.04   -0.01   +1.09   +0.82
+  Badlands                          +0.81   0.04   +0.05   +0.97   +0.76
+
+(83 s, 800,000 games simulated on 20 threads)

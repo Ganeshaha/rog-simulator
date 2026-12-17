@@ -1,0 +1,3 @@
+add Mystic Remora (for Glimmervoid): Glimmervoid => Mystic Remora
+add Rhystic Study (for Glimmervoid): Glimmervoid => Rhystic Study
+add Mystic Remora + Rhystic Study (for Glimmervoid + Luxury Suite): Glimmervoid; Luxury Suite => Mystic Remora; Rhystic Study

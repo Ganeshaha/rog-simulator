@@ -1,0 +1,5 @@
+research/05_land_count/lands_31.txt  (98 cards, 200,000 games)
+  T1   8.4   by T2  84.9   by T3  90.4   score  74.2   (win   5.9/ 67.7/ 71.6, Necro   2.5/ 17.3/ 18.8; not found  0.1, free backup by T2  22.5, any backup T1   1.8 by T2  31.1 by T3  31.8)
+
+
+(23 s, 200,000 games simulated on 20 threads)

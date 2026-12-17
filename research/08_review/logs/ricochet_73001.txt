@@ -1,0 +1,13 @@
+research/04_recheck/final.txt  (98 cards, 200,000 games)
+  T1   8.2   by T2  88.8   by T3  93.4   score  61.1   (win   5.9/ 71.9/ 75.2, Necro   2.3/ 16.9/ 18.2; not found  0.1, free backup by T2  23.4, any backup T1   1.6 by T2  29.6 by T3  30.2)
+
+What each group is worth (the list with it, minus the list without it), percentage points.
+backup: share of games with an attempt by turn 2 that has protection.
+  group                                                       score    +/-      T1    by T2   by T3   backup   earlier    later
+  Glimmervoid -> Ricochet Trap                                +0.14   0.02   +0.01   -0.50   -0.35    +0.73      0.22     0.72
+  Luxury Suite -> Ricochet Trap                               +0.15   0.02   +0.01   -0.52   -0.39    +0.77      0.21     0.78
+  Flusterstorm -> Ricochet Trap                               +0.14   0.01   +0.01   -0.00   -0.00    +0.28      0.02     0.01
+  Swan Song -> Ricochet Trap                                  +0.15   0.01   +0.01   +0.00   -0.00    +0.29      0.02     0.01
+  Flusterstorm+Swan Song -> Ricochet Trap+Mystical Dispute(check)  +0.00   0.00   +0.00   +0.00   +0.00    +0.00      0.00     0.00
+
+(240 s, 1,200,000 games simulated on 20 threads)

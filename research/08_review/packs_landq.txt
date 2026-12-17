@@ -1,0 +1,6 @@
+# quality of the replacement lands used in the tapped-land group test, same slot
+add Morphic Pool for Dwarven Ruins: Dwarven Ruins => Morphic Pool
+add Darkslick Shores for Dwarven Ruins: Dwarven Ruins => Darkslick Shores
+add Shivan Reef for Dwarven Ruins: Dwarven Ruins => Shivan Reef
+add Training Center for Dwarven Ruins: Dwarven Ruins => Training Center
+add Steam Vents for Dwarven Ruins: Dwarven Ruins => Steam Vents

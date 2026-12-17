@@ -1,0 +1,97 @@
+=== round 1: research/04_recheck/list0.txt
+Weak cards against a blank, 120,000 games each (score, +/-, by turn 2):
+  Chaos Mutation                   +0.35 +/- 0.02   by T2 +0.33   (never cut)
+  Glimmervoid                      +0.41 +/- 0.02   by T2 +0.51
+  Sulfurous Springs                +0.43 +/- 0.02   by T2 +0.51
+  Dwarven Ruins                    +0.43 +/- 0.02   by T2 +0.51
+  Strike It Rich                   +0.45 +/- 0.02   by T2 +0.48
+  Blackcleave Cliffs               +0.47 +/- 0.02   by T2 +0.57
+  Sandstone Needle                 +0.47 +/- 0.02   by T2 +0.54
+  Underground River                +0.47 +/- 0.02   by T2 +0.55
+  Swan Song                        +0.47 +/- 0.01   by T2 +0.01
+  Blood Crypt                      +0.48 +/- 0.02   by T2 +0.60
+  Flusterstorm                     +0.48 +/- 0.01   by T2 +0.01
+  Rain of Filth                    +0.49 +/- 0.02   by T2 +0.64
+  Luxury Suite                     +0.50 +/- 0.02   by T2 +0.56
+  Diabolic Intent                  +0.50 +/- 0.02   by T2 +1.03
+Candidates against a blank in the slot of Strike It Rich, 120,000 games each:
+  Vexing Bauble                    +0.65 +/- 0.02   by T2 +0.03
+  Dispel                           +0.46 +/- 0.01   by T2 +0.02
+  Spell Pierce                     +0.46 +/- 0.01   by T2 +0.02
+  Miscast                          +0.46 +/- 0.01   by T2 +0.02
+  Jeweled Amulet                   +0.43 +/- 0.02   by T2 +0.48
+  Arcane Signet                    +0.41 +/- 0.02   by T2 +0.42
+  Fellwar Stone                    +0.41 +/- 0.02   by T2 +0.42
+  Morphic Pool                     +0.40 +/- 0.02   by T2 +0.47
+  Darkslick Shores                 +0.40 +/- 0.02   by T2 +0.47
+  Curse of Opulence                +0.39 +/- 0.02   by T2 +0.42
+  Steam Vents                      +0.36 +/- 0.02   by T2 +0.36
+  Gamble                           +0.31 +/- 0.04   by T2 +0.06
+  Conqueror's Flail                +0.08 +/- 0.01   by T2 +0.01
+  Deadly Rollick                   +0.06 +/- 0.01   by T2 +0.08
+The ten swaps predicted best, each on 300,000 other games (second minus first):
+  Glimmervoid                  -> Vexing Bauble          predicted +0.24   measured +0.18 +/- 0.02   by T2 -0.50   z +11.3   | again: +0.15 +/- 0.02  z +9.6
+  Sulfurous Springs            -> Vexing Bauble          predicted +0.22   measured +0.13 +/- 0.02   by T2 -0.53   z +8.4   | again: +0.15 +/- 0.02  z +9.5
+  Dwarven Ruins                -> Vexing Bauble          predicted +0.22   measured +0.15 +/- 0.02   by T2 -0.51   z +9.6   | again: +0.17 +/- 0.02  z +10.7
+  Strike It Rich               -> Vexing Bauble          predicted +0.20   measured +0.18 +/- 0.02   by T2 -0.46   z +12.0   | again: +0.19 +/- 0.01  z +12.6
+  Blackcleave Cliffs           -> Vexing Bauble          predicted +0.18   measured +0.15 +/- 0.02   by T2 -0.53   z +9.4   | again: +0.18 +/- 0.02  z +11.3
+  Sandstone Needle             -> Vexing Bauble          predicted +0.18   measured +0.13 +/- 0.02   by T2 -0.52   z +8.3   | again: +0.10 +/- 0.02  z +6.3
+  Underground River            -> Vexing Bauble          predicted +0.18   measured +0.16 +/- 0.02   by T2 -0.52   z +10.4   | again: +0.17 +/- 0.02  z +11.1
+  Swan Song                    -> Vexing Bauble          predicted +0.18   measured +0.14 +/- 0.01   by T2 +0.01   z +14.5   | again: +0.16 +/- 0.01  z +16.4
+  Blood Crypt                  -> Vexing Bauble          predicted +0.17   measured +0.13 +/- 0.02   by T2 -0.55   z +8.5   | again: +0.12 +/- 0.02  z +7.3
+  Flusterstorm                 -> Vexing Bauble          predicted +0.17   measured +0.13 +/- 0.01   by T2 +0.01   z +13.9   | again: +0.14 +/- 0.01  z +14.9
+  => made: Strike It Rich -> Vexing Bauble (+0.18)
+
+=== round 2: research/04_recheck/list1.txt
+Weak cards against a blank, 120,000 games each (score, +/-, by turn 2):
+  Chaos Mutation                   +0.32 +/- 0.02   by T2 +0.31   (never cut)
+  Dwarven Ruins                    +0.42 +/- 0.02   by T2 +0.52
+  Luxury Suite                     +0.45 +/- 0.02   by T2 +0.53
+  Flusterstorm                     +0.46 +/- 0.01   by T2 +0.01
+  Blackcleave Cliffs               +0.47 +/- 0.02   by T2 +0.51
+  Underground River                +0.47 +/- 0.02   by T2 +0.57
+  Swan Song                        +0.48 +/- 0.01   by T2 +0.02
+  Badlands                         +0.50 +/- 0.02   by T2 +0.54
+  Sulfurous Springs                +0.50 +/- 0.02   by T2 +0.59
+  Sandstone Needle                 +0.50 +/- 0.02   by T2 +0.56
+  Glimmervoid                      +0.51 +/- 0.02   by T2 +0.57
+  Pyretic Ritual                   +0.51 +/- 0.02   by T2 +0.51
+  Blood Crypt                      +0.52 +/- 0.02   by T2 +0.63
+  Desperate Ritual                 +0.52 +/- 0.02   by T2 +0.52
+Candidates against a blank in the slot of Blackcleave Cliffs, 120,000 games each:
+  Morphic Pool                     +0.45 +/- 0.02   by T2 +0.51
+  Darkslick Shores                 +0.45 +/- 0.02   by T2 +0.51
+  Jeweled Amulet                   +0.43 +/- 0.02   by T2 +0.49
+  Dispel                           +0.43 +/- 0.01   by T2 +0.02
+  Spell Pierce                     +0.43 +/- 0.01   by T2 +0.02
+  Miscast                          +0.43 +/- 0.01   by T2 +0.02
+  Strike It Rich                   +0.42 +/- 0.02   by T2 +0.47
+  Arcane Signet                    +0.40 +/- 0.02   by T2 +0.39
+  Fellwar Stone                    +0.40 +/- 0.02   by T2 +0.39
+  Proteus Staff                    +0.39 +/- 0.02   by T2 +0.68
+  Curse of Opulence                +0.37 +/- 0.02   by T2 +0.44
+  Demonic Consultation             +0.35 +/- 0.04   by T2 +0.20
+  Deadly Rollick                   +0.08 +/- 0.01   by T2 +0.09
+  Conqueror's Flail                +0.07 +/- 0.01   by T2 +0.01
+The ten swaps predicted best, each on 300,000 other games (second minus first):
+  Dwarven Ruins                -> Morphic Pool           predicted +0.02   measured -0.01 +/- 0.01   by T2 +0.00   z -0.9
+  Dwarven Ruins                -> Darkslick Shores       predicted +0.02   measured -0.01 +/- 0.01   by T2 +0.00   z -0.9
+  Dwarven Ruins                -> Jeweled Amulet         predicted +0.01   measured +0.01 +/- 0.01   by T2 -0.01   z +0.4
+  Dwarven Ruins                -> Spell Pierce           predicted +0.00   measured -0.02 +/- 0.01   by T2 -0.53   z -1.6
+  Dwarven Ruins                -> Miscast                predicted +0.00   measured -0.02 +/- 0.01   by T2 -0.53   z -1.6
+  Dwarven Ruins                -> Dispel                 predicted +0.00   measured -0.02 +/- 0.01   by T2 -0.53   z -1.6
+  Luxury Suite                 -> Morphic Pool           predicted -0.00   measured -0.01 +/- 0.01   by T2 +0.01   z -2.3
+  Luxury Suite                 -> Darkslick Shores       predicted -0.00   measured -0.01 +/- 0.01   by T2 +0.01   z -2.3
+  Dwarven Ruins                -> Strike It Rich         predicted -0.01   measured -0.01 +/- 0.01   by T2 -0.04   z -1.1
+  Flusterstorm                 -> Morphic Pool           predicted -0.01   measured -0.04 +/- 0.01   by T2 +0.50   z -2.8
+  => no swap beats the list twice: finished.
+
+Swaps made: Strike It Rich -> Vexing Bauble (+0.18)
+
+Final list, 500,000 games:
+  T1   8.2   by T2  88.8   by T3  93.4   score  61.1   (win   5.9/ 71.9/ 75.1, Necro   2.3/ 16.9/ 18.2; not found  0.1, free backup by T2  23.5, any backup T1   1.6 by T2  29.7 by T3  30.3)
+...holding protection when a mulligan puts cards on the bottom:
+  T1   8.2   by T2  88.8   by T3  93.3   score  62.1   (win   5.8/ 71.7/ 75.0, Necro   2.3/ 17.1/ 18.4; not found  0.1, free backup by T2  24.8, any backup T1   1.7 by T2  31.7 by T3  32.3)
+Final list against the list it started from (default), 300,000 games: +0.23 +/- 0.01   T1 +0.03   by T2 -0.44
+Final list against the list it started from (hold_protection), 300,000 games: +0.21 +/- 0.01   T1 +0.03   by T2 -0.44
+done

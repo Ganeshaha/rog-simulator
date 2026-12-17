@@ -1,0 +1,17 @@
+research/09_fast_list_search/start_best.txt  (98 cards, 200,000 games)
+  T1   8.3   by T2  88.8   by T3  93.4   score  63.0   (win   6.0/ 71.7/ 75.0, Necro   2.3/ 17.1/ 18.4; not found  0.1, free backup by T2  24.7, any backup T1   1.8 by T2  31.6 by T3  32.2)
+
+research/09_fast_list_search/start_35.txt
+  T1   8.3   by T2  87.7   by T3  92.6   score  63.0   (win   5.9/ 70.5/ 74.0, Necro   2.4/ 17.2/ 18.6; not found  0.1, free backup by T2  24.2, any backup T1   1.8 by T2  32.8 by T3  33.4)
+
+  second minus first: score +0.03 +/- 0.03   T1 -0.02 +/- 0.02   by T2 -1.11 +/- 0.03   by T3 -0.79 +/- 0.02
+
+  Games by turn of the attempt: rows the first list, columns the second
+                turn 1    turn 2    turn 3      none
+  turn 1        15,990       463        56        82
+  turn 2           541   158,269       925     1,354
+  turn 3             1       101     8,583       353
+  none              11        89       107    13,075
+  earlier in the second: 850 (0.42%)   later: 3,233 (1.62%)   same turn: 97.96%
+
+(81 s, 400,000 games simulated on 20 threads)

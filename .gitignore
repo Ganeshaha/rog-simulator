@@ -1,0 +1,7 @@
+node_modules/
+*.log
+data/cache/
+target/
+*.exe
+*.pdb
+__pycache__/

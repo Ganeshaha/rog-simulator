@@ -1,0 +1,9 @@
+# burst lands against an ordinary untapped two-colour land in the same slot
+cut Sandstone Needle (vs Morphic Pool): Sandstone Needle => Morphic Pool
+cut Peat Bog (vs Morphic Pool): Peat Bog => Morphic Pool
+cut Dwarven Ruins (vs Morphic Pool): Dwarven Ruins => Morphic Pool
+cut Ebon Stronghold (vs Morphic Pool): Ebon Stronghold => Morphic Pool
+cut Needle + Peat Bog (vs two ordinary lands): Sandstone Needle; Peat Bog => Training Center; Morphic Pool
+cut Ruins + Stronghold (vs two ordinary lands): Dwarven Ruins; Ebon Stronghold => Shivan Reef; Darkslick Shores
+cut All four (vs four ordinary lands): Sandstone Needle; Peat Bog; Dwarven Ruins; Ebon Stronghold => Training Center; Morphic Pool; Shivan Reef; Darkslick Shores
+cut Crystal Vein (vs Morphic Pool): Crystal Vein => Morphic Pool

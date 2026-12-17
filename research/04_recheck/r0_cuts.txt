@@ -1,0 +1,39 @@
+31 cards measured, 67 kept without measuring
+research/04_recheck/list0.txt  (98 cards, 120,000 games)
+  T1   8.2   by T2  89.2   by T3  93.6   score  60.9   (win   5.9/ 72.3/ 75.5, Necro   2.3/ 16.9/ 18.1; not found  0.1, free backup by T2  22.3, any backup T1   1.6 by T2  28.8 by T3  29.4)
+
+What each card adds (the list as it is, minus the list with that card replaced by a blank), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Tainted Pact                      +0.59   0.03   +0.00   +0.89   +0.78
+  Scalding Tarn                     +0.59   0.02   -0.00   +0.62   +0.48
+  Paradise Mantle                   +0.59   0.02   -0.09   +0.61   +0.44
+  Arid Mesa                         +0.55   0.02   +0.03   +0.59   +0.46
+  Flooded Strand                    +0.55   0.02   -0.03   +0.61   +0.44
+  Wishclaw Talisman                 +0.54   0.02   -0.01   +0.88   +0.68
+  Grim Monolith                     +0.54   0.02   +0.14   +0.57   +0.39
+  Misty Rainforest                  +0.54   0.02   +0.00   +0.56   +0.42
+  Desperate Ritual                  +0.54   0.02   +0.27   +0.55   +0.34
+  Bloodstained Mire                 +0.53   0.02   -0.00   +0.59   +0.44
+  Thran Quarry                      +0.53   0.02   -0.00   +0.62   +0.47
+  Verdant Catacombs                 +0.52   0.02   +0.02   +0.56   +0.43
+  Underground Sea                   +0.52   0.02   -0.00   +0.57   +0.42
+  Tarnished Citadel                 +0.51   0.02   -0.01   +0.61   +0.43
+  Pyretic Ritual                    +0.51   0.02   +0.23   +0.51   +0.31
+  Watery Grave                      +0.51   0.02   -0.02   +0.56   +0.42
+  Badlands                          +0.50   0.02   +0.02   +0.59   +0.42
+  Diabolic Intent                   +0.50   0.02   +0.01   +1.03   +0.76
+  Luxury Suite                      +0.50   0.02   +0.01   +0.56   +0.41
+  Rain of Filth                     +0.49   0.02   -0.07   +0.64   +0.39
+  Flusterstorm                      +0.48   0.01   +0.00   +0.01   +0.01
+  Blood Crypt                       +0.48   0.02   +0.01   +0.60   +0.42
+  Swan Song                         +0.47   0.01   +0.00   +0.01   +0.01
+  Underground River                 +0.47   0.02   +0.01   +0.55   +0.42
+  Sandstone Needle                  +0.47   0.02   -0.07   +0.54   +0.42
+  Blackcleave Cliffs                +0.47   0.02   -0.00   +0.57   +0.43
+  Strike It Rich                    +0.45   0.02   +0.00   +0.48   +0.32
+  Dwarven Ruins                     +0.43   0.02   -0.09   +0.51   +0.37
+  Sulfurous Springs                 +0.43   0.02   +0.00   +0.51   +0.37
+  Glimmervoid                       +0.41   0.02   +0.01   +0.51   +0.32
+  Chaos Mutation                    +0.35   0.02   -0.03   +0.33   +0.15
+
+(483 s, 3,840,000 games simulated on 20 threads)

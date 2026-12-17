@@ -1,0 +1,76 @@
+setting: hold_protection  --keepProt 1000
+
+Weak cards against a blank (score, +/-, by turn 2):
+  Chaos Mutation                   +0.36 +/- 0.01   by T2 +0.31
+  Strike It Rich                   +0.44 +/- 0.01   by T2 +0.45
+  Glimmervoid                      +0.45 +/- 0.02   by T2 +0.55
+  Luxury Suite                     +0.46 +/- 0.01   by T2 +0.52
+  Blackcleave Cliffs               +0.49 +/- 0.02   by T2 +0.56
+  Underground River                +0.49 +/- 0.01   by T2 +0.54
+  Badlands                         +0.49 +/- 0.02   by T2 +0.57
+  Dwarven Ruins                    +0.50 +/- 0.02   by T2 +0.54
+  Diabolic Intent                  +0.51 +/- 0.02   by T2 +1.02
+  Sulfurous Springs                +0.51 +/- 0.02   by T2 +0.56
+  Underground Sea                  +0.51 +/- 0.02   by T2 +0.54
+  Blood Crypt                      +0.51 +/- 0.02   by T2 +0.59
+  An Offer You Can't Refuse        +0.52 +/- 0.01   by T2 +0.02
+  Sandstone Needle                 +0.52 +/- 0.02   by T2 +0.56
+  Rain of Filth                    +0.52 +/- 0.02   by T2 +0.65
+  Wishclaw Talisman                +0.52 +/- 0.02   by T2 +0.84
+  Thran Quarry                     +0.53 +/- 0.02   by T2 +0.61
+  Flusterstorm                     +0.54 +/- 0.01   by T2 +0.01
+  Swan Song                        +0.54 +/- 0.01   by T2 +0.01
+  Desperate Ritual                 +0.55 +/- 0.02   by T2 +0.50
+  Defense Grid                     +0.55 +/- 0.01   by T2 +0.01
+  Watery Grave                     +0.55 +/- 0.02   by T2 +0.58
+  Pyretic Ritual                   +0.55 +/- 0.02   by T2 +0.53
+  Tarnished Citadel                +0.57 +/- 0.02   by T2 +0.64
+  Ebon Stronghold                  +0.57 +/- 0.02   by T2 +0.66
+  Misty Rainforest                 +0.58 +/- 0.02   by T2 +0.59
+  Bloodstained Mire                +0.58 +/- 0.02   by T2 +0.58
+  Flooded Strand                   +0.58 +/- 0.02   by T2 +0.61
+  Paradise Mantle                  +0.60 +/- 0.02   by T2 +0.61
+  Polluted Delta                   +0.60 +/- 0.02   by T2 +0.63
+  Verdant Catacombs                +0.60 +/- 0.02   by T2 +0.61
+  Marsh Flats                      +0.60 +/- 0.02   by T2 +0.63
+  Tainted Pact                     +0.63 +/- 0.02   by T2 +0.96
+  Rite of Flame                    +0.67 +/- 0.02   by T2 +0.67
+  Redirect Lightning               +0.72 +/- 0.01   by T2 +0.02
+
+Candidates against a blank, in the slot of An Offer You Can't Refuse:
+  Dispel                           +0.52 +/- 0.01   by T2 +0.02
+  Morphic Pool                     +0.42 +/- 0.01   by T2 +0.50
+  Arcane Signet                    +0.37 +/- 0.01   by T2 +0.39
+  Steam Vents                      +0.37 +/- 0.01   by T2 +0.36
+  Jeweled Amulet                   +0.37 +/- 0.01   by T2 +0.44
+  Curse of Opulence                +0.34 +/- 0.01   by T2 +0.39
+  Lim-DÃ»l's Vault                 +0.33 +/- 0.01   by T2 +0.32
+  Proteus Staff                    +0.32 +/- 0.02   by T2 +0.63
+  Hidden Strings                   +0.32 +/- 0.01   by T2 +0.23
+  Saprazzan Skerry                 +0.31 +/- 0.01   by T2 +0.36
+  Svyelunite Temple                +0.30 +/- 0.01   by T2 +0.37
+  Talisman of Indulgence           +0.29 +/- 0.01   by T2 +0.31
+  Infernal Plunge                  +0.25 +/- 0.01   by T2 +0.24
+  Gamble                           +0.22 +/- 0.03   by T2 +0.04
+  Demonic Consultation             +0.16 +/- 0.03   by T2 +0.12
+
+The ten swaps predicted best, each played out on 300,000 other games (second minus first):
+  Chaos Mutation               -> Dispel                 predicted +0.16   measured +0.15 +/- 0.01   by T2 -0.29   z +11.2
+  Strike It Rich               -> Dispel                 predicted +0.08   measured +0.03 +/- 0.01   by T2 -0.48   z +2.1   | again: +0.05 +/- 0.01  z +3.2
+  Glimmervoid                  -> Dispel                 predicted +0.06   measured +0.02 +/- 0.02   by T2 -0.51   z +1.4
+  Luxury Suite                 -> Dispel                 predicted +0.06   measured -0.00 +/- 0.02   by T2 -0.57   z -0.3
+  Chaos Mutation               -> Morphic Pool           predicted +0.06   measured +0.05 +/- 0.02   by T2 +0.22   z +3.2
+  Blackcleave Cliffs           -> Dispel                 predicted +0.03   measured -0.01 +/- 0.02   by T2 -0.56   z -0.6
+  Underground River            -> Dispel                 predicted +0.03   measured +0.01 +/- 0.02   by T2 -0.57   z +0.3
+  Badlands                     -> Dispel                 predicted +0.03   measured -0.02 +/- 0.02   by T2 -0.56   z -1.5
+  Dwarven Ruins                -> Dispel                 predicted +0.02   measured +0.02 +/- 0.02   by T2 -0.51   z +1.5
+  Chaos Mutation               -> Arcane Signet          predicted +0.01   measured +0.02 +/- 0.02   by T2 +0.08   z +1.3
+  => beats the list twice: Strike It Rich -> Dispel
+
+Other lists against the final list under this setting, 300,000 games (second minus first):
+  start_light      -1.21 +/- 0.03   T1 +0.05   by T2 +1.50
+  a3_fast          -0.13 +/- 0.02   T1 +0.15   by T2 +0.11
+  a2_protected     -0.21 +/- 0.03   T1 +0.04   by T2 -0.61
+  b2_backup        -0.15 +/- 0.03   T1 +0.00   by T2 -1.47
+  b1_speed         -0.93 +/- 0.03   T1 -0.02   by T2 +1.81
+done

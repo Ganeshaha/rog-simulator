@@ -1,0 +1,5 @@
+research/02_best_list_search/start_light.txt  (98 cards, 200,000 games)
+  T1   8.2   by T2  90.6   by T3  94.6   score  76.7   (win   6.1/ 74.6/ 77.5, Necro   2.1/ 15.9/ 17.1; not found  0.1, free backup by T2  20.8, any backup T1   1.5 by T2  25.3 by T3  25.7)
+
+
+(25 s, 200,000 games simulated on 20 threads)

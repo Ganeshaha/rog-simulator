@@ -1,0 +1,41 @@
+# The core of the polymorph list: cards that are never cut, so `optimize cuts` does not spend games on them and
+# `optimize climb` never swaps them out.
+# Used by: optimize cuts --keep tools/poly_core.txt   and   optimize climb --keep tools/poly_core.txt
+# the one creature
+Griselbrand
+# polymorph effects
+Polymorph
+Transmogrify
+Reality Scramble
+Divergent Transformations
+Lukka, Coppercoat Outcast
+Chaos Mutation
+# the ways to win once Griselbrand is in play or Necropotence has resolved
+Underworld Breach
+Brain Freeze
+Lion's Eye Diamond
+Mnemonic Betrayal
+Praetor's Grasp
+Final Fortune
+Borne Upon a Wind
+# fast mana
+Sol Ring
+Mana Vault
+Lotus Petal
+Chrome Mox
+Mox Diamond
+Mox Amber
+Dark Ritual
+Cabal Ritual
+Culling the Weak
+Ancient Tomb
+City of Traitors
+Gemstone Caverns
+# five-colour lands
+Command Tower
+City of Brass
+Mana Confluence
+Gemstone Mine
+Forbidden Orchard
+Exotic Orchard
+Starting Town

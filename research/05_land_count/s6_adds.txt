@@ -1,0 +1,11 @@
+research/05_land_count/lands_32.txt  (98 cards, 40,000 games)
+  T1   8.2   by T2  85.7   by T3  91.2   score  60.3   (win   5.8/ 68.4/ 72.3, Necro   2.3/ 17.3/ 18.9; not found  0.0, free backup by T2  22.1, any backup T1   1.7 by T2  31.0 by T3  31.7)
+
+What each candidate adds in the slot of Blackcleave Cliffs (against a blank there), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Commandeer                        +0.21   0.02   +0.01   +0.01   +0.01
+  Conqueror's Flail                 +0.09   0.01   +0.00   +0.01   +0.01
+  Force of Negation                 +0.08   0.01   +0.01   +0.01   +0.01
+  Mindbreak Trap                    +0.07   0.01   +0.01   +0.01   +0.01
+
+(27 s, 240,000 games simulated on 20 threads)

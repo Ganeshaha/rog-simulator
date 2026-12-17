@@ -1,0 +1,63 @@
+decks/custom/poly_rog_best.txt  (98 cards, 200,000 games)
+  T1   8.2   by T2  89.3   by T3  93.7   score  61.0   (win   5.9/ 72.5/ 75.7, Necro   2.2/ 16.8/ 18.0; not found  0.1, free backup by T2  22.4, any backup T1   1.6 by T2  29.0 by T3  29.5)
+
+What each group is worth (the list with it, minus the list without it), percentage points.
+backup: share of games with an attempt by turn 2 that has protection.
+  group                                                       score    +/-      T1    by T2   by T3   backup
+  Reanimation (Entomb + Reanimate), against blanks            +1.01   0.02   +0.37   +1.24   +0.68    +0.83
+  Reanimation, against the two best other cards               +0.13   0.03   +0.36   +0.70   +0.28    -0.41
+  Entomb alone, against a blank                               +1.13   0.02   +0.37   +1.21   +0.82    +1.04
+  Reanimate alone, against a blank                            +1.09   0.02   +0.36   +1.26   +0.85    +0.92
+  Necropotence line (Necro + Final Fortune + Borne Upon a Wind)  +7.29   0.05   +1.58  +10.63   +8.25    +4.05
+  Necropotence line, against three other cards                +5.77   0.05   +1.51   +9.25   +7.16    +2.33
+  Breach win pile (5 cards), against blanks                   +0.61   0.02   +0.34   +1.50   +0.75    -0.15
+  Breach win pile, against five other cards                   -1.63   0.03   +0.35   +0.05   -0.32    -3.26
+  Six polymorph effects, against blanks                      +12.86   0.07   +0.41  +15.90  +12.04   +10.63
+  The two dearest polymorphs (Lukka + Chaos Mutation), against blanks  +1.07   0.02   +0.10   +1.07   +0.57    +1.17
+  The two dearest polymorphs, against two other cards         +0.18   0.03   +0.12   +0.53   +0.18    -0.09
+  Four-mana polymorphs beyond the first (Transmogrify + Reality Scramble + Divergent), against blanks  +6.61   0.05   +2.00   +7.10   +4.71    +6.13
+  All protection (14 cards), against blanks                  +14.98   0.05   +0.21   +0.45   +0.29   +28.97
+  Free counterspells (7), against blanks                      +9.70   0.05   +0.05   +0.12   +0.08   +18.86
+  Pitch counters (Force of Will + Misdirection), against blanks  +1.23   0.02   +0.01   +0.02   +0.01    +2.39
+  Pitch counters, against two other cards                     +0.42   0.02   -0.00   -0.01   -0.01    +0.83
+  One-mana blue counters (3), against blanks                  +1.67   0.02   +0.12   +0.25   +0.18    +3.04
+  One-mana blue counters, against three other cards           +0.60   0.03   +0.23   -1.06   -0.76    +2.09
+  Red blasts (3), against blanks                              +2.02   0.02   +0.04   +0.05   +0.02    +3.94
+  Red blasts, against three other cards                       +0.94   0.03   +0.07   -1.26   -0.90    +2.96
+  Paid protection (3 blue + 3 red + Defense Grid), against blanks  +4.53   0.03   +0.16   +0.31   +0.21    +8.62
+  Paid protection, against seven other cards                  +2.51   0.05   +0.20   -2.60   -1.94    +7.29
+  Defense Grid alone, against a blank                         +0.57   0.01   +0.00   +0.01   +0.01    +1.12
+  All ten tutors, against blanks                             +22.13   0.08   -1.86  +33.29  +30.55   +12.24
+  One-mana tutors to the top (Vampiric + Imperial Seal + Mystical + Personal + Scheming Symmetry), against blanks +13.31   0.07   -2.90  +19.83  +15.18    +8.89
+  Dearer tutors (Demonic + Diabolic Intent + Beseech + Wishclaw + Tainted Pact), against blanks  +4.48   0.05   +0.57   +7.03   +5.98    +2.04
+  The three weakest tutors (Wishclaw + Diabolic Intent + Tainted Pact), against three other cards  +0.44   0.04   +0.05   +1.96   +1.72    -1.05
+  Black rituals (Dark Ritual + Cabal Ritual + Culling the Weak), against blanks  +5.69   0.05   +3.58   +6.42   +3.97    +4.52
+  Red rituals (Rite of Flame + Pyretic + Desperate + Seething Song + Jeska's Will + Strike It Rich), against blanks  +4.11   0.04   +1.31   +3.79   +2.38    +4.39
+  Red rituals, against six other cards                        +1.51   0.04   +1.44   +1.16   +0.52    +1.59
+  Three-mana red rituals (Pyretic + Desperate + Seething Song), against three other cards  +0.52   0.03   +0.87   +0.18   +0.00    +0.64
+  Zero-mana artifacts (Petal + Chrome Mox + Mox Diamond + Mox Amber), against blanks  +5.20   0.05   +3.99   +5.45   +3.15    +4.37
+  Big rocks (Sol Ring + Mana Vault + Grim Monolith), against blanks  +3.89   0.04   +1.24   +3.97   +2.68    +3.76
+  Creature-tap mana (Springleaf Drum + Paradise Mantle), against blanks  +1.89   0.03   +0.01   +2.00   +1.35    +1.94
+  Creature-tap mana, against two other cards                  +0.99   0.02   +0.10   +0.97   +0.64    +1.07
+  Rain of Filth + Strike It Rich, against two other cards     +0.05   0.03   -0.07   +0.61   +0.34    -0.41
+  Serum Powder, against a blank                               +0.77   0.03   +0.14   +0.94   +0.43    +0.68
+  Two-mana lands that stay (Ancient Tomb + City of Traitors + Crystal Vein + Phyrexian Tower), against blanks  +3.83   0.04   +0.86   +4.71   +3.20    +3.09
+  Burst lands (Sandstone Needle + Dwarven Ruins + Ebon Stronghold + Peat Bog), against blanks  +2.29   0.03   -0.37   +2.70   +2.29    +2.08
+  Burst lands, against four two-colour lands                  +0.62   0.03   -0.33   +0.71   +0.80    +0.59
+  Nine fetch lands, against blanks                            +6.94   0.05   +0.07   +8.15   +6.30    +6.15
+  The four off-colour fetches (Flooded Strand + Arid Mesa + Wooded Foothills + Verdant Catacombs), against four two-colour lands  +0.62   0.02   +0.03   +0.52   +0.43    +0.72
+  Four weakest lands (Glimmervoid + Luxury Suite + Blackcleave Cliffs + Badlands), against blanks  +2.11   0.03   -0.00   +2.53   +1.86    +1.86
+  Four weakest lands, against four counters                   +0.74   0.04   -0.02   +2.47   +1.81    -0.78
+  An Offer You Can't Refuse alone, against a blank            +0.67   0.01   +0.11   +0.23   +0.16    +1.09
+  An Offer You Can't Refuse, against a plain one-mana counter  +0.18   0.01   +0.11   +0.22   +0.15    +0.14
+  Jeweled Amulet (for Strike It Rich)                         +0.02   0.01   -0.03   +0.04   +0.03    +0.01
+  Deadly Rollick (for Strike It Rich)                         -0.34   0.01   +0.06   -0.39   -0.27    -0.35
+  Offer package, Jeweled Amulet + Deadly Rollick (for Strike It Rich + Glimmervoid)  -0.39   0.02   +0.00   -0.43   -0.29    -0.38
+  Offer + Paradise Mantle, against blanks                     +1.23   0.02   -0.01   +0.85   +0.62    +1.65
+  Vexing Bauble (for Strike It Rich)                          +0.21   0.02   +0.01   -0.45   -0.30    +0.80
+  Vexing Bauble (for Defense Grid)                            +0.08   0.01   -0.01   +0.02   +0.01    +0.14
+  Conqueror's Flail (for Strike It Rich)                      -0.33   0.02   +0.01   -0.47   -0.32    -0.24
+  Conqueror's Flail (for Defense Grid)                        -0.49   0.01   +0.00   -0.00   +0.00    -0.96
+  Vexing Bauble + Conqueror's Flail (for Strike It Rich + Glimmervoid)  -0.19   0.02   +0.01   -0.99   -0.68    +0.51
+
+(1359 s, 11,200,000 games simulated on 20 threads)

@@ -1,0 +1,2 @@
+2026-12-16 23:03:49  run started
+2026-12-16 23:03:49  climb c1_light_050 started (start start_light, unprotected attempt counts 0.5, seed 101)

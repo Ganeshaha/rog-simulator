@@ -1,0 +1,30 @@
+[package]
+name = "rogsim"
+version = "2.0.0"
+edition = "2021"
+publish = false
+description = "Goldfish simulators for cEDH lists: how often a win attempt is cast on turn 1, 2 and 3, and a local page for testing card changes."
+default-run = "run"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+rayon = "1"
+regex = "1"
+fancy-regex = "0.14"
+mimalloc = { version = "0.1", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+debug = "line-tables-only"
+
+# Fast enough to run the tests without waiting on a full release build
+[profile.test]
+opt-level = 2
+
+# only for examples/prof.rs (a sampling profiler that needs no admin rights)
+[target.'cfg(windows)'.dev-dependencies]
+backtrace = "0.3"
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_Diagnostics_Debug", "Win32_System_Kernel", "Win32_Media"] }

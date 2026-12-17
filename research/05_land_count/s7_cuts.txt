@@ -1,0 +1,29 @@
+21 cards measured, 77 kept without measuring
+research/05_land_count/lands_31.txt  (98 cards, 40,000 games)
+  T1   8.6   by T2  84.9   by T3  90.6   score  59.8   (win   6.1/ 67.1/ 71.1, Necro   2.6/ 17.8/ 19.4; not found  0.0, free backup by T2  21.9, any backup T1   1.7 by T2  30.5 by T3  31.2)
+
+What each card adds (the list as it is, minus the list with that card replaced by a blank), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Underground Sea                   +1.69   0.06   -0.04   +1.81   +1.65
+  Phyrexian Tower                   +1.41   0.05   +0.34   +1.84   +1.41
+  Volcanic Island                   +1.12   0.05   -0.07   +1.05   +0.81
+  Crystal Vein                      +0.96   0.05   +0.19   +1.11   +0.83
+  Peat Bog                          +0.92   0.04   -0.13   +1.08   +1.05
+  Scalding Tarn                     +0.89   0.04   -0.01   +0.97   +0.78
+  Tarnished Citadel                 +0.87   0.04   -0.01   +1.03   +0.83
+  Thran Quarry                      +0.84   0.04   +0.07   +1.04   +0.82
+  Bloodstained Mire                 +0.84   0.04   -0.02   +0.98   +0.80
+  Verdant Catacombs                 +0.83   0.04   +0.01   +0.97   +0.71
+  Wooded Foothills                  +0.83   0.04   +0.08   +0.92   +0.73
+  Polluted Delta                    +0.82   0.04   -0.00   +0.96   +0.78
+  Marsh Flats                       +0.82   0.04   +0.01   +0.97   +0.79
+  Misty Rainforest                  +0.82   0.04   -0.03   +1.01   +0.73
+  Arid Mesa                         +0.79   0.04   -0.01   +0.97   +0.75
+  Ebon Stronghold                   +0.78   0.04   -0.11   +0.96   +0.94
+  Badlands                          +0.75   0.04   +0.04   +0.90   +0.71
+  Blood Crypt                       +0.73   0.04   +0.03   +0.95   +0.71
+  Flooded Strand                    +0.72   0.04   +0.03   +0.89   +0.72
+  Sandstone Needle                  +0.72   0.04   -0.12   +0.81   +0.64
+  Underground River                 +0.71   0.04   +0.01   +0.91   +0.75
+
+(99 s, 880,000 games simulated on 20 threads)

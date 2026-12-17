@@ -1,0 +1,77 @@
+research/04_recheck/final.txt  (98 cards, 60,000 games)
+  T1   8.0   by T2  88.8   by T3  93.4   score  61.1   (win   5.9/ 71.8/ 75.1, Necro   2.2/ 17.0/ 18.3; not found  0.0, free backup by T2  23.3, any backup T1   1.6 by T2  29.7 by T3  30.4)
+
+What each candidate adds in the slot of Dwarven Ruins (against a blank there), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Urborg, Tomb of Yawgmoth          +0.38   0.03   +0.01   +0.47   +0.33
+  Vault of Whispers                 +0.38   0.03   +0.01   +0.47   +0.33
+  Spire of Industry                 +0.32   0.02   -0.00   +0.41   +0.27
+  Mishra's Bauble                   +0.19   0.02   +0.05   +0.09   +0.08
+  Urza's Bauble                     +0.19   0.02   +0.05   +0.09   +0.08
+  Emergence Zone                    +0.16   0.02   -0.01   +0.24   +0.14
+  Urza's Saga                       +0.16   0.02   -0.01   +0.24   +0.14
+  Sulfur Vent                       +0.12   0.01   +0.01   +0.14   +0.14
+  Consider                          +0.10   0.01   +0.01   +0.01   +0.01
+  Copy Artifact                     +0.10   0.01   +0.01   +0.01   +0.01
+  Copy Enchantment                  +0.10   0.01   +0.01   +0.01   +0.01
+  Flash Photography                 +0.10   0.01   +0.01   +0.01   +0.01
+  Frantic Search                    +0.10   0.01   +0.01   +0.01   +0.01
+  Into the Flood Maw                +0.10   0.01   +0.01   +0.01   +0.01
+  Leyline of Anticipation           +0.10   0.01   +0.01   +0.01   +0.01
+  Opt                               +0.10   0.01   +0.01   +0.01   +0.01
+  Serum Visions                     +0.10   0.01   +0.01   +0.01   +0.01
+  Sink into Stupor                  +0.10   0.01   +0.01   +0.01   +0.01
+  Sleight of Hand                   +0.10   0.01   +0.01   +0.01   +0.01
+  Snapback                          +0.10   0.01   +0.01   +0.01   +0.01
+  Stock Up                          +0.10   0.01   +0.01   +0.01   +0.01
+  The Theorist, Jace Beleren        +0.10   0.01   +0.01   +0.01   +0.01
+  Tolarian Winds                    +0.10   0.01   +0.01   +0.01   +0.01
+  Transmute Artifact                +0.10   0.01   +0.01   +0.01   +0.01
+  Timetwister                       +0.10   0.01   +0.01   +0.01   +0.01
+  Windfall                          +0.10   0.01   +0.01   +0.01   +0.01
+  Fractured Powerstone              +0.07   0.01   -0.02   +0.11   +0.11
+  Liquimetal Torque                 +0.07   0.01   -0.02   +0.11   +0.11
+  Prismatic Lens                    +0.07   0.01   -0.02   +0.11   +0.11
+  Thought Vessel                    +0.07   0.01   -0.02   +0.11   +0.11
+  Burnt Offering                    +0.02   0.01   +0.02   +0.01   +0.02
+  Cruel Tutor                       +0.02   0.01   +0.02   +0.01   +0.02
+  Dark Petition                     +0.02   0.01   +0.02   +0.01   +0.02
+  Demonic Counsel                   +0.02   0.01   +0.02   +0.01   +0.02
+  Peer into the Abyss               +0.02   0.01   +0.02   +0.01   +0.02
+  Profane Tutor                     +0.02   0.01   +0.02   +0.01   +0.02
+  Sign in Blood                     +0.02   0.01   +0.02   +0.01   +0.02
+  Slaughter Pact                    +0.02   0.01   +0.02   +0.01   +0.02
+  Songs of the Damned               +0.02   0.01   +0.02   +0.01   +0.02
+  Yawgmoth's Will                   +0.02   0.01   +0.02   +0.01   +0.02
+  Battle Hymn                       +0.02   0.01   +0.02   +0.01   +0.01
+  Cathartic Reunion                 +0.02   0.01   +0.02   +0.01   +0.01
+  Flashback                         +0.02   0.01   +0.02   +0.01   +0.01
+  Inner Fire                        +0.02   0.01   +0.02   +0.01   +0.01
+  Last Chance                       +0.02   0.01   +0.02   +0.01   +0.01
+  Mana Geyser                       +0.02   0.01   +0.02   +0.01   +0.01
+  Manamorphose                      +0.02   0.01   +0.02   +0.01   +0.01
+  Thrill of Possibility             +0.02   0.01   +0.02   +0.01   +0.01
+  Warrior's Oath                    +0.02   0.01   +0.02   +0.01   +0.01
+  Wheel of Fortune                  +0.01   0.01   +0.02   +0.01   +0.01
+  Grinding Station                  +0.00   0.00   -0.00   +0.01   +0.01
+  Aetherflux Reservoir              +0.00   0.00   +0.00   +0.00   +0.00
+  Apple of Eden, Isu Relic          +0.00   0.00   +0.00   +0.00   +0.00
+  Bolas's Citadel                   +0.00   0.00   +0.00   +0.00   +0.00
+  Coldsteel Heart                   +0.00   0.00   +0.00   +0.00   +0.00
+  Everflowing Chalice               +0.00   0.00   +0.00   +0.00   +0.00
+  Imposter Mech                     +0.00   0.00   +0.00   +0.00   +0.00
+  Jet Medallion                     +0.00   0.00   +0.00   +0.00   +0.00
+  Lotus Bloom                       +0.00   0.00   +0.00   +0.00   +0.00
+  Mox Tantalite                     +0.00   0.00   +0.00   +0.00   +0.00
+  Ruby Medallion                    +0.00   0.00   +0.00   +0.00   +0.00
+  Sapphire Medallion                +0.00   0.00   +0.00   +0.00   +0.00
+  Scroll Rack                       +0.00   0.00   +0.00   +0.00   +0.00
+  Sensei's Divining Top             +0.00   0.00   +0.00   +0.00   +0.00
+  Sol Talisman                      +0.00   0.00   +0.00   +0.00   +0.00
+  Star Compass                      +0.00   0.00   +0.00   +0.00   +0.00
+  Tezzeret, Cruel Captain           +0.00   0.00   +0.00   +0.00   +0.00
+  The One Ring                      +0.00   0.00   +0.00   +0.00   +0.00
+  Thran Dynamo                      +0.00   0.00   +0.00   +0.00   +0.00
+  Ad Nauseam                        -0.88   0.06   +0.41   -1.57   -2.59
+
+(485 s, 4,320,000 games simulated on 20 threads)
