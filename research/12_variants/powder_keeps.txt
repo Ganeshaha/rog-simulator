@@ -1,0 +1,5 @@
+# Serum Powder when it may not exile Griselbrand, Underworld Breach or Brain Freeze (--powderKeeps 1).
+cut Serum Powder, against a blank: Serum Powder
+cut Serum Powder, against Morphic Pool (a land): Serum Powder => Morphic Pool
+cut Serum Powder, against Jeweled Amulet (a rock): Serum Powder => Jeweled Amulet
+cut Serum Powder, against Dispel (a one-mana counterspell): Serum Powder => Dispel

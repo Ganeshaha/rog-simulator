@@ -371,18 +371,34 @@ impl<'a> Game<'a> {
             }
             // Serum Powder: exile the hand and draw that many (bottoming for this mulligan has already happened)
             if cfg.use_powder && seven.contains(&POWDER) {
+                // powderKeeps: Underworld Breach and Brain Freeze are never exiled either. To the engine they are blanks of
+                // their colour, so whether a blank of this hand is the real card is drawn here: every copy still in the deck
+                // is equally likely to be it (it is never exiled, so it is always one of them). The draw uses a copy of the
+                // generator, so the shuffles of the game do not move.
+                let mut precious: Vec<usize> = Vec::new();
+                if cfg.powder_keeps != 0 {
+                    let mut r = self.rng.clone();
+                    for name in ["Underworld Breach", "Brain Freeze"] {
+                        let Some(di) = self.deck.names.iter().position(|n| n == name) else { continue };
+                        let k = self.deck.cards[di];
+                        let at: Vec<usize> = (0..7).filter(|&i| seven[i] == k && !precious.contains(&i)).collect();
+                        let alive = self.ctx.lib[k as usize] as usize + at.len();
+                        if !at.is_empty() && r.next() * (alive as f64) < at.len() as f64 { precious.push(at[0]); }
+                    }
+                }
                 let mut hand = seven.clone();
                 let mut rest: Vec<u8> = Vec::new();
+                let mut bot: Vec<usize> = Vec::new();
                 if keep_n < 7 { // bottom the cards we least want exiled
                     let first_powder = seven.iter().position(|&k| k == POWDER).unwrap();
                     let mut order: Vec<usize> = (0..7).filter(|&i| seven[i] != POWDER || first_powder != i).collect();
-                    let p = |i: usize| { let v = KEEP_PRI[seven[i] as usize]; if v == 0 { 999 } else { v } };
+                    let p = |i: usize| { let v = KEEP_PRI[seven[i] as usize]; if v == 0 { 999 } else if precious.contains(&i) { 998 } else { v } };
                     v8_sort(&mut order, |a, b| if p(a) < p(b) { 1.0 } else { -1.0 });
-                    let bot: Vec<usize> = order[..7 - keep_n].to_vec();
+                    bot = order[..7 - keep_n].to_vec();
                     hand = (0..7).filter(|i| !bot.contains(i)).map(|i| seven[i]).collect();
                     rest = (0..7).filter(|i| bot.contains(i)).map(|i| seven[i]).collect();
                 }
-                if !hand.contains(&GRISEL) {
+                if !hand.contains(&GRISEL) && precious.iter().all(|i| bot.contains(i)) {
                     self.to_bottom(&rest);
                     rec.powder += 1;
                     let hand: Vec<u8> = (0..keep_n).map(|_| self.draw_random()).collect();
@@ -805,6 +821,12 @@ impl<'a> Game<'a> {
                     rec.bk = a.bk;
                     if self.log.is_some() {
                         let t = format!("   backup in hand: {}", if rec.bk != 0 { prot_names(rec.bk).join(", ") } else { "none".into() });
+                        self.logp(t);
+                        // the position the attempt is made from, in kind keys (for research/13_win_rate): hand, battlefield, library
+                        let ks = |v: &mut dyn Iterator<Item = u8>| v.map(|k| KN[k as usize]).collect::<Vec<_>>().join(",");
+                        let bf = cur.bf.iter().map(|&c| format!("{}{}", KN[(c & 255) as usize], if c & TAP == 0 { "*" } else { "" })).collect::<Vec<_>>().join(",");
+                        let t = format!("   state: land={} mana={} hand={} | bf={} | lib={}", cur.land, cur.pool.iter().sum::<i32>(), ks(&mut cur.hand.iter().copied()),
+                            bf, ks(&mut self.lib.iter().copied()));
                         self.logp(t);
                     }
                     return;

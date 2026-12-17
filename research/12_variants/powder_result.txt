@@ -1,0 +1,14 @@
+research/11_resolve_search/d1_polish.txt  (98 cards, 100,000 games)
+  T1   8.2   by T2  87.7   by T3  91.7   score  42.8   (win   5.6/ 69.1/ 71.7, Necro   2.5/ 18.6/ 20.0; not found  0.1, free backup by T2  23.5, any backup T1   1.8 by T2  32.7 by T3  33.4; resolves T1   4.8 by T2  40.3 by T3  41.3)
+
+What each group is worth (the list with it, minus the list without it), percentage points.
+backup: share of games with an attempt by turn 2 that has protection.
+  group                                                       score    +/-      T1    by T2   by T3   backup   earlier    later
+  Serum Powder, against a blank                               +0.58   0.04   +0.10   +0.98   +0.55    +0.67      3.40     2.46
+  Serum Powder, against Morphic Pool (a land)                 +0.26   0.04   +0.14   +0.41   +0.15    +0.21      3.08     2.68
+  Serum Powder, against Jeweled Amulet (a rock)               +0.31   0.04   +0.18   +0.46   +0.19    +0.21      3.12     2.59
+  Serum Powder, against Dispel (a one-mana counterspell)      +0.32   0.04   +0.10   +0.98   +0.56    -0.08      3.42     2.47
+  Serum Powder, against Vexing Bauble                         +0.36   0.04   +0.11   +0.95   +0.54    -0.38      3.39     2.46
+  Serum Powder, against Mox Opal                              +0.27   0.04   -0.18   +0.72   +0.38    +0.40      3.24     2.79
+
+(505 s, 700,000 games simulated on 4 threads)

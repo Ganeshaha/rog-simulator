@@ -146,6 +146,25 @@
   dialog { border: 1px solid var(--axis); border-radius: 10px; background: var(--surface); color: var(--ink); width: min(560px, 92vw); }
   dialog textarea { width: 100%; height: 260px; }
   dialog input { width: 100%; margin-bottom: 8px; }
+  /* guide and findings */
+  #view-home { display: grid; gap: 14px; }
+  #view-home h2 { font-size: 17px; margin: 0 0 6px; }
+  #view-home h3 { font-size: 14.5px; margin: 26px 0 4px; }
+  #view-home h3:first-of-type { margin-top: 12px; }
+  .lead { font-size: 16px; line-height: 1.5; max-width: 78ch; margin: 0 0 12px; }
+  .prose { max-width: 78ch; margin: 0 0 10px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 4px; }
+  .step { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .step b { display: block; margin-bottom: 2px; }
+  .step span { color: var(--ink2); font-size: 13px; }
+  .gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 10px; margin: 8px 0 0; }
+  .gloss div { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .gloss dt { font-weight: 600; margin-bottom: 2px; }
+  .gloss dd { margin: 0; color: var(--ink2); font-size: 13px; }
+  .gloss dd b { color: var(--ink); font-weight: 600; }
+  .take { margin: 4px 0 10px; padding: 8px 10px; border-left: 3px solid var(--s1); background: var(--wash); border-radius: 0 6px 6px 0; max-width: 90ch; }
+  .cardlist { color: var(--ink2); font-size: 12.5px; }
+  pre.raw { margin: 6px 0; padding: 8px 10px; background: var(--wash); border-radius: 6px; font-size: 12px; overflow-x: auto; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -153,7 +172,8 @@
 <header>
   <h1>Rograkh / Silas deck lab</h1>
   <nav id="tabs">
-    <button data-tab="test" aria-pressed="true">Test a list</button>
+    <button data-tab="home" aria-pressed="true">Guide and findings</button>
+    <button data-tab="test" aria-pressed="false">Test a list</button>
     <button data-tab="impact" aria-pressed="false">Card impact</button>
     <button data-tab="games" aria-pressed="false">Sample games</button>
     <button data-tab="compare" aria-pressed="false">Compare lists</button>
@@ -163,14 +183,57 @@
 </header>
 
 <main>
-  <div class="pick" id="pick">
+  <div class="pick" id="pick" hidden>
     <label for="deck">List</label>
     <select id="deck"></select>
     <span class="meta" id="meta"></span>
   </div>
 
   <!-- ============================== Test a list -->
-  <div id="view-test" class="cols">
+  <!-- ============================== Guide and findings -->
+  <div id="view-home">
+    <section class="panel">
+      <h2>What this is</h2>
+      <p class="lead">A simulator for one Commander deck: <b>Rograkh, Son of Rohgahh</b> with <b>Silas Renn, Seeker Adept</b>. It plays hundreds of thousands of opening hands and answers one question: <b>how soon can a list cast its win, and how often with a counterspell to back it up?</b></p>
+      <div class="steps">
+        <div class="step"><b>1. The plan</b><span>Rograkh costs nothing, so he is in play on turn 1. Any polymorph effect turns him into the only creature card in the deck, Griselbrand, and the deck wins from there. Necropotence is the second way to win.</span></div>
+        <div class="step"><b>2. What is counted</b><span>The turn on which that win is cast, and what protection is still in hand at that moment. Nobody else plays: there are no opponents in the simulated game.</span></div>
+        <div class="step"><b>3. How lists are compared</b><span>Two lists play the same shuffles, so they only differ in the games where the changed cards mattered. That makes very small differences measurable.</span></div>
+        <div class="step"><b>4. What this page holds</b><span>Below: the words used, then every result collected so far. The other tabs let you change a list and run it yourself.</span></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>The words used here</h2>
+      <dl class="gloss">
+        <div><dt>Win attempt</dt><dd>The moment the list casts a spell that wins the game if it resolves: a polymorph effect with Rograkh in play, or Necropotence. It is counted when it is <b>cast</b>.</dd></div>
+        <div><dt>Turn 1, by turn 2, by turn 3</dt><dd>The share of games with an attempt on turn 1; on turn 1 or 2; on turn 1, 2 or 3. "By turn 2: 88%" means 88 games in 100 have gone for the win before turn 3.</dd></div>
+        <div><dt>Win and Necro</dt><dd>Reported apart. <b>Win</b> is a polymorph into Griselbrand. <b>Necro</b> is Necropotence cast: almost a win, but it still has to find one.</dd></div>
+        <div><dt>Backup</dt><dd>Protection that is still usable when the attempt is cast. <b>Free</b>: Force of Will with a blue card to pitch, Pact of Negation, Fierce Guardianship or Deflecting Swat with a commander in play, Daze, Mental Misstep, or Defense Grid, Vexing Bauble or an equipped Conqueror's Flail in play. <b>Paid</b>: a one-mana counterspell or red blast with the mana left over. Bounce spells are not backup.</dd></div>
+        <div><dt>Resolves</dt><dd>The chance that the attempt gets past three opponents. It comes from what 48 tournament Blue Farm lists hold on that turn, and from the backup in our hand. "Resolves by turn 2: 40%" means 40 games in 100 have an attempt that gets through before turn 3.</dd></div>
+        <div><dt>Score</dt><dd>One number for a whole list, used to rank lists: 1.5 for an attempt on turn 1, 1 on turn 2, 0.1 on turn 3, each multiplied by its chance to resolve. Older studies used a simpler score; each result says which.</dd></div>
+        <div><dt>Points</dt><dd>Percentage points. "+0.5 points by turn 2" is 5 more games in 1,000 with an attempt by turn 2.</dd></div>
+        <div><dt>Paired games</dt><dd>Game number 17 gets the same shuffle in both lists, and a new card sits where the old one was. Only the games where the swap mattered differ, so the comparison is far sharper than two separate runs.</dd></div>
+        <div><dt>± margin</dt><dd>How far a measured difference could be off by chance (95%). A <b>filled dot</b> is a difference larger than its margin: real. A <b>hollow dot</b> is within the margin: it could be nothing.</dd></div>
+        <div><dt>Against an empty slot, against another card</dt><dd>"Against an empty slot" asks whether a card does anything at all. "Against another card" asks whether it does more than the best alternative: the question that decides whether it stays.</dd></div>
+        <div><dt>Package</dt><dd>Cards that only make sense together, such as Entomb with Reanimate. They are taken out or put in as a group.</dd></div>
+        <div><dt>Mulligan</dt><dd>London mulligan with one free. A hand is kept when it is sure to cast an attempt by turn 2. A hand with Griselbrand in it goes back unless it can cast Necropotence. Serum Powder exiles a hand that is not a keep and draws a new one.</dd></div>
+        <div><dt>Never-cut core</dt><dd>Cards the searches may not remove: Griselbrand, the polymorph effects, the cards that win after the attempt, the core fast mana and the five-colour lands.</dd></div>
+        <div><dt>Not found</dt><dd>A polymorph was cast, but Griselbrand was no longer in the library (exiled by Tainted Pact or Demonic Consultation). That game scores nothing.</dd></div>
+      </dl>
+    </section>
+    <section class="panel" id="findings"><h2>What the studies found</h2><p class="sub" id="findStatus">Loading…</p></section>
+    <section class="panel">
+      <h2>What the simulator does not see</h2>
+      <ul class="plain">
+        <li>Life is not tracked (Ancient Tomb, Necropotence, fetchlands), and nothing is played after the attempt.</li>
+        <li>Opposing hate cards such as Grafdigger's Cage are not modelled. Opposing counterspells are, as a chance, in "Resolves".</li>
+        <li>The best list here is the fastest and best-protected one, which is not always the list that wins the most games.</li>
+      </ul>
+      <p class="sub">Every study, with its scripts and raw results, is in the <code>research/</code> folder of the repository.</p>
+    </section>
+  </div>
+
+  <div id="view-test" class="cols" hidden>
     <section class="panel" id="left">
       <h2>Cards <span class="meta" id="count"></span></h2>
       <div class="add">
@@ -363,8 +426,9 @@ function barChart(groups, max, wide) {
   box.append(el('div', { class: 'axis' }, el('div'), ticks));
   return box;
 }
-/** Change with its 95% margin, on an axis that always includes zero. rows: [{ label, group, d, moe, name, preview }] in points. */
-function forest(rows, wide) {
+/** Change with its 95% margin, on an axis that always includes zero. rows: [{ label, group, d, moe, name, preview }] in points; dg: decimals shown. */
+function forest(rows, wide, dg = 1) {
+  const pts = (x) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(dg);
   const box = el('div', { class: 'chart' + (wide ? ' wide' : '') });
   let lo = -0.5, hi = 0.5; for (const r of rows) { lo = Math.min(lo, r.d - r.moe); hi = Math.max(hi, r.d + r.moe); }
   const step = [0.5, 1, 2, 5, 10, 20, 25, 50].find(t => (Math.ceil(hi / t) - Math.floor(lo / t)) <= 6) || 50;
@@ -376,10 +440,10 @@ function forest(rows, wide) {
     const clear = Math.abs(r.d) > r.moe && Math.abs(r.d) >= 0.05;
     const plot = el('div', { class: 'fplot' }), zero = el('div', { class: 'zero' }), w = el('div', { class: 'whisk' }), dot = el('div', { class: 'dot' + (clear ? '' : ' noise') });
     zero.style.left = x(0); w.style.left = x(r.d - r.moe); w.style.width = `calc(${x(r.d + r.moe)} - ${x(r.d - r.moe)})`; dot.style.left = x(r.d);
-    plot.append(zero, w, tipOn(dot, `${r.name || r.label}: ${pts(r.d)} points, margin ±${r.moe.toFixed(1)}. ${clear ? 'Bigger than the margin: a real difference.' : 'Within the margin: could be chance.'}`));
+    plot.append(zero, w, tipOn(dot, `${r.name || r.label}: ${pts(r.d)} points, margin ±${r.moe.toFixed(dg)}. ${clear ? 'Bigger than the margin: a real difference.' : 'Within the margin: could be chance.'}`));
     const lab = el('div', { class: 'blabel', title: r.label, text: r.label });
     if (r.preview) previewOn(lab, r.preview);
-    box.append(el('div', { class: 'frow' }, lab, plot, el('div', { class: 'fval ' + (clear ? (r.d > 0 ? 'up' : 'down') : 'flat'), text: `${pts(r.d)} ±${r.moe.toFixed(1)}` + (clear ? (r.d > 0 ? ' ▲' : ' ▼') : '') })));
+    box.append(el('div', { class: 'frow' }, lab, plot, el('div', { class: 'fval ' + (clear ? (r.d > 0 ? 'up' : 'down') : 'flat'), text: `${pts(r.d)} ±${r.moe.toFixed(dg)}` + (clear ? (r.d > 0 ? ' ▲' : ' ▼') : '') })));
   }
   const ticks = el('div', { class: 'ticks' });
   for (let v = lo; v <= hi + 1e-9; v += step) { const s = el('span', { text: (v > 1e-9 ? '+' : v < -1e-9 ? '−' : '') + String(Math.abs(Math.round(v * 10) / 10)) }); s.style.left = x(v); ticks.append(s); }
@@ -396,7 +460,7 @@ const ROLES = [
   ['blank', 'Not simulated', 'These only fill a slot (they keep their colour for Chrome Mox and Force of Will). Swapping one of these for another one changes nothing in the numbers.'],
 ];
 const IMP_HINT = 'Not measured yet. This plays the list once per card, so expect five to fifteen minutes at 1,000 games; results are remembered, and a second visit is instant.';
-let decks = [], deck = null, removed = [], added = [], job = null, stopFlag = false, tab = 'test';
+let decks = [], deck = null, removed = [], added = [], job = null, stopFlag = false, tab = 'home';
 const closed = new Set(['blank', 'land']); // card groups the reader has folded away
 
 async function loadDecks(selectId) {
@@ -752,13 +816,96 @@ $('runAll').addEventListener('click', async () => {
 });
 $('stopAll').addEventListener('click', () => { stopFlag = true; });
 
+// ---------------------------------------------------------------- guide and findings
+const p1 = (x) => (100 * x).toFixed(1) + '%';
+const pts2 = (x) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2);
+function simpleTable(head, rows) {
+  const t = el('table'), th = el('thead'), tb = el('tbody');
+  th.append(el('tr', null, ...head.map(h => el('th', { text: h })))); for (const r of rows) tb.append(el('tr', null, ...r.map(c => el('td', { text: c })))); t.append(th, tb);
+  return el('div', { class: 'tablewrap' }, t);
+}
+const fold = (title, node, open) => { const d = el('details', { class: 'more' }, el('summary', { text: title }), node); if (open) d.open = true; return d; };
+async function renderFindings() {
+  const box = $('findings'); let F;
+  try { F = await api('/api/findings'); } catch (e) { $('findStatus').textContent = 'No results file yet. Run "node tools/build_findings.js" in the repository.'; return; }
+  $('findStatus').textContent = `Collected from the research folder on ${F.built}. ${F.measure}`;
+  if (F.lists && F.lists.length) {
+    const last = F.lists[F.lists.length - 1], first = F.lists[0];
+    box.append(el('h3', { text: 'The list, stage by stage' }),
+      el('p', { class: 'take', text: `The newest list casts an attempt by turn 2 in ${p1(last.by[1])} of games, and in ${p1(last.resolves[1])} of games that attempt gets through three Blue Farm decks. The hand-built list it started from: ${p1(first.by[1])} and ${p1(first.resolves[1])}.` }),
+      legend([['c1', 'attempt by turn 2 that resolves'], ['cm', 'attempt by turn 2 that is stopped']]),
+      barChart([{ rows: F.lists.map(l => ({ label: l.name, strong: l === last, n: 1000, parts: [{ v: 1000 * l.resolves[1], cls: 'c1', name: 'resolves' }, { v: 1000 * (l.by[1] - l.resolves[1]), cls: 'cm', name: 'stopped' }], end: p1(l.by[1]) })) }], 100, true),
+      fold('All figures as a table', simpleTable(['List', 'Turn 1', 'By turn 2', 'By turn 3', 'Backup by turn 2', 'Free backup by turn 2', 'Resolves turn 1', 'Resolves by turn 2', 'Score'],
+        F.lists.map(l => [l.name, p1(l.by[0]), p1(l.by[1]), p1(l.by[2]), l.any ? p1(l.any[1]) : '–', p1(l.free[1]), p1(l.resolves[0]), p1(l.resolves[1]), (100 * l.score).toFixed(1)]))),
+      el('p', { class: 'sub', text: `Every list on the same ${last.games.toLocaleString()} games.` }));
+  }
+  if (F.winrate) {
+    const W = F.winrate, main = W.pods.find(p => p.key === '3farm_removal') || W.pods[0], two = W.pods.find(p => p.key === '2farm_removal'), o = W.outcomes.T2, j = W.judgment;
+    const short = { '3farm': 'Three Blue Farm, counterspells only', '3farm_removal': 'Three Blue Farm', '2farm': 'Two Blue Farm and a passive deck, counterspells only', '2farm_removal': 'Two Blue Farm and a passive deck', '1farm_removal': 'One Blue Farm and two passive decks' };
+    box.append(el('h3', { text: 'Win rate against a pod' }),
+      el('p', { class: 'take', text: `Against three Blue Farm decks the final list wins about ${p1(main.win_rate)} of games in this model (plausible range ${p1(main.low)} to ${p1(main.high)})${two ? `; with one of the three replaced by a deck that never interacts, about ${p1(two.win_rate)} (${p1(two.low)} to ${p1(two.high)})` : ''}. The model leaves out what opponents do before our attempt, so read these as the upper half of the truth.` }),
+      legend([['c1', 'won through Griselbrand'], ['c2', 'won through Necropotence'], ['cm', 'won later, after the first attempt failed']]),
+      barChart([{ rows: W.pods.map(p => ({ label: short[p.key] || p.label, strong: p === main, n: 1000, parts: [{ v: 1000 * p.won_by_griselbrand, cls: 'c1', name: 'through Griselbrand' }, { v: 1000 * p.won_by_necropotence, cls: 'c2', name: 'through Necropotence' }, { v: 1000 * p.won_later, cls: 'cm', name: 'later' }], end: p1(p.win_rate) })) }], 100, true),
+      el('div', { class: 'steps' },
+        el('div', { class: 'step' }, el('b', { text: p1(main.attempt_by_t3) }), el('span', { text: 'of games have an attempt by turn 3 (simulator)' })),
+        el('div', { class: 'step' }, el('b', { text: p1(main.resolves_by_t3) }), el('span', { text: 'of games the attempt resolves: counterspells, and removal on Rograkh in response (48 Blue Farm lists)' })),
+        el('div', { class: 'step' }, el('b', { text: p1(main.won_early) }), el('span', { text: `of games that wins: a resolved Griselbrand is worth ${p1(W.worth.T2)}, a resolved Necropotence ${p1(j.necro.central)}` })),
+        el('div', { class: 'step' }, el('b', { text: p1(main.win_rate) }), el('span', { text: `with the games won later (${p1(j.late.central)} of the rest)` }))),
+      fold('What a resolved Griselbrand does', el('div', null,
+        el('p', { class: 'prose', text: `Griselbrand draws seven cards as often as life allows (five times in about three games in four). On turn 2 the cards win on the spot ${p1(o.wins)} of the time; ${p1(o.stuck)} of the time the pieces are there but no free mana to start, and he passes the turn with the best seven cards; ${p1(o.short)} of the time the pieces are missing. Counted from ${W.positions.toLocaleString()} simulated positions with written-out rules, not searched by the engine.` }),
+        simpleTable(['Attempt on', 'Wins this turn', 'Stuck for mana', 'Short of pieces', 'Worth'], ['T1', 'T2', 'T3'].map(t => ['Turn ' + t[1], p1(W.outcomes[t].wins), p1(W.outcomes[t].stuck), p1(W.outcomes[t].short), p1(W.worth[t])])))),
+      W.lists && W.lists.length ? el('div', null, el('p', { class: 'prose', text: 'The same sum for the other lists and for the variants, three Blue Farm decks. Differences under about 0.3 points are noise: the three searched lists tie, Necropotence and the protection cards carry the list, and the risky tutors earn their slots after Griselbrand arrives.' }),
+        simpleTable(['List', 'Attempt by turn 3', 'Resolves', 'Griselbrand wins on the spot', 'Win rate', 'Two Blue Farm and a passive deck'], W.lists.map(l => [l.name, p1(l.attempt_by_t3), p1(l.resolves_by_t3), p1(l.spot), p1(l.win_rate), p1(l.two)]))) : '',
+      fold('All figures as a table', simpleTable(['Pod', 'Attempt by turn 3', 'Resolves', 'Won through Griselbrand', 'Through Necropotence', 'Later', 'Win rate', 'Range'],
+        W.pods.map(p => [p.label, p1(p.attempt_by_t3), p1(p.resolves_by_t3), p1(p.won_by_griselbrand), p1(p.won_by_necropotence), p1(p.won_later), p1(p.win_rate), p.low == null ? '–' : `${p1(p.low)} to ${p1(p.high)}`]))),
+      el('p', { class: 'sub', text: `Judgment values (low / used / high): a win on the spot is not broken up ${p1(j.after.low)} / ${p1(j.after.central)} / ${p1(j.after.high)}; a stuck Griselbrand still wins ${p1(j.stuck.low)} / ${p1(j.stuck.central)} / ${p1(j.stuck.high)}; one short of pieces ${p1(j.short.low)} / ${p1(j.short.central)} / ${p1(j.short.high)}; a resolved Necropotence wins ${p1(j.necro.low)} / ${p1(j.necro.central)} / ${p1(j.necro.high)}; a game not won early is won later ${p1(j.late.low)} / ${p1(j.late.central)} / ${p1(j.late.high)}. The range also moves how often opponents have mana open for a one-mana stop.` }));
+  }
+  if (F.pod) {
+    box.append(el('h3', { text: 'What three opponents hold when we go for it' }),
+      el('p', { class: 'take', text: `Three Blue Farm decks have no free counterspell between them on our turn 1 in ${p1(F.pod[0].p[0])} of games, and exactly one in ${p1(F.pod[0].p[1])}. One counterspell of ours therefore turns roughly a coin flip into a win nine times in ten.` }),
+      simpleTable(['What they can stop us with', 'None', 'One', 'Two', 'Three or more'], F.pod.map(r => [`Our turn ${r.turn}: ${r.name}`, ...r.p.map(p1)])),
+      el('p', { class: 'sub', text: '48 Tymna / Kraum lists that placed first to third in events of 50 or more players, September to December 2026. Each opponent mulligans by a simple rule and draws their cards.' }));
+  }
+  if (F.backup) {
+    const rows = (i) => F.backup.rows.map(r => ({ label: r.name, n: 1000, parts: [{ v: 1000 * r.poly[i], cls: 'c1', name: 'chance to resolve' }], end: p1(r.poly[i]) }));
+    box.append(el('h3', { text: 'What each kind of backup is worth' }),
+      el('p', { class: 'take', text: 'The chance that a polymorph resolves, by what we still hold. A free counterspell is worth more than a one-mana one, Mental Misstep is worth little, and a Defense Grid that is already in play is worth the most.' }),
+      barChart([{ title: 'Attempt on turn 1', rows: rows(0) }, { title: 'Attempt on turn 2', rows: rows(1) }], 100, true),
+      fold('All figures as a table', simpleTable(['Our backup', 'Polymorph, turn 1', 'turn 2', 'turn 3', 'Necropotence, turn 1', 'turn 2', 'turn 3'], F.backup.rows.map(r => [r.name, ...r.poly.map(p1), ...r.necro.map(p1)]))),
+      el('p', { class: 'sub', text: `Judgment values in this model: a one-mana stop is live ${p1(F.backup.q[1])} of the time on our turn 1 and ${p1(F.backup.q[2])} on turn 2; Daze works ${p1(F.backup.daze)} of the time; an opponent who can counters our Defense Grid, Flail or Bauble ${p1(F.backup.answer)} of the time.` }));
+  }
+  if (F.variants && F.variants.length) {
+    box.append(el('h3', { text: 'Variants of the final list' }),
+      el('p', { class: 'take', text: 'A whole package is taken out, the slots are refilled with the best other cards, and the result plays the final list on the same games. Below zero: the list is worse without the package.' }),
+      forest(F.variants.map(v => ({ label: v.name, d: v.d, moe: v.moe })), true, 2),
+      simpleTable(['Variant', 'Score', 'Turn 1', 'By turn 2', 'By turn 3', 'Out', 'In'], F.variants.map(v => [v.name, pts2(v.d), pts2(v.by[0]), pts2(v.by[1]), pts2(v.by[2]), v.out.join(', '), v.in.join(', ')])));
+  }
+  if (F.packSets && F.packSets.length) {
+    box.append(el('h3', { text: 'Card packages' }), el('p', { class: 'prose', text: 'What a group of cards is worth together, in score points. Each dot is the list with the package minus the list without it; the line through it is the margin.' }));
+    F.packSets.forEach((s, i) => {
+      const body = el('div', null, el('p', { class: 'sub', text: `${s.blurb} ${s.measure} ${s.games.toLocaleString()} paired games per row.` }),
+        forest(s.rows.map(r => ({ label: r.name, d: r.d, moe: r.moe })), true, 2),
+        fold('Turn 1, by turn 2 and backup for each row', simpleTable(['Package', 'Score', 'Turn 1', 'By turn 2', 'Backup by turn 2'], s.rows.map(r => [r.name, pts2(r.d), pts2(r.t1), pts2(r.by2), pts2(r.backup)]))));
+      box.append(fold(`${s.title} (${s.rows.length})`, body, i === 0));
+    });
+  }
+  if (F.lands) {
+    box.append(el('h3', { text: 'How many lands' }),
+      el('p', { class: 'take', text: 'From 37 lands down, each land that becomes a protection card costs about 0.6 points of "by turn 2" and buys a little backup. Turn 1 does not move. 35 to 37 lands score the same; below 34 it is downhill.' }),
+      simpleTable(['Lands', 'Turn 1', 'By turn 2', 'By turn 3', 'Backup by turn 2', 'Score', 'Against 37 lands'], F.lands.map(r => [r.lands, r.t1.toFixed(1) + '%', r.by2.toFixed(1) + '%', r.by3.toFixed(1) + '%', r.backup.toFixed(1) + '%', r.score.toFixed(1), r.vs ? pts2(r.vs) : '–'])),
+      el('p', { class: 'sub', text: 'Score: 1.25 × turn 1 + 1 × turn 2 + 0.25 × turn 3; an attempt without protection counts half. 200,000 paired games per list.' }));
+  }
+  for (const n of F.notes || []) box.append(fold(n.title, el('pre', { class: 'raw', text: n.text })));
+  if (F.finalList) box.append(fold(`The final list (${F.finalList.length} cards)`, el('p', { class: 'cardlist', text: F.finalList.join(' · ') })));
+}
+
 // ---------------------------------------------------------------- tabs and start
 function showTab(t) {
-  if (!['test', 'impact', 'games', 'compare'].includes(t)) t = 'test';
+  if (!['home', 'test', 'impact', 'games', 'compare'].includes(t)) t = 'home';
   tab = t;
   for (const b of $('tabs').children) b.setAttribute('aria-pressed', String(b.dataset.tab === t));
-  for (const v of ['test', 'impact', 'games', 'compare']) $('view-' + v).hidden = v !== t;
-  $('pick').hidden = t === 'compare';
+  for (const v of ['home', 'test', 'impact', 'games', 'compare']) $('view-' + v).hidden = v !== t;
+  $('pick').hidden = t === 'compare' || t === 'home';
   if (t === 'compare') refreshCompare().catch(e => { $('cmpStatus').textContent = e.message; });
 }
 for (const b of $('tabs').children) b.addEventListener('click', () => showTab(b.dataset.tab));
@@ -772,10 +919,11 @@ async function start() {
   for (const n of (p.get('remove') || '').split('|').filter(Boolean)) if (current().includes(n)) removed.push(n);
   for (const n of (p.get('add') || '').split('|').filter(Boolean)) await addCard(n);
   renderCards();
-  if (p.get('tab')) showTab(p.get('tab'));
+  showTab(p.get('tab') || (p.has('deck') || p.has('run') || p.has('add') || p.has('remove') ? 'test' : 'home'));
   if (p.has('cmpTurn')) { const b = [...$('cmpTurn').children].find(x => x.dataset.v === p.get('cmpTurn')); if (b) b.click(); }
   if (p.has('run')) { if (tab === 'impact') runImpact(); else if (tab === 'games') showGames(false); else if (tab === 'test') run(); }
 }
+renderFindings();
 start().catch(e => { $('results').textContent = e.message; });
 </script>
 </body>

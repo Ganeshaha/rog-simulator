@@ -1,0 +1,191 @@
+{
+ "mode": "climb",
+ "deck": "research/12_variants/no_reanimation_start.txt",
+ "games": 8000,
+ "seed": 5101,
+ "base": {
+  "n": 40000,
+  "by": [
+   0.078775,
+   0.87125,
+   0.912875
+  ],
+  "win": [
+   0.051,
+   0.656075,
+   0.681525
+  ],
+  "necro": [
+   0.027775,
+   0.215175,
+   0.23135
+  ],
+  "stuck": [
+   0,
+   0.000625,
+   0.000625
+  ],
+  "free": [
+   0.013425,
+   0.22955,
+   0.234025
+  ],
+  "fail": 0.009,
+  "score": 0.4245818194327047,
+  "resolves": [
+   0.04589852465401326,
+   0.40063099264133917,
+   0.4106466372847389
+  ]
+ },
+ "final": {
+  "n": 40000,
+  "by": [
+   0.078775,
+   0.87125,
+   0.912875
+  ],
+  "win": [
+   0.051,
+   0.656075,
+   0.681525
+  ],
+  "necro": [
+   0.027775,
+   0.215175,
+   0.23135
+  ],
+  "stuck": [
+   0,
+   0.000625,
+   0.000625
+  ],
+  "free": [
+   0.013425,
+   0.22955,
+   0.234025
+  ],
+  "fail": 0.009,
+  "score": 0.4245818194327047,
+  "resolves": [
+   0.04589852465401326,
+   0.40063099264133917,
+   0.4106466372847389
+  ]
+ },
+ "diff": {
+  "d": 0,
+  "se": 0,
+  "by": [
+   0,
+   0,
+   0
+  ],
+  "seBy": [
+   0,
+   0,
+   0
+  ]
+ },
+ "swaps": [],
+ "list": [
+  "An Offer You Can't Refuse",
+  "Ancient Tomb",
+  "Arid Mesa",
+  "Badlands",
+  "Beseech the Mirror",
+  "Blackcleave Cliffs",
+  "Blood Crypt",
+  "Bloodstained Mire",
+  "Borne Upon a Wind",
+  "Brain Freeze",
+  "Cabal Ritual",
+  "Chaos Mutation",
+  "Chrome Mox",
+  "City of Brass",
+  "City of Traitors",
+  "Command Tower",
+  "Crystal Vein",
+  "Culling the Weak",
+  "Dark Ritual",
+  "Daze",
+  "Defense Grid",
+  "Deflecting Swat",
+  "Demonic Consultation",
+  "Demonic Tutor",
+  "Desperate Ritual",
+  "Diabolic Intent",
+  "Divergent Transformations",
+  "Ebon Stronghold",
+  "Morphic Pool",
+  "Exotic Orchard",
+  "Fierce Guardianship",
+  "Final Fortune",
+  "Flooded Strand",
+  "Flusterstorm",
+  "Forbidden Orchard",
+  "Force of Will",
+  "Gemstone Caverns",
+  "Gemstone Mine",
+  "Grim Monolith",
+  "Griselbrand",
+  "Imperial Seal",
+  "Jeska's Will",
+  "Lion's Eye Diamond",
+  "Lotus Petal",
+  "Lukka, Coppercoat Outcast",
+  "Luxury Suite",
+  "Mana Confluence",
+  "Mana Vault",
+  "Marsh Flats",
+  "Mental Misstep",
+  "Miscast",
+  "Misdirection",
+  "Misty Rainforest",
+  "Mnemonic Betrayal",
+  "Mox Amber",
+  "Mox Diamond",
+  "Mystical Dispute",
+  "Mystical Tutor",
+  "Necropotence",
+  "Pact of Negation",
+  "Paradise Mantle",
+  "Peat Bog",
+  "Personal Tutor",
+  "Phyrexian Tower",
+  "Polluted Delta",
+  "Polymorph",
+  "Praetor's Grasp",
+  "Pyretic Ritual",
+  "Pyroblast",
+  "Rain of Filth",
+  "Reality Scramble",
+  "Jeweled Amulet",
+  "Red Elemental Blast",
+  "Redirect Lightning",
+  "Ricochet Trap",
+  "Rite of Flame",
+  "Scalding Tarn",
+  "Scheming Symmetry",
+  "Seething Song",
+  "Serum Powder",
+  "Sol Ring",
+  "Springleaf Drum",
+  "Starting Town",
+  "Sulfurous Springs",
+  "Swan Song",
+  "Tainted Pact",
+  "Tarnished Citadel",
+  "Thran Quarry",
+  "Transmogrify",
+  "Underground River",
+  "Underground Sea",
+  "Underworld Breach",
+  "Vampiric Tutor",
+  "Verdant Catacombs",
+  "Volcanic Island",
+  "Watery Grave",
+  "Wishclaw Talisman",
+  "Wooded Foothills"
+ ]
+}

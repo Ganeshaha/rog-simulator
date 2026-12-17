@@ -1,0 +1,39 @@
+31 cards measured, 67 kept without measuring
+research/11_resolve_search/recheck/list0.txt  (98 cards, 120,000 games)
+  T1   8.2   by T2  87.3   by T3  91.4   score  42.6   (win   5.6/ 68.6/ 71.2, Necro   2.6/ 18.8/ 20.2; not found  0.0, free backup by T2  23.1, any backup T1   1.7 by T2  32.4 by T3  33.0; resolves T1   4.8 by T2  40.1 by T3  41.1)
+
+What each card adds (the list as it is, minus the list with that card replaced by a blank), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Flooded Strand                    +0.44   0.02   +0.00   +0.65   +0.49
+  Polluted Delta                    +0.44   0.02   -0.07   +0.67   +0.49
+  Misty Rainforest                  +0.42   0.02   -0.05   +0.62   +0.49
+  Verdant Catacombs                 +0.42   0.02   -0.01   +0.62   +0.47
+  Pyroblast                         +0.41   0.01   +0.01   -0.00   +0.00
+  Ricochet Trap                     +0.41   0.01   +0.01   +0.01   -0.00
+  Redirect Lightning                +0.40   0.01   +0.01   +0.01   +0.01
+  Arid Mesa                         +0.40   0.02   -0.02   +0.61   +0.47
+  Thran Quarry                      +0.40   0.02   -0.01   +0.63   +0.48
+  Grim Monolith                     +0.39   0.02   +0.14   +0.47   +0.34
+  Blood Crypt                       +0.39   0.02   +0.03   +0.58   +0.47
+  Tainted Pact                      +0.39   0.02   +0.01   +0.84   +0.78
+  Watery Grave                      +0.38   0.02   -0.02   +0.60   +0.46
+  Tarnished Citadel                 +0.38   0.02   -0.01   +0.62   +0.48
+  Diabolic Intent                   +0.38   0.02   +0.04   +1.00   +0.83
+  Paradise Mantle                   +0.38   0.02   -0.12   +0.65   +0.51
+  Sulfurous Springs                 +0.37   0.02   -0.01   +0.60   +0.45
+  Underground Sea                   +0.36   0.02   -0.02   +0.54   +0.44
+  Pyretic Ritual                    +0.36   0.02   +0.19   +0.42   +0.28
+  Ebon Stronghold                   +0.35   0.02   -0.13   +0.68   +0.60
+  Badlands                          +0.34   0.02   -0.00   +0.58   +0.41
+  Underground River                 +0.34   0.02   +0.02   +0.54   +0.42
+  Blackcleave Cliffs                +0.34   0.02   +0.01   +0.52   +0.37
+  Luxury Suite                      +0.33   0.02   +0.02   +0.56   +0.43
+  Wishclaw Talisman                 +0.33   0.02   -0.04   +0.85   +0.74
+  Rain of Filth                     +0.33   0.02   -0.07   +0.59   +0.37
+  Miscast                           +0.31   0.01   +0.01   +0.01   +0.01
+  Mystical Dispute                  +0.30   0.01   -0.00   +0.01   +0.00
+  Swan Song                         +0.30   0.01   +0.01   +0.00   +0.00
+  Flusterstorm                      +0.29   0.01   +0.00   +0.01   +0.00
+  Chaos Mutation                    +0.20   0.01   -0.03   +0.24   +0.09
+
+(528 s, 3,840,000 games simulated on 20 threads)

@@ -1,0 +1,43 @@
+{
+ "positions": 4509,
+ "samples": 10,
+ "outcomes": {
+  "full": {
+   "T1": {
+    "wins": 0.6412,
+    "stuck": 0.3406,
+    "short": 0.0182
+   },
+   "T2": {
+    "wins": 0.7122,
+    "stuck": 0.2504,
+    "short": 0.0374
+   },
+   "T3": {
+    "wins": 0.6726,
+    "stuck": 0.2157,
+    "short": 0.1117
+   },
+   "all": {
+    "wins": 0.7051,
+    "stuck": 0.2557,
+    "short": 0.0392
+   },
+   "polymorph": {
+    "wins": 0.732,
+    "stuck": 0.2396,
+    "short": 0.0284
+   },
+   "reanimate": {
+    "wins": 0.5015,
+    "stuck": 0.3776,
+    "short": 0.1209
+   },
+   "activations": {
+    "3": 0.031,
+    "4": 0.2139,
+    "5": 0.7551
+   }
+  }
+ }
+}

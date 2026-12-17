@@ -622,6 +622,10 @@ pub struct Cfg {
     pub keep_prot: i32,
     /// An Offer You Can't Refuse may counter one of our own free spells for two Treasures
     pub offer_treasure: bool,
+    /// Serum Powder is never used on a hand with Griselbrand in it. 1: nor on one with Underworld Breach or Brain Freeze
+    /// (cards the deck needs to win after the attempt; see `Game::mulligan`). Cards put on the bottom by the mulligan are
+    /// not exiled.
+    pub powder_keeps: i32,
     /// what-if: cards Mystic Remora draws before our next turn (it is then let go); 0: the card is a blank
     pub remora_draws: i32,
     /// what-if: cards Rhystic Study draws in each turn cycle; 0: the card is a blank
@@ -635,14 +639,14 @@ impl Default for Cfg {
         Cfg {
             max_turn: 3, keep_turn: 2, floor: 3, t3at: 0, keep_risk: 2, gamble_min: 3, gamble_min_play: 3, no_mull: false, k: 8, v_t3: 0.6,
             opp_hand: 6, p_first: 0.25, ragavan_hits: true, necro: true, oracle: true, divergent_strict: false, use_powder: true,
-            prefer_backup: true, wheel: 0, wheel_keep: 0, wheel_cf: true, intent_led: true, cantrips: true, max_nodes: 150000, wait_backup: 0, keep_prot: 0, offer_treasure: true, remora_draws: 0, rhystic_draws: 0, tapped_lands: 3,
+            prefer_backup: true, wheel: 0, wheel_keep: 0, wheel_cf: true, intent_led: true, cantrips: true, max_nodes: 150000, wait_backup: 0, keep_prot: 0, offer_treasure: true, remora_draws: 0, rhystic_draws: 0, tapped_lands: 3, powder_keeps: 0,
         }
     }
 }
 impl Cfg {
     /// The setting names (the --flags), oldest first.
-    pub const KEYS: [&'static str; 30] = ["maxTurn", "keepTurn", "floor", "t3at", "keepRisk", "gambleMin", "gambleMinPlay", "noMull", "K", "vT3", "oppHand",
-        "pFirst", "ragavanHits", "necro", "oracle", "divergentStrict", "usePowder", "preferBackup", "wheel", "wheelKeep", "wheelCF", "intentLED", "cantrips", "maxNodes", "waitBackup", "keepProt", "offerTreasure", "remoraDraws", "rhysticDraws", "tappedLands"];
+    pub const KEYS: [&'static str; 31] = ["maxTurn", "keepTurn", "floor", "t3at", "keepRisk", "gambleMin", "gambleMinPlay", "noMull", "K", "vT3", "oppHand",
+        "pFirst", "ragavanHits", "necro", "oracle", "divergentStrict", "usePowder", "preferBackup", "wheel", "wheelKeep", "wheelCF", "intentLED", "cantrips", "maxNodes", "waitBackup", "keepProt", "offerTreasure", "remoraDraws", "rhysticDraws", "tappedLands", "powderKeeps"];
     /// `--key value` on the command line: booleans are "true" or not, numbers as JS `+value`.
     pub fn set(&mut self, key: &str, val: &str) -> bool {
         let num = || -> f64 { let v = val.trim(); if v.is_empty() { 0.0 } else { v.parse::<f64>().unwrap_or(f64::NAN) } };
@@ -654,7 +658,7 @@ impl Cfg {
             "noMull" => self.no_mull = b, "K" => self.k = int(), "vT3" => self.v_t3 = num(), "oppHand" => self.opp_hand = int(), "pFirst" => self.p_first = num(),
             "ragavanHits" => self.ragavan_hits = b, "necro" => self.necro = b, "oracle" => self.oracle = b, "divergentStrict" => self.divergent_strict = b,
             "usePowder" => self.use_powder = b, "preferBackup" => self.prefer_backup = b, "wheel" => self.wheel = int(), "wheelKeep" => self.wheel_keep = int(),
-            "wheelCF" => self.wheel_cf = b, "intentLED" => self.intent_led = b, "cantrips" => self.cantrips = b, "maxNodes" => self.max_nodes = num() as i64, "waitBackup" => self.wait_backup = int(), "keepProt" => self.keep_prot = int(), "offerTreasure" => self.offer_treasure = b, "remoraDraws" => self.remora_draws = int(), "rhysticDraws" => self.rhystic_draws = int(), "tappedLands" => self.tapped_lands = int(),
+            "wheelCF" => self.wheel_cf = b, "intentLED" => self.intent_led = b, "cantrips" => self.cantrips = b, "maxNodes" => self.max_nodes = num() as i64, "waitBackup" => self.wait_backup = int(), "keepProt" => self.keep_prot = int(), "offerTreasure" => self.offer_treasure = b, "remoraDraws" => self.remora_draws = int(), "rhysticDraws" => self.rhystic_draws = int(), "tappedLands" => self.tapped_lands = int(), "powderKeeps" => self.powder_keeps = int(),
             _ => return false,
         }
         true

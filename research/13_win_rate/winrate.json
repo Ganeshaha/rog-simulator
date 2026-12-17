@@ -1,0 +1,166 @@
+{
+ "judgment": {
+  "after": {
+   "low": 0.9,
+   "central": 0.95,
+   "high": 0.97
+  },
+  "stuck": {
+   "low": 0.4,
+   "central": 0.55,
+   "high": 0.7
+  },
+  "short": {
+   "low": 0.25,
+   "central": 0.35,
+   "high": 0.45
+  },
+  "necro": {
+   "low": 0.65,
+   "central": 0.75,
+   "high": 0.85
+  },
+  "late": {
+   "low": 0.04,
+   "central": 0.08,
+   "high": 0.12
+  }
+ },
+ "griselbrand_worth": {
+  "T1": 0.77764,
+  "T2": 0.83184,
+  "T3": 0.80776
+ },
+ "pods": {
+  "3farm": {
+   "label": "three Blue Farm, counterspells only",
+   "central": {
+    "attempt_by_t3": 0.9148,
+    "resolves_by_t3": 0.3965491897289489,
+    "griselbrand_resolves": 0.3021222454002886,
+    "necropotence_resolves": 0.09442694432866032,
+    "won_by_griselbrand": 0.24947175341283467,
+    "won_by_necropotence": 0.07082020824649524,
+    "won_early": 0.32029196165932994,
+    "won_later": 0.04827606482168409,
+    "win_rate": 0.36856802648101405
+   }
+  },
+  "3farm_removal": {
+   "label": "three Blue Farm, removal on Rograkh counted",
+   "central": {
+    "attempt_by_t3": 0.9148,
+    "resolves_by_t3": 0.345415612592097,
+    "griselbrand_resolves": 0.2509886682634367,
+    "necropotence_resolves": 0.09442694432866032,
+    "won_by_griselbrand": 0.20705879762200669,
+    "won_by_necropotence": 0.07082020824649524,
+    "won_early": 0.2778790058685019,
+    "won_later": 0.05236675099263224,
+    "win_rate": 0.3302457568611341
+   },
+   "low": {
+    "attempt_by_t3": 0.9148,
+    "resolves_by_t3": 0.2851473414090106,
+    "griselbrand_resolves": 0.19998222066254356,
+    "necropotence_resolves": 0.08516512074646702,
+    "won_by_griselbrand": 0.14947856882398206,
+    "won_by_necropotence": 0.05535732848520357,
+    "won_early": 0.2048358973091856,
+    "won_later": 0.028594106343639573,
+    "win_rate": 0.23343000365282518
+   },
+   "high": {
+    "attempt_by_t3": 0.9148,
+    "resolves_by_t3": 0.41922133878931833,
+    "griselbrand_resolves": 0.3145436225408487,
+    "necropotence_resolves": 0.10467771624846962,
+    "won_by_griselbrand": 0.2769269996682567,
+    "won_by_necropotence": 0.08897605881119917,
+    "won_early": 0.36590305847945587,
+    "won_later": 0.0696934393452818,
+    "win_rate": 0.43559649782473764
+   },
+   "judgment_only": [
+    0.2755017135563768,
+    0.3796221875084085
+   ],
+   "mana_only": [
+    0.2858186127184267,
+    0.38474333490024987
+   ]
+  },
+  "2farm": {
+   "label": "two Blue Farm and one deck that never interacts, counterspells only",
+   "central": {
+    "attempt_by_t3": 0.9148,
+    "resolves_by_t3": 0.5280743697973058,
+    "griselbrand_resolves": 0.4067516337853937,
+    "necropotence_resolves": 0.1213227360119121,
+    "won_by_griselbrand": 0.3360442145911996,
+    "won_by_necropotence": 0.09099205200893408,
+    "won_early": 0.42703626660013366,
+    "won_later": 0.03775405041621554,
+    "win_rate": 0.4647903170163492
+   }
+  },
+  "2farm_removal": {
+   "label": "two Blue Farm and one deck that never interacts, removal counted",
+   "central": {
+    "attempt_by_t3": 0.9148,
+    "resolves_by_t3": 0.4806879816841794,
+    "griselbrand_resolves": 0.35936524567226735,
+    "necropotence_resolves": 0.1213227360119121,
+    "won_by_griselbrand": 0.29674651217129355,
+    "won_by_necropotence": 0.09099205200893408,
+    "won_early": 0.3877385641802276,
+    "won_later": 0.04154496146526565,
+    "win_rate": 0.42928352564549327
+   },
+   "low": {
+    "attempt_by_t3": 0.9148,
+    "resolves_by_t3": 0.4220702216867406,
+    "griselbrand_resolves": 0.3088675172269895,
+    "necropotence_resolves": 0.11320270445975104,
+    "won_by_griselbrand": 0.23135333656123394,
+    "won_by_necropotence": 0.07358175789883818,
+    "won_early": 0.3049350944600721,
+    "won_later": 0.023117191132530378,
+    "win_rate": 0.32805228559260247
+   },
+   "high": {
+    "attempt_by_t3": 0.9148,
+    "resolves_by_t3": 0.5470169383202141,
+    "griselbrand_resolves": 0.41706641134273015,
+    "necropotence_resolves": 0.129950526977484,
+    "won_by_griselbrand": 0.3672968458528706,
+    "won_by_necropotence": 0.11045794793086137,
+    "won_early": 0.477754793783732,
+    "won_later": 0.0543579674015743,
+    "win_rate": 0.5321127611853063
+   },
+   "judgment_only": [
+    0.3690656354821752,
+    0.4817965821411765
+   ],
+   "mana_only": [
+    0.38600290186726416,
+    0.4783002470445462
+   ]
+  },
+  "1farm_removal": {
+   "label": "one Blue Farm and two decks that never interact, removal counted",
+   "central": {
+    "attempt_by_t3": 0.9148,
+    "resolves_by_t3": 0.6680373373812637,
+    "griselbrand_resolves": 0.5122738125572522,
+    "necropotence_resolves": 0.15576352482401148,
+    "won_by_griselbrand": 0.423305373818899,
+    "won_by_necropotence": 0.1168226436180086,
+    "won_early": 0.5401280174369076,
+    "won_later": 0.026557013009498906,
+    "win_rate": 0.5666850304464065
+   }
+  }
+ }
+}

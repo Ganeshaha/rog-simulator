@@ -1,0 +1,8 @@
+list               attempt  resolves Gris.worth  WIN 3 BF   WIN 2 BF + passive
+final                91.5%     34.5%     83.1%     33.0%       42.9%
+previous_best        93.4%     34.2%     82.9%     32.8%       42.8%
+fast                 93.2%     34.2%     82.7%     32.8%       42.8%
+no_necro             87.9%     29.0%     82.8%     29.5%       39.2%
+no_reanimation       91.2%     34.7%     84.4%     33.4%       43.3%
+no_risky_tutors      92.3%     34.2%     80.4%     32.2%       41.9%
+all_in               96.0%     24.3%     80.4%     25.4%       35.0%

@@ -1,0 +1,17 @@
+research/11_resolve_search/start_fast.txt  (98 cards, 300,000 games)
+  T1   8.0   by T2  88.8   by T3  93.3   score  61.3   (win   5.7/ 71.7/ 74.9, Necro   2.3/ 17.1/ 18.4; not found  0.1, free backup by T2  23.3, any backup T1   1.6 by T2  30.2 by T3  30.8)
+
+research/11_resolve_search/final/list.txt
+  T1   8.3   by T2  87.5   by T3  91.5   score  60.9   (win   5.7/ 69.2/ 71.8, Necro   2.5/ 18.3/ 19.7; not found  0.1, free backup by T2  22.1, any backup T1   1.6 by T2  30.7 by T3  31.3)
+
+  second minus first: score -0.36 +/- 0.03   T1 +0.30 +/- 0.02   by T2 -1.23 +/- 0.04   by T3 -1.76 +/- 0.04
+
+  Games by turn of the attempt: rows the first list, columns the second
+                turn 1    turn 2    turn 3      none
+  turn 1        22,073     1,314        71       452
+  turn 2         2,174   231,355     1,660     7,200
+  turn 3           216     2,140     9,720     1,538
+  none             344     2,983       572    16,188
+  earlier in the second: 8,429 (2.81%)   later: 12,235 (4.08%)   same turn: 93.11%
+
+(92 s, 600,000 games simulated on 20 threads)

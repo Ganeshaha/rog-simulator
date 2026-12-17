@@ -1,0 +1,16 @@
+# Packages of the final list (research/11_resolve_search/final/list.txt), each against blanks.
+cut Necropotence line: Necropotence; Final Fortune; Borne Upon a Wind
+cut Necropotence alone: Necropotence
+cut Final Fortune + Borne Upon a Wind: Final Fortune; Borne Upon a Wind
+cut Reanimation: Entomb; Reanimate
+cut Entomb alone: Entomb
+cut Reanimate alone: Reanimate
+cut Breach win pile: Underworld Breach; Brain Freeze; Lion's Eye Diamond; Mnemonic Betrayal; Praetor's Grasp
+cut Lukka + Chaos Mutation: Lukka, Coppercoat Outcast; Chaos Mutation
+cut Risky tutors - Demonic Consultation and Tainted Pact: Demonic Consultation; Tainted Pact
+cut All protection (17 cards): Pact of Negation; Fierce Guardianship; Force of Will; Misdirection; Daze; Mental Misstep; Deflecting Swat; Red Elemental Blast; Pyroblast; Redirect Lightning; Ricochet Trap; Flusterstorm; Swan Song; An Offer You Can't Refuse; Miscast; Mystical Dispute; Defense Grid
+cut Counterspells that cost no mana: Pact of Negation; Fierce Guardianship; Force of Will; Misdirection; Daze; Mental Misstep; Deflecting Swat
+cut Defense Grid, Vexing Bauble, Flail: Defense Grid
+cut Serum Powder: Serum Powder
+cut Two-mana lands that enter tapped: Peat Bog; Ebon Stronghold
+cut Wishclaw Talisman + Diabolic Intent: Wishclaw Talisman; Diabolic Intent

@@ -1,0 +1,24 @@
+research/12_variants/no_risky_tutors_start.txt  (98 cards; 8,000 games to rank, 40,000 to check each swap)
+round 1: T1   8.2   by T2  87.3   by T3  92.0   score  42.5   (win   5.8/ 70.6/ 74.0, Necro   2.4/ 16.7/ 18.0; not found  0.1, free backup by T2  22.8, any backup T1   1.7 by T2  32.5 by T3  33.0; resolves T1   4.8 by T2  40.0 by T3  41.1)
+      no Flusterstorm -> Darkslick Shores   expected +0.24 (+0.52 - +0.28), measured +0.05 +/- 0.03   by T2 +0.53
+  swap Flusterstorm -> Glimmervoid   expected +0.19 (+0.47 - +0.28), measured +0.08 +/- 0.03   by T2 +0.53
+      no Blood Crypt -> Arcane Signet   expected +0.14 (+0.45 - +0.30), measured -0.03 +/- 0.03   by T2 -0.13
+      no Blood Crypt -> Sandstone Needle   expected +0.14 (+0.44 - +0.30), measured +0.03 +/- 0.03   by T2 +0.08
+      no Blood Crypt -> Fellwar Stone   expected +0.11 (+0.42 - +0.30), measured -0.08 +/- 0.03   by T2 -0.19
+      no Blood Crypt -> Dwarven Ruins   expected +0.11 (+0.41 - +0.30), measured +0.01 +/- 0.03   by T2 +0.06
+round 2: T1   8.3   by T2  87.8   by T3  92.4   score  42.6   (win   5.9/ 71.2/ 74.5, Necro   2.4/ 16.6/ 17.9; not found  0.1, free backup by T2  22.9, any backup T1   1.7 by T2  32.1 by T3  32.6; resolves T1   4.8 by T2  40.1 by T3  41.1)
+      no Morphic Pool -> Proteus Staff   expected +0.10 (+0.39 - +0.30), measured -0.02 +/- 0.04   by T2 +0.15
+      no Morphic Pool -> Sandstone Needle   expected +0.07 (+0.37 - +0.30), measured +0.02 +/- 0.03   by T2 +0.01
+      no Morphic Pool -> Infernal Plunge   expected +0.07 (+0.36 - +0.30), measured -0.01 +/- 0.03   by T2 -0.31
+      no Morphic Pool -> Dispel   expected +0.06 (+0.36 - +0.30), measured -0.02 +/- 0.03   by T2 -0.64
+
+before: T1   8.2   by T2  87.3   by T3  92.0   score  42.5   (win   5.8/ 70.6/ 74.0, Necro   2.4/ 16.7/ 18.0; not found  0.1, free backup by T2  22.8, any backup T1   1.7 by T2  32.5 by T3  33.0; resolves T1   4.8 by T2  40.0 by T3  41.1)
+after:  T1   8.3   by T2  87.8   by T3  92.4   score  42.6   (win   5.9/ 71.2/ 74.5, Necro   2.4/ 16.6/ 17.9; not found  0.1, free backup by T2  22.9, any backup T1   1.7 by T2  32.1 by T3  32.6; resolves T1   4.8 by T2  40.1 by T3  41.1)
+  after minus before: score +0.08 +/- 0.03   T1 +0.06   by T2 +0.53   by T3 +0.39
+
+out (1): Flusterstorm
+in  (1): Glimmervoid
+
+written to research/12_variants/no_risky_tutors.txt
+
+(344 s, 2,664,000 games simulated on 20 threads)

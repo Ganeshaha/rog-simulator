@@ -1,0 +1,51 @@
+=== round 1: research/11_resolve_search/recheck/list0.txt
+Weak cards against a blank, 120,000 games each (score, +/-, by turn 2):
+  Chaos Mutation                   +0.20 +/- 0.01   by T2 +0.24   (never cut)
+  Flusterstorm                     +0.29 +/- 0.01   by T2 +0.01
+  Swan Song                        +0.30 +/- 0.01   by T2 +0.00
+  Mystical Dispute                 +0.30 +/- 0.01   by T2 +0.01
+  Miscast                          +0.31 +/- 0.01   by T2 +0.01
+  Rain of Filth                    +0.33 +/- 0.02   by T2 +0.59
+  Wishclaw Talisman                +0.33 +/- 0.02   by T2 +0.85
+  Luxury Suite                     +0.33 +/- 0.02   by T2 +0.56
+  Blackcleave Cliffs               +0.34 +/- 0.02   by T2 +0.52
+  Underground River                +0.34 +/- 0.02   by T2 +0.54
+  Badlands                         +0.34 +/- 0.02   by T2 +0.58
+  Ebon Stronghold                  +0.35 +/- 0.02   by T2 +0.68
+  Pyretic Ritual                   +0.36 +/- 0.02   by T2 +0.42
+  Underground Sea                  +0.36 +/- 0.02   by T2 +0.54
+Candidates against a blank in the slot of Miscast, 120,000 games each:
+  Sandstone Needle                 +0.31 +/- 0.02   by T2 +0.53
+  Glimmervoid                      +0.31 +/- 0.02   by T2 +0.48
+  Morphic Pool                     +0.30 +/- 0.02   by T2 +0.50
+  Darkslick Shores                 +0.30 +/- 0.02   by T2 +0.50
+  Strike It Rich                   +0.29 +/- 0.02   by T2 +0.44
+  Mox Opal                         +0.29 +/- 0.01   by T2 +0.22
+  Dwarven Ruins                    +0.29 +/- 0.02   by T2 +0.51
+  Infernal Plunge                  +0.26 +/- 0.01   by T2 +0.22
+  Steam Vents                      +0.26 +/- 0.02   by T2 +0.37
+  Jeweled Amulet                   +0.25 +/- 0.02   by T2 +0.48
+  Saprazzan Skerry                 +0.25 +/- 0.01   by T2 +0.39
+  Commandeer                       +0.24 +/- 0.01   by T2 +0.01
+  Vexing Bauble                    +0.23 +/- 0.01   by T2 +0.03
+  Hidden Strings                   +0.21 +/- 0.01   by T2 +0.18
+  Conqueror's Flail                +0.09 +/- 0.01   by T2 +0.01
+  Force of Negation                +0.09 +/- 0.01   by T2 +0.01
+The ten swaps predicted best, each on 300,000 other games (second minus first):
+  Flusterstorm                 -> Sandstone Needle       predicted +0.01   measured +0.01 +/- 0.01   by T2 +0.55   z +0.6
+  Flusterstorm                 -> Glimmervoid            predicted +0.01   measured +0.02 +/- 0.01   by T2 +0.51   z +1.6
+  Flusterstorm                 -> Morphic Pool           predicted +0.01   measured +0.02 +/- 0.01   by T2 +0.52   z +1.3
+  Flusterstorm                 -> Darkslick Shores       predicted +0.01   measured +0.02 +/- 0.01   by T2 +0.52   z +1.3
+  Swan Song                    -> Sandstone Needle       predicted +0.01   measured -0.00 +/- 0.01   by T2 +0.51   z -0.4
+  Swan Song                    -> Glimmervoid            predicted +0.01   measured +0.02 +/- 0.01   by T2 +0.47   z +1.6
+  Swan Song                    -> Morphic Pool           predicted +0.01   measured +0.02 +/- 0.01   by T2 +0.49   z +1.6
+  Swan Song                    -> Darkslick Shores       predicted +0.01   measured +0.02 +/- 0.01   by T2 +0.49   z +1.6
+  Mystical Dispute             -> Sandstone Needle       predicted +0.01   measured -0.01 +/- 0.01   by T2 +0.51   z -1.1
+  Mystical Dispute             -> Glimmervoid            predicted +0.01   measured -0.01 +/- 0.01   by T2 +0.48   z -0.5
+  => no swap beats the list twice: finished.
+
+Swaps made: none
+
+Final list, 500,000 games:
+  T1   8.2   by T2  87.4   by T3  91.5   score  42.7   (win   5.6/ 68.8/ 71.4, Necro   2.6/ 18.6/ 20.0; not found  0.1, free backup by T2  23.3, any backup T1   1.7 by T2  32.5 by T3  33.1; resolves T1   4.8 by T2  40.2 by T3  41.1)
+done

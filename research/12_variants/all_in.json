@@ -1,0 +1,363 @@
+{
+ "mode": "climb",
+ "deck": "research/12_variants/all_in_start.txt",
+ "games": 8000,
+ "seed": 5101,
+ "base": {
+  "n": 40000,
+  "by": [
+   0.0803,
+   0.92235,
+   0.948675
+  ],
+  "win": [
+   0.060875,
+   0.76395,
+   0.781075
+  ],
+  "necro": [
+   0.019425,
+   0.1584,
+   0.1676
+  ],
+  "stuck": [
+   0,
+   0.0007,
+   0.0007
+  ],
+  "free": [
+   0,
+   0,
+   0
+  ],
+  "fail": 0.00645,
+  "score": 0.3231807347486341,
+  "resolves": [
+   0.04184126733417602,
+   0.3017565843888049,
+   0.306791751315605
+  ]
+ },
+ "final": {
+  "n": 40000,
+  "by": [
+   0.096075,
+   0.929825,
+   0.9603
+  ],
+  "win": [
+   0.07625,
+   0.78515,
+   0.807225
+  ],
+  "necro": [
+   0.019825,
+   0.144675,
+   0.153075
+  ],
+  "stuck": [
+   0,
+   0.00065,
+   0.00065
+  ],
+  "free": [
+   0,
+   0,
+   0
+  ],
+  "fail": 0.002175,
+  "score": 0.3324478767109462,
+  "resolves": [
+   0.050013697252013704,
+   0.306866524298828,
+   0.31261156215922803
+  ]
+ },
+ "diff": {
+  "d": 0.009267141962303592,
+  "se": 0.0006607553743625938,
+  "by": [
+   0.015775,
+   0.007475,
+   0.011625
+  ],
+  "seBy": [
+   0.0010115106200010954,
+   0.0013404208702400154,
+   0.0011558531413527412
+  ]
+ },
+ "swaps": [
+  {
+   "round": 1,
+   "out": "Demonic Consultation",
+   "in": "Infernal Tutor",
+   "x": {
+    "d": 0.003236934494742527,
+    "se": 0.0003872518332534001,
+    "by": [
+     0.00145,
+     0.0086,
+     0.013425
+    ],
+    "seBy": [
+     0.000480829946550753,
+     0.0009024416878668671,
+     0.0008491873965003249
+    ]
+   }
+  },
+  {
+   "round": 1,
+   "out": "Blackcleave Cliffs",
+   "in": "Proteus Staff",
+   "x": {
+    "d": 0.0008420471535962484,
+    "se": 0.00024897996399278965,
+    "by": [
+     0.001225,
+     0.0019,
+     0.00175
+    ],
+    "seBy": [
+     0.0004099847367585774,
+     0.00045952121822610104,
+     0.00039833834550542584
+    ]
+   }
+  },
+  {
+   "round": 1,
+   "out": "Tainted Pact",
+   "in": "Infernal Plunge",
+   "x": {
+    "d": 0.0008687555718049955,
+    "se": 0.0002913398989191431,
+    "by": [
+     0.0032,
+     -0.001,
+     -0.00255
+    ],
+    "seBy": [
+     0.0004370286031829038,
+     0.0006123520229410531,
+     0.0004948105066588623
+    ]
+   }
+  },
+  {
+   "round": 1,
+   "out": "Volcanic Island",
+   "in": "Mishra's Workshop",
+   "x": {
+    "d": 0.00040953596785499904,
+    "se": 0.00019547357096546167,
+    "by": [
+     0.0021,
+     -0.0019,
+     -0.001575
+    ],
+    "seBy": [
+     0.00033149622923948923,
+     0.00034627987235760614,
+     0.0003030065748049042
+    ]
+   }
+  },
+  {
+   "round": 2,
+   "out": "Jeweled Amulet",
+   "in": "Relic of Legends",
+   "x": {
+    "d": 0.0008337165986287501,
+    "se": 0.00017496457064037783,
+    "by": [
+     0.002175,
+     -0.000525,
+     -0.000375
+    ],
+    "seBy": [
+     0.00030701259644353357,
+     0.0003051526001445834,
+     0.0002462143057886767
+    ]
+   }
+  },
+  {
+   "round": 2,
+   "out": "Sandstone Needle",
+   "in": "Blackcleave Cliffs",
+   "x": {
+    "d": 0.0006847694237362494,
+    "se": 0.00015342456420867166,
+    "by": [
+     0.001125,
+     0.00025,
+     -0.000175
+    ],
+    "seBy": [
+     0.00021930198215018486,
+     0.00035706923348280796,
+     0.0003072038970700079
+    ]
+   }
+  },
+  {
+   "round": 2,
+   "out": "Talisman of Creativity",
+   "in": "Tainted Pact",
+   "x": {
+    "d": 0.0012404174114425022,
+    "se": 0.0002699369948050062,
+    "by": [
+     0,
+     0.002875,
+     0.003825
+    ],
+    "seBy": [
+     0.0003724916106437835,
+     0.0006086200451636473,
+     0.0004746148273863765
+    ]
+   }
+  },
+  {
+   "round": 2,
+   "out": "Fellwar Stone",
+   "in": "Shallow Grave",
+   "x": {
+    "d": 0.0006954860662875004,
+    "se": 0.00019367088127812787,
+    "by": [
+     0.00185,
+     0.0001,
+     -0.0009
+    ],
+    "seBy": [
+     0.00032196962201425154,
+     0.0003535530370397064,
+     0.0003181662301376436
+    ]
+   }
+  },
+  {
+   "round": 3,
+   "out": "Paradise Mantle",
+   "in": "Flare of Duplication",
+   "x": {
+    "d": 0.0004554792742099991,
+    "se": 0.00018605722827466783,
+    "by": [
+     0.00265,
+     -0.002825,
+     -0.0018
+    ],
+    "seBy": [
+     0.0003179220619900418,
+     0.00034521802440631627,
+     0.0002596516897691983
+    ]
+   }
+  }
+ ],
+ "list": [
+  "Talisman of Indulgence",
+  "Ancient Tomb",
+  "Arid Mesa",
+  "Badlands",
+  "Beseech the Mirror",
+  "Proteus Staff",
+  "Blood Crypt",
+  "Bloodstained Mire",
+  "Borne Upon a Wind",
+  "Brain Freeze",
+  "Cabal Ritual",
+  "Chaos Mutation",
+  "Chrome Mox",
+  "City of Brass",
+  "City of Traitors",
+  "Command Tower",
+  "Crystal Vein",
+  "Culling the Weak",
+  "Dark Ritual",
+  "Arcane Signet",
+  "Curse of Opulence",
+  "Strike It Rich",
+  "Infernal Tutor",
+  "Demonic Tutor",
+  "Desperate Ritual",
+  "Diabolic Intent",
+  "Divergent Transformations",
+  "Ebon Stronghold",
+  "Entomb",
+  "Exotic Orchard",
+  "Relic of Legends",
+  "Final Fortune",
+  "Flooded Strand",
+  "Talisman of Dominance",
+  "Forbidden Orchard",
+  "Darkslick Shores",
+  "Gemstone Caverns",
+  "Gemstone Mine",
+  "Grim Monolith",
+  "Griselbrand",
+  "Imperial Seal",
+  "Jeska's Will",
+  "Lion's Eye Diamond",
+  "Lotus Petal",
+  "Lukka, Coppercoat Outcast",
+  "Luxury Suite",
+  "Mana Confluence",
+  "Mana Vault",
+  "Marsh Flats",
+  "Glimmervoid",
+  "Tainted Pact",
+  "Dwarven Ruins",
+  "Misty Rainforest",
+  "Mnemonic Betrayal",
+  "Mox Amber",
+  "Mox Diamond",
+  "Blackcleave Cliffs",
+  "Mystical Tutor",
+  "Necropotence",
+  "Morphic Pool",
+  "Flare of Duplication",
+  "Peat Bog",
+  "Personal Tutor",
+  "Phyrexian Tower",
+  "Polluted Delta",
+  "Polymorph",
+  "Praetor's Grasp",
+  "Pyretic Ritual",
+  "Shivan Reef",
+  "Rain of Filth",
+  "Reality Scramble",
+  "Reanimate",
+  "Training Center",
+  "Shallow Grave",
+  "Mox Opal",
+  "Rite of Flame",
+  "Scalding Tarn",
+  "Scheming Symmetry",
+  "Seething Song",
+  "Serum Powder",
+  "Sol Ring",
+  "Springleaf Drum",
+  "Starting Town",
+  "Sulfurous Springs",
+  "Hidden Strings",
+  "Infernal Plunge",
+  "Tarnished Citadel",
+  "Thran Quarry",
+  "Transmogrify",
+  "Underground River",
+  "Underground Sea",
+  "Underworld Breach",
+  "Vampiric Tutor",
+  "Verdant Catacombs",
+  "Mishra's Workshop",
+  "Watery Grave",
+  "Wishclaw Talisman",
+  "Wooded Foothills"
+ ]
+}

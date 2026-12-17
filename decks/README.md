@@ -22,6 +22,4 @@ text format Moxfield and Archidekt export.
 | `poly_rog_protected.txt` | Speed with backup. |
 | `poly_rog_protected_light.txt`, `..._no_necrodominance.txt` | Protected with three red answers; the second without Necrodominance. |
 | `poly_rog_best.txt` | Result of the first full search (`research/02_best_list_search`). |
-
-The newest result is in `research/11_resolve_search/final/list.txt` while that search runs, and is copied here when
-it has been checked.
+| `poly_rog_resolve_best.txt` | Result of the third search (`research/11_resolve_search`): the list whose attempt most often resolves against three Blue Farm decks. Checked: 98 + 2 cards, no duplicates, blue / black / red, Griselbrand the only creature, the never-cut core intact. |

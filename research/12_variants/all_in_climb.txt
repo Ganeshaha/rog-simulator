@@ -1,0 +1,37 @@
+research/12_variants/all_in_start.txt  (98 cards; 8,000 games to rank, 40,000 to check each swap)
+round 1: T1   8.0   by T2  92.2   by T3  94.9   score  32.3   (win   6.1/ 76.4/ 78.1, Necro   1.9/ 15.8/ 16.8; not found  0.1, free backup by T2   0.0, any backup T1   0.0 by T2   0.0 by T3   0.0; resolves T1   4.2 by T2  30.2 by T3  30.7)
+  swap Demonic Consultation -> Infernal Tutor   expected +0.31 (+0.21 - -0.11), measured +0.32 +/- 0.04   by T2 +0.86
+  swap Blackcleave Cliffs -> Proteus Staff   expected +0.22 (+0.20 - -0.02), measured +0.08 +/- 0.02   by T2 +0.19
+  swap Tainted Pact -> Infernal Plunge   expected +0.20 (+0.20 - -0.01), measured +0.09 +/- 0.03   by T2 -0.10
+      no Volcanic Island -> Flare of Duplication   expected +0.15 (+0.16 - +0.01), measured -0.03 +/- 0.02   by T2 -0.36
+  swap Volcanic Island -> Mishra's Workshop   expected +0.11 (+0.12 - +0.01), measured +0.04 +/- 0.02   by T2 -0.19
+      no Jeweled Amulet -> Grim Tutor   expected +0.05 (+0.07 - +0.02), measured +0.03 +/- 0.02   by T2 +0.01
+      no Jeweled Amulet -> Shallow Grave   expected +0.05 (+0.07 - +0.02), measured +0.04 +/- 0.02   by T2 -0.14
+      no Jeweled Amulet -> Exhume   expected +0.05 (+0.07 - +0.02), measured +0.04 +/- 0.02   by T2 -0.14
+      no Jeweled Amulet -> Talon Gates of Madara   expected +0.04 (+0.06 - +0.02), measured +0.02 +/- 0.02   by T2 -0.05
+round 2: T1   8.8   by T2  93.0   by T3  96.0   score  32.9   (win   7.0/ 79.2/ 81.4, Necro   1.8/ 13.8/ 14.5; not found  0.1, free backup by T2   0.0, any backup T1   0.0 by T2   0.0 by T3   0.0; resolves T1   4.6 by T2  30.5 by T3  31.1)
+  swap Jeweled Amulet -> Relic of Legends   expected +0.16 (+0.18 - +0.02), measured +0.08 +/- 0.02   by T2 -0.05
+      no Sandstone Needle -> Chromatic Star   expected +0.09 (+0.12 - +0.03), measured -0.03 +/- 0.02   by T2 -0.33
+      no Sandstone Needle -> Grim Tutor   expected +0.07 (+0.11 - +0.03), measured -0.01 +/- 0.02   by T2 -0.16
+  swap Sandstone Needle -> Blackcleave Cliffs   expected +0.07 (+0.10 - +0.03), measured +0.07 +/- 0.02   by T2 +0.03
+  swap Talisman of Creativity -> Tainted Pact   expected +0.05 (+0.09 - +0.04), measured +0.12 +/- 0.03   by T2 +0.29
+  swap Fellwar Stone -> Shallow Grave   expected +0.03 (+0.08 - +0.05), measured +0.07 +/- 0.02   by T2 +0.01
+round 3: T1   9.3   by T2  93.3   by T3  96.2   score  33.2   (win   7.5/ 78.9/ 81.1, Necro   1.9/ 14.3/ 15.2; not found  0.1, free backup by T2   0.0, any backup T1   0.0 by T2   0.0 by T3   0.0; resolves T1   4.9 by T2  30.7 by T3  31.3)
+  swap Paradise Mantle -> Flare of Duplication   expected +0.10 (+0.14 - +0.04), measured +0.05 +/- 0.02   by T2 -0.28
+      no Darkslick Shores -> Grim Tutor   expected +0.08 (+0.12 - +0.05), measured -0.01 +/- 0.02   by T2 -0.07
+      no Darkslick Shores -> Exhume   expected +0.04 (+0.09 - +0.05), measured -0.04 +/- 0.02   by T2 -0.23
+      no Darkslick Shores -> Chromatic Star   expected +0.04 (+0.09 - +0.05), measured -0.00 +/- 0.02   by T2 -0.19
+round 4: T1   9.6   by T2  93.0   by T3  96.0   score  33.2   (win   7.6/ 78.5/ 80.7, Necro   2.0/ 14.5/ 15.3; not found  0.1, free backup by T2   0.0, any backup T1   0.0 by T2   0.0 by T3   0.0; resolves T1   5.0 by T2  30.7 by T3  31.3)
+      no Darkslick Shores -> Grim Tutor   expected +0.04 (+0.08 - +0.04), measured -0.01 +/- 0.02   by T2 -0.07
+      no Darkslick Shores -> Jeweled Amulet   expected +0.03 (+0.07 - +0.04), measured -0.01 +/- 0.02   by T2 +0.02
+
+before: T1   8.0   by T2  92.2   by T3  94.9   score  32.3   (win   6.1/ 76.4/ 78.1, Necro   1.9/ 15.8/ 16.8; not found  0.1, free backup by T2   0.0, any backup T1   0.0 by T2   0.0 by T3   0.0; resolves T1   4.2 by T2  30.2 by T3  30.7)
+after:  T1   9.6   by T2  93.0   by T3  96.0   score  33.2   (win   7.6/ 78.5/ 80.7, Necro   2.0/ 14.5/ 15.3; not found  0.1, free backup by T2   0.0, any backup T1   0.0 by T2   0.0 by T3   0.0; resolves T1   5.0 by T2  30.7 by T3  31.3)
+  after minus before: score +0.93 +/- 0.07   T1 +1.58   by T2 +0.75   by T3 +1.16
+
+out (7): Demonic Consultation, Jeweled Amulet, Talisman of Creativity, Sandstone Needle, Paradise Mantle, Fellwar Stone, Volcanic Island
+in  (7): Proteus Staff, Infernal Tutor, Relic of Legends, Flare of Duplication, Shallow Grave, Infernal Plunge, Mishra's Workshop
+
+written to research/12_variants/all_in.txt
+
+(510 s, 4,632,000 games simulated on 20 threads)

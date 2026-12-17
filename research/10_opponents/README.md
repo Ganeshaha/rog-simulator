@@ -9,6 +9,11 @@ cards, and we count what they can stop a win with on our turn 1, 2 and 3.
 - `analyze.py` -> `report.txt`: how often the pod holds a free counterspell, by mulligan rule and by seat.
 - `resist.py` -> `resist.json`: the table the optimiser reads with `--resist`. `resist_mana_*.json` and
   `resist_answer_*.json` are the same table with the two judgment values at their ends.
+- `scenarios.py` -> `scn_*.json`: the same table for other pods (two or one Blue Farm deck, the others never
+  interacting) and with creature removal on Rograkh counted as a stop. Used by `../13_win_rate`.
+  They also hold four corrections from the review of 2026-12-17 that `resist.json` does not (Commandeer and
+  Misdirection as free stops, Silence only in response to an earlier spell, the red blasts against blue polymorphs);
+  the searches ran on `resist.json` and were not repeated. See the top of `scenarios.py`.
 - `cards_extra.json`: Scryfall data for the cards of those lists that `data/cards.json` does not have.
 - `our_logs.txt`: how many spells our own list casts in the turn of the attempt (for Mindbreak Trap).
 

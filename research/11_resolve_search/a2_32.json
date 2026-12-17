@@ -1,0 +1,268 @@
+{
+ "mode": "climb",
+ "deck": "research/11_resolve_search/start_32_lands.txt",
+ "games": 8000,
+ "seed": 4202,
+ "base": {
+  "n": 40000,
+  "by": [
+   0.08205,
+   0.8576,
+   0.910975
+  ],
+  "win": [
+   0.054725,
+   0.680275,
+   0.718775
+  ],
+  "necro": [
+   0.027325,
+   0.177325,
+   0.1922
+  ],
+  "stuck": [
+   0.000025,
+   0.000425,
+   0.000425
+  ],
+  "free": [
+   0.015825,
+   0.237575,
+   0.242775
+  ],
+  "fail": 0.003975,
+  "score": 0.4221984865457335,
+  "resolves": [
+   0.04818831489424135,
+   0.3968765307721932,
+   0.40915451403624264
+  ]
+ },
+ "final": {
+  "n": 40000,
+  "by": [
+   0.084875,
+   0.87765,
+   0.9162
+  ],
+  "win": [
+   0.056275,
+   0.688125,
+   0.7133
+  ],
+  "necro": [
+   0.0286,
+   0.189525,
+   0.2029
+  ],
+  "stuck": [
+   0.000025,
+   0.000425,
+   0.000425
+  ],
+  "free": [
+   0.0159,
+   0.234025,
+   0.238475
+  ],
+  "fail": 0.008825,
+  "score": 0.4288165636365041,
+  "resolves": [
+   0.049665644136388264,
+   0.40304693339617836,
+   0.4124150151172781
+  ]
+ },
+ "diff": {
+  "d": 0.0066180770907613195,
+  "se": 0.0008007292689459103,
+  "by": [
+   0.002825,
+   0.02005,
+   0.005225
+  ],
+  "seBy": [
+   0.000680386275857325,
+   0.0012414507390549172,
+   0.0011434345124995136
+  ]
+ },
+ "swaps": [
+  {
+   "round": 1,
+   "out": "Vexing Bauble",
+   "in": "Demonic Consultation",
+   "x": {
+    "d": 0.003531131329635284,
+    "se": 0.0005992112198046124,
+    "by": [
+     0.001525,
+     0.007275,
+     -0.00405
+    ],
+    "seBy": [
+     0.000528504360790902,
+     0.0010021486214005387,
+     0.0009504419695594256
+    ]
+   }
+  },
+  {
+   "round": 1,
+   "out": "Spell Pierce",
+   "in": "Watery Grave",
+   "x": {
+    "d": 0.0011873183490103164,
+    "se": 0.00035158810561271194,
+    "by": [
+     -0.00015,
+     0.006075,
+     0.004975
+    ],
+    "seBy": [
+     0.00027613300690066013,
+     0.0004740278044323982,
+     0.00044722056568878847
+    ]
+   }
+  },
+  {
+   "round": 1,
+   "out": "Dispel",
+   "in": "Sulfurous Springs",
+   "x": {
+    "d": 0.0012593997619149999,
+    "se": 0.0003352808756326154,
+    "by": [
+     0.000375,
+     0.0057,
+     0.00415
+    ],
+    "seBy": [
+     0.0002795022081755348,
+     0.00043639173915187713,
+     0.00039156026036869476
+    ]
+   }
+  },
+  {
+   "round": 2,
+   "out": "Sandstone Needle",
+   "in": "Luxury Suite",
+   "x": {
+    "d": 0.0006402276502006256,
+    "se": 0.0003062956186817463,
+    "by": [
+     0.001075,
+     0.001,
+     0.00015
+    ],
+    "seBy": [
+     0.00024361056909543149,
+     0.0004834511350695125,
+     0.0004401697825839479
+    ]
+   }
+  }
+ ],
+ "list": [
+  "An Offer You Can't Refuse",
+  "Ancient Tomb",
+  "Arid Mesa",
+  "Badlands",
+  "Beseech the Mirror",
+  "Blackcleave Cliffs",
+  "Blood Crypt",
+  "Bloodstained Mire",
+  "Borne Upon a Wind",
+  "Brain Freeze",
+  "Cabal Ritual",
+  "Chaos Mutation",
+  "Chrome Mox",
+  "City of Brass",
+  "City of Traitors",
+  "Command Tower",
+  "Crystal Vein",
+  "Culling the Weak",
+  "Dark Ritual",
+  "Daze",
+  "Defense Grid",
+  "Deflecting Swat",
+  "Demonic Tutor",
+  "Desperate Ritual",
+  "Diabolic Intent",
+  "Sulfurous Springs",
+  "Divergent Transformations",
+  "Ebon Stronghold",
+  "Entomb",
+  "Exotic Orchard",
+  "Fierce Guardianship",
+  "Final Fortune",
+  "Flooded Strand",
+  "Flusterstorm",
+  "Forbidden Orchard",
+  "Force of Will",
+  "Gemstone Caverns",
+  "Gemstone Mine",
+  "Grim Monolith",
+  "Griselbrand",
+  "Imperial Seal",
+  "Jeska's Will",
+  "Lion's Eye Diamond",
+  "Lotus Petal",
+  "Lukka, Coppercoat Outcast",
+  "Mana Confluence",
+  "Mana Vault",
+  "Marsh Flats",
+  "Mental Misstep",
+  "Miscast",
+  "Misdirection",
+  "Misty Rainforest",
+  "Mnemonic Betrayal",
+  "Mox Amber",
+  "Mox Diamond",
+  "Mystical Dispute",
+  "Mystical Tutor",
+  "Necropotence",
+  "Pact of Negation",
+  "Paradise Mantle",
+  "Peat Bog",
+  "Personal Tutor",
+  "Phyrexian Tower",
+  "Polluted Delta",
+  "Polymorph",
+  "Praetor's Grasp",
+  "Pyretic Ritual",
+  "Pyroblast",
+  "Rain of Filth",
+  "Reality Scramble",
+  "Reanimate",
+  "Red Elemental Blast",
+  "Redirect Lightning",
+  "Ricochet Trap",
+  "Rite of Flame",
+  "Luxury Suite",
+  "Scalding Tarn",
+  "Scheming Symmetry",
+  "Seething Song",
+  "Serum Powder",
+  "Sol Ring",
+  "Watery Grave",
+  "Springleaf Drum",
+  "Starting Town",
+  "Swan Song",
+  "Tainted Pact",
+  "Tarnished Citadel",
+  "Thran Quarry",
+  "Transmogrify",
+  "Underground River",
+  "Underground Sea",
+  "Underworld Breach",
+  "Vampiric Tutor",
+  "Verdant Catacombs",
+  "Demonic Consultation",
+  "Volcanic Island",
+  "Wishclaw Talisman",
+  "Wooded Foothills"
+ ]
+}

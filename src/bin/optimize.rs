@@ -225,11 +225,11 @@ fn val(b: u16) -> f64 {
 }
 
 /// The numbers of one list: shares of games, as fractions.
-struct St { n: usize, res: [f64; 3], by: [f64; 3], win: [f64; 3], necro: [f64; 3], stuck: [f64; 3], free: [f64; 3], any: [f64; 3], fail: f64, score: f64 }
+struct St { n: usize, res_necro: [f64; 3], res: [f64; 3], by: [f64; 3], win: [f64; 3], necro: [f64; 3], stuck: [f64; 3], free: [f64; 3], any: [f64; 3], fail: f64, score: f64 }
 fn stats(buf: &[u16]) -> St {
     let n = buf.len();
     let (mut t_, mut win, mut necro, mut stuck, mut free, mut any) = ([0i64; 4], [0i64; 4], [0i64; 4], [0i64; 4], [0i64; 4], [0i64; 4]);
-    let (mut fail, mut score, mut res) = (0i64, 0.0f64, [0.0f64; 4]);
+    let (mut fail, mut score, mut res, mut res_n) = (0i64, 0.0f64, [0.0f64; 4], [0.0f64; 4]);
     for &b in buf {
         let t = (b & 3) as usize;
         if b & 16 != 0 { fail += 1; }
@@ -241,10 +241,11 @@ fn stats(buf: &[u16]) -> St {
         if (b >> 5) & 3 != 0 { any[t] += 1; }
         score += val(b);
         res[t] += resolves(b);
+        if b & 4 != 0 { res_n[t] += resolves(b); }
     }
     let nf = n as f64;
     let cum = |a: &[i64; 4]| [a[1] as f64 / nf, (a[1] + a[2]) as f64 / nf, (a[1] + a[2] + a[3]) as f64 / nf];
-    St { n, res: [res[1] / nf, (res[1] + res[2]) / nf, (res[1] + res[2] + res[3]) / nf], by: cum(&t_), win: cum(&win), necro: cum(&necro), stuck: cum(&stuck), free: cum(&free), any: cum(&any), fail: fail as f64 / nf, score: score / nf }
+    St { n, res_necro: [res_n[1] / nf, (res_n[1] + res_n[2]) / nf, (res_n[1] + res_n[2] + res_n[3]) / nf], res: [res[1] / nf, (res[1] + res[2]) / nf, (res[1] + res[2] + res[3]) / nf], by: cum(&t_), win: cum(&win), necro: cum(&necro), stuck: cum(&stuck), free: cum(&free), any: cum(&any), fail: fail as f64 / nf, score: score / nf }
 }
 
 /// Paired difference a - b of the score and of the three "by turn" shares.
@@ -333,9 +334,10 @@ fn st_json(s: &St) -> Value {
     m.insert("necro".into(), jn3(&s.necro));
     m.insert("stuck".into(), jn3(&s.stuck));
     m.insert("free".into(), jn3(&s.free));
+    m.insert("any".into(), jn3(&s.any));
     m.insert("fail".into(), jn(s.fail));
     m.insert("score".into(), jn(s.score));
-    if resist().is_some() { m.insert("resolves".into(), jn3(&s.res)); }
+    if resist().is_some() { m.insert("resolves".into(), jn3(&s.res)); m.insert("resolvesNecro".into(), jn3(&s.res_necro)); }
     Value::Object(m)
 }
 fn diff_json(x: &Diff) -> Value {

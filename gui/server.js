@@ -289,6 +289,10 @@ async function ensureNames(names) {
 }
 async function api(req, res, url) {
   const p = url.pathname;
+  if (p === '/api/findings') { // the studies' results, gathered by tools/build_findings.js
+    const f = path.join(__dirname, 'findings.json');
+    return fs.existsSync(f) ? send(res, 200, fs.readFileSync(f), 'application/json; charset=utf-8') : send(res, 404, { error: 'No results file yet.' });
+  }
   if (p === '/api/decks') return send(res, 200, { decks: listDecks().map(({ file, ...d }) => d), threads: labInfo.threads, defaults: { jeska: labInfo.defaults.oppHand } });
   if (p === '/api/deck') {
     const d = findDeck(url.searchParams.get('id')); if (!d) return send(res, 404, { error: 'No such list.' });

@@ -1,0 +1,17 @@
+research/11_resolve_search/final/list.txt  (98 cards, 200,000 games)
+  T1   8.3   by T2  87.4   by T3  91.3   score  42.7   (win   5.7/ 68.8/ 71.3, Necro   2.6/ 18.7/ 20.0; not found  0.1, free backup by T2  23.2, any backup T1   1.8 by T2  32.5 by T3  33.0; resolves T1   4.9 by T2  40.2 by T3  41.1)
+
+research/12_variants/no_reanimation.txt
+  T1   7.9   by T2  87.1   by T3  91.2   score  42.4   (win   5.0/ 65.3/ 67.9, Necro   2.9/ 21.8/ 23.4; not found  0.1, free backup by T2  23.1, any backup T1   1.7 by T2  32.2 by T3  32.8; resolves T1   4.6 by T2  40.0 by T3  41.0)
+
+  second minus first: score -0.30 +/- 0.03   T1 -0.46 +/- 0.03   by T2 -0.34 +/- 0.03   by T3 -0.11 +/- 0.03
+
+  Games by turn of the attempt: rows the first list, columns the second
+                turn 1    turn 2    turn 3      none
+  turn 1        14,793     1,633        53       167
+  turn 2           824   154,903       859     1,647
+  turn 3            37       693     6,856       203
+  none              81     1,225       497    15,529
+  earlier in the second: 3,357 (1.68%)   later: 4,562 (2.28%)   same turn: 96.04%
+
+(60 s, 400,000 games simulated on 20 threads)

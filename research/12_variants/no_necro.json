@@ -1,0 +1,306 @@
+{
+ "mode": "climb",
+ "deck": "research/12_variants/no_necro_start.txt",
+ "games": 20000,
+ "seed": 5101,
+ "base": {
+  "n": 100000,
+  "by": [
+   0.0653,
+   0.78091,
+   0.83534
+  ],
+  "win": [
+   0.0653,
+   0.78091,
+   0.83534
+  ],
+  "necro": [
+   0,
+   0,
+   0
+  ],
+  "stuck": [
+   0,
+   0.00108,
+   0.00108
+  ],
+  "free": [
+   0.00983,
+   0.2016,
+   0.20524
+  ],
+  "fail": 0.0136,
+  "score": 0.37218844322861666,
+  "resolves": [
+   0.03734516359460691,
+   0.3524083014452058,
+   0.36348390130782626
+  ]
+ },
+ "final": {
+  "n": 100000,
+  "by": [
+   0.07338,
+   0.81928,
+   0.87934
+  ],
+  "win": [
+   0.07338,
+   0.81928,
+   0.87934
+  ],
+  "necro": [
+   0,
+   0,
+   0
+  ],
+  "stuck": [
+   0,
+   0.00115,
+   0.00115
+  ],
+  "free": [
+   0.01057,
+   0.20607,
+   0.21073
+  ],
+  "fail": 0.0084,
+  "score": 0.3817025595353663,
+  "resolves": [
+   0.04173903775904722,
+   0.3595906869104281,
+   0.37201422436664877
+  ]
+ },
+ "diff": {
+  "d": 0.009514116306803681,
+  "se": 0.0005483764708971144,
+  "by": [
+   0.00808,
+   0.03837,
+   0.044
+  ],
+  "seBy": [
+   0.00048077763675112844,
+   0.0009087229671357492,
+   0.0009061125757873577
+  ]
+ },
+ "swaps": [
+  {
+   "round": 1,
+   "out": "Diabolic Intent",
+   "in": "Proteus Staff",
+   "x": {
+    "d": 0.004223912342645802,
+    "se": 0.0002243886953618793,
+    "by": [
+     0.00142,
+     0.01017,
+     0.01127
+    ],
+    "seBy": [
+     0.0002248996131610724,
+     0.0004283289752048068,
+     0.00045500535271576753
+    ]
+   }
+  },
+  {
+   "round": 1,
+   "out": "Miscast",
+   "in": "Sandstone Needle",
+   "x": {
+    "d": 0.002168147934966136,
+    "se": 0.00021784784335874012,
+    "by": [
+     -0.00034,
+     0.00906,
+     0.00874
+    ],
+    "seBy": [
+     0.000123283591771168,
+     0.00035068385192363793,
+     0.00035642127321471707
+    ]
+   }
+  },
+  {
+   "round": 1,
+   "out": "Flusterstorm",
+   "in": "Dwarven Ruins",
+   "x": {
+    "d": 0.0011925907504568645,
+    "se": 0.0002039061062385745,
+    "by": [
+     -0.00052,
+     0.00801,
+     0.00699
+    ],
+    "seBy": [
+     0.00011998873280437627,
+     0.00031218327789937756,
+     0.00030399243247159955
+    ]
+   }
+  },
+  {
+   "round": 1,
+   "out": "Swan Song",
+   "in": "Exhume",
+   "x": {
+    "d": 0.0005301072349226333,
+    "se": 0.00018848087455506968,
+    "by": [
+     0.0016,
+     0.0064,
+     0.00371
+    ],
+    "seBy": [
+     0.0001708051521471176,
+     0.0002738437510698391,
+     0.00028594118101455757
+    ]
+   }
+  },
+  {
+   "round": 1,
+   "out": "Mystical Dispute",
+   "in": "Mox Opal",
+   "x": {
+    "d": 0.0004368835459462527,
+    "se": 0.00018746157798879676,
+    "by": [
+     0.00358,
+     0.00349,
+     0.00247
+    ],
+    "seBy": [
+     0.00021833881010942604,
+     0.00022886283883584072,
+     0.00020159114811915725
+    ]
+   }
+  },
+  {
+   "round": 2,
+   "out": "Demonic Consultation",
+   "in": "Infernal Plunge",
+   "x": {
+    "d": 0.0009624744978654027,
+    "se": 0.0003466603034764776,
+    "by": [
+     0.00234,
+     0.00124,
+     0.01082
+    ],
+    "seBy": [
+     0.0003071567091892997,
+     0.0006333913671656727,
+     0.000640022871466325
+    ]
+   }
+  }
+ ],
+ "list": [
+  "An Offer You Can't Refuse",
+  "Ancient Tomb",
+  "Arid Mesa",
+  "Badlands",
+  "Beseech the Mirror",
+  "Blackcleave Cliffs",
+  "Blood Crypt",
+  "Bloodstained Mire",
+  "Darkslick Shores",
+  "Brain Freeze",
+  "Cabal Ritual",
+  "Chaos Mutation",
+  "Chrome Mox",
+  "City of Brass",
+  "City of Traitors",
+  "Command Tower",
+  "Crystal Vein",
+  "Culling the Weak",
+  "Dark Ritual",
+  "Daze",
+  "Defense Grid",
+  "Deflecting Swat",
+  "Infernal Plunge",
+  "Demonic Tutor",
+  "Desperate Ritual",
+  "Proteus Staff",
+  "Divergent Transformations",
+  "Ebon Stronghold",
+  "Entomb",
+  "Exotic Orchard",
+  "Fierce Guardianship",
+  "Jeweled Amulet",
+  "Flooded Strand",
+  "Dwarven Ruins",
+  "Forbidden Orchard",
+  "Force of Will",
+  "Gemstone Caverns",
+  "Gemstone Mine",
+  "Grim Monolith",
+  "Griselbrand",
+  "Imperial Seal",
+  "Jeska's Will",
+  "Lion's Eye Diamond",
+  "Lotus Petal",
+  "Lukka, Coppercoat Outcast",
+  "Luxury Suite",
+  "Mana Confluence",
+  "Mana Vault",
+  "Marsh Flats",
+  "Mental Misstep",
+  "Sandstone Needle",
+  "Misdirection",
+  "Misty Rainforest",
+  "Mnemonic Betrayal",
+  "Mox Amber",
+  "Mox Diamond",
+  "Mox Opal",
+  "Mystical Tutor",
+  "Morphic Pool",
+  "Pact of Negation",
+  "Paradise Mantle",
+  "Peat Bog",
+  "Personal Tutor",
+  "Phyrexian Tower",
+  "Polluted Delta",
+  "Polymorph",
+  "Praetor's Grasp",
+  "Pyretic Ritual",
+  "Pyroblast",
+  "Rain of Filth",
+  "Reality Scramble",
+  "Reanimate",
+  "Red Elemental Blast",
+  "Redirect Lightning",
+  "Ricochet Trap",
+  "Rite of Flame",
+  "Scalding Tarn",
+  "Scheming Symmetry",
+  "Seething Song",
+  "Serum Powder",
+  "Sol Ring",
+  "Springleaf Drum",
+  "Starting Town",
+  "Sulfurous Springs",
+  "Exhume",
+  "Tainted Pact",
+  "Tarnished Citadel",
+  "Thran Quarry",
+  "Transmogrify",
+  "Underground River",
+  "Underground Sea",
+  "Underworld Breach",
+  "Vampiric Tutor",
+  "Verdant Catacombs",
+  "Volcanic Island",
+  "Watery Grave",
+  "Wishclaw Talisman",
+  "Wooded Foothills"
+ ]
+}

@@ -1,0 +1,23 @@
+research/11_resolve_search/recheck/list0.txt  (98 cards, 120,000 games)
+  T1   8.2   by T2  87.3   by T3  91.4   score  42.6   (win   5.6/ 68.6/ 71.2, Necro   2.6/ 18.8/ 20.2; not found  0.0, free backup by T2  23.1, any backup T1   1.7 by T2  32.4 by T3  33.0; resolves T1   4.8 by T2  40.1 by T3  41.1)
+
+What each candidate adds in the slot of Miscast (against a blank there), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Sandstone Needle                  +0.31   0.02   -0.12   +0.53   +0.39
+  Glimmervoid                       +0.31   0.02   +0.00   +0.48   +0.31
+  Morphic Pool                      +0.30   0.02   -0.00   +0.50   +0.35
+  Darkslick Shores                  +0.30   0.02   -0.00   +0.50   +0.35
+  Strike It Rich                    +0.29   0.02   -0.02   +0.44   +0.30
+  Mox Opal                          +0.29   0.01   +0.30   +0.22   +0.15
+  Dwarven Ruins                     +0.29   0.02   -0.11   +0.51   +0.38
+  Infernal Plunge                   +0.26   0.01   +0.24   +0.22   +0.13
+  Steam Vents                       +0.26   0.02   -0.03   +0.37   +0.24
+  Jeweled Amulet                    +0.25   0.02   -0.09   +0.48   +0.34
+  Saprazzan Skerry                  +0.25   0.01   -0.07   +0.39   +0.31
+  Commandeer                        +0.24   0.01   +0.01   +0.01   +0.01
+  Vexing Bauble                     +0.23   0.01   -0.01   +0.03   +0.02
+  Hidden Strings                    +0.21   0.01   +0.03   +0.18   +0.11
+  Conqueror's Flail                 +0.09   0.01   -0.01   +0.01   +0.01
+  Force of Negation                 +0.09   0.01   +0.01   +0.01   +0.01
+
+(298 s, 2,160,000 games simulated on 20 threads)

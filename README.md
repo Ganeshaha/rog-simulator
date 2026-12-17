@@ -56,6 +56,7 @@ cargo test --release         # every scenario: 130+ hands for A and B, the newer
 npm run gui                  # the deck lab page (or double-click "Deck lab.cmd")
 run                          # both decks, 20,000 games each
 run --deck B --trace 5       # print five whole games line by line
+run --deck decks/custom/poly_rog_best.txt --trace 5 --kinds 1   # any list file; --kinds lists what each card is simulated as
 run --games 50000 --floor 4  # any setting of the engine is a flag (`Cfg::KEYS` in src/sim/mod.rs)
 sh cli/run_all.sh > results/variants.txt  # mulligan-policy variants (aim for turn 1, accept turn 3, floors, no mulligans)
 npm run headline > results/headline.txt   # the headline run: 10,005 games, seed 777, raw counts in results/headline.json
@@ -346,6 +347,10 @@ but LED, Smothering Tithe. Sphere of Resistance, Trinisphere, Void Mirror and Ve
   (1: only the depletion lands tapped, 2: only the sacrifice lands).
 - Mishra's Bauble and Urza's Bauble are zero-mana artifacts that are sacrificed for a card at the next draw step,
   unless Mox Opal or Beseech the Mirror wants them.
+- `--powderKeeps 1`: Serum Powder does not exile a hand that holds Underworld Breach or Brain Freeze (Griselbrand is
+  always kept out of exile). 0 by default.
+- A traced game ends with a `state:` line: the mana available, hand, battlefield and library at the moment of the
+  attempt, in kind keys. `research/13_win_rate` reads it.
 - `--remoraDraws N` / `--rhysticDraws N` are what-if settings: a Mystic Remora or Rhystic Study cast on turn 1 draws
   N cards before turn 2. They are 0 by default (the cards do nothing).
 - `--necro false` stops counting Necropotence at all; `--oracle false` drops the Oracle combo.

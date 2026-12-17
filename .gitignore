@@ -5,3 +5,5 @@ target/
 *.exe
 *.pdb
 __pycache__/
+research/13_win_rate/positions.txt
+research/13_win_rate/lists/*_positions.txt

@@ -20,7 +20,10 @@ in the games where the changed cards mattered. That is why differences of a tent
 | `08_review` | Adversarial review of the list and the method | Two rules bugs fixed, one missed card (Ricochet Trap), and the list depends on what an unprotected attempt is worth. |
 | `09_fast_list_search` | Search again with turn 1 and 2 weighted up and turn 3 almost ignored | Two swaps; Mox Opal does not make it. |
 | `10_opponents` | How often do three Blue Farm decks have a free counterspell? | 47% of the time on turn 1, 46% on turn 2. A score built on that replaces "an unprotected attempt counts half". |
-| `11_resolve_search` | Best list by attempts that *resolve* against those three decks | See its folder. |
+| `11_resolve_search` | Best list by attempts that *resolve* against those three decks | Four swaps from the 32-land start; ahead of the earlier lists by 0.2 to 0.3 points on this score, behind them when backup counts for less. |
+| `12_variants` | What if a whole package goes (the Necropotence line, reanimation, the risky tutors, all protection)? And is Serum Powder worth its slot? | Necropotence -4.6 points, protection -9.8, reanimation -0.3, risky tutors -0.2. Serum Powder stays: +0.2 to +0.3 over the best other card. |
+| `13_win_rate` | How many games does the list win against a pod? | About 33% against three Blue Farm decks in this model (23% to 44%), about 43% with one of them replaced by a deck that never interacts. The three searched lists tie. |
+| `summary` | Every stage's list on the same games, for the deck lab's first page | `lists/*.json`, read by `tools/build_findings.js`. |
 
 ## Reading the result files
 
@@ -53,5 +56,5 @@ old study run again today gives slightly different numbers. The studies were run
 
 The simulator counts a win attempt that is **cast**. Nobody interacts, life is not tracked, and what happens after
 Griselbrand arrives is not played. `10_opponents` and `--resist` put a number on opposing counterspells, with
-judgment values that are listed there. A list that is best here is the fastest and best-protected list, not
+judgment values that are listed there; `13_win_rate` estimates what happens after Griselbrand arrives, outside the engine. A list that is best here is the fastest and best-protected list, not
 necessarily the one that wins the most games.

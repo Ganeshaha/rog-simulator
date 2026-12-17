@@ -1,7 +1,8 @@
 //! Usage:
 //!   run                              headline comparison of both decks
 //!   run --deck A --games 20000 --floor 4
-//!   run --deck B --trace 5           print five full games, line by line
+//!   run --deck B --trace 5           print five full games, line by line (--kinds first lists each card's simulated kind)
+//!   run --deck decks/custom/x.txt    any list file in place of A or B
 //!   run --deck A --noMull            single-hand analysis: keep every opening seven
 //!   run --json out.json              also write the raw counts per deck
 //!   run --threads 8 --chunk 25       worker threads (default: every logical CPU) and games per work chunk
@@ -160,18 +161,24 @@ fn main() {
     let seed = rogsim::util::js_to_u32(pool::opt_num(&opts, "seed", 12345.0));
     let threads = pool::opt_num(&opts, "threads", pool::default_threads() as f64) as usize;
     let chunk = pool::opt_num(&opts, "chunk", 25.0).max(1.0) as usize;
+    // --deck A or B, or the path of any list file (shown under its own name)
+    let file_deck: Option<(&str, &str, &str)> = pool::opt(&opts, "deck").filter(|d| d.ends_with(".txt")).map(|d| ("list", d, d));
     let deck_keys: Vec<&(&str, &str, &str)> = match pool::opt(&opts, "deck") {
+        Some(_) if file_deck.is_some() => file_deck.iter().collect(),
         Some(d) => DECKS.iter().filter(|x| x.0 == d.to_uppercase()).collect(),
         None => DECKS.iter().collect(),
     };
     if deck_keys.is_empty() { eprintln!("No such deck (A or B)."); std::process::exit(1); }
     let root = sim::repo_root();
     let db = sim::load_cards();
-    let decks: Vec<Deck> = deck_keys.iter().map(|d| sim::load_deck(&root.join("decks").join(d.1), &db).unwrap_or_else(|e| { eprintln!("{e}"); std::process::exit(1) })).collect();
+    let decks: Vec<Deck> = deck_keys.iter().map(|d| sim::load_deck(&if file_deck.is_some() { std::path::PathBuf::from(d.1) } else { root.join("decks").join(d.1) }, &db).unwrap_or_else(|e| { eprintln!("{e}"); std::process::exit(1) })).collect();
     if let Some(t) = pool::opt(&opts, "trace") {
         let t: usize = t.parse().unwrap_or(0);
         for (d, deck) in deck_keys.iter().zip(decks) {
             println!("\n##### {}", d.2);
+            if pool::opt(&opts, "kinds").is_some() { // --kinds: which kind every card of the list is simulated as
+                for (i, n) in deck.names.iter().enumerate() { println!("kind {} = {}", sim::KN[deck.cards[i] as usize], n); }
+            }
             let cfg = cfg.clone();
             pool::big_stack(move || { run_batch(&deck, &cfg, t, seed, t); });
         }

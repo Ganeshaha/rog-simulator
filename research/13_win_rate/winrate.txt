@@ -1,0 +1,28 @@
+A resolved Griselbrand is worth (central): turn 1  77.8%, turn 2  83.2%, turn 3  80.8%
+
+three Blue Farm, counterspells only
+  attempt by turn 3  91.5%   resolves  39.7% (Griselbrand  30.2%, Necropotence   9.4%)
+  won early  32.0% (Griselbrand  24.9%, Necropotence   7.1%)   won later   4.8%
+  WIN RATE  36.9%
+
+three Blue Farm, removal on Rograkh counted
+  attempt by turn 3  91.5%   resolves  34.5% (Griselbrand  25.1%, Necropotence   9.4%)
+  won early  27.8% (Griselbrand  20.7%, Necropotence   7.1%)   won later   5.2%
+  WIN RATE  33.0%
+  range  23.3% to  43.6%   (judgment values alone:  27.6% to  38.0%; how often opponents have mana open alone:  28.6% to  38.5%)
+
+two Blue Farm and one deck that never interacts, counterspells only
+  attempt by turn 3  91.5%   resolves  52.8% (Griselbrand  40.7%, Necropotence  12.1%)
+  won early  42.7% (Griselbrand  33.6%, Necropotence   9.1%)   won later   3.8%
+  WIN RATE  46.5%
+
+two Blue Farm and one deck that never interacts, removal counted
+  attempt by turn 3  91.5%   resolves  48.1% (Griselbrand  35.9%, Necropotence  12.1%)
+  won early  38.8% (Griselbrand  29.7%, Necropotence   9.1%)   won later   4.2%
+  WIN RATE  42.9%
+  range  32.8% to  53.2%   (judgment values alone:  36.9% to  48.2%; how often opponents have mana open alone:  38.6% to  47.8%)
+
+one Blue Farm and two decks that never interact, removal counted
+  attempt by turn 3  91.5%   resolves  66.8% (Griselbrand  51.2%, Necropotence  15.6%)
+  won early  54.0% (Griselbrand  42.3%, Necropotence  11.7%)   won later   2.7%
+  WIN RATE  56.7%

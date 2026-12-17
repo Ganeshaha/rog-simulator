@@ -1,0 +1,7 @@
+# Serum Powder in the climbed list (research/11_resolve_search/d1_polish.txt): against a blank and against other cards in its slot.
+cut Serum Powder, against a blank: Serum Powder
+cut Serum Powder, against Morphic Pool (a land): Serum Powder => Morphic Pool
+cut Serum Powder, against Jeweled Amulet (a rock): Serum Powder => Jeweled Amulet
+cut Serum Powder, against Dispel (a one-mana counterspell): Serum Powder => Dispel
+cut Serum Powder, against Vexing Bauble: Serum Powder => Vexing Bauble
+cut Serum Powder, against Mox Opal: Serum Powder => Mox Opal
