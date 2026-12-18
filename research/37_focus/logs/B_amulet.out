@@ -1,0 +1,5 @@
+convert: 0.28s
+convert: 0.30s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+B_amulet           6.6  61.4  89.2 | 29.55  0.00  0.29   0.72 |  83.0  13.7   0.0 |  31.27 +/- 0.12    42.18 +/- 0.14    38.06 +/- 0.14    46.30 +/- 0.15    40.54 +/- 0.14
+quick B_amulet done

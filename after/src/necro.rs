@@ -48,7 +48,10 @@ pub fn life_loss(fetches: i32, vamp: i32, seal: i32) -> i32 { fetches + 2 * vamp
 
 /// research/21_exploration: our counterspells by the optimiser's classes (src/bin/optimize.rs: strong = P_FOW | P_PACT | P_FIERCE |
 /// P_SWAT | P_MISDIR | P_CMDR | P_FON | P_SHOAL, cheap = P_CTRU | P_BLAST; tools/kinds.js names the cards of each kind)
-pub const PROT_STRONG: [&str; 7] = ["Force of Will", "Pact of Negation", "Fierce Guardianship", "Deflecting Swat", "Misdirection", "Force of Negation", "Disrupting Shoal"];
+/// research/28_field: Flare of Duplication counts too (copying an opponent's counterspell; free by sacrificing Rograkh on our
+/// turn, or hard cast with the big turn's mana, which is not checked here, as for Force of Negation). A list without it is
+/// unchanged.
+pub const PROT_STRONG: [&str; 8] = ["Force of Will", "Pact of Negation", "Fierce Guardianship", "Deflecting Swat", "Misdirection", "Force of Negation", "Disrupting Shoal", "Flare of Duplication"];
 pub const PROT_CHEAP: [&str; 11] = ["Flusterstorm", "Swan Song", "An Offer You Can't Refuse", "Mystical Dispute", "Dispel", "Spell Pierce", "Miscast", "Pyroblast",
     "Red Elemental Blast", "Redirect Lightning", "Ricochet Trap"];
 pub const DEFAULT_KEEP: &str = "enabler,mana,counter,piece,tutor,land";
@@ -185,6 +188,7 @@ impl Rules {
         };
         let mut v: Vec<Id> = early_all.iter().collect();
         v.sort_by_key(|&c| (rank(c), c));
+        let v_all = v.clone();   // research/30: before the discard to hand size (a Griselbrand route keeps its own cards)
         let hand_max = self.hand_max();
         v.truncate(hand_max);
         let early = Set::from_ids(&v);
@@ -224,7 +228,35 @@ impl Rules {
             if !self.cfg.necro_main { return 0.0; }
             self.wins_x(&early, &early, &lib_main, true, lands_out, 0, true, perm_upkeep - debt, &none, 0, bodies, true).0
         };
+        // research/30_engine_fixes (--necro-gris): Griselbrand in the big turn's main phase (see Config::necro_gris)
+        let life0 = 40 - loss - ne as i32;
+        let gris_win = |debt: i32| -> f64 {
+            if !self.cfg.necro_gris || !rog_or_entomb(self, &early_all, rog) { return 0.0; }
+            let mut best = 0.0f64;
+            for (cards, cost, life, bodies_after) in self.gris_routes(&early_all, rog) {
+                // the seven kept at the Necropotence turn's cleanup: the route's cards, then the best of the others
+                let mut keep: Vec<Id> = cards.clone();
+                for &c in &v_all { if keep.len() >= hand_max { break; } if !cards.contains(&c) { keep.push(c); } }
+                let early = Set::from_ids(&keep);
+                let m = self.mana_b(&early, true, lands_out, false, perm_upkeep - debt, 0, bodies).0;
+                if m < cost { continue; }
+                let acts = 5.min((life0 - life - 1).div_euclid(7));
+                if acts < 1 { continue; }
+                let mut stage1 = early; for &c in &cards { stage1.del(c); }
+                let lm: Vec<Id> = lib[ne.min(n)..].to_vec();
+                let drawn = Set::from_ids(&lm[..(7 * acts as usize).min(lm.len())]);
+                let rest = Set::from_ids(&lm[(7 * acts as usize).min(lm.len())..]);
+                let pool = stage1.or(&drawn);
+                best = best.max(self.wins_x(&pool, &stage1, &rest, true, lands_out, 0, true, perm_upkeep - debt - cost, &none, 0, bodies_after, true).0);
+                if best >= 1.0 { break; }
+            }
+            best
+        };
         if en.is_empty() {
+            if self.cfg.necro_gris {
+                let wg = if pact_bk { (1.0 - PACT_CAST) * gris_win(0).max(main_win(0)) + PACT_CAST * gris_win(5).max(main_win(5)) } else { gris_win(0).max(main_win(0)) };
+                if wg > 0.0 { return (vec![(KEY_WINS, wg), (KEY_NOENABLER, 1.0 - wg)], self.prot_cell(&lib_main.or(&early), &early, false)); }
+            }
             if self.cfg.necro_main {
                 let wm = if pact_bk { (1.0 - PACT_CAST) * main_win(0) + PACT_CAST * main_win(5) } else { main_win(0) };
                 if wm > 0.0 { return (vec![(KEY_WINS, wm), (KEY_NOENABLER, 1.0 - wm)], self.prot_cell(&lib_main.or(&early), &early, false)); }
@@ -245,7 +277,7 @@ impl Rules {
                 wb = self.wins_x(&p2, &pool, &rest, false, lands_out, 0, true, perm - extra - 2 - debt, &none, 0, bodies, true).0;
             }
             let wf = if en.contains(&k.fortune) && wb < 1.0 { self.fortune_turn(&pool, &rest, lands_out, perm, extra, bodies, debt, &early) } else { 0.0 };
-            let w = wb.max(wf).max(main_win(debt));
+            let w = wb.max(wf).max(main_win(debt)).max(gris_win(debt));
             // a free counterspell held for the win; Pact of Negation is not free in Final Fortune's line (cast in the big
             // turn, its {3}{U}{U} is due in the extra turn's upkeep)
             let mut ctr = pool.and(&self.free_ctr);
@@ -263,6 +295,29 @@ impl Rules {
         res.push((KEY_WINS, w)); res.push((KEY_NOWIN, 1.0 - nm - w));
         if wc > 0.0 { res.push((KEY_CTR, wc)); }
         (res, cell)
+    }
+}
+
+fn rog_or_entomb(r: &Rules, early: &Set, rog: bool) -> bool { rog || r.id("Entomb").is_some_and(|e| early.has(e)) }
+impl Rules {
+    /// research/30_engine_fixes: the Griselbrand routes among the cards `early` (polymorphs need Rograkh in play): (the cards
+    /// spent, their mana, the life they cost (Reanimate: 8), our creatures afterwards)
+    fn gris_routes(&self, early: &Set, rog: bool) -> Vec<(Vec<Id>, i32, i32, i32)> {
+        let mut v = vec![];
+        let bodies = rog as i32;
+        if rog {
+            for (n, cost) in [("Polymorph", 4), ("Transmogrify", 4), ("Reality Scramble", 4), ("Chaos Mutation", 5), ("Divergent Transformations", 4)] {
+                if let Some(c) = self.id(n) { if early.has(c) { v.push((vec![c], cost, 0, bodies)); } }
+            }
+        }
+        if let Some(e) = self.id("Entomb") {
+            if early.has(e) {
+                for (n, cost, life) in [("Reanimate", 1, 8), ("Animate Dead", 2, 0), ("Exhume", 2, 0), ("Shallow Grave", 2, 0), ("Goryo's Vengeance", 2, 0), ("Necromancy", 3, 0)] {
+                    if let Some(c) = self.id(n) { if early.has(c) { v.push((vec![e, c], 1 + cost, life, bodies + 1)); } }
+                }
+            }
+        }
+        v
     }
 }
 

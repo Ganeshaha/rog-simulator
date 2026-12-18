@@ -1,0 +1,14 @@
+F28_FPa mullValues 0.338110,0.310692,0.276565,0.219960,0.149718,0.091607
+convert: 0.29s
+convert: 0.28s
+convert: 0.29s
+convert: 0.28s
+convert: 0.25s
+convert: 0.24s
+convert: 0.23s
+convert: 0.26s
+convert: 0.25s
+convert: 0.25s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+F28_FPa            6.2  62.5  89.8 | 31.96  0.00  0.32   0.72 |  81.5  14.5   0.0 |  33.17 +/- 0.03    44.20 +/- 0.03    39.70 +/- 0.03    47.81 +/- 0.03    41.86 +/- 0.03
+full F28_FPa done

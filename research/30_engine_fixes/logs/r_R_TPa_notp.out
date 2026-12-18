@@ -1,0 +1,5 @@
+convert: 0.34s
+convert: 0.33s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+R_TPa_notp         6.3  62.7  90.1 | 28.47  0.00  0.30   0.88 |  82.4  14.1   0.0 |  30.33 +/- 0.12    41.07 +/- 0.16    36.94 +/- 0.15    45.28 +/- 0.16    39.60 +/- 0.15
+quick R_TPa_notp done

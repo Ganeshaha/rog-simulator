@@ -29,6 +29,10 @@ impl Deck {
                 if *k == BREACH || *k == BFREEZE || *k == BETRAYAL || *k == GRASP { *k = BLANK0 + KM[*k as usize]; }
             }
         }
+        // research/30_engine_fixes: Redirect Lightning and Scheming Symmetry are a red blast and Imperial Seal unless --splitKinds
+        if !cfg.split_kinds {
+            for k in self.cards.iter_mut() { if *k == REDIRL { *k = BLAST_R; } else if *k == SYMM { *k = SEAL; } }
+        }
         if !cfg.redirect_stops {
             for (i, k) in self.cards.iter_mut().enumerate() {
                 if self.names.get(i).is_some_and(|n| REDIRECTS.contains(&n.as_str())) { *k = BLANK0 + KM[*k as usize]; }
@@ -250,6 +254,14 @@ pub fn describe(a: &Act, s: &St, nm: &Namer) -> String {
             if a.k == BESEECH as i32 { format!("Beseech the Mirror (bargained) -> {}", n(a.x)) } else if a.k == ORACLE as i32 { format!("Thassa's Oracle + {}", n(a.k2)) } else { n(a.k) },
             if a.led_gy { " (Lion's Eye Diamond in response discards Griselbrand)" } else { "" }),
         AT::Land => format!("{pre}land {}{}{via}", n(a.k), x(" -> ", "")),
+        AT::Cast if a.k == CHAIN as i32 => { // research/32: what came back to hand, and the lands the copies cost
+            let mut back: Vec<u8> = a.s.hand.iter().copied().collect();
+            for &k in s.hand.iter() { if let Some(i) = back.iter().position(|&x| x == k) { back.remove(i); } }
+            let lands = |b: &[u16]| b.iter().filter(|&&c| kt((c & 255) as u8) & T_LAND != 0).count();
+            let sac = lands(&s.bf).saturating_sub(lands(&a.s.bf));
+            format!("{pre}cast {}{via}: return {} to hand ({} land{} sacrificed for copies; nets {} mana once recast){off}", n(a.k),
+                back.iter().map(|&k| n(k as i32)).collect::<Vec<_>>().join(", "), sac, if sac == 1 { "" } else { "s" }, a.fuel)
+        }
         AT::Cast if a.k == OFFER as i32 => format!("{pre}cast {}, countered by An Offer You Can't Refuse for two Treasures", n(a.x)),
         AT::Cast => format!("{pre}cast {}{}{}{}{via}{off}", n(a.k), if a.flare { " + Flare copy" } else { "" }, x(" [", "]"), if a.pre { " (precombat)" } else { "" }),
         AT::Tutor => format!("{pre}tutor with {}{}{via}{off}", n(a.k), if a.led != 0 { " (LED in response)" } else { "" }),

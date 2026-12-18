@@ -5,7 +5,7 @@
 //!                            + (natural Breach resolves on t) x after   +  (1 - resolves by turn 3) x late
 //! written per game: a game whose attempt resolves with chance r (the dump) is worth r x value + (1 - r) x late, and late if
 //! there is no attempt by turn 3 (or a polymorph that cannot find Griselbrand). G_t = wins x after + stuck x stuck + short x short.
-use crate::winrate::{pooled, ConvFile, Gris};
+use crate::winrate::{pooled, pooled_extra, ConvFile, Gris};
 use serde_json::Value;
 use std::collections::BTreeMap;
 
@@ -14,6 +14,19 @@ pub const STUCK: f64 = 0.55;
 pub const SHORT: f64 = 0.35;
 pub const LATE: f64 = 0.08;
 pub const PODS: [&str; 3] = ["3farm_removal", "2farm_removal", "3farm"];
+/// research/28_field: pods reported after the three above when every list has them (stats / dump files; with --necro-cycle
+/// a cycle table, with --race-before its race): the observed TopDeck tables (`scenarios --field`), and the same with
+/// research/27's interaction groups mapped onto the flags (`--field-extra`, a sensitivity). Runs without them print as before.
+pub const OPT_PODS: [&str; 2] = ["field_removal", "field_removal_x"];
+/// the pods a table of these lists reports: PODS, then the OPT_PODS every list can rate
+pub fn shown_pods(lists: &[Lst]) -> Vec<&'static str> {
+    let mut v: Vec<&'static str> = PODS.to_vec();
+    for p in OPT_PODS {
+        if !lists.is_empty() && lists.iter().all(|l| l.stats.contains_key(p) && l.dumps.contains_key(p)
+            && l.cycle.as_ref().map_or(true, |m| m.contains_key(p)) && l.race_before.as_ref().map_or(true, |m| m.contains_key(p))) { v.push(p); }
+    }
+    v
+}
 
 type Row3 = [f64; 3];
 pub struct Base { pub by: Row3, pub resolves: Row3, pub resolves_necro: Row3, pub resolves_breach: Row3, pub breach: Row3 }
@@ -26,6 +39,26 @@ pub struct Lst {
     pub necro_factor: f64,
     /// research/21_exploration: the Necropotence turn-cycle model per pod (None: the flat factor alone, as before)
     pub cycle: Option<BTreeMap<String, CycleModel>>,
+    /// research/26_verify_mull (`--race-before DIR`): per pod, the chance an opponent has already won before our turn t
+    /// (`before_from_race`); a game whose attempt is on turn t is worth (1 - before[t]) of its worth. None: unchanged.
+    pub race_before: Option<BTreeMap<String, [f64; 4]>>,
+    /// research/30_engine_fixes: per pod and seed, the chance (per game) that the attempt resolved with an opposing Orcish
+    /// Bowmasters in play, which holds Griselbrand to two activations (`<dump>.bow`, written by `optimize --typed true`).
+    /// Absent: none (as before).
+    pub bow: BTreeMap<String, BTreeMap<i64, Vec<f64>>>,
+}
+
+/// research/26_verify_mull: the chance an opponent has won before our turn t = 1, 2, 3 from the turn-cycle model's race
+/// chances (race[t]: an opponent wins in the cycle after our turn t), the cycles taken as independent:
+/// before[1] = 0, before[2] = race[1], before[3] = 1 - (1 - race[1]) (1 - race[2]). `scale` multiplies race (--race-scale).
+pub fn before_from_race(race: &[f64; 4], scale: f64) -> [f64; 4] {
+    let mut b = [0.0; 4];
+    let mut alive = 1.0;
+    for t in 1..=3usize {
+        b[t] = 1.0 - alive;
+        alive *= 1.0 - (race[t] * scale).clamp(0.0, 1.0);
+    }
+    b
 }
 
 /// research/21_exploration: a resolved Necropotence (cast on our turn t) is worth
@@ -103,7 +136,7 @@ pub fn read_dump(path: &str) -> Result<Dump, String> {
 impl Lst {
     pub fn load(dir: &str, label: &str, necro_factor: f64) -> Result<Lst, String> {
         let d = format!("{}/{}/", dir, label);
-        let mut l = Lst { label: label.to_string(), stats: BTreeMap::new(), dumps: BTreeMap::new(), conv: BTreeMap::new(), necro_factor, cycle: None };
+        let mut l = Lst { label: label.to_string(), stats: BTreeMap::new(), dumps: BTreeMap::new(), conv: BTreeMap::new(), necro_factor, cycle: None, race_before: None, bow: BTreeMap::new() };
         let rd = std::fs::read_dir(&d).map_err(|e| format!("{}: {}", d, e))?;
         let mut names: Vec<String> = rd.filter_map(|e| e.ok()).filter_map(|e| e.file_name().into_string().ok()).collect();
         names.sort();
@@ -118,6 +151,13 @@ impl Lst {
                     resolves_breach: row3(b, "resolvesBreach", &path)?, breach: row3(b, "breach", &path)? };
                 if l.stats.entry(pod.to_string()).or_default().insert(seed, base).is_some() { return Err(format!("{}: pod {} seed {} twice", path, pod, seed)); }
                 l.dumps.entry(pod.to_string()).or_default().insert(seed, read_dump(&format!("{}dump_{}_{}.bin", d, pod, seed))?);
+                let bp = format!("{}dump_{}_{}.bin.bow", d, pod, seed);
+                if std::path::Path::new(&bp).exists() {
+                    let raw = std::fs::read(&bp).map_err(|e| format!("{}: {}", bp, e))?;
+                    let v: Vec<f64> = raw.chunks_exact(4).map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]]) as f64).collect();
+                    if v.len() != l.dumps[pod][&seed].word.len() { return Err(format!("{}: {} games, the dump has {}", bp, v.len(), l.dumps[pod][&seed].word.len())); }
+                    l.bow.entry(pod.to_string()).or_default().insert(seed, v);
+                }
             } else if let Some(core) = f.strip_prefix("convg_").and_then(|s| s.strip_suffix(".json")) {
                 let seed: i64 = core.parse().map_err(|_| format!("{}{}: seed is not a number", d, f))?;
                 let path = format!("{}{}", d, f);
@@ -131,6 +171,8 @@ impl Lst {
         Ok(l)
     }
 
+    /// the race discount of a pod (zeros without --race-before)
+    pub fn before(&self, pod: &str) -> [f64; 4] { self.race_before.as_ref().and_then(|m| m.get(pod).copied()).unwrap_or([0.0; 4]) }
     fn need_pod(&self, pod: &str) -> Result<(), String> {
         if self.stats.contains_key(pod) && self.dumps.contains_key(pod) { Ok(()) } else { Err(format!("list {}: no stats / dump files for pod {}", self.label, pod)) }
     }
@@ -141,9 +183,26 @@ impl Lst {
         for d in self.dumps[pod].values() { w.extend_from_slice(&d.word); r.extend_from_slice(&d.r); }
         Ok((w, r))
     }
+    /// research/30: the capped chances of the pod's games in the same order (empty: no .bow files)
+    fn caps(&self, pod: &str) -> Vec<f64> {
+        let Some(m) = self.bow.get(pod) else { return vec![] };
+        if m.len() != self.dumps[pod].len() { return vec![]; }
+        let mut c = vec![];
+        for s in self.dumps[pod].keys() { match m.get(s) { Some(v) => c.extend_from_slice(v), None => return vec![] } }
+        c
+    }
+    /// research/30_engine_fixes: G_t with Griselbrand held to two activations, and the Ad Nauseam value by turn, from the
+    /// pooled extra tallies; each is G_t itself when the conversions have no such tally (files of before)
+    pub fn values_x(&self, cvs: &[&ConvFile], gt: &[f64; 4]) -> ([f64; 4], [f64; 4]) {
+        let f = |g: Gris| -> [f64; 4] {
+            let gv = |k: &str| g.get(k).map(|o| o.0 * AFTER + o.1 * STUCK + o.2 * SHORT);
+            match gv("all") { None => *gt, Some(all) => [0.0, gv("T1").unwrap_or(all), gv("T2").unwrap_or(all), gv("T3").unwrap_or(all)] }
+        };
+        (f(pooled_extra(cvs, 0)), f(pooled_extra(cvs, 1)))
+    }
     /// (G_t for t = 0..3, Necropotence value by turn) from the pooled conversions; the Necropotence value is the flat model x
     /// necro_factor, or with a cycle model that model's value for the pod x necro_factor
-    fn values(&self, cvs: &[&ConvFile], pod: &str) -> Result<([f64; 4], [f64; 4]), String> {
+    pub fn values(&self, cvs: &[&ConvFile], pod: &str) -> Result<([f64; 4], [f64; 4]), String> {
         let (g, nm): (Gris, Option<f64>) = pooled(cvs);
         let gv = |k: &str| g.get(k).map(|o| o.0 * AFTER + o.1 * STUCK + o.2 * SHORT);
         let all = gv("all").ok_or(format!("list {}: the conversions have no 'all' Griselbrand outcome", self.label))?;
@@ -160,12 +219,33 @@ impl Lst {
 }
 
 /// per-game worth: r x value + (1 - r) x late; late without an attempt (or a polymorph that finds no Griselbrand)
-pub fn worth(word: &[u32], r: &[f64], gt: &[f64; 4], nv: &[f64; 4]) -> Vec<f64> {
+pub fn worth(word: &[u32], r: &[f64], gt: &[f64; 4], nv: &[f64; 4]) -> Vec<f64> { worth_b(word, r, gt, nv, &[0.0; 4]) }
+/// research/26_verify_mull: `worth` with the race discount: a game whose attempt is on turn t (t = 1..3, resolved or not,
+/// also a polymorph that finds no Griselbrand) is worth (1 - before[t]) of it; a game with no attempt by turn 3 keeps late
+/// (a judgment value of the long game, which already holds its own risks). before = 0: `worth` exactly.
+pub fn worth_b(word: &[u32], r: &[f64], gt: &[f64; 4], nv: &[f64; 4], before: &[f64; 4]) -> Vec<f64> { worth_x(word, r, &[], gt, nv, before, gt, gt) }
+/// research/30_engine_fixes: `worth_b` with the Bowmasters cap and Ad Nauseam's own value: a game resolves with chance r, of
+/// which `cap` (per game; empty: none) with Griselbrand held to two activations (worth g2[t]); an Ad Nauseam attempt (class
+/// 13 in the word) is worth av[t]. cap empty and g2 = av = gt: `worth_b` exactly.
+pub fn worth_x(word: &[u32], r: &[f64], cap: &[f64], gt: &[f64; 4], nv: &[f64; 4], before: &[f64; 4], g2: &[f64; 4], av: &[f64; 4]) -> Vec<f64> {
+    word.iter().zip(r).enumerate().map(|(i, (&w, &r))| {
+        let t = (w & 3) as usize;
+        let stuck = w & 8 != 0; let necro = w & 4 != 0; let breach = (w >> 16) & 1 != 0;
+        let adn = (w >> 17) & 15 == 13;
+        let val = if breach { AFTER } else if necro { nv[t] } else if adn { av[t] } else { gt[t] };
+        let c = if cap.is_empty() || breach || necro || adn { 0.0 } else { cap[i].min(r) };
+        let x = if t > 0 && !stuck { (r - c) * val + c * g2[t] + (1.0 - r) * LATE } else { LATE };
+        if t > 0 { (1.0 - before[t]) * x } else { x }
+    }).collect()
+}
+#[allow(dead_code)]
+fn worth_b_old(word: &[u32], r: &[f64], gt: &[f64; 4], nv: &[f64; 4], before: &[f64; 4]) -> Vec<f64> {
     word.iter().zip(r).map(|(&w, &r)| {
         let t = (w & 3) as usize;
         let stuck = w & 8 != 0; let necro = w & 4 != 0; let breach = (w >> 16) & 1 != 0;
         let val = if breach { AFTER } else if necro { nv[t] } else { gt[t] };
-        if t > 0 && !stuck { r * val + (1.0 - r) * LATE } else { LATE }
+        let x = if t > 0 && !stuck { r * val + (1.0 - r) * LATE } else { LATE };
+        if t > 0 { (1.0 - before[t]) * x } else { x }
     }).collect()
 }
 
@@ -180,10 +260,13 @@ pub fn rate(l: &Lst, pod: &str) -> Result<RateRow, String> {
     let cvs: Vec<&ConvFile> = l.conv.values().collect();
     let (gt, nv) = l.values(&cvs, pod)?;
     let (w, r) = l.games(pod)?;
-    let per = worth(&w, &r, &gt, &nv);
+    let bf = l.before(pod);
+    let cap = l.caps(pod);
+    let wx = |cv: &[&ConvFile], gt: &[f64; 4], nv: &[f64; 4]| -> Vec<f64> { let (g2, av) = l.values_x(cv, gt); worth_x(&w, &r, &cap, gt, nv, &bf, &g2, &av) };
+    let per = wx(&cvs, &gt, &nv);
     let se_games = std0(&per) / (per.len() as f64).sqrt();
     let mut per_trace = vec![];
-    for c in &cvs { let (g1, n1) = l.values(&[c], pod)?; per_trace.push(mean(&worth(&w, &r, &g1, &n1))); }
+    for c in &cvs { let (g1, n1) = l.values(&[c], pod)?; per_trace.push(mean(&wx(&[c], &g1, &n1))); }
     let se_conv = if per_trace.len() > 1 { stdev(&per_trace) / (per_trace.len() as f64).sqrt() } else { 0.0 };
     let st = &l.stats[pod];
     let avg = |f: &dyn Fn(&Base) -> Row3| -> Row3 { let mut o = [0.0; 3]; for i in 0..3 { o[i] = mean(&st.values().map(|b| f(b)[i]).collect::<Vec<_>>()); } o };
@@ -202,11 +285,14 @@ pub fn combo(terms: &[(f64, &Lst)], pod: &str) -> Result<(f64, f64), String> {
         let cvs: Vec<&ConvFile> = l.conv.values().collect();
         let (gt, nv) = l.values(&cvs, pod)?;
         let (w, r) = l.games(pod)?;
-        let wv = worth(&w, &r, &gt, &nv);
+        let bf = l.before(pod);
+        let cap = l.caps(pod);
+        let wx = |cv: &[&ConvFile], gt: &[f64; 4], nv: &[f64; 4]| -> Vec<f64> { let (g2, av) = l.values_x(cv, gt); worth_x(&w, &r, &cap, gt, nv, &bf, &g2, &av) };
+        let wv = wx(&cvs, &gt, &nv);
         if x.is_empty() { x = vec![0.0; wv.len()]; }
         if x.len() != wv.len() { return Err(format!("{}: {} games in pod {} but {} in the first list (the lists must use the same seeds and game counts)", l.label, wv.len(), pod, x.len())); }
         for (a, b) in x.iter_mut().zip(&wv) { *a += c * b; }
-        for (sd, conv) in &l.conv { let (g1, n1) = l.values(&[conv], pod)?; per_seed.entry(*sd).or_default().push(c * mean(&worth(&w, &r, &g1, &n1))); }
+        for (sd, conv) in &l.conv { let (g1, n1) = l.values(&[conv], pod)?; per_seed.entry(*sd).or_default().push(c * mean(&wx(&[conv], &g1, &n1))); }
     }
     let se_games = std0(&x) / (x.len() as f64).sqrt();
     let pt: Vec<f64> = per_seed.values().filter(|v| v.len() == terms.len()).map(|v| v.iter().sum::<f64>()).collect();
@@ -218,10 +304,11 @@ fn p(x: f64) -> f64 { 100.0 * x }
 
 /// the three outputs of rate.py: one row per list / `--diff` pairs / `--dd` double difference
 pub fn table(lists: &[Lst]) -> Result<Vec<String>, String> {
+    let pods = shown_pods(lists);
     let mut out = vec![format!("{:<16} {:>5} {:>5} {:>5} | {:>5} {:>5} {:>5} {:>6} | {:>5} {:>5} {:>5} | {}", "list", "T1", "byT2", "byT3", "res3", "Nres", "Bres", "Breach", "spot", "stuck", "Nmod",
-        PODS.iter().map(|p| format!("{:<15}", p)).collect::<Vec<_>>().join("   "))];
+        pods.iter().map(|p| format!("{:<15}", p)).collect::<Vec<_>>().join("   "))];
     for l in lists {
-        let r: Vec<RateRow> = PODS.iter().map(|pod| rate(l, pod)).collect::<Result<_, _>>()?;
+        let r: Vec<RateRow> = pods.iter().map(|pod| rate(l, pod)).collect::<Result<_, _>>()?;
         let a = &r[0];
         out.push(format!("{:<16} {:5.1} {:5.1} {:5.1} | {:5.2} {:5.2} {:5.2} {:6.2} | {:5.1} {:5.1} {:5.1} | {}", l.label, p(a.by[0]), p(a.by[1]), p(a.by[2]), p(a.resolves[2]),
             p(a.resolves_necro[2]), p(a.resolves_breach[2]), p(a.breach[2]), p(a.onspot), p(a.stuck), p(a.necro_model),
@@ -231,18 +318,34 @@ pub fn table(lists: &[Lst]) -> Result<Vec<String>, String> {
 }
 pub fn diff_table(lists: &[Lst]) -> Result<Vec<String>, String> {
     if lists.len() % 2 != 0 || lists.is_empty() { return Err("--diff needs pairs of labels: A B [C D ...]".into()); }
-    let mut out = vec![format!("{:<44} {}", "difference (win rate, points)", PODS.iter().map(|p| format!("{:<17}", p)).collect::<Vec<_>>().join("   "))];
+    let pods = shown_pods(lists);
+    let mut out = vec![format!("{:<44} {}", "difference (win rate, points)", pods.iter().map(|p| format!("{:<17}", p)).collect::<Vec<_>>().join("   "))];
     for pr in lists.chunks(2) {
-        let cells: Result<Vec<String>, String> = PODS.iter().map(|pod| { let (m, s) = combo(&[(1.0, &pr[0]), (-1.0, &pr[1])], pod)?; Ok(format!("{:+6.2} +/- {:.2}   ", p(m), p(s))) }).collect();
+        let cells: Result<Vec<String>, String> = pods.iter().map(|pod| { let (m, s) = combo(&[(1.0, &pr[0]), (-1.0, &pr[1])], pod)?; Ok(format!("{:+6.2} +/- {:.2}   ", p(m), p(s))) }).collect();
         out.push(format!("{:<44} {}", format!("{} - {}", pr[0].label, pr[1].label), cells?.join("   ")));
     }
     Ok(out)
 }
 pub fn dd_line(lists: &[Lst]) -> Result<String, String> {
     if lists.len() != 4 { return Err("--dd needs four labels: A B C D, for (A - B) - (C - D)".into()); }
-    let cells: Result<Vec<String>, String> = PODS.iter().map(|pod| {
+    let cells: Result<Vec<String>, String> = shown_pods(lists).iter().map(|pod| {
         let (m, s) = combo(&[(1.0, &lists[0]), (-1.0, &lists[1]), (-1.0, &lists[2]), (1.0, &lists[3])], pod)?;
         Ok(format!("{} {:+6.2} +/- {:.2}", pod, p(m), p(s)))
     }).collect();
     Ok(format!("({} - {}) - ({} - {}): {}", lists[0].label, lists[1].label, lists[2].label, lists[3].label, cells?.join("   ")))
+}
+
+/// research/25_win_weights: what a resolved attempt is worth after it resolves, per pod, for the engine's mulligan weights
+/// (`rate ... --values FILE`): gris[t] = G_t (Griselbrand on turn t), necro[t] (the flat or cycle model, x necro_factor),
+/// breach = AFTER, late = LATE. Index 0 of gris / necro is unused.
+pub fn values_json(l: &Lst) -> Result<serde_json::Value, String> {
+    let cvs: Vec<&ConvFile> = l.conv.values().collect();
+    let mut m = serde_json::Map::new();
+    for pod in PODS {
+        let (gt, nv) = l.values(&cvs, pod)?;
+        let mut e = serde_json::json!({ "gris": gt.to_vec(), "necro": nv.to_vec(), "breach": AFTER, "late": LATE });
+        if l.race_before.is_some() { e["before"] = serde_json::json!(l.before(pod).to_vec()); }
+        m.insert(pod.to_string(), e);
+    }
+    Ok(serde_json::json!({ "list": l.label, "cycle": l.cycle.is_some(), "pods": serde_json::Value::Object(m) }))
 }

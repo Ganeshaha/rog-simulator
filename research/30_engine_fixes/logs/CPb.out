@@ -1,0 +1,14 @@
+CPb mullValues 0.341301,0.313039,0.277978,0.220458,0.151714,0.092542
+convert: 0.39s
+convert: 0.36s
+convert: 0.39s
+convert: 0.39s
+convert: 0.41s
+convert: 0.40s
+convert: 0.38s
+convert: 0.42s
+convert: 0.39s
+convert: 0.40s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+CPb                6.2  62.0  89.9 | 29.60  0.00  0.27   0.68 |  82.5  14.2   0.0 |  31.25 +/- 0.03    42.20 +/- 0.03    38.10 +/- 0.03    46.40 +/- 0.04    40.66 +/- 0.03
+full CPb done

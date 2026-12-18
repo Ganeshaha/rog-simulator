@@ -157,6 +157,7 @@ fn main() {
     let opts = pool::parse_args(&args);
     let mut cfg = Cfg::default();
     for k in Cfg::KEYS { if let Some((_, v)) = opts.iter().find(|(kk, _)| kk == k) { cfg.set(k, v); } }
+    sim::default_win_weights(&mut cfg, opts.iter().any(|(k, _)| k == "winWeights")); // research/25: on unless --winWeights false
     let games = pool::opt_num(&opts, "games", 20000.0) as usize;
     let seed = rogsim::util::js_to_u32(pool::opt_num(&opts, "seed", 12345.0));
     let threads = pool::opt_num(&opts, "threads", pool::default_threads() as f64) as usize;

@@ -135,6 +135,15 @@ const BREACH = def('BREACH', T_ENCH, R, [1, 0, 0, 1]), BFREEZE = def('BFREEZE', 
   BETRAYAL = def('BETRAYAL', T_SORC, U | B, [1, 1, 1, 0]), GRASP = def('GRASP', T_SORC, B, [1, 0, 2, 0]);
 // Tutor wildcard: the card Demonic Consultation names under --consultSafe (Necropotence or a piece of the Breach line only)
 const W_CS = def('W_CS', 0);
+// research/30_engine_fixes: Redirect Lightning (it changes the target of a spell or an ability: Otawara's channel, Orcish
+// Bowmasters' trigger) and Scheming Symmetry (Imperial Seal that gives an opponent a tutor too) as kinds of their own. To the
+// engine they are a red blast and Imperial Seal; with --splitKinds false (the default) the deck loader turns them back into
+// those kinds (Deck::for_cfg), so the games are the ones of before.
+const REDIRL = def('REDIRL', T_INST, R, [0, 0, 0, 1]), SYMM = def('SYMM', T_SORC, B, [0, 0, 1, 0]);
+// research/32_chain_of_vapor: Chain of Vapor ({U} instant): return target nonland permanent to its owner's hand; its controller may
+// sacrifice a land to copy it. Played on our own tapped mana rocks (Mana Vault, Grim Monolith, Sol Ring, the moxen), which are
+// recast untapped: see CHAIN in src/sim/expand.rs. As interaction (bouncing an opposing permanent) it is not modelled.
+const CHAIN = def('CHAIN', T_INST, U, [0, 1, 0, 0]);
 const NK = KN.length;
 const NEED_GY = new Uint8Array(NK); for (const k of REANIMATORS) NEED_GY[k] = 1; NEED_GY[EXHUME] = NEED_GY[SHALLOW] = NEED_GY[NECROMANCY] = 2;
 const IS_WHEEL = new Uint8Array(NK); IS_WHEEL[WHEEL] = IS_WHEEL[WINDFALL] = IS_WHEEL[TWISTER] = 1;
@@ -155,7 +164,7 @@ const NAME2KEY = {
   'Defense Grid': 'GRID', 'Grinding Station': 'VART2', 'Vexing Bauble': 'BAUBLE', "Conqueror's Flail": 'FLAIL',
   'Dark Ritual': 'DARKRIT', 'Cabal Ritual': 'CABAL', 'Culling the Weak': 'CULLING', 'Rite of Flame': 'RITE', 'Infernal Plunge': 'PLUNGE', 'Rain of Filth': 'RAIN',
   'Simian Spirit Guide': 'SSG', "Jeska's Will": 'JESKA', 'Desperate Ritual': 'RIT3R', 'Pyretic Ritual': 'RIT3R', 'Strike It Rich': 'STRIKE', 'Flare of Duplication': 'FLARE',
-  'Vampiric Tutor': 'VAMP', 'Mystical Tutor': 'MYSTICAL', 'Imperial Seal': 'SEAL', 'Scheming Symmetry': 'SEAL', 'Demonic Tutor': 'DT', 'Diabolic Intent': 'INTENT',
+  'Vampiric Tutor': 'VAMP', 'Mystical Tutor': 'MYSTICAL', 'Imperial Seal': 'SEAL', 'Scheming Symmetry': 'SYMM', 'Demonic Tutor': 'DT', 'Diabolic Intent': 'INTENT',
   'Tainted Pact': 'PACT', 'Demonic Consultation': 'CONSULT', 'Gamble': 'GAMBLE', 'Beseech the Mirror': 'BESEECH',
   'Necropotence': 'NECRO', 'Ad Nauseam': 'ADN', 'Polymorph': 'POLY', 'Transmogrify': 'TRANSMOG', 'Reality Scramble': 'SCRAMBLE', 'Chaos Mutation': 'CHAOS',
   'Divergent Transformations': 'DIVERGENT', 'Lukka, Coppercoat Outcast': 'LUKKA',
@@ -167,7 +176,7 @@ const NAME2KEY = {
   'Force of Negation': 'FON',
   // ---- cards from imported tournament lists
   'Necrodominance': 'NECRO', // counted as Necropotence
-  'Dispel': 'CTR_U', 'Spell Pierce': 'CTR_U', 'Miscast': 'CTR_U', 'Redirect Lightning': 'BLAST_R',
+  'Dispel': 'CTR_U', 'Spell Pierce': 'CTR_U', 'Miscast': 'CTR_U', 'Redirect Lightning': 'REDIRL',
   'Urborg, Tomb of Yawgmoth': 'LAND_B', "Urza's Saga": 'LAND_C', 'Emergence Zone': 'LAND_C',
   'Glimmervoid': 'GLIMMER', 'Spire of Industry': 'SPIRE', 'Thran Quarry': 'QUARRY', 'Gemstone Mine': 'RAINBOW', 'Tarnished Citadel': 'RAINBOW',
   'Undercity Sewers': 'ISLT_UB', 'Thundering Falls': 'ISLT_UR', "Mishra's Workshop": 'WORKSHOP', 'Talon Gates of Madara': 'GATES',
@@ -193,6 +202,8 @@ const NAME2KEY = {
   'Boseiju, Who Shelters All': 'BOSEIJU', 'Mistrise Village': 'VILLAGE', 'Holdout Settlement': 'ENCAMP', "Survivors' Encampment": 'ENCAMP', 'Overmaster': 'OVERMASTER',
   // ---- the natural Breach win (blanks of their colour again with --breachWin false)
   'Underworld Breach': 'BREACH', 'Brain Freeze': 'BFREEZE', 'Mnemonic Betrayal': 'BETRAYAL', "Praetor's Grasp": 'GRASP',
+  // ---- research/32_chain_of_vapor
+  'Chain of Vapor': 'CHAIN',
 };
 const FETCH_TARGETS = { [FETCH_ALL]: [DUAL_UB, DUAL_BR, DUAL_UR], [FETCH_BRUR]: [DUAL_BR, DUAL_UR], [FETCH_UBUR]: [DUAL_UB, DUAL_UR], [FETCH_BRUB]: [DUAL_UB, DUAL_BR] };
 // Sandstone Needle first: it enters tapped, so it should come down on the turn its mana is not needed
@@ -201,18 +212,18 @@ const LAND_ORDER = [NEEDLE, DEPL_B, DEPL_U, BOSEIJU, TOMB, RAINBOW, ENCAMP, GLIM
   LANDT0 + 7, LANDT0 + 3, LANDT0 + 6, LANDT0 + 5, LANDT0 + 2, LANDT0 + 1, LANDT0 + 4, LANDT0, LAND_NIL];
 const LAND_RANK = new Int8Array(NK).fill(99); LAND_ORDER.forEach((k, i) => { LAND_RANK[k] = i; });
 const FORCED_FREE = new Uint8Array(NK); for (const k of [PETAL, LED, OPAL, AMBER, AMULET, MANTLE, ART0]) FORCED_FREE[k] = 1;
-const IS_TUTOR = new Uint8Array(NK); for (const k of [VAMP, MYSTICAL, SEAL, DT, INTENT, PACT, CONSULT, GAMBLE, BESEECH, WISHCLAW, W_ANY, W_IS, GRIMTUT, INFERNAL, PERSONAL, LDVAULT, W_SO, W_CS]) IS_TUTOR[k] = 1;
+const IS_TUTOR = new Uint8Array(NK); for (const k of [VAMP, MYSTICAL, SEAL, SYMM, DT, INTENT, PACT, CONSULT, GAMBLE, BESEECH, WISHCLAW, W_ANY, W_IS, GRIMTUT, INFERNAL, PERSONAL, LDVAULT, W_SO, W_CS]) IS_TUTOR[k] = 1;
 const WANY_ORDER = [BESEECH, DARKRIT, CULLING, CABAL, PETAL, LED, VAULT, SOLRING, CHROME, DIAMOND, OPAL, AMBER, JESKA, SEETHING, RITE, RIT3R, PLUNGE, SSG, RAIN,
-  MONOLITH, SIGNET, FELLWAR, DRUM, MANTLE, AMULET, STRIKE, REVERSAL, STRINGS, TWIDDLE, SNAP, TOMB, CITY, RAINBOW, TOWER, VEIN, NEEDLE, CURSE, ARTISAN, ENTOMB, BURIED];
-const WIS_ORDER = [CONSULT, DT, GRIMTUT, PACT, INTENT, GAMBLE, BESEECH, INFERNAL, DARKRIT, CULLING, CABAL, JESKA, SEETHING, RITE, RIT3R, PLUNGE, RAIN, STRIKE, REVERSAL, STRINGS, TWIDDLE, SNAP, ENTOMB, BURIED];
+  MONOLITH, SIGNET, FELLWAR, DRUM, MANTLE, AMULET, STRIKE, REVERSAL, STRINGS, TWIDDLE, SNAP, TOMB, CITY, RAINBOW, TOWER, VEIN, NEEDLE, CURSE, ARTISAN, ENTOMB, BURIED, CHAIN];
+const WIS_ORDER = [CONSULT, DT, GRIMTUT, PACT, INTENT, GAMBLE, BESEECH, INFERNAL, DARKRIT, CULLING, CABAL, JESKA, SEETHING, RITE, RIT3R, PLUNGE, RAIN, STRIKE, REVERSAL, STRINGS, TWIDDLE, SNAP, ENTOMB, BURIED, CHAIN]; // CHAIN last: a tutor takes it only when nothing else makes the line
 const KEEP_PRI = new Int16Array(NK).fill(10);
-for (const k of [VAMP, MYSTICAL, SEAL, DT, INTENT, PACT, CONSULT, GAMBLE, BESEECH, WISHCLAW, GRIMTUT, INFERNAL, PERSONAL, LDVAULT]) KEEP_PRI[k] = 80;
+for (const k of [VAMP, MYSTICAL, SEAL, SYMM, DT, INTENT, PACT, CONSULT, GAMBLE, BESEECH, WISHCLAW, GRIMTUT, INFERNAL, PERSONAL, LDVAULT]) KEEP_PRI[k] = 80;
 for (const k of [DARKRIT, CULLING, PETAL, LED, VAULT, SOLRING, CHROME, DIAMOND, TOMB, JESKA]) KEEP_PRI[k] = 72;
 for (const k of [OPAL, AMBER, CABAL, RITE, RIT3R, PLUNGE, SSG, MONOLITH, SIGNET, FELLWAR, DRUM, MANTLE, AMULET, RAIN, STRIKE, CURSE, ARTISAN]) KEEP_PRI[k] = 58;
 for (const k of LAND_ORDER) KEEP_PRI[k] = 64;
 for (const k of [RAGAVAN, BIRGI, GEIST, FLARE]) KEEP_PRI[k] = 30;
 for (const k of [POLY, TRANSMOG, SCRAMBLE, CHAOS, DIVERGENT, LUKKA, ADN]) KEEP_PRI[k] = 95;
-KEEP_PRI[SEETHING] = 58; KEEP_PRI[REVERSAL] = KEEP_PRI[STRINGS] = KEEP_PRI[TWIDDLE] = 40; KEEP_PRI[SHADOW] = 95; KEEP_PRI[PSTAFF] = 60; KEEP_PRI[SNAP] = 40;
+KEEP_PRI[SEETHING] = 58; KEEP_PRI[REVERSAL] = KEEP_PRI[STRINGS] = KEEP_PRI[TWIDDLE] = KEEP_PRI[CHAIN] = 40; KEEP_PRI[SHADOW] = 95; KEEP_PRI[PSTAFF] = 60; KEEP_PRI[SNAP] = 40;
 for (const k of CANTRIPS) KEEP_PRI[k] = 35;
 for (const k of REANIMATORS) KEEP_PRI[k] = 95;
 KEEP_PRI[ENTOMB] = KEEP_PRI[BURIED] = 80;
@@ -251,7 +262,7 @@ const PROT_NAMES = ['Force of Will', 'Pact of Negation', 'Fierce Guardianship', 
   '1-mana blue counter', 'Pyroblast/REB', 'Force of Negation (hard cast)', 'Defense Grid (in play)', 'Vexing Bauble (in play, a mana spare)', "Conqueror's Flail (equipped)", 'Disrupting Shoal', 'cannot be countered (Boseiju / Mistrise Village)'];
 const PB = new Uint16Array(NK), KEEP_BONUS = new Int16Array(NK), CANON = new Int16Array(NK);
 [[FOW, P_FOW, 60], [PACTNEG, P_PACT, 60], [FIERCE, P_FIERCE, 60], [SWAT, P_SWAT, 60], [DAZE, P_DAZE, 50], [MISDIR, P_MISDIR, 50], [COMMANDEER, P_CMDR, 25],
-  [MISSTEP, P_MISSTEP, 45], [CTR_U, P_CTRU, 30], [OFFER, P_CTRU, 30], [BLAST_R, P_BLAST, 30], [OVERMASTER, P_BLAST, 30], [FON, P_FON, 15], [GRID, P_GRID, 20], [BAUBLE, P_BAUBLE, 20], [FLAIL, P_FLAIL, 20], [SHOAL, P_SHOAL, 45]].forEach(([k, bit, bonus]) => { PB[k] = bit; KEEP_BONUS[k] = bonus; });
+  [MISSTEP, P_MISSTEP, 45], [CTR_U, P_CTRU, 30], [OFFER, P_CTRU, 30], [BLAST_R, P_BLAST, 30], [REDIRL, P_BLAST, 30], [OVERMASTER, P_BLAST, 30], [FON, P_FON, 15], [GRID, P_GRID, 20], [BAUBLE, P_BAUBLE, 20], [FLAIL, P_FLAIL, 20], [SHOAL, P_SHOAL, 45]].forEach(([k, bit, bonus]) => { PB[k] = bit; KEEP_BONUS[k] = bonus; });
 for (let k = 0; k < NK; k++) CANON[k] = PB[k] ? BLANK0 + KM[k] : k; // what the card is to the planner
 CANON[GRID] = CANON[FLAIL] = VART2; CANON[BAUBLE] = BAUBLE;
 // P_UNC: the attempt cannot be countered. Only from the battlefield, and only when the attempt is paid for that way (see the win checks in expand).
@@ -260,7 +271,7 @@ PB[BOSEIJU] = PB[VILLAGE] = P_UNC; CANON[BOSEIJU] = BOSEIJU; CANON[VILLAGE] = VI
 // ---------------------------------------------------------------- how game logs name a kind that several cards share
 const GENERIC_NAME = { W_ANY: 'the tutored card', W_IS: 'the tutored instant or sorcery', W_SO: 'the tutored sorcery', W_CS: 'the card Demonic Consultation named', DEPL_B: 'Peat Bog', DEPL_U: 'Saprazzan Skerry', ROG: 'Rograkh', SILAS: 'Silas Renn', TREASURE: 'a Treasure',
   RAINBOW: 'a five-colour land', FETCH_ALL: 'a fetch land', FETCH_BRUR: 'a fetch land', FETCH_UBUR: 'a fetch land', FETCH_BRUB: 'a fetch land',
-  BLANK_ART: 'an artifact that is not simulated', ART0: "Mishra's Bauble or Urza's Bauble", GLIMMER: 'Glimmervoid', SPIRE: 'Spire of Industry', QUARRY: 'Thran Quarry', CTR_U: 'a one-mana blue counter', BLAST_R: 'a red blast' };
+  BLANK_ART: 'an artifact that is not simulated', ART0: "Mishra's Bauble or Urza's Bauble", GLIMMER: 'Glimmervoid', SPIRE: 'Spire of Industry', QUARRY: 'Thran Quarry', CTR_U: 'a one-mana blue counter', BLAST_R: 'a red blast', REDIRL: 'Redirect Lightning', SYMM: 'Scheming Symmetry' };
 const COLOUR_WORD = ['colourless', 'blue', 'black', 'blue-black', 'red', 'blue-red', 'black-red', 'three-colour'];
 
 module.exports = { KN, KT, KM, KC, KV, KID, NK, NAME2KEY, LAND_ORDER, LAND_RANK, FORCED_FREE, IS_TUTOR, WANY_ORDER, WIS_ORDER, KEEP_PRI, AUTO_MASK, AUTO_N,

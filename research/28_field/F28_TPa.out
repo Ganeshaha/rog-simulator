@@ -1,0 +1,14 @@
+F28_TPa mullValues 0.335621,0.308858,0.275830,0.220747,0.151020,0.091657
+convert: 0.23s
+convert: 0.24s
+convert: 0.24s
+convert: 0.23s
+convert: 0.24s
+convert: 0.24s
+convert: 0.23s
+convert: 0.23s
+convert: 0.22s
+convert: 0.25s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+F28_TPa            6.2  62.7  90.0 | 31.69  0.00  0.31   0.72 |  82.5  14.1   0.0 |  33.12 +/- 0.03    44.26 +/- 0.04    39.78 +/- 0.04    47.94 +/- 0.04    41.93 +/- 0.04
+full F28_TPa done

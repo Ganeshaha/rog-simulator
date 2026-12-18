@@ -1,0 +1,19 @@
+20000 first sevens, 4 kept and played; worth by the table research/25_win_weights/ww_P7a_3farm_removal.json
+  kind of hand (line of the seven)                   share   mean V    worth    w - V     +/-
+  no sure line by turn 3                             59.7%    0.080    0.123   +0.043   0.001
+  turn 3 polymorph, bare                             16.1%    0.160    0.171   +0.011   0.001
+  turn 2 polymorph, bare                             11.2%    0.250    0.231   -0.019   0.002
+  turn 3 reanimation, bare                            7.0%    0.262    0.235   -0.027   0.003
+  turn 2 reanimation, bare                            3.4%    0.321    0.297   -0.024   0.004
+  turn 3 polymorph, 1 free                            1.0%    0.283    0.305   +0.022   0.011
+  turn 3 reanimation, 1 free                          0.4%    0.461    0.445   -0.016   0.018
+  turn 1 polymorph, bare                              0.4%    0.428    0.418   -0.010   0.009
+  turn 3 polymorph, paid/Daze/Misstep only            0.3%    0.256    0.277   +0.021   0.019
+  turn 3 reanimation, paid/Daze/Misstep only          0.1%    0.361    0.357   -0.005   0.022
+  turn 1 reanimation, bare                            0.1%    0.452    0.439   -0.013   0.014
+  turn 2 polymorph, 1 free                            0.1%    0.504    0.492   -0.012   0.021
+  turn 2 polymorph, paid/Daze/Misstep only            0.1%    0.389    0.384   -0.004   0.026
+  turn 2 reanimation, 1 free                          0.0%    0.577    0.577   -0.000   0.018
+  turn 2 reanimation, paid/Daze/Misstep only          0.0%    0.475    0.451   -0.024   0.030
+  turn 1 reanimation, paid/Daze/Misstep only          0.0%    0.468    0.455   -0.013   0.000
+  all                                               100.0%    0.140    0.163   +0.023

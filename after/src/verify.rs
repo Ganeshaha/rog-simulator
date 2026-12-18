@@ -7,7 +7,7 @@ pub fn cfg_from(v: &Value) -> Config {
     Config {
         extra: v["extra"].as_array().unwrap().iter().map(|x| x.as_str().unwrap().to_string()).collect(),
         strict: v["strict"].as_bool().unwrap(), no_intent: v["no_intent"].as_bool().unwrap(), opal: v["opal"].as_bool().unwrap(),
-        grasp: v["grasp"].as_u64().unwrap() as u8, loop_test: v["loop"].as_bool().unwrap(), necro_cap: true, dominance: false, necro_early: 8, necro_main: false, goryo_exile: false, adn_fix: false,
+        grasp: v["grasp"].as_u64().unwrap() as u8, loop_test: v["loop"].as_bool().unwrap(), necro_cap: true, dominance: false, necro_early: 8, necro_main: false, goryo_exile: false, adn_fix: false, gris2: false, adn_own: false, necro_gris: false, adn_life: false, adn_margin: 1, led_loop: false, led_fuel: 3,
     }
 }
 
@@ -82,7 +82,7 @@ pub fn verify_dump(trace_path: &str, dump_path: &str) -> Result<Vec<Report>, Str
         let core = PositionCore {
             left: p["left"].as_i64().unwrap() as i32, fetches: p["fetches"].as_i64().unwrap() as i32, turn, land_drop: p["land_drop"].as_bool().unwrap(),
             first_played: played_min.unwrap_or(turn), vamp: p["vamp"].as_i64().unwrap() as i32, seal: p["seal"].as_i64().unwrap() as i32, reanimate: p["reanimate"].as_bool().unwrap(),
-            bf_land: bf.iter().map(|k| w.kind(k).map_or(false, |i| w.land_kind[i])).collect(), bf_tomb: bf.iter().map(|k| *k == "TOMB").collect(), wishclaw: bf.contains(&"WISHCLAW"),
+            bf_land: bf.iter().map(|k| w.kind(k).map_or(false, |i| w.land_kind[i])).collect(), bf_tomb: bf.iter().map(|k| *k == "TOMB").collect(), wishclaw: bf.contains(&"WISHCLAW"), chain: (0, 0),
         };
         let got = r.sample_core(&core, &ids(&c["lib"]), &ids(&c["hand"]), &opt_ids(&c["out"]), c["cap"].as_i64().unwrap() as i32, c["oracle"].as_bool().unwrap());
         let o = &c["res"];

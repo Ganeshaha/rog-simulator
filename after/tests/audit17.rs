@@ -10,7 +10,7 @@ fn keep() -> Vec<String> { DEFAULT_KEEP.split(',').map(|s| s.to_string()).collec
 fn get<'a>(res: &[(&'static str, f64)], k: &str) -> f64 { res.iter().find(|x| x.0 == k).map_or(0.0, |x| x.1) }
 fn core(seal: i32, turn: i32, left: i32, n_out: usize) -> PositionCore {
     PositionCore { left, fetches: 0, turn, land_drop: false, first_played: 1, vamp: 0, seal, reanimate: false,
-        bf_land: vec![true; n_out], bf_tomb: vec![false; n_out], wishclaw: false }
+        bf_land: vec![true; n_out], bf_tomb: vec![false; n_out], wishclaw: false, chain: (0, 0) }
 }
 
 // 16a. Steam Vents is a shock land (2 life), Shivan Reef a pain land (1 a turn it taps): Griselbrand draws fewer

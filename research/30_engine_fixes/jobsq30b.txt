@@ -1,0 +1,3 @@
+- Q_NF research/21_exploration/lists/NF.txt research/25_win_weights/ww_3farm_removal.json
+- Q_NF_c research/30_engine_fixes/lists/NF_c.txt research/25_win_weights/ww_3farm_removal.json
+- Q_NF_a research/30_engine_fixes/lists/NF_a.txt research/25_win_weights/ww_3farm_removal.json

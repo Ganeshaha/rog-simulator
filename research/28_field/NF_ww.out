@@ -1,0 +1,4 @@
+NF_ww mullValues 0.327335,0.302942,0.272843,0.223589,0.160820,0.102112
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+NF_ww              7.0  67.5  91.1 | 34.41  6.13  0.24   0.56 |  83.7  13.9  51.5 |  33.26 +/- 0.04    43.91 +/- 0.04    39.19 +/- 0.04    47.20 +/- 0.04    41.56 +/- 0.04
+full NF_ww done

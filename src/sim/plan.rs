@@ -118,11 +118,18 @@ pub fn find_best(s: &St, ctx: &mut Ctx, max_turn: i32, safe_by: i32) -> Option<L
     while r.is_none() && t <= max_turn { r = try_window(ctx, t, t); t += 1; }
     // Last tie-break: same risk, same kind of attempt, same turn, but with backup still in hand (free backup first).
     if let (Some(rr), true) = (&r, ctx.want_backup) {
-        let mut have: u16 = 0;
-        for &k in s.hand.iter() { have |= PB[k as usize]; }
-        if let Some(f) = &ctx.fut { for &k in f.iter().skip(s.fi as usize) { have |= PB[k as usize]; } }
+        let mut have: Bk = 0;
+        // research/28_field: Flare of Duplication counts as protection in hand only when it protects attempts (`pb`)
+        let pbk = |k: u8| -> Bk { if k == FLARE && !ctx.flare_prot { 0 } else { pb(k) } };
+        for &k in s.hand.iter() { have |= pbk(k); }
+        if let Some(f) = &ctx.fut { for &k in f.iter().skip(s.fi as usize) { have |= pbk(k); } }
         // protection that works from the battlefield: Conqueror's Flail may still need equipping
-        for &c in s.bf.iter() { have |= PB[(c & 255) as usize] & (P_GRID | P_BAUBLE | P_FLAIL | P_UNC); }
+        for &c in s.bf.iter() { have |= PB[(c & 255) as usize] as Bk & (P_GRID | P_BAUBLE | P_FLAIL | P_UNC); }
+        // research/30_engine_fixes: a tutor (or a tutored card, or Wishclaw Talisman in play) may fetch protection
+        if ctx.tutor_prot && (s.hand.iter().any(|&k| IS_TUTOR[k as usize] != 0) || s.bf.iter().any(|&c| (c & 255) as u8 == WISHCLAW)) {
+            for i in 0..ctx.prot_kinds.len() { let k = ctx.prot_kinds[i]; if lib_avail(s, ctx, k) { have |= pbk(k); } }
+            if ctx.has[GRID as usize] != 0 && lib_avail(s, ctx, GRID) { have |= P_GRID; }
+        }
         let cur = bk_level(rr.last().bk) as i32;
         let (r_risk, r_necro, r_turn) = (rr.risk, rr.necro, rr.turn);
         let multi = tiers.len() > 1;
@@ -200,6 +207,7 @@ pub fn resolve_binding(steps: &[Act], i: usize) -> i32 {
         if a.via == w { return a.k; }
         if a.via2 == w { return a.k2; }
         if a.via3 == w { return LED as i32; } // the natural Breach win: the Lion's Eye Diamond it casts
+        if a.win && a.pv == w { return a.pk; } // research/30: a spare tutored card fetched as protection
         if a.t == AT::Led || a.led != 0 { return -1; }
     }
     -1

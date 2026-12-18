@@ -1,0 +1,8 @@
+convert: 0.31s
+convert: 0.30s
+convert: 0.31s
+convert: 0.34s
+convert: 0.34s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+Q_CPb_a            6.3  60.6  88.7 | 29.78  0.00  0.23   0.56 |  81.8  14.4   0.0 |  31.29 +/- 0.05    42.38 +/- 0.06    38.35 +/- 0.06    46.67 +/- 0.06    40.83 +/- 0.06
+quick Q_CPb_a done

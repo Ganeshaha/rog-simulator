@@ -520,7 +520,7 @@ fn backup_protection() {
 
         { // Misstep counts in the free tier
             let mut memo = PayMemo::default();
-            let ok = bk_level(backup_mask(&mut memo, &[MISSTEP], &[], -1, -1, &[[0, 0, 0, 0, 0, 0, 0, 0]], false, false)) == 2;
+            let ok = bk_level(backup_mask(&mut memo, &[MISSTEP], &[], -1, -1, &[[0, 0, 0, 0, 0, 0, 0, 0]], false, false, 1)) == 2;
             let label = "Mental Misstep alone, no mana, no commander: free backup";
             if !ok { t.fails.push(label.to_string()); }
             println!("{} {}", if ok { "ok  " } else { "FAIL" }, label);

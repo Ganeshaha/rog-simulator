@@ -1,5 +1,5 @@
-// Collects the results of the studies in research/ into gui/findings.json, which the deck lab's "Guide and findings"
-// tab shows. Run it again after a study finishes:   node tools/build_findings.js
+// Collects the results of the studies in research/ into gui/findings.json, which the deck lab's "Overview" and "Results"
+// tabs show. Run it again after a study finishes:   node tools/build_findings.js
 // Nothing is simulated here: it only reads result files, and skips the ones that do not exist yet.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -84,8 +84,106 @@ const winrate = (() => {
   return { pods, lists, judgment: w.judgment, worth: w.griselbrand_worth, outcomes: c.outcomes.full, positions: c.positions };
 })();
 
+// ---- the current picture: ranking, card decisions, the field, the timeline (the "Overview" and "Results" tabs)
+// A ranking source is a `rogsim-after rate` table (one row per run label) with its paired differences; the newest study
+// that has one is used. Run labels are named here (research/CONTEXT.md section 6); a label that is not named is left out.
+const RANK_SOURCES = [
+  { dir: R('28_field'), study: 'research/28_field', date: '2026-12-18', central: 'rerank_central.txt', race: 'rerank_race.txt', diff: 'rerank_diff.txt', diffRace: 'rerank_diff_race.txt',
+    model: 'Before the engine fixes of research/30: tutors never fetch protection, Bowmasters and Opposition Agent are not modelled.' },
+  { dir: R('30_engine_fixes'), study: 'research/30_engine_fixes', date: '2026-12-18', central: 'rank_central.txt', race: 'rank_race.txt', diff: 'rough_diffs.txt', diffRace: 'rank_race_diff.txt',
+    model: 'After the engine fixes of research/30: tutors may fetch protection, Bowmasters caps Griselbrand, only Swat or a redirect answers Otawara, Opposition Agent / Lavinia / Dispel modelled. Card swaps are rough screens (20,000 games). Poly-Reanimator + Ad Nauseam is left out: these runs still overrate Ad Nauseam (research/34: it costs 1.1 to 2.3 points).' },
+];
+const RUN_NAMES = {
+  F28_TPa: { name: 'Poly-Reanimator + Tainted Pact', deck: 'custom:poly_rog_final_v3_pact.txt' },
+  F28_CPb: { name: 'Poly-Reanimator + Tainted Pact + Flare', deck: 'custom:poly_rog_final_v3_pact_flare.txt' },
+  P7a_ww: { name: 'Poly-Reanimator', deck: 'custom:poly_rog_final_v2.txt' },
+  P0_ww: { name: 'Pure Poly' },
+  P8d_ww: { name: 'Poly-Reanimator + Ad Nauseam' },
+  NF_ww: { name: 'Hybrid', deck: 'custom:poly_rog_final.txt' },
+  ND_held_ww: { name: 'Hybrid, no depletion lands', deck: 'custom:poly_rog_final_no_depletion.txt' },
+  N0_ww: { name: 'Poly + Necro' },
+  // research/30 labels (P8d, + Ad Nauseam, left out on purpose: overstated, see RANK_SOURCES)
+  TPa: { name: 'Poly-Reanimator + Tainted Pact', deck: 'custom:poly_rog_final_v3_pact.txt' },
+  CPb: { name: 'Poly-Reanimator + Tainted Pact + Flare', deck: 'custom:poly_rog_final_v3_pact_flare.txt' },
+  P7a: { name: 'Poly-Reanimator', deck: 'custom:poly_rog_final_v2.txt' },
+  NF: { name: 'Hybrid', deck: 'custom:poly_rog_final.txt' },
+  NDh: { name: 'Hybrid, no depletion lands', deck: 'custom:poly_rog_final_no_depletion.txt' },
+  R_TPa: { name: 'Poly-Reanimator + Tainted Pact' }, R_CPb: { name: 'Poly-Reanimator + Tainted Pact + Flare' }, R_NF: { name: 'Hybrid' },
+};
+// single swaps and pairs measured against a list (the label on the left of a difference row)
+const SWAP_NAMES = {
+  F28_TPa: 'Steam Vents → Tainted Pact', F28_TPc: 'Proteus Staff → Tainted Pact', F28_HPa: 'Steam Vents → Tainted Pact, only ever held',
+  F28_FPa: 'Steam Vents → Flare of Duplication', F28_FPd: 'Proteus Staff → Flare of Duplication',
+  F28_CPb: 'Steam Vents → Tainted Pact and Luxury Suite → Flare', F28_CPd: 'Steam Vents → Tainted Pact and Proteus Staff → Flare',
+  F28_FNe: 'Dispel → Flare of Duplication',
+  // research/30 rough screens (the Ad Nauseam ones left out: overstated)
+  R_TPa_a: 'Scheming Symmetry → Dispel', R_TPa_b: 'Proteus Staff → Dispel', R_TPa_c: 'Scheming Symmetry → Force of Negation', R_TPa_d: 'Luxury Suite → Dispel',
+  R_TPa_e: 'Mental Misstep → Dispel', R_TPa_f: 'Scheming Symmetry → Flare of Duplication', R_TPa_g: 'Proteus Staff → Grim Tutor', R_TPa_h: 'Ricochet Trap → Dispel',
+  R_CPb_a: 'Scheming Symmetry → Dispel', R_CPb_b: 'Proteus Staff → Dispel', R_CPb_c: 'Ricochet Trap → Dispel', R_CPb_d: 'Mental Misstep → Dispel', R_CPb_e: 'Scheming Symmetry → Force of Negation',
+  R_NF_a: 'Scheming Symmetry → Spell Pierce', R_NF_b: 'Dispel → Flare of Duplication', R_NF_c: 'Scheming Symmetry → Flare of Duplication', R_NF_d: 'Ricochet Trap → Spell Pierce',
+  R_NF_e: 'Mental Misstep → Spell Pierce', R_NF_f: 'Scheming Symmetry → Force of Negation',
+};
+// a swap measured against a list that already has part of it: what is left of the change
+const SWAP_VS = { 'F28_CPb|F28_TPa': 'Luxury Suite → Flare of Duplication', 'F28_CPd|F28_TPa': 'Proteus Staff → Flare of Duplication' };
+const POD_NAMES = { field_removal: 'TopDeck field', '3farm_removal': '3 Blue Farm', '2farm_removal': '2 Blue Farm + 1 other', '3farm': '3 Blue Farm, counterspells only', field_removal_x: 'TopDeck field, harsher reading' };
+function rateTable(file) {
+  const t = text(file); if (!t) return null;
+  const lines = t.split('\n').filter(l => l.trim()); const head = lines.shift();
+  const pods = head.split('|').pop().trim().split(/\s+/);
+  const rows = {};
+  for (const l of lines) {
+    const parts = l.split('|'), lab = parts[0].trim().split(/\s+/), cells = [...parts[parts.length - 1].matchAll(/(-?[\d.]+) \+\/- ([\d.]+)/g)];
+    if (!cells.length) continue;
+    rows[lab[0]] = { t1: +lab[1], by2: +lab[2], by3: +lab[3], spot: +(parts[2] || '').trim().split(/\s+/)[0], pods: Object.fromEntries(pods.map((p, i) => [p, cells[i] ? { v: +cells[i][1], moe: +cells[i][2] } : null])) };
+  }
+  return { pods, rows };
+}
+function diffTable(file) {
+  const t = text(file); if (!t) return null;
+  const lines = t.split('\n').filter(l => l.trim()); const head = lines.shift();
+  const pods = head.replace(/^difference \(win rate, points\)/, '').trim().split(/\s+/);
+  return lines.map(l => { const m = /^(\S+) - (\S+)\s+(.*)$/.exec(l.trim()); if (!m) return null; const c = [...m[3].matchAll(/([+-]?[\d.]+) \+\/- ([\d.]+)/g)];
+    return { a: m[1], b: m[2], pods: Object.fromEntries(pods.map((p, i) => [p, c[i] ? { d: +c[i][1], moe: +c[i][2] } : null])) }; }).filter(Boolean);
+}
+const current = (() => {
+  const src = RANK_SOURCES.slice().reverse().find(s => fs.existsSync(path.join(s.dir, s.central))); if (!src) return null;
+  const C = rateTable(path.join(src.dir, src.central)), RC = rateTable(path.join(src.dir, src.race));
+  const ranking = Object.entries(RUN_NAMES).filter(([k]) => C.rows[k]).map(([k, v]) => ({ key: k, ...v, ...C.rows[k], race: RC && RC.rows[k] ? RC.rows[k].pods : null }));
+  const named = (k) => (RUN_NAMES[k] || {}).name;
+  const decisions = (diffTable(path.join(src.dir, src.diff)) || []).filter(d => SWAP_NAMES[d.a] && named(d.b)).map(d => ({ swap: SWAP_VS[d.a + '|' + d.b] || SWAP_NAMES[d.a], into: named(d.b), result: named(d.a) || null, pods: d.pods }));
+  const field = json(R('27_topdeck', 'field_summary.json'));
+  return { source: src.study, date: src.date, model: src.model, pods: C.pods.map(p => ({ key: p, name: POD_NAMES[p] || p })), ranking, decisions,
+    field: field && { blue: field.blue_share, bf: field.bf_share, oppBlue: field.opp_blue, oppBf: field.opp_bf, table: field.table_interaction_mean } };
+})();
+// what happened, newest first: one line each, for people who have not followed the work (curated from research/CONTEXT.md)
+// pending: the study is still running (set it to false once its ranking is in RANK_SOURCES)
+const TIMELINE = [
+  { date: '18 Dec', study: 'research/34_ad_nauseam', title: 'Lion\'s Eye Diamond loop in the win check', text: 'With Breach in play the Diamond escapes again and again, so Breach + Diamond + any tutor wins: the model only counted one crack. Fixed for every line; worth +0.01 to +0.02, the ranking does not move.' },
+  { date: '18 Dec', study: 'research/35_caverns_turn0', title: 'Gemstone Caverns tutor before turn 1', text: 'Not going first, a pregame Caverns pays for Mystical or Vampiric Tutor on an opponent\'s turn and untaps for our turn 1: turn-1 wins 6.2% → 6.8%, +0.02 to +0.06. Now on in every test.' },
+  { date: '18 Dec', study: 'research/34_ad_nauseam', title: 'Ad Nauseam, paying life card by card', text: 'An Ad Nauseam turn wins on the spot about 25% of the time, not 80%: the hand usually has the pieces but no mana left for Breach. Adding it costs 1.1 to 2.3 points. No slot.' },
+  { date: '18 Dec', study: 'research/33_staff_cut', title: 'Is Proteus Staff worth its slot?', text: 'Barely: about +0.13 against the field, nothing against Blue Farm; if opponents answer a waiting Staff more often, cutting it gains 0.15 there. A coin flip; it stays cuttable.' },
+  { date: '18 Dec', study: 'research/32_chain_of_vapor', title: 'Chain of Vapor as fast mana', text: 'Modelled (bounce tapped rocks, sacrifice lands for copies): it loses 0.2 to 0.4 in every slot tried. Cast in 0.1% of games. Its value as interaction is not modelled.' },
+  { date: '18 Dec', study: 'research/31_consult_cut', title: 'Is Demonic Consultation still needed?', text: 'Yes. Cutting it from Poly-Reanimator + Tainted Pact costs about half a point against the TopDeck field (for Steam Vents or Flusterstorm alike); cutting Pact instead costs a quarter. After Griselbrand most turns have one mana spare, not two, so the one-mana card is the one that finishes.' },
+  { date: '18 Dec', study: 'research/30_engine_fixes', title: 'Engine fixes and a re-rank',
+    text: 'Tutors may now fetch protection (+1 point for every list); Orcish Bowmasters limits Griselbrand to two activations; only Deflecting Swat or a redirect answers Otawara; Opposition Agent, Lavinia and Dispel join the Blue Farm model. Every list drops about 2 points, the order barely moves: Poly-Reanimator + Tainted Pact stays best, + Flare level with it. Best swap found: Scheming Symmetry → Flare in the Hybrid (+0.33).' },
+  { date: '18 Dec', study: 'research/29_audit', title: 'Audit of the model', text: 'Sixteen places where the model is too kind or too harsh. Most of them favour the Hybrid, so read its gap to the Poly-Reanimator as close to a tie until the fixes are in.' },
+  { date: '18 Dec', study: 'research/28_field', title: 'Real tables; Tainted Pact; Flare', text: 'Lists are now also scored against 25,461 real TopDeck tables. The Poly-Reanimator stays best. Steam Vents → Tainted Pact gains +0.2 there; Flare of Duplication helps against Blue Farm only.' },
+  { date: '18 Dec', study: 'research/27_topdeck', title: 'What the tournament field looks like', text: '222 TopDeck events of the last two months, 8,585 lists. At our table sit on average 2.2 blue opponents but only 0.33 Blue Farm decks; the field is softer than three Blue Farm seats.' },
+  { date: '18 Dec', study: 'research/26_verify_mull', title: 'Mulligans checked; Poly-Reanimator ahead', text: 'The new mulligans hold up. Under them the list without Necropotence (Poly-Reanimator) beats the Hybrid by 0.4 points.' },
+  { date: '18 Dec', study: 'research/25_win_weights', title: 'Mulligans by win rate', text: 'Hands are now kept by what they add to the win rate, not by speed alone: +3 to +4 points for every list. Bare sevens go back more often; protected sixes are kept.' },
+  { date: '18 Dec', study: 'research/21_exploration', title: 'Necropotence modelled; Hybrid', text: 'Necropotence valued by a turn-cycle model instead of a flat factor; the Hybrid (polymorph + Necropotence + reanimation) was the best list until the new mulligans.' },
+  { date: '18 Dec', study: 'research/20_adversarial', title: 'Review: Otawara, reanimation', text: 'Otawara\'s real cost, and reanimation spells no longer stopped by removal on Rograkh: about +1 point for every list.' },
+  { date: '18 Dec', study: 'research/18_overnight', title: 'Overnight study', text: 'Entomb + Reanimate +1.0; Rain of Filth and Paradise Mantle stay; Otawara counted as removal (−1.5 for everyone).' },
+];
+const OPEN = [
+  'Packages to test as a whole later: the depletion lands, and the treasure cards (Curse of Opulence, Guild Artisan, the Talismans, Strike It Rich).',
+  'A seven with Griselbrand, Lion\'s Eye Diamond and Exhume or Shallow Grave: keep it in the Poly-Reanimator? (about 1 in 100 sevens)',
+  'Scheming Symmetry: what does an opponent fetch with it, and how often does it beat our attempt? Every Symmetry swap turns on this (research/30 guessed half the time).',
+  'Flare of Duplication copying Entomb or a tutor is not modelled; copying a counterspell is.',
+];
+
 const whatif = (file, title) => { const t = text(file); return t ? { title, text: t.split('\n').filter(l => l.trim()).slice(0, 12).join('\n') } : null; };
-const out = { built: new Date().toISOString().slice(0, 10), measure: NEW, finalList: finalCards, lists, winrate, pod, backup, lands, packSets, variants,
+const out = { built: new Date().toISOString().slice(0, 10), current, timeline: TIMELINE, open: OPEN, measure: NEW, finalList: finalCards, lists, winrate, pod, backup, lands, packSets, variants,
   notes: [whatif(R('12_variants', 'powder_mulligan_only.txt'), 'Serum Powder: mulligans only (the list with Powder used in mulligans, against the same list never using it)')].filter(Boolean) };
 fs.writeFileSync(path.join(ROOT, 'gui', 'findings.json'), JSON.stringify(out));
 console.log(`gui/findings.json: ${lists.length} lists, ${packSets.length} package sets (${packSets.reduce((a, s) => a + s.rows.length, 0)} rows), ${variants.length} variants, land count ${lands ? lands.length : 0} rows`);

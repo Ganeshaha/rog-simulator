@@ -17,6 +17,9 @@
 //!   optimize whatif --deck decks/poly_rog.txt --alt tappedLands=0   one list under two settings, on the same shuffles: which games
 //!                                                                 change turn. --alt takes key=value pairs, comma separated;
 //!                                                                 --show 5 prints the first games that get faster, both ways
+//!   optimize weights --resist scn.json --after values.json --pod 3farm_removal --out ww.json
+//!                                                                 research/25_win_weights: the engine's value table V (see sim::ww)
+//!   optimize mull --deck list.txt --winWeights ww.json            the list's optimal-stopping mulligan thresholds (research/25)
 //! Options: --games 4000  --seed 777  --threads N (default: every logical CPU)  --json out.json, and any setting of the
 //! engine (--wheel 1 ...).
 //!   --weights 1,0.667,0.333   score of an attempt on turn 1, 2, 3 (the default is 1, 2/3, 1/3)
@@ -105,42 +108,46 @@ fn sim_chunk(deck: &Deck, cfg: &Cfg, seed: u32, from: usize, to: usize) -> Vec<u
             | if r.fail != sim::Fail::None { 16 } else { 0 }
             | ((sim::bk_level(r.bk) as i32) << 5)
             | if r.bk & sim::P_UNC != 0 { 128 } else { 0 };
-        let strong = (r.bk & (sim::P_FOW | sim::P_PACT | sim::P_FIERCE | sim::P_SWAT | sim::P_MISDIR | sim::P_CMDR | sim::P_FON | sim::P_SHOAL)).count_ones().min(3) as i32;
-        let cheap = (r.bk & (sim::P_CTRU | sim::P_BLAST)).count_ones() as i32;
-        let cls = strong | (cheap << 2) | if r.bk & sim::P_MISSTEP != 0 { 16 } else { 0 } | if r.bk & sim::P_DAZE != 0 { 32 } else { 0 }
-            | if r.bk & sim::P_BAUBLE != 0 { 64 } else { 0 } | if r.bk & (sim::P_GRID | sim::P_FLAIL) != 0 { 128 } else { 0 };
-        out.push((b | (cls << 8)) as u32 | if r.breach { 1 << 16 } else { 0 } | (attempt_class(&r) << 17));
+        let cls = sim::prot_cell(r.bk) as i32; // research/25: the encoding moved to the library (sim::ww), unchanged
+        let mut w = (b | (cls << 8)) as u32 | if r.breach { 1 << 16 } else { 0 } | (attempt_class(&r) << 17);
+        if cfg.word_extra { w |= word_extra(&r); }
+        out.push(w);
     }
     out
 }
 
+/// research/30_engine_fixes (`--wordExtra true`): the typed bits of the result word, for the typed opponents' model
+/// (`--typed`): Deflecting Swat <<21, Redirect Lightning <<22, Force of Will + Pact of Negation (0..2) <<23, a library search
+/// on the attempt turn <<25, lands at the attempt (0..3) <<26, a spell cast for no mana on the attempt turn <<28, Scheming
+/// Symmetry cast on an earlier turn <<29. Ad Nauseam is class 13 (its own table) in place of the mixed class 0.
+fn word_extra(r: &sim::Rec) -> u32 {
+    let bk = r.bk;
+    let c = ((bk & sim::P_FOW != 0) as u32) + ((bk & sim::P_PACT != 0) as u32);
+    let mut w = ((bk & sim::P_SWAT != 0) as u32) << 21 | ((bk & sim::P_RL != 0) as u32) << 22 | c << 23 | (r.searched as u32) << 25
+        | (r.lands.clamp(0, 3) as u32) << 26 | (r.free_spell as u32) << 28 | (r.symmetry as u32) << 29;
+    if r.win == sim::ADN as i32 && !r.beseech { w |= 13 << 17; }
+    w
+}
+
 /// The kinds of attempt the opponents' model tells apart (research/17_audit_fixes; the tables are written by
 /// `rogsim-after scenarios`). 0 and 1 are the two tables of before ("poly", a mix of every kind of polymorph, and "necro").
-const CLASS_KEYS: [&str; 13] = ["poly", "necro", "cls_poly_blue", "cls_poly_red", "cls_divergent", "cls_scramble", "cls_lukka", "cls_reanimate",
-    "cls_beseech", "cls_beseech_necro", "cls_staff_cast", "cls_staff_bf", "cls_reanimate2"];
+const CLASS_KEYS: [&str; 14] = ["poly", "necro", "cls_poly_blue", "cls_poly_red", "cls_divergent", "cls_scramble", "cls_lukka", "cls_reanimate",
+    "cls_beseech", "cls_beseech_necro", "cls_staff_cast", "cls_staff_bf", "cls_reanimate2", "cls_adn"];
 /// The table of before for each class: Beseech the Mirror casting Necropotence used "necro", everything else but
 /// Necropotence (and the natural Breach) "poly".
 /// research/20_adversarial: class 12, the reanimation spells other than Reanimate (Animate Dead, Necromancy, Goryo's
 /// Vengeance, Exhume, Shallow Grave), scored with the mixed "poly" table before (removal on Rograkh stopped them). A pod file
 /// without "cls_reanimate2" (research/18 and earlier) still scores them with "poly", byte for byte as before.
-const CLASS_OLD: [usize; 13] = [0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0];
-const NCLS: usize = 13;
+/// research/30_engine_fixes: class 13, Ad Nauseam (only in result words written with --wordExtra), "poly" without its table.
+const CLASS_OLD: [usize; 14] = [0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0];
+const NCLS: usize = 14;
+/// the classes of the win-weights table the engine reads (sim::ww::NCLS)
+const WW_NCLS: usize = sim::ww::NCLS;
 /// Polymorph and Chaos Mutation (blue), Transmogrify (red), Divergent Transformations, Reality Scramble, Lukka (a
 /// planeswalker spell), Reanimate (does not target Rograkh), Beseech the Mirror casting a polymorph or Necropotence (a
 /// sorcery: Flusterstorm and Miscast hit it), Proteus Staff cast this turn (an artifact spell) or already in play (an
 /// activated ability: no counterspell stops it). Anything else uses the mixed "poly" table.
-fn attempt_class(r: &sim::Rec) -> u32 {
-    use sim::*;
-    if r.breach { return 1; }
-    let w = r.win;
-    if w == NECRO as i32 { return if r.beseech { 9 } else { 1 }; }
-    if r.beseech { return 8; }
-    if w == PSTAFF as i32 { return if r.staff_new { 10 } else { 11 }; }
-    if w == LUKKA as i32 { 6 } else if w == REANIMATE as i32 { 7 }
-    else if w == ANIMATE as i32 || w == GORYO as i32 || w == NECROMANCY as i32 || w == EXHUME as i32 || w == SHALLOW as i32 { 12 }
-    else if w == DIVERGENT as i32 { 4 } else if w == SCRAMBLE as i32 { 5 }
-    else if w == POLY as i32 || w == CHAOS as i32 { 2 } else if w == TRANSMOG as i32 { 3 } else { 0 }
-}
+fn attempt_class(r: &sim::Rec) -> u32 { sim::attempt_class_of(r.win, r.beseech, r.staff_new, r.breach) } // research/25: moved to sim::ww, unchanged
 
 /// Every list the run needs, simulated together on one pool: results per list, `games` bytes each.
 fn run_lists(lists: &[Vec<String>], db: &CardDb, cfg: &Cfg, seed: u32, games: usize, threads: usize) -> Vec<Vec<u32>> { run_range(lists, db, cfg, seed, 0, games, threads) }
@@ -281,7 +288,10 @@ static STAFF_WARNED_KEY: OnceLock<String> = OnceLock::new();
 static STAFF_WARNED: OnceLock<bool> = OnceLock::new();
 /// The chance that the attempt of this game resolves (1 without --resist).
 /// The natural Breach win is an enchantment cast with protection the way Necropotence is, so it uses that table.
-fn resolves(b: u32) -> f64 { match resist() { Some(t) => lookup(t, b, STAFF_UNC.get().copied().unwrap_or(false)), None => 1.0 } }
+fn resolves(b: u32) -> f64 {
+    if let Some(t) = TYPED.get() { if let Some(r) = t.word(b) { return r.0; } }
+    match resist() { Some(t) => lookup(t, b, STAFF_UNC.get().copied().unwrap_or(false)), None => 1.0 }
+}
 fn lookup(t: &Resist, b: u32, staff_unc: bool) -> f64 { lookup_w(t, b, staff_unc, STAFF_WARNED.get().copied().unwrap_or(false)) }
 fn lookup_w(t: &Resist, b: u32, staff_unc: bool, staff_warned: bool) -> f64 {
     let c = ((b >> 17) & 15) as usize;
@@ -297,6 +307,178 @@ fn lookup_w(t: &Resist, b: u32, staff_unc: bool, staff_warned: bool) -> f64 {
 }
 /// The file has a table for Proteus Staff already in play (and --attemptClasses is on): it is read from "pods_unc".
 static STAFF_UNC: OnceLock<bool> = OnceLock::new();
+// ---------------------------------------------------------------------------------------------------------------------
+// research/30_engine_fixes: the typed opponents' model (`--typed true`, with a pod file written by `rogsim-after scenarios
+// --typed` and result words written with `--wordExtra true`). Which of our protection answers which stop:
+//  - Otawara's channel (an ability): only Deflecting Swat and Redirect Lightning. Defense Grid does not stop it.
+//  - Orcish Bowmasters (a creature spell; its trigger kills Rograkh): Force of Will, Pact of Negation, Daze counter it;
+//    Deflecting Swat or Redirect Lightning redirect the trigger, and Bowmasters stays in play: Griselbrand is then held to
+//    two activations (owner's ruling). Fierce Guardianship, Misdirection, the blasts, Mental Misstep and the one-mana blue
+//    counters do nothing to it. Defense Grid's tax stops it.
+//  - Bowmasters held against a reanimation attempt: it does not stop the attempt, but unless a counterspell of ours is left
+//    for it, it caps Griselbrand.
+//  - Opposition Agent (when the attempt turn had a library search): Force of Will, Pact of Negation, Daze.
+//  - everything else as the fight of before (the strong counterspells first, Daze with its chance, then the one-mana ones,
+//    which their Missteps answer; Redirect Lightning spent on Otawara or Bowmasters is one of those one-mana ones).
+// Each game gets two chances: it resolves, and it resolves with no Bowmasters left to cap Griselbrand (the second file of
+// --dump, `<dump>.bow`, holds the difference). On top: Lavinia, Azorius Renegade (the pod file's "lavinia" chance by turn)
+// stops an attempt whose mana value is above our lands, or any attempt on a turn we cast a spell for no mana, and counters
+// our free counterspells; Scheming Symmetry cast on an earlier turn gave an opponent a tutor: with chance --symGift (default
+// 0.5) it found one more free counterspell.
+struct TRow { f: i64, m: i64, x: i64, o: i64, w: i64, h: i64, a: i64, p: f64 }
+struct Typed { rows: Vec<[Vec<TRow>; 4]>, q: [f64; 4], daze: f64, answer: f64, lav: [f64; 4], sym_g: f64, memo: std::sync::Mutex<std::collections::HashMap<u64, (f64, f64)>> }
+static TYPED: OnceLock<Typed> = OnceLock::new();
+fn typed_load(file: &str, classes: bool, sym_g: f64) -> Typed {
+    let v: Value = serde_json::from_str(&std::fs::read_to_string(file).expect("--resist")).expect("--resist: not JSON");
+    let mut q = [0.0; 4];
+    for t in 1..=3usize { q[t] = v["q"][t.to_string()].as_f64().expect("--resist: q"); }
+    let mut lav = [0.0; 4];
+    if let Some(l) = v.get("lavinia") { for t in 1..=3usize { lav[t] = l[t.to_string()].as_f64().unwrap_or(0.0); } }
+    let mut rows = Vec::new();
+    for (wi, key) in CLASS_KEYS.iter().enumerate() {
+        let win = if classes && v["pods"].get(*key).is_some() { *key } else { CLASS_KEYS[CLASS_OLD[wi]] };
+        let mut per: [Vec<TRow>; 4] = Default::default();
+        for t in 1..=3usize {
+            for e in v["pods"][win][t.to_string()].as_array().expect("--resist: pods") {
+                let g = |i: usize| e.get(i).and_then(|x| x.as_i64()).unwrap_or(0);
+                per[t].push(TRow { f: g(0), m: g(1), x: g(2), p: e[3].as_f64().unwrap(), o: g(4), w: g(5), h: g(6), a: g(7) });
+            }
+        }
+        rows.push(per);
+    }
+    Typed { rows, q, daze: v["daze"].as_f64().unwrap(), answer: v["answer"].as_f64().unwrap(), lav, sym_g, memo: std::sync::Mutex::new(Default::default()) }
+}
+/// Our side, from the word: the cell of before plus the typed bits
+#[derive(Clone, Copy)]
+struct OursT { strong: i64, cheap: i64, misstep: bool, daze: bool, bauble: bool, grid: bool, swat: i64, rl: i64, c: i64 }
+/// One fight, Daze decided (it worked: one more counterspell of the Force of Will kind). (resolves, resolves with no Bowmasters
+/// left in play): the best allocation of our answers, tried exhaustively (the counts are small).
+fn alloc_t(o: &OursT, s: i64, c: i64, f: i64, p: i64, x: i64, ot: i64, w: i64, h: i64, a: i64) -> (bool, bool) {
+    let own_mis = o.misstep && (p >= 1 || x >= 1);
+    let generic = |srem: i64, rc: i64| -> bool {
+        let k = (f + p - srem.max(0)).max(0);
+        let need = k + rc;
+        need == 0 || (rc <= o.cheap && need + x <= o.cheap + own_mis as i64)
+    };
+    let (mut res, mut ok) = (false, false);
+    if a > c { return (false, false); }
+    for r_o in 0..=o.rl.min(ot) {
+        let s_o = ot - r_o;
+        if s_o > o.swat { continue; }
+        for c_w in 0..=(c - a).min(w) {
+            let rem = w - c_w;
+            for s_w in 0..=(o.swat - s_o).min(rem) {
+                let r_w = rem - s_w;
+                if r_w > o.rl - r_o { continue; }
+                let used = a + c_w + s_o + s_w;
+                if !generic(s - used, r_o + r_w) { continue; }
+                res = true;
+                if rem == 0 && h <= c - a - c_w && generic(s - used - h, r_o + r_w) { ok = true; }
+                if ok { return (true, true); }
+            }
+        }
+    }
+    (res, ok)
+}
+fn fight_t(o: &OursT, daze: f64, f: i64, p: i64, x: i64, ot: i64, w: i64, h: i64, a: i64) -> (f64, f64) {
+    let b = |r: (bool, bool)| (r.0 as i32 as f64, r.1 as i32 as f64);
+    let r0 = b(alloc_t(o, o.strong, o.c, f, p, x, ot, w, h, a));
+    if !o.daze { return r0; }
+    let r1 = b(alloc_t(o, o.strong + 1, o.c + 1, f, p, x, ot, w, h, a));
+    (daze * r1.0 + (1.0 - daze) * r0.0, daze * r1.1 + (1.0 - daze) * r0.1)
+}
+/// `stand` of before, typed: Defense Grid untouched stops every spell (Bowmasters and the Agent too: no cap) but not
+/// Otawara's ability; Vexing Bauble every spell cast for no mana.
+fn stand_t(o: &OursT, daze: f64, answer: f64, f: i64, p: i64, x: i64, ot: i64, w: i64, h: i64, a: i64) -> (f64, f64) {
+    let mix = |u: f64, r1: (f64, f64), r2: (f64, f64)| (u * r1.0 + (1.0 - u) * r2.0, u * r1.1 + (1.0 - u) * r2.1);
+    if o.grid {
+        let on = if ot <= o.swat + o.rl { (1.0, 1.0) } else { (0.0, 0.0) };
+        if f >= 1 { let off = OursT { grid: false, ..*o }; return mix(answer, stand_t(&off, daze, answer, f - 1, p, x, ot, w, h, a), on); }
+        return on;
+    }
+    if o.bauble {
+        let through = fight_t(o, daze, 0, p, 0, ot, w, h, a);
+        return if x >= 1 { mix(answer, fight_t(o, daze, f, p, x - 1, ot, w, h, a), through) }
+            else if f >= 1 { mix(answer, fight_t(o, daze, f - 1, p, x, ot, w, h, a), through) } else { through };
+    }
+    fight_t(o, daze, f, p, x, ot, w, h, a)
+}
+fn binom(n: i64, k: i64, q: f64) -> f64 {
+    let mut c = 1.0; for i in 0..k { c *= (n - i) as f64 / (i + 1) as f64; }
+    c * q.powi(k as i32) * (1.0 - q).powi((n - k) as i32)
+}
+impl Typed {
+    /// (resolves, resolves with no Bowmasters to cap Griselbrand) for one class, turn and our side; `ef` free counterspells added
+    fn eval(&self, cls: usize, turn: usize, o: &OursT, searched: bool, ef: i64) -> (f64, f64) {
+        let key = (cls as u64) | (turn as u64) << 4 | (o.strong as u64) << 6 | (o.cheap as u64) << 8 | (o.misstep as u64) << 10 | (o.daze as u64) << 11
+            | (o.bauble as u64) << 12 | (o.grid as u64) << 13 | (o.swat as u64) << 14 | (o.rl as u64) << 15 | (o.c as u64) << 16 | (searched as u64) << 18 | (ef as u64) << 19;
+        if let Some(r) = self.memo.lock().unwrap().get(&key) { return *r; }
+        let q = self.q[turn];
+        let (mut r, mut k) = (0.0, 0.0);
+        for e in &self.rows[cls][turn] {
+            let gen = (e.m - e.o - e.w).max(0);
+            let a = if searched { e.a } else { 0 };
+            for j in 0..=gen { let wj = binom(gen, j, q); if wj == 0.0 { continue; }
+            for jo in 0..=e.o { let wo = wj * binom(e.o, jo, q); if wo == 0.0 { continue; }
+            for jw in 0..=e.w { let ww = wo * binom(e.w, jw, q); if ww == 0.0 { continue; }
+            for jh in 0..=e.h { let wh = ww * binom(e.h, jh, q); if wh == 0.0 { continue; }
+            for ja in 0..=a { let wa = wh * binom(a, ja, q); if wa == 0.0 { continue; }
+                let (x1, x2) = stand_t(o, self.daze, self.answer, e.f + ef, j, e.x, jo, jw, jh, ja);
+                r += e.p * wa * x1; k += e.p * wa * x2;
+            } } } } }
+        }
+        self.memo.lock().unwrap().insert(key, (r, k));
+        (r, k)
+    }
+    /// The two chances of one result word (None: a word the typed model leaves to the table of before: uncounterable, or
+    /// Proteus Staff already in play)
+    fn word(&self, b: u32) -> Option<(f64, f64)> {
+        let c = ((b >> 17) & 15) as usize;
+        let c = if c < NCLS { c } else { 0 };
+        let c = if c == 0 && ((b >> 2) | (b >> 16)) & 1 != 0 { 1 } else { c };
+        if (b >> 7) & 1 != 0 || c == 11 { return None; }
+        let turn = ((b & 3) as usize).clamp(1, 3);
+        let cell = (b >> 8) & 255;
+        let o = OursT { strong: (cell & 3) as i64, cheap: ((cell >> 2) & 3) as i64, misstep: cell & 16 != 0, daze: cell & 32 != 0, bauble: cell & 64 != 0, grid: cell & 128 != 0,
+            swat: ((b >> 21) & 1) as i64, rl: ((b >> 22) & 1) as i64, c: ((b >> 23) & 3) as i64 };
+        let searched = (b >> 25) & 1 != 0;
+        let lands = ((b >> 26) & 3) as i64;
+        let free_spell = (b >> 28) & 1 != 0;
+        let sym = (b >> 29) & 1 != 0;
+        let breach = (b >> 16) & 1 != 0;
+        let one = |o: &OursT| -> (f64, f64) {
+            let r0 = self.eval(c, turn, o, searched, 0);
+            if !sym || self.sym_g == 0.0 { return r0; }
+            let r1 = self.eval(c, turn, o, searched, 1);
+            (self.sym_g * r1.0 + (1.0 - self.sym_g) * r0.0, self.sym_g * r1.1 + (1.0 - self.sym_g) * r0.1)
+        };
+        let base = one(&o);
+        let lv = self.lav[turn];
+        if lv <= 0.0 { return Some(base); }
+        // Lavinia: the attempt's mana value against our lands (the classes' mana values: polymorphs and Beseech 4 or more,
+        // Necropotence 3, Breach 2 (and its Lion's Eye Diamond is cast for no mana: stopped), Reanimate 1, the other
+        // reanimation spells taken as 2, Proteus Staff cast 3)
+        let mv = match c { 1 if breach => 99, 1 => 3, 7 => 1, 12 => 2, 10 => 3, _ => 4 };
+        let blocked = free_spell || mv > lands;
+        let under = if blocked { (0.0, 0.0) } else { one(&OursT { strong: 0, misstep: false, daze: false, swat: 0, c: 0, ..o }) };
+        Some((lv * under.0 + (1.0 - lv) * base.0, lv * under.1 + (1.0 - lv) * base.1))
+    }
+}
+/// research/30, --typed: `<dump>.bow`, per game the chance (f32) that the attempt resolves with Orcish Bowmasters in play to
+/// hold Griselbrand to two activations (resolves minus resolves uncapped). Without --typed no file is written.
+fn write_bow(dump: &str, words: &[u32]) {
+    if TYPED.get().is_none() { return; }
+    let mut bytes = Vec::with_capacity(4 * words.len());
+    for &b in words { let (r, k) = resolves2(b); bytes.extend_from_slice(&(((r - k).max(0.0)) as f32).to_le_bytes()); }
+    std::fs::write(format!("{dump}.bow"), bytes).expect("write bow");
+}
+/// research/30: with --typed, (resolves, resolves uncapped) of a word; else the table of before for both
+fn resolves2(b: u32) -> (f64, f64) {
+    if let Some(t) = TYPED.get() { if let Some(r) = t.word(b) { return r; } }
+    let r = resolves(b);
+    (r, r)
+}
+
 fn val(b: u32) -> f64 {
     if (b & 3) != 0 && (b & 8) == 0 {
         let (w, nw, nb) = weights();
@@ -523,6 +705,23 @@ fn climb(lab: &mut Lab, base: &[String], cands: &[String], keep: &[String], o: &
     (cur, log)
 }
 
+/// research/26_verify_mull: the kind of a kept hand by the line of its keep (`optimize guide` / `calib`): the attempt's turn,
+/// its kind (polymorph, reanimation, Necropotence) and its protection at the attempt as the planner sees it. With V.
+fn hand_key(g: &mut Game, k: &[u8]) -> Option<(f64, String)> {
+    let (v, line) = g.line_v(k)?;
+    let a = line.last();
+    let turn = sim::line_turn(&line, &sim::mk_state(k));
+    let win = if a.k == sim::BESEECH as i32 { a.x } else { a.k };
+    let kind = if line.necro || win == sim::NECRO as i32 { "Necropotence" }
+        else if [sim::REANIMATE, sim::ANIMATE, sim::EXHUME, sim::SHALLOW, sim::GORYO, sim::NECROMANCY].iter().any(|&x| x as i32 == win) { "reanimation" }
+        else { "polymorph" };
+    let bk = a.bk;
+    let free = (bk & (sim::P_FOW | sim::P_PACT | sim::P_FIERCE | sim::P_SWAT | sim::P_MISDIR | sim::P_CMDR | sim::P_FON | sim::P_SHOAL)).count_ones();
+    let soft = (bk & (sim::P_CTRU | sim::P_BLAST | sim::P_DAZE | sim::P_MISSTEP | sim::P_GRID | sim::P_FLAIL | sim::P_BAUBLE)).count_ones();
+    let prot = if bk & sim::P_UNC != 0 { "uncounterable" } else if free + soft == 0 { "bare" } else if free == 0 { "paid/Daze/Misstep only" } else if free + soft == 1 { "1 free" } else { "free + more" };
+    Some((v, format!("turn {turn} {kind}, {prot}")))
+}
+
 fn usage() -> ! {
     println!("{}", include_str!("optimize.rs").lines().take_while(|l| l.starts_with("//!")).map(|l| l.trim_start_matches("//!").strip_prefix(' ').unwrap_or("")).collect::<Vec<_>>().join("\n"));
     std::process::exit(1)
@@ -532,9 +731,10 @@ fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mode = args.first().cloned().unwrap_or_default();
     let opts = pool::parse_args(&args[args.len().min(1)..]);
-    if !["stats", "cuts", "adds", "cmp", "climb", "packs", "whatif", "rescore"].contains(&mode.as_str()) || pool::opt(&opts, "deck").is_none() { usage(); }
+    if !["stats", "cuts", "adds", "cmp", "climb", "packs", "whatif", "rescore", "weights", "mull", "guide", "calib"].contains(&mode.as_str()) || (mode != "weights" && pool::opt(&opts, "deck").is_none()) { usage(); }
     let mut cfg = Cfg::default();
     for k in Cfg::KEYS { if let Some(v) = pool::opt(&opts, k) { cfg.set(k, v); } }
+    if mode != "weights" && mode != "rescore" { sim::default_win_weights(&mut cfg, pool::opt(&opts, "winWeights").is_some()); } // research/25: on unless --winWeights false
     if pool::opt(&opts, "weights").is_some() || pool::opt(&opts, "necroWeight").is_some() || pool::opt(&opts, "noBackup").is_some() {
         let mut w = DEFAULT_WEIGHTS;
         if let Some(t) = pool::opt(&opts, "weights") {
@@ -554,8 +754,47 @@ fn main() {
         if on { STAFF_WARNED_KEY.set(key.unwrap().to_string()).ok(); }
         STAFF_WARNED.set(on).ok();
         RESIST.set(Some(resist_table(f, classes))).ok();
+        if pool::opt(&opts, "typed") == Some("true") { TYPED.set(typed_load(f, classes, pool::opt_num(&opts, "symGift", 0.5))).ok(); }
         let v: Value = serde_json::from_str(&std::fs::read_to_string(f).unwrap()).unwrap();
         STAFF_UNC.set(classes && v["pods"].get("cls_staff_bf").is_some() && v.get("pods_unc").is_some()).ok();
+    }
+    // weights (research/25_win_weights): V's table for the engine. P(resolve) for every (uncounterable, class, turn, protection
+    // cell) exactly as `stats` scores an attempt with this --resist file (Staff models included); the after-attempt values of
+    // one pod from `rogsim-after rate ... --values`.
+    if mode == "weights" {
+        if resist().is_none() { eprintln!("weights needs --resist <scn.json>"); std::process::exit(1); }
+        let (Some(af), Some(out)) = (pool::opt(&opts, "after"), pool::opt(&opts, "out")) else { eprintln!("weights needs --after <values.json> and --out <file>"); std::process::exit(1) };
+        let pod = pool::opt(&opts, "pod").unwrap_or("3farm_removal");
+        let av: Value = serde_json::from_str(&std::fs::read_to_string(af).unwrap_or_else(|e| { eprintln!("--after {af}: {e}"); std::process::exit(1) })).expect("--after: not JSON");
+        let pv = av["pods"].get(pod).unwrap_or_else(|| { eprintln!("--after {af}: no pod {pod}"); std::process::exit(1) });
+        let round = |x: f64| (x * 1e6).round() / 1e6;
+        let mut res = Vec::new();
+        for unc in 0..2u32 {
+            let mut cl = Vec::new();
+            for c in 0..WW_NCLS as u32 {
+                let mut tt = Vec::new();
+                for turn in 1..=3u32 {
+                    let necro = c == 1 || c == 9;
+                    let row: Vec<Value> = (0..256u32).map(|cell| json!(round(resolves(turn | if necro { 4 } else { 0 } | if unc == 1 { 128 } else { 0 } | (cell << 8) | (c << 17))))).collect();
+                    tt.push(Value::Array(row));
+                }
+                cl.push(Value::Array(tt));
+            }
+            res.push(Value::Array(cl));
+        }
+        let ww = json!({ "pod": pod, "resist": pool::opt(&opts, "resist").unwrap(), "after_from": af, "list": av["list"], "cycle": av["cycle"],
+            "classes": CLASS_KEYS[..WW_NCLS].to_vec(), "gris": pv["gris"], "necro": pv["necro"], "breach": pv["breach"], "late": pv["late"],
+            "before": pv.get("before").cloned().unwrap_or(Value::Null), "resolve": Value::Array(res) });
+        std::fs::write(out, serde_json::to_string(&ww).unwrap()).expect("write weights");
+        let w = sim::WinWeights::load(out).unwrap_or_else(|e| { eprintln!("{e}"); std::process::exit(1) });
+        // a small summary: V by turn and protection for the main classes
+        let cells: [(&str, sim::Bk); 7] = [("none", 0), ("1-mana", sim::P_CTRU), ("Daze", sim::P_DAZE), ("Misstep", sim::P_MISSTEP), ("1 free", sim::P_FOW), ("1 free+1-mana", sim::P_FOW | sim::P_CTRU), ("2 free", sim::P_FOW | sim::P_PACT)];
+        for (name, c, br) in [("Polymorph (blue)", 2u32, false), ("Transmogrify (red)", 3, false), ("Reanimate", 7, false), ("Necropotence", 1, false)] {
+            println!("V {name}:  {}", cells.iter().map(|(n, _)| format!("{n:>14}")).collect::<String>());
+            for t in 1..=3 { println!("  turn {t}          {}", cells.iter().map(|(_, b)| format!("{:>14.3}", w.value(c, br, t, *b))).collect::<String>()); }
+        }
+        println!("written to {out}");
+        return;
     }
     // rescore (research/18_overnight): the games of a stats --dump file scored against another --resist file, without playing
     // them again. The result words do not depend on the opponents' table, so this gives what `stats` with that table would
@@ -577,6 +816,7 @@ fn main() {
             let mut bytes = Vec::with_capacity(8 * buf.len());
             for &b in buf.iter() { bytes.extend_from_slice(&b.to_le_bytes()); bytes.extend_from_slice(&(resolves(b) as f32).to_le_bytes()); }
             std::fs::write(f, bytes).expect("write dump");
+            write_bow(f, &buf);
         }
         if let Some(f) = pool::opt(&opts, "json") { std::fs::write(f, pool::json_pretty(&Value::Object(json), 1)).expect("write json"); }
         return;
@@ -594,6 +834,117 @@ fn main() {
     json.insert("games".into(), json!(games));
     json.insert("seed".into(), json!(seed));
 
+    if mode == "mull" {
+        let deck = to_deck(&base, &db, &cfg).unwrap_or_else(|e| { eprintln!("{e}"); std::process::exit(1) });
+        if cfg.win_weights.is_none() { eprintln!("mull needs --winWeights <file>"); std::process::exit(1); }
+        let m = sim::mull_values_for(&deck, &cfg);
+        println!("{}", m.iter().map(|x| format!("{x:.6}")).collect::<Vec<_>>().join(","));
+        eprintln!("({} s)", to_fixed(t0.elapsed().as_secs_f64(), 1));
+        if let Some(f) = pool::opt(&opts, "json") { std::fs::write(f, serde_json::to_string(&json!({ "deck": deck_arg, "mull_values": m })).unwrap()).expect("write json"); }
+        return;
+    }
+    // guide (research/26_verify_mull): what the mulligans by V keep and throw back, by kind of hand. Random sevens at each
+    // mulligan level (the first seven, the free mulligan's, then keep 6, 5, 4), each sorted by the line of its best keep:
+    // the attempt's turn, its kind and its protection. Per kind: share, kept %, mean V; then example hands.
+    // calib (research/26_verify_mull): is V of a hand what the game then makes of it? Every first seven is kept (no
+    // mulligan), V of it is taken as the mulligan would, the game is played as usual, and the game's worth is scored with
+    // the same table: r x after + (1 - r) x late for its attempt (late without one), as rogsim-after rate scores it.
+    // Per kind of hand (see hand_key): games, mean V, mean worth.
+    if mode == "calib" {
+        let deck = to_deck(&base, &db, &cfg).unwrap_or_else(|e| { eprintln!("{e}"); std::process::exit(1) });
+        let Some(ww) = cfg.win_weights.clone() else { eprintln!("calib needs win weights"); std::process::exit(1) };
+        let games = pool::opt_num(&opts, "games", 20000.0) as usize;
+        let keep_n = pool::opt_num(&opts, "keepN", 7.0) as usize;
+        let per = games.div_ceil(threads.max(1));
+        let parts: Vec<Vec<(String, f64, f64)>> = std::thread::scope(|sc| {
+            let hs: Vec<_> = (0..threads.max(1)).map(|ti| { let (deck, cfg, ww) = (&deck, &cfg, &ww); sc.spawn(move || {
+                let mut ctx = sim::make_ctx(deck, cfg);
+                let mut out = Vec::new();
+                for i in ti * per..((ti + 1) * per).min(games) {
+                    let mut g = Game::new(deck, cfg, &mut ctx, Rng::new(seed_of(seed, i)));
+                    let seven: Vec<u8> = (0..7).map(|_| { let k = g.lib[g.rng.below(g.lib.len())]; g.take(k); k }).collect();
+                    // --keepN n < 7: the best n by V (the rule's bottoming); a seven with no sure line keeps the n of highest
+                    // card priority (as the floor does); the rest go to the bottom
+                    let hand: Vec<u8> = if keep_n >= 7 { seven.clone() } else {
+                        match g.keep_v(&seven, keep_n) { Some((k, _)) => k, None => { let mut o = seven.clone(); o.sort_by_key(|&k| -(sim::KEEP_PRI[k as usize] as i32)); o.truncate(keep_n); o } }
+                    };
+                    let (v, key) = hand_key(&mut g, &hand).unwrap_or((ww.late, "no sure line by turn 3".to_string()));
+                    let mut rec = sim::Rec::default();
+                    g.ctx.want_backup = cfg.prefer_backup;
+                    g.play(&hand, &mut rec);
+                    let w = if rec.turn >= 1 && rec.turn <= 3 && !rec.gris_stuck {
+                        ww.value(sim::attempt_class_of(rec.win, rec.beseech, rec.staff_new, rec.breach), rec.breach, rec.turn, rec.bk)
+                    } else { ww.late };
+                    out.push((key, v, w));
+                }
+                out
+            }) }).collect();
+            hs.into_iter().map(|h| h.join().unwrap()).collect()
+        });
+        let mut cat: std::collections::BTreeMap<String, (usize, f64, f64, f64)> = Default::default();
+        let (mut tv, mut tw) = (0.0, 0.0);
+        for (k, v, w) in parts.into_iter().flatten() { let e = cat.entry(k).or_insert((0, 0.0, 0.0, 0.0)); e.0 += 1; e.1 += v; e.2 += w; e.3 += w * w; tv += v; tw += w; }
+        println!("{games} first sevens, {keep_n} kept and played; worth by the table {}", ww.file);
+        println!("  {:<48} {:>7} {:>8} {:>8} {:>8} {:>7}", "kind of hand (line of the seven)", "share", "mean V", "worth", "w - V", "+/-");
+        let mut rows: Vec<_> = cat.iter().collect();
+        rows.sort_by(|a, b| b.1 .0.cmp(&a.1 .0));
+        for (k, (n, sv, sw, sw2)) in rows {
+            let n_ = *n as f64; let mw = sw / n_; let se = ((sw2 / n_ - mw * mw).max(0.0) / n_).sqrt();
+            println!("  {:<48} {:6.1}% {:8.3} {:8.3} {:+8.3} {:7.3}", k, 100.0 * n_ / games as f64, sv / n_, mw, mw - sv / n_, se);
+        }
+        println!("  {:<48} {:6.1}% {:8.3} {:8.3} {:+8.3}", "all", 100.0, tv / games as f64, tw / games as f64, (tw - tv) / games as f64);
+        return;
+    }
+    if mode == "guide" {
+        let deck = to_deck(&base, &db, &cfg).unwrap_or_else(|e| { eprintln!("{e}"); std::process::exit(1) });
+        if cfg.win_weights.is_none() { eprintln!("guide needs win weights"); std::process::exit(1); }
+        let hands = pool::opt_num(&opts, "hands", 20000.0) as usize;
+        let shown = pool::opt_num(&opts, "show", 3.0) as usize;
+        let m = sim::mull_values_for(&deck, &cfg);
+        let namer = sim::Namer::for_deck(&deck);
+        let nm = |v: &[u8]| v.iter().map(|&k| namer.name(k as i32)).collect::<Vec<_>>().join(", ");
+        println!("thresholds (expected V of mulliganing again): {}", m.iter().map(|x| format!("{x:.3}")).collect::<Vec<_>>().join(" / "));
+        for l in 0..=4i32 {
+            let keep_n = Game::keep_size(l);
+            let thr = m.get(l as usize + 1).copied().unwrap_or(f64::NEG_INFINITY);
+            // (category -> (n, kept, sum V, examples kept, examples thrown))
+            let mut cat: std::collections::BTreeMap<String, (usize, usize, f64, Vec<String>, Vec<String>)> = Default::default();
+            let mut ctx = sim::make_ctx(&deck, &cfg);
+            for i in 0..hands {
+                let mut g = Game::new(&deck, &cfg, &mut ctx, Rng::new(seed ^ ((i as u32).wrapping_add(1)).wrapping_mul(0x9E37_79B1) ^ ((l as u32) << 24)));
+                let seven: Vec<u8> = (0..7).map(|_| { let k = g.lib[g.rng.below(g.lib.len())]; g.take(k); k }).collect();
+                let kv = g.keep_v(&seven, keep_n);
+                let (key, v, kept, text) = match kv {
+                    None => ("no sure line by turn 3".to_string(), 0.0, false, nm(&seven)),
+                    Some((k, v)) => {
+                        let (_, key) = hand_key(&mut g, &k).expect("the keep has a line");
+                        let out: Vec<u8> = { let mut r = seven.clone(); for x in &k { if let Some(p) = r.iter().position(|y| y == x) { r.remove(p); } } r };
+                        let text = if out.is_empty() { nm(&k) } else { format!("{}  | bottom: {}", nm(&k), nm(&out)) };
+                        (key, v, v >= thr || keep_n <= cfg.floor as usize, text)
+                    }
+                };
+                let e = cat.entry(key).or_insert((0, 0, 0.0, vec![], vec![]));
+                e.0 += 1; e.2 += v;
+                if kept { e.1 += 1; if e.3.len() < shown { e.3.push(format!("V {v:.3}: {text}")); } } else if e.4.len() < shown { e.4.push(format!("V {v:.3}: {text}")); }
+            }
+            let label = ["first seven", "free mulligan, seven", "keep 6", "keep 5", "keep 4"][l as usize];
+            println!("\n=== {label} (keep {keep_n}); kept when V >= {thr:.3}");
+            let mut rows: Vec<_> = cat.iter().collect();
+            rows.sort_by(|a, b| b.1 .0.cmp(&a.1 .0));
+            let kept_all: usize = rows.iter().map(|r| r.1 .1).sum();
+            println!("  kept overall: {:.1}%", 100.0 * kept_all as f64 / hands as f64);
+            for (k, (n, kept, sv, _, _)) in &rows {
+                println!("  {:<48} {:5.1}% of hands   kept {:5.1}%   mean V {:.3}", k, 100.0 * *n as f64 / hands as f64, 100.0 * *kept as f64 / *n as f64, sv / *n as f64);
+            }
+            for (k, (n, _, _, ek, et)) in &rows {
+                if (*n as f64) < 0.01 * hands as f64 { continue; }
+                println!("  -- {k}");
+                for x in ek { println!("     KEEP      {x}"); }
+                for x in et { println!("     MULLIGAN  {x}"); }
+            }
+        }
+        return;
+    }
     if mode == "whatif" {
         let Some(alt) = pool::opt(&opts, "alt") else { eprintln!("whatif needs --alt key=value[,key=value]"); std::process::exit(1) };
         let mut cfg2 = cfg.clone();
@@ -762,6 +1113,7 @@ fn main() {
         let mut bytes = Vec::with_capacity(8 * b0.len());
         for &b in b0.iter() { bytes.extend_from_slice(&b.to_le_bytes()); bytes.extend_from_slice(&(resolves(b) as f32).to_le_bytes()); }
         std::fs::write(f, bytes).expect("write dump");
+        write_bow(f, &b0);
     }
     match plan {
         Plan::Stats => {}
@@ -922,4 +1274,60 @@ mod tests {
         } }
     }
 
+    /// research/30_engine_fixes: on a pod file of before (no typed counts) the typed model gives the table of before exactly
+    #[test]
+    fn typed_reduces_to_the_table_of_before() {
+        let f = root().join("research/20_adversarial/pods_otacost/scn_3farm_removal.json");
+        let t = resist_table(f.to_str().unwrap(), true);
+        let ty = typed_load(f.to_str().unwrap(), true, 0.5);
+        for c in [0u32, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12] { for turn in 1..=3u32 { for cell in 0..256u32 {
+            let b = turn | if c == 1 || c == 9 { 4 } else { 0 } | (cell << 8) | (c << 17);
+            let (r, k) = ty.word(b).unwrap();
+            let old = lookup_w(&t, b, true, true);
+            assert!((r - old).abs() < 1e-9, "class {c} T{turn} cell {cell}: {r} vs {old}");
+            assert!((k - r).abs() < 1e-12);
+        } } }
+        assert!(ty.word(1 | (11 << 17)).is_none() && ty.word(1 | 128).is_none());
+    }
+
+    /// research/30_engine_fixes: which protection answers what, on the typed tables
+    #[test]
+    fn typed_answers() {
+        let f = root().join("research/30_engine_fixes/pods/scn_3farm_removal.json");
+        if !f.exists() { return; }
+        let ty = typed_load(f.to_str().unwrap(), true, 0.5);
+        let w = |turn: u32, c: u32, strong: u32, swat: u32, fp: u32| turn | (strong << 8) | (c << 17) | (swat << 21) | (fp << 23) | (3 << 26);
+        for turn in 2..=3u32 {
+            // a polymorph with one strong counterspell: Deflecting Swat (Otawara) and Force of Will (Bowmasters) beat Fierce Guardianship
+            let fierce = ty.word(w(turn, 2, 1, 0, 0)).unwrap();
+            let swat = ty.word(w(turn, 2, 1, 1, 0)).unwrap();
+            let fow = ty.word(w(turn, 2, 1, 0, 1)).unwrap();
+            assert!(swat.0 > fierce.0 && fow.0 > fierce.0, "T{turn}: {fierce:?} {swat:?} {fow:?}");
+            // Swat redirects Bowmasters' trigger: it resolves, capped; Force of Will counters it: not capped
+            assert!(fow.0 - fow.1 < swat.0 - swat.1 + 1e-12);
+            // Reanimate: Bowmasters never stops it, but caps it unless a counterspell is left
+            let bare = ty.word(w(turn, 7, 0, 0, 0)).unwrap();
+            let pact = ty.word(w(turn, 7, 1, 0, 1)).unwrap();
+            assert!(bare.0 - bare.1 > 0.0, "T{turn}: some reanimations are capped");
+            assert!(pact.1 > bare.1);
+            // Necropotence is never capped
+            let n = ty.word(w(turn, 1, 0, 0, 0) | 4).unwrap();
+            assert_eq!(n.0, n.1);
+            // Opposition Agent: a search on the attempt turn costs a polymorph without Force / Pact
+            let s0 = ty.word(w(turn, 2, 0, 0, 0)).unwrap();
+            let s1 = ty.word(w(turn, 2, 0, 0, 0) | (1 << 25)).unwrap();
+            assert!(s1.0 < s0.0);
+            // Scheming Symmetry on an earlier turn: one free counterspell more with chance 1/2
+            let y = ty.word(w(turn, 2, 1, 0, 0) | (1 << 29)).unwrap();
+            assert!(y.0 < fierce.0);
+        }
+        // Lavinia: a polymorph is above our lands (blocked when she is out), Reanimate is not
+        assert!(ty.lav[3] > 0.0);
+        let p3 = ty.word(w(3, 2, 0, 0, 0)).unwrap().0;
+        let p3_free = ty.word(w(3, 2, 0, 0, 0) | (1 << 28)).unwrap().0;
+        assert!((p3 - p3_free).abs() < 1e-12, "a polymorph is blocked by Lavinia either way");
+        let r3 = ty.word(w(3, 7, 0, 0, 0)).unwrap().0;
+        let r3_free = ty.word(w(3, 7, 0, 0, 0) | (1 << 28)).unwrap().0;
+        assert!(r3_free < r3, "a spell cast for no mana under Lavinia stops Reanimate too");
+    }
 }

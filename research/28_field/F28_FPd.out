@@ -1,0 +1,14 @@
+F28_FPd mullValues 0.337336,0.309036,0.274536,0.217655,0.147993,0.090470
+convert: 0.26s
+convert: 0.25s
+convert: 0.25s
+convert: 0.26s
+convert: 0.23s
+convert: 0.21s
+convert: 0.22s
+convert: 0.22s
+convert: 0.22s
+convert: 0.23s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+F28_FPd            6.0  61.7  89.3 | 31.97  0.00  0.34   0.76 |  81.6  14.3   0.0 |  33.19 +/- 0.03    44.17 +/- 0.03    39.62 +/- 0.03    47.69 +/- 0.03    41.71 +/- 0.03
+full F28_FPd done

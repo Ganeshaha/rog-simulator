@@ -27,7 +27,7 @@ fn imperial_seal_costs_two_life() {
     assert_eq!(life_loss(0, 0, 1), 5, "3 for the cast + 2 for one Imperial Seal");
     assert_eq!(life_loss(1, 1, 1), 1 + 2 + 2 + 3);
     // Griselbrand side: 4 Seals = 8 life = 31 left = 4 activations (the Python counted 4 life: 5 activations)
-    let p = PositionCore { left: 0, fetches: 0, turn: 1, land_drop: false, first_played: 1, vamp: 0, seal: 4, reanimate: false, bf_land: vec![], bf_tomb: vec![], wishclaw: false };
+    let p = PositionCore { left: 0, fetches: 0, turn: 1, land_drop: false, first_played: 1, vamp: 0, seal: 4, reanimate: false, bf_land: vec![], bf_tomb: vec![], wishclaw: false, chain: (0, 0) };
     let (_, _, acts) = rules().sample_core(&p, &[], &[], &[], 5, true);
     assert_eq!(acts, 4);
 }

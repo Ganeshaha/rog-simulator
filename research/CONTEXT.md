@@ -51,6 +51,17 @@ The goal is **the best deck list**: the list that wins as consistently as possib
   - Tainted Pact early is fine: a polymorph spell turns up well before Griselbrand does.
 - **Once Griselbrand resolves, we should just win.**
   - Removal does not matter against a resolved Griselbrand.
+  - **Except Orcish Bowmasters (owner, 2026-12-18):** an opposing Bowmasters (in play, or flashed in) pings our face once per
+    card we draw. Each draw-seven then costs 14 life, so we stop after two activations: 14 cards, 28 life, alive. Necropotence
+    and Ad Nauseam put cards into hand without drawing, so they are immune. Not modelled yet: use the conversion model's
+    `two_activations` variant for those games (research/13 measured 72% → 9% on-the-spot wins at two activations).
+  - **Tutors may fetch protection (owner, 2026-12-18):** for example, lands + Mana Vault + a polymorph in hand, with a free
+    tutor up: tutor for Fierce Guardianship or Deflecting Swat, then attempt. Not modelled yet (research/29 item 3: 13.5%
+    of the Poly-Reanimator's attempts go off bare with a tutor unused in hand).
+  - **Flare of Duplication (owner, 2026-12-18):** it copies any instant or sorcery we cast (Entomb, Exhume, Shallow Grave,
+    Reanimate, tutors; never enchantments), and it can copy an opponent's counterspell to protect any spell. So it is a free
+    counterspell on every line that does not need Rograkh, who is sacrificed to it. On polymorph lines it works only hardcast
+    for {1}{R}{R}.
   - Reanimate cannot be stopped by removal on Rograkh.
   - Praetor's Grasp can take a missing Breach or Brain Freeze from an opponent ("assume whatever we want is in their
     deck").
@@ -80,6 +91,10 @@ The goal is **the best deck list**: the list that wins as consistently as possib
 
 - **All game modelling is in Rust.** The engine is `src/sim/*`, with binaries `run` and `optimize`. The after-attempt
   model is `after/` (`rogsim-after`). Python is only glue or a throwaway tally, never a model.
+- **Standard switches from 2026-12-18 on** (all default off, so old results reproduce): engine `--tutorProt true
+  --caverns0 true` (research/30 also `--splitKinds true --wordExtra true` with the typed model); convert `--led-loop`
+  and, for lists with Ad Nauseam, `--adn-own --adn-life` (research/30, 34, 35). First looks are rough screens
+  (`research/rough/rough.sh`, 20k games); full size only to confirm.
 - **Privacy:**
   - Never send the owner's name, email or personal details to outside services.
   - Web requests use the generic User-Agent `rog-simulator/1.0` and send only card names and other public data.
@@ -155,6 +170,25 @@ The Necropotence call is now close. It depends on how much the Necropotence mode
   list, a version without depletion lands: research/18.
 
 ## 6. Lists on disk
+
+**Names to use with the owner** (the short codes are hard to follow; write the name, with the code in brackets if needed):
+
+| Name | Code | What it is | File |
+|---|---|---|---|
+| **Poly-Reanimator** (current best) | P7a | polymorph + reanimation, no Necropotence | `decks/custom/poly_rog_final_v2.txt` |
+| Poly-Reanimator + Tainted Pact | TPa | Poly-Reanimator with Steam Vents → Tainted Pact (research/28: +0.12, field +0.20) | `decks/custom/poly_rog_final_v3_pact.txt` |
+| Poly-Reanimator + Tainted Pact + Flare | CPb | the above with Luxury Suite → Flare of Duplication | `decks/custom/poly_rog_final_v3_pact_flare.txt` |
+| + Flare, Symmetry → Dispel (candidate) | CPb_a | the above with Scheming Symmetry → Dispel (research/30: field +0.22; depends on the Symmetry ruling) | `decks/custom/poly_rog_final_v3_pact_flare_dispel.txt` |
+| Hybrid + Flare | NF_c | Hybrid with Scheming Symmetry → Flare of Duplication (research/30: +0.26, field +0.33) | `decks/custom/poly_rog_final_flare.txt` |
+| Poly-Reanimator + Ad Nauseam | P8d | Poly-Reanimator with Ad Nauseam for Ebon Stronghold | research/26 lists |
+| Protected Turn-2 | P7a family | the Poly-Reanimator tuned for protected turn-2 wins | `decks/custom/poly_rog_protected_t2.txt` |
+| **Hybrid** (previous best) | NF | polymorph + Necropotence + reanimation | `decks/custom/poly_rog_final.txt` |
+| Hybrid, no depletion lands | ND_held | Hybrid with Glimmervoid / Underground River for Peat Bog / Sandstone Needle | `decks/custom/poly_rog_final_no_depletion.txt` |
+| Hybrid, reviewed version | N4a | the Hybrid before the exploration round's swaps | `decks/custom/poly_rog_reviewed.txt` |
+| Hybrid, overnight version | N3 | the overnight study's pick | `decks/custom/poly_rog_overnight_necro.txt` |
+| Poly-Reanimator, earlier versions | P4a, P2 | earlier steps of the Poly-Reanimator | research/20, research/18 |
+| Poly + Necro | N0 | polymorph + Necropotence, no reanimation | research/23 |
+| Pure Poly | P0 | polymorph only | research/23 |
 
 - `decks/custom/poly_rog_win_rate.txt`: the earlier win-rate pick.
 - `research/15_review/recommended.txt`: the same list plus Gamble.
@@ -329,6 +363,11 @@ research/22's −0.73 was wrong: that run let the engine cast Consultation and P
 - Tainted Pact cast before Griselbrand is a tie with holding it (−0.06 ± 0.03). Either play is fine.
 - Demonic Consultation is worth 0.35 to 0.5 held: after Griselbrand, Grasp for an opponent's Oracle plus Consultation
   wins without Lion's Eye Diamond. Cast early it costs about 0.5 more. Keep it and hold it.
+- **research/31 (with Pact in the list, quick runs):** cutting Consultation from Poly-Reanimator + Pact costs 0.48 on the
+  field (0.53 for Flusterstorm in its place); cutting Pact instead costs 0.26. On-the-spot Griselbrand wins 82.4 → 79.1
+  without Consultation, 81.0 without Pact: one mana fits where two does not. Keep both.
+- **research/35:** a pregame Gemstone Caverns pays for Mystical / Vampiric Tutor on an opponent's turn and untaps for our
+  turn 1 (`--caverns0 true`, owner's point). Turn-1 wins 6.2 -> 6.8%, +0.02 to +0.06 win rate. Use it from now on.
 - **Stand-ins:** simulated lists use Peer into the Abyss for a held Consultation and Yawgmoth's Will for a held Pact.
   Deck files have the real names. Never simulate a deck file directly when you mean "held".
 
@@ -365,3 +404,148 @@ research numbers need that flag to reproduce.
 - **Necropotence verdict:** under the new mulligans the list without it (P7a) leads by 0.41. It leans on turn-3 attempts,
   which the tables overrate (no Fierce / Swat): the two tie if turn-3 resolve chances are x0.66. Close; leaning towards P7a.
   The policy gain itself holds down to x0.27.
+
+## 14. Mulligans checked; new best list (research/26_verify_mull, 2026-12-18 ~10:00)
+
+**Verdict on research/25's mulligans: real inside the model, a little smaller once the opponents' race is counted.** No bug
+inflates the gain. One leak was found (the mulligan's planner saw the game's drawn turn of the first opposing creature, for
+Divergent Transformations); blinding it (`--mullDivBlind true`) changes nothing (0.00 / +0.03). V does not count draws or
+protection twice: kept and played, hands make more than V says (bare and no-line hands are undervalued; protected hands are on
+target), and the thresholds are on the same scale. The owner's mulligan rules hold.
+
+**Race before our attempt (new, `rogsim-after rate --race-before research/21_exploration/cycle`):** an attempt on turn t is
+worth (1 - P(an opponent has already won)): 1.4 % before our turn 2, 6.5 % before turn 3 (3 Blue Farm, central). Gain of the
+rule: NF +3.33 -> +2.96, P7a +4.03 -> +3.60. Putting the race into V (table field "before") moves the thresholds by ~0.01 and
+does not improve the results; research/25's table stays the default.
+
+**Re-rank under the new mulligans** (main pod, cycle central; with the race): P7a 33.00 (32.16), P8d 32.75, NF 32.59 (31.82),
+N4a 32.39, ND_held 32.23. **P7a - NF = +0.41 +/- 0.04** (+0.37 with the race; low +0.32, high +0.54, 2farm +0.75, 3farm +1.11;
+only the flat Necropotence x1 model prefers NF, by 0.26). **New best list: P7a, saved as `decks/custom/poly_rog_final_v2.txt`**
+(no Necropotence; hold Demonic Consultation). Under the new mulligans the Necropotence sevens are thrown back unless a free
+counter backs them, because a resolved Necropotence is worth ~0.40 in the model against ~0.87 for Griselbrand: that model input
+is the weakest link of the verdict.
+
+**Swaps (quick, both lists):** no protection-for-speed swap gains (Spell Pierce / Swan Song / Flusterstorm for a land, Staff
+or Diabolic Intent, Commandeer, Force of Negation, Vexing Bauble: -0.01 to -0.30). Disrupting Shoal +0.37 at full size is the
+known artefact (played as a Force of Will). Ad Nauseam -0.25; no depletion lands -0.36.
+
+**Mulligan guide for play** (research/26 README section 4): first seven, keep turn-1 lines, turn-2 lines with usable
+protection, the natural Breach line, turn-3 lines with a free counter plus more; throw back bare turn-2 polymorphs, bare
+turn-3 lines and no-line hands. Free seven: also keep turn-2 Entomb + reanimation and turn-3 with one free counter. Six: keep
+any turn-2 line. Five: keep any sure line. Four: keep any four (going to three gains nothing, `--mullNoLine` what-if).
+
+New tools: `optimize guide` (what the rule keeps, by kind of hand), `optimize calib [--keepN n]` (V against the game's worth).
+
+## 15. Field pod, Flare of Duplication, Tainted Pact (research/28_field, 2026-12-18 ~11:10)
+
+**Field pod (new):** `field_removal` draws one of 25,461 real TopDeck tables per trial (research/27_topdeck/field) and plays
+all three real lists through the Blue Farm rules (`rogsim-after scenarios|cycle --field … --field-cards …`; tables in
+research/28_field/pods and /cycle; `field_removal_x` = sensitivity with 2-mana counters, Daze and other commanders' early
+Fierce / Swat). pipe.py adds both pods (FIELD=0 to leave out); `rate` shows them when every list has them. Gaps: stax and
+graveyard hate not in play; the race counts only Oracle / Consultation / Ad Nauseam wins. The field is softer than 3 Blue
+Farm (counters near 2farm level): win rates ~47-48%.
+
+**Re-rank by the field** (cycle central; vs Poly-Reanimator): Poly-Reanimator 47.74; Pure Poly 47.35 (−0.39); + Ad Nauseam
+47.25 (−0.49); Hybrid 46.81 (**−0.93 ± 0.05**; −0.87 with the race; 3farm_removal −0.41, with the race −0.34); Hybrid no
+depletion 46.21 (−1.53); Poly + Necro 45.35 (−2.39). Best list unchanged. Always pass `--necro-cycle` together with
+`--race-before` (alone, the Necropotence lists fall back to the flat model).
+
+**Flare of Duplication as protection (owner rulings):** free by sacrificing Rograkh on lines that do not need him (copies an
+opponent's counter retargeted at it, or our spell), hard cast {1}{R}{R} on polymorph / Staff lines. Mask widened to u32
+(`Bk`; P_FLARE, P_FLARE_HARD); `--flareProt false` = old ritual-only model; lists without Flare byte-identical. Results
+(full, paired): Poly-Reanimator Steam Vents → Flare +0.17 (field +0.07); Hybrid Dispel → Flare +0.21 (field +0.13).
+
+**Tainted Pact as the real card in the Poly-Reanimator:** Steam Vents → Tainted Pact **+0.12 ± 0.02 (field +0.20 ± 0.03)**,
+best Pact slot. Held only (Yawgmoth's Will stand-in) it is −0.02; casting it before Griselbrand adds +0.15 (it passes
+Griselbrand and loses in ~1 cast in 5, but finds polymorphs in ~41%). With Flare for Luxury Suite as well: +0.20 / field
++0.16. Lists: `decks/custom/poly_rog_final_v3_pact.txt` (best by the field) and `poly_rog_final_v3_pact_flare.txt`.
+Scheming Symmetry → Pact −0.53, → Dispel −0.70 (quick): the model credits Symmetry as Imperial Seal (no opponent tutor), so
+these overstate its value. `--digLog true` names what a Pact / Consultation dig exiles in traces.
+
+**Ad Nauseam paid in life (research/34_ad_nauseam, rough, 2026-12-18):** `convert --adn-life` (with `--adn-own`; after/src/adn.rs)
+reveals card by card paying mana value from 40 minus life already paid, stops when the hand wins or life <= highest mana value
+left + 1 (Griselbrand stays in the library: stop at 9). On the spot 82% → **~25%**; it stops for want of mana (Ad Nauseam is cast
+with exactly five, land drop used), not life. Owner's rule "Breach + Lion's Eye Diamond + a tutor wins" is right (Diamond escape
+loop; `wins_xc` counts one crack only), worth +1.4 points of the 25%. Swap vs base: Poly-Reanimator + Ad Nauseam −1.12 (field
+−1.89), Pact list Ebon Stronghold → Ad Nauseam −1.39 (field −2.30). **Ad Nauseam earns no slot.**
+
+## 16. Chain of Vapor as a mana card (research/32_chain_of_vapor, 2026-12-18)
+
+**Chain of Vapor** (kind CHAIN, owner's idea: bounce our own tapped rocks, copies paid with tapped lands, and recast them) is
+in the engine and the after-model; lists without it are byte-identical. It loses in every slot of Poly-Reanimator + Tainted
+Pact: rough −0.18 to −0.36 (field), quick Luxury Suite → Chain **−0.25 ± 0.04** (field). It is cast in ~0.1% of games and is
+worth ~0.2 points of on-the-spot wins after Griselbrand (Rain of Filth ~1.2). Its real use is interaction, which is not
+modelled. Keep it out.
+
+## 17. Engine fixes, typed opponents, re-rank (research/30_engine_fixes, 2026-12-18 ~13:40)
+
+(Numbered 17: section 16 was taken by research/32 while this ran.) Every change is behind a flag, default output byte-
+identical; `research/30_engine_fixes/pipe30.py` / `run30.sh` turn them all on. Tests: root 68, after/ 50 pass.
+- **Tutors fetch protection** (`--tutorProt true`): a spare tutor at the win check fetches the protection that scores best
+  by the win-weights value (Pact, Force, Swat, Fierce, Misdirection, Daze, Shoal, Commandeer, Misstep, FoN, Redirect
+  Lightning, blasts, one-mana counters, Offer, Flare, Defense Grid). Worth **+1 point** to every list. Not on the Breach line.
+  The win-weights tables are untyped, so tutors fetch Pact of Negation (first of equals).
+- **Typed opponents** (`optimize --typed true`, pods `scenarios --typed`): Otawara answered only by Deflecting Swat or Redirect
+  Lightning (not Defense Grid); Bowmasters countered by Force / Pact / Daze, redirected by Swat / Redirect Lightning
+  (Griselbrand then capped at 2 activations); Opposition Agent (when we searched), Lavinia (free spells / attempts above our
+  land count), opponents' Dispel; Scheming Symmetry gives an opponent a free counter with chance `--symGift` (0.5; bound 1).
+  New kinds REDIRL and SYMM (`--splitKinds`). Ad Nauseam is its own class (13). Costs every list **2.2-3.1 points**.
+- **Bowmasters caps Griselbrand** (`convert --gris2`, `<dump>.bow`, rate): −0.15 to −0.2 in the removal pods.
+- **Necropotence routes to Griselbrand** (`convert --necro-gris`): Hybrid conversion 51.7 → 53.7%, rate ~unchanged.
+- **Re-rank** (full, cycle central; cut by the owner to six lists), vs Poly-Reanimator + Tainted Pact (46.40 field / 31.19
+  3farm_removal / 42.17 2farm_removal): + Flare +0.01 / +0.06 / +0.03; Poly-Reanimator (= Protected Turn-2) −0.17 / −0.09 /
+  −0.15; Hybrid −1.09 / −0.42 / −0.86; Hybrid no depletion −1.81 / −0.81 / −1.47; + Ad Nauseam −0.10 / +0.48 / +0.20 but
+  overstated (82% Ad Nauseam; research/34 puts it at ~25%: no slot). **Best list unchanged.** Same order with the race.
+- **Swaps** (rough, then quick): **Hybrid Scheming Symmetry → Flare +0.26 (field +0.33)** → `decks/custom/poly_rog_final_flare.txt`.
+  + Flare list Symmetry → Dispel −0.02 (field **+0.22**) → candidate `decks/custom/poly_rog_final_v3_pact_flare_dispel.txt`;
+  + Tainted Pact Symmetry → Flare +0.06 (field +0.12), → Dispel −0.09 (+0.09). Symmetry's verdict hinges on its gift: at
+  g = 1 every Symmetry swap gains ~0.9 (3farm_removal) to 1.4 (field) more, at g = 0 that much less. **Owner (2026-12-18): Scheming Symmetry stays in by default (it seemed good to the owner) but is not locked: it can be tested and cut on clear evidence.**
+  Protection for speed (Misstep, Staff, Luxury Suite → Dispel) still loses.
+`convert --led-loop` puts the Diamond escape loop (more cracks with Breach in play, paid by spare graveyard fuel; 3 kept as the
+engine's `breach_fuel`) into the shared `wins_xc`: Griselbrand on the spot +0.1, win rates +0.01 to +0.02 on every top list,
+ranking unchanged (research/34 README, follow-up).
+
+## 18. Focus lists: Proteus Staff's slot (research/37_focus, batch 1, rough, 2026-12-18 ~2:00 PM)
+Owner: Staff out; two focus lists, A = Poly-Reanimator + Tainted Pact (TPa), B = Pact + Flare (CPb). Rough (20k stats, 2 traces),
+every standard switch plus `--caverns0`, convert `--led-loop`. Field (= field_removal column) vs keeping Staff:
+**Lim-Dûl's Vault +0.20 (A) / +0.13 (B)**, the only card that beats Staff; Steam Vents −0.04 / −0.10; Grim Tutor −0.08 / −0.15;
+Jeweled Amulet −0.08 / −0.22; Flusterstorm (= Dispel = Spell Pierce, one kind) −0.15 / −0.22; Necromancy −0.35 / −0.30;
+Brainstorm −0.40 / −0.39; A: Flare −0.08. **Staff → Lim-Dûl's Vault** in both (confirm at quick). Owner: of the one-mana counters
+Flusterstorm is the real card. (Column note: the last column is field_removal_x, not field.)
+Gitaxian Probe (research/38_probe): the planner now lets Probe draw the card a top-deck tutor just put on top, the same main
+phase (expand.rs PROBE arm; tests/test_probe38.rs). Lists without Probe are unchanged.
+Result (rough, Staff → Probe): −0.40 (A) / −0.45 (B) field vs Staff, −0.60 / −0.57 vs Lim-Dûl's Vault; the new same-turn
+draw changes almost nothing (−0.03 / −0.06 vs the old engine, noise): the line comes up in ~0.1% of games. Probe earns no slot
+here; unmodelled: seeing a hand before going off, and a free spell for Brain Freeze / Breach.
+**Confirmed (quick, 2:16 PM):** Staff → Lim-Dûl's Vault +0.20 ± 0.05 (Tainted Pact list) / +0.16 ± 0.03 (Flare version) field.
+Flare version vs Luxury Suite version, both with Vault: −0.07 ± 0.10 field, +0.08 3farm_removal: level. Owner: of near-identical
+lists keep the better/simpler one, so **the main list = `decks/custom/poly_rog_main.txt`** (A_ldv: Tainted Pact list, Luxury
+Suite, Vault): 46.68 field / 31.40 3farm_removal / 42.47 2farm_removal (quick). All further swaps go into it.
+Lim-Dûl's Vault model: {U}{B}, any card to the top, main phase only (not yet castable in the upkeep like Vampiric), life
+(~8 on average to find a card in an 85-card library) not tracked, the other four cards not used.
+Lim-Dûl's Vault castable in the upkeep like Vampiric (expand_upkeep, two sources for {U}{B}; tests/test_probe38.rs): used in
+~1 Vault cast in 5, win rate unchanged (main list −0.02 ± 0.02 field, quick). Both models give Vault the same value.
+
+## 19. Round 2: what each card of the main list is worth (research/39_cuts, 2026-12-18 ~2:57 PM)
+Engine-only cut screen (`optimize cuts`, field pod, typed, 60k games with --stop; `research/39_cuts/cuts.txt`) as a filter,
+then the 12 lowest through the full rough pipeline (card → blank, paired, field): Defense Grid 0.81, Burnt Offering 0.87,
+Mox Opal 0.76, Lim-Dûl's Vault 0.62, Ebon Stronghold 0.55, Diabolic Intent 0.54, Misdirection 0.45, Red Elemental Blast 0.35,
+Pyroblast 0.30, Redirect Lightning 0.28, Swan Song 0.27, **Ricochet Trap 0.25** (lowest). Every card is worth ≥ 0.25; the
+engine-only screen misses what happens after Griselbrand (Burnt Offering, Vault, Diabolic Intent score ~0 there).
+Vault's engine-only score (−0.10, fewer turn-2 attempts) is a mulligan effect (Vault hands kept more); the full pipeline
+values it at 0.62. Fix: Lim-Dûl's Vault no longer counts as a library search for Opposition Agent (game.rs search_turn).
+Round 3: Ricochet Trap / Swan Song slots ← Steam Vents, Grim Tutor, Jeweled Amulet, Flare (r3.*; base M = main list rebuilt).
+**Round 3 (quick, 3:16 PM):** Swan Song → Flare +0.10 ± 0.04 field (+0.16 3farm_removal); Swan Song → Steam Vents +0.02;
+both Swan Song → Flare and Ricochet Trap → Steam Vents **+0.14 ± 0.03** field / +0.19 / +0.15 → adopted. Main list now
+46.80 field / 31.58 / 42.61 (quick; base label for further screens: M2 = research/37_focus/lists/M_swanflare_ricovents.txt).
+Grim Tutor, Jeweled Amulet lose in both slots (rough).
+
+## 20. Packages on the main list (research/40_packages, 2026-12-18 ~3:45 PM)
+Rough (field / 3farm_removal vs main list): treasure for the depletion lands (Peat Bog, Sandstone Needle → Curse of Opulence,
+Strike It Rich) −0.64 / −0.44; + Guild Artisan −0.46; + two Talismans −0.75; three Talismans alone −0.47; full package with
+three Talismans −1.18; Curse + Strike on top of the depletion lands (for Redirect Lightning, Pyroblast) +0.09 / −0.04 rough,
+−0.24 quick (with two more depletion lands); Necropotence + Borne Upon a Wind + Final Fortune (for the three red answers)
+−1.37 / −1.00. **More depletion: Redirect Lightning → Saprazzan Skerry, Pyroblast → Svyelunite Temple** +0.28 rough,
+**+0.10 ± 0.05 field quick** (3farm_removal −0.02, 2farm +0.03) → adopted; + Dwarven Ruins for Red Elemental Blast −0.06.
+The tapped lands (all depletion and sac-lands enter tapped, tappedLands=3) add nothing on turn 1; they gain by turns 2-3.
+Main list: 46.90 field / 31.56 / 42.63 (quick); latest measured copy research/37_focus/lists/M2_depl4.txt.

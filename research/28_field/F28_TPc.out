@@ -1,0 +1,14 @@
+F28_TPc mullValues 0.335824,0.308386,0.274622,0.218804,0.149144,0.090505
+convert: 0.26s
+convert: 0.24s
+convert: 0.24s
+convert: 0.27s
+convert: 0.22s
+convert: 0.22s
+convert: 0.24s
+convert: 0.26s
+convert: 0.23s
+convert: 0.23s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+F28_TPc            6.0  62.5  89.7 | 31.71  0.00  0.33   0.76 |  82.3  14.2   0.0 |  33.11 +/- 0.03    44.19 +/- 0.04    39.58 +/- 0.03    47.76 +/- 0.04    41.74 +/- 0.03
+full F28_TPc done

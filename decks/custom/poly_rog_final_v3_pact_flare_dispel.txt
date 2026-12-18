@@ -1,0 +1,112 @@
+# decks/custom/poly_rog_final_v3_pact_flare.txt with: Scheming Symmetry=>Dispel
+# Candidate (research/30_engine_fixes, 2026-12-18): Poly-Reanimator + Tainted Pact + Flare with Scheming Symmetry -> Dispel: +0.22 +/- 0.06 in the field, -0.02 +/- 0.03 vs 3 Blue Farm with removal (quick, paired), with Symmetry's gift to an opponent at the central 0.5. Depends on that ruling: with no gift Symmetry is worth ~1 point more, with a sure gift ~1 point less. Hold Demonic Consultation for after Griselbrand. The lines below are the base list's notes.
+# Poly Rog - final v3, Tainted Pact + Flare (research/28_field, 2026-12-18): the Poly-Reanimator (poly_rog_final_v2.txt) with
+# Steam Vents -> Tainted Pact and Luxury Suite -> Flare of Duplication. Flare is protection (owner rulings 2026-12-18): free
+# by sacrificing Rograkh on lines that do not need him (reanimation, Entomb, Breach / LED), copying an opponent's counter
+# retargeted at it or our own spell; on polymorph and Proteus Staff lines only hard cast for {1}{R}{R}. Win rate (400,000
+# games; field / 3 Blue Farm + removal / 2 Blue Farm + removal): 47.90 / 33.21 / 44.28, i.e. +0.16 +/- 0.05 / +0.20 +/- 0.04
+# / +0.20 +/- 0.05 over final v2. Against final v3 (Pact only): -0.04 / +0.08 / +0.02 (Flare pays against Blue Farm,
+# not in the softer field). Demonic Consultation held; Tainted Pact as in poly_rog_final_v3_pact.txt.
+~~Commanders~~
+1 Silas Renn, Seeker Adept
+1 Rograkh, Son of Rohgahh
+
+~~Mainboard~~
+1 An Offer You Can't Refuse
+1 Ancient Tomb
+1 Animate Dead
+1 Arid Mesa
+1 Badlands
+1 Beseech the Mirror
+1 Blackcleave Cliffs
+1 Blazemire Verge
+1 Blood Crypt
+1 Bloodstained Mire
+1 Brain Freeze
+1 Burnt Offering
+1 Cabal Ritual
+1 Chaos Mutation
+1 Chrome Mox
+1 City of Brass
+1 City of Traitors
+1 Command Tower
+1 Crystal Vein
+1 Culling the Weak
+1 Dark Ritual
+1 Daze
+1 Defense Grid
+1 Deflecting Swat
+1 Demonic Consultation
+1 Demonic Tutor
+1 Desperate Ritual
+1 Diabolic Intent
+1 Divergent Transformations
+1 Ebon Stronghold
+1 Entomb
+1 Exhume
+1 Exotic Orchard
+1 Fierce Guardianship
+1 Flare of Duplication
+1 Flooded Strand
+1 Forbidden Orchard
+1 Force of Will
+1 Gamble
+1 Gemstone Caverns
+1 Gemstone Mine
+1 Goryo's Vengeance
+1 Grim Monolith
+1 Griselbrand
+1 Imperial Seal
+1 Jeska's Will
+1 Lion's Eye Diamond
+1 Lotus Petal
+1 Lukka, Coppercoat Outcast
+1 Mana Confluence
+1 Mana Vault
+1 Marsh Flats
+1 Mental Misstep
+1 Misdirection
+1 Misty Rainforest
+1 Mnemonic Betrayal
+1 Mox Amber
+1 Mox Diamond
+1 Mox Opal
+1 Mystical Tutor
+1 Pact of Negation
+1 Paradise Mantle
+1 Peat Bog
+1 Personal Tutor
+1 Phyrexian Tower
+1 Polluted Delta
+1 Polymorph
+1 Praetor's Grasp
+1 Proteus Staff
+1 Pyretic Ritual
+1 Pyroblast
+1 Rain of Filth
+1 Reality Scramble
+1 Reanimate
+1 Red Elemental Blast
+1 Redirect Lightning
+1 Ricochet Trap
+1 Rite of Flame
+1 Sandstone Needle
+1 Scalding Tarn
+1 Dispel
+1 Seething Song
+1 Serum Powder
+1 Shallow Grave
+1 Sol Ring
+1 Springleaf Drum
+1 Starting Town
+1 Swan Song
+1 Tainted Pact
+1 Thran Quarry
+1 Transmogrify
+1 Underground Sea
+1 Underworld Breach
+1 Vampiric Tutor
+1 Verdant Catacombs
+1 Volcanic Island
+1 Wishclaw Talisman
+1 Wooded Foothills

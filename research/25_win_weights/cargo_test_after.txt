@@ -1,0 +1,97 @@
+   Compiling rogsim-after v0.1.0 (after)
+    Finished `release` profile [optimized] target(s) in 0.76s
+     Running unittests src\lib.rs (target\release\build\rogsim-after/d937a0909d671056\out\rogsim_after-d937a0909d671056.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\release\build\rogsim-after/8ed310c3575e0658\out\rogsim_after-8ed310c3575e0658.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\adversarial20.rs (target\release\build\rogsim-after/028050a73ba63522\out\adversarial20-028050a73ba63522.exe)
+
+running 4 tests
+test otawara_channel_cost ... ok
+test reanimate2_rule ... ok
+test led_discard_line_is_read ... ok
+test necro_main_phase_win ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\audit17.rs (target\release\build\rogsim-after/e33397ed2749c6d8\out\audit17-e33397ed2749c6d8.exe)
+
+running 10 tests
+test burst_lands_give_two_next_turn ... ok
+test lotus_petal_is_no_loop ... ok
+test final_fortune_line_has_no_free_pact ... ok
+test final_fortune_does_not_reuse_rain_of_filth_lands ... ok
+test final_fortune_does_not_reuse_lotus_petal ... ok
+test necropotence_exiles_the_diamond_discard ... ok
+test one_body_for_intent_and_culling ... ok
+test steam_vents_and_shivan_reef_cost_life ... ok
+test needle_and_ruins_are_lands_and_enter_tapped ... ok
+test necropotence_counts_ancient_tomb ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\audit17_api.rs (target\release\build\rogsim-after/02980269367822a2\out\audit17_api-02980269367822a2.exe)
+
+running 4 tests
+test necro_intent_needs_rograkh ... ok
+test final_fortune_pact_upkeep ... ok
+test class_rules_match_the_cards ... ok
+test scheming_symmetry_costs_no_life ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\exploration21.rs (target\release\build\rogsim-after/d123802663058d2a\out\exploration21-d123802663058d2a.exe)
+
+running 7 tests
+test fight_rule ... ok
+test cycle_value ... ok
+test race_attempt_rule ... ok
+test prot_cell_encoding ... ok
+test adn_fix_cost_and_no_stuck ... ok
+test goryo_exile_no_stuck ... ok
+test cycle_tables ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\fixes.rs (target\release\build\rogsim-after/18c14ba57a53e21e\out\fixes-18c14ba57a53e21e.exe)
+
+running 12 tests
+test natural_breach_is_worth_after ... ok
+test missing_pod_is_an_error ... ok
+test final_fortune_does_not_reuse_mana_vault ... ok
+test final_fortune_does_not_reuse_spent_rituals ... ok
+test wishclaw_counts_for_mox_opal ... ok
+test rain_of_filth_counts_lands_not_permanents ... ok
+test unreadable_attempts_are_counted ... ok
+test spell_costs_match_the_cards ... ok
+test imperial_seal_costs_two_life ... ok
+test wishclaw_costs_three_in_hand_one_on_the_battlefield ... ok
+test personal_tutor_cannot_find_the_enablers ... ok
+test bad_options_and_bad_traces_stop_the_run ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\overnight18.rs (target\release\build\rogsim-after/8927e24b488a960b\out\overnight18-8927e24b488a960b.exe)
+
+running 4 tests
+test final_fortune_does_not_reuse_dark_ritual ... ok
+test final_fortune_does_not_reuse_grim_monolith ... ok
+test necrodominance_has_no_breach_loop ... ok
+test final_fortune_hand_is_seven_cards ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rogsim_after
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

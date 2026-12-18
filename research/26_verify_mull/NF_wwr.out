@@ -1,0 +1,14 @@
+NF_wwr mullValues 0.317853,0.293742,0.264421,0.216540,0.156215,0.100568
+convert: 0.56s
+convert: 0.55s
+convert: 0.50s
+convert: 0.53s
+convert: 0.56s
+convert: 0.53s
+convert: 0.51s
+convert: 0.49s
+convert: 0.56s
+convert: 0.49s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm          
+NF_wwr             7.2  68.9  91.2 | 34.55  6.54  0.24   0.56 |  83.5  14.0  52.0 |  33.24 +/- 0.03    43.77 +/- 0.04    39.00 +/- 0.04
+full NF_wwr done

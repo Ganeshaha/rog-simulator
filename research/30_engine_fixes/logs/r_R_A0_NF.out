@@ -1,0 +1,5 @@
+convert: 0.45s
+convert: 0.47s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+R_A0_NF            6.9  67.8  91.2 | 34.36  6.16  0.23   0.55 |  83.9  13.7  52.6 |  33.30 +/- 0.12    43.99 +/- 0.13    39.20 +/- 0.13    47.29 +/- 0.13    41.62 +/- 0.13
+quick R_A0_NF done

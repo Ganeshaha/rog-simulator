@@ -1,0 +1,85 @@
+{
+  "_about": "Names for the lists in decks/custom, shown everywhere in the deck lab (research/CONTEXT.md section 6). 'ours' are listed first, in this order; 'older' are kept for reference. A file not named here is shown under 'Saved lists' with the first line of its comment as its title.",
+  "ours": [
+    {
+      "file": "poly_rog_main.txt",
+      "name": "Main list",
+      "tag": "current best",
+      "about": "Polymorph or reanimate into Griselbrand, no Necropotence, Tainted Pact. Proteus Staff → Lim-Dûl's Vault, Swan Song → Flare of Duplication, Ricochet Trap → Steam Vents, Redirect Lightning → Saprazzan Skerry, Pyroblast → Svyelunite Temple (research/37-40). The one list in focus."
+    },
+    {
+      "file": "poly_rog_final_v3_pact.txt",
+      "name": "Poly-Reanimator + Tainted Pact",
+      "tag": "",
+      "about": "Polymorph or reanimate into Griselbrand, no Necropotence. The Poly-Reanimator with Steam Vents swapped for Tainted Pact; best against the TopDeck field (research/28)."
+    },
+    {
+      "file": "poly_rog_final_v3_pact_flare.txt",
+      "name": "Poly-Reanimator + Tainted Pact + Flare",
+      "tag": "",
+      "about": "The list above with Luxury Suite swapped for Flare of Duplication: a hair better against three Blue Farm, a hair worse against the field."
+    },
+    {
+      "file": "poly_rog_final_v3_pact_flare_dispel.txt",
+      "name": "Pact + Flare, Symmetry → Dispel",
+      "tag": "",
+      "about": "The Pact + Flare list with Scheming Symmetry swapped for Dispel: +0.22 against the field (research/30, quick size). Depends on how often Symmetry's gift to an opponent hurts us."
+    },
+    {
+      "file": "poly_rog_final_v2.txt",
+      "name": "Poly-Reanimator",
+      "tag": "",
+      "about": "Polymorph + reanimation, no Necropotence. Became the best list once the mulligans were weighted by win rate (research/26)."
+    },
+    {
+      "file": "poly_rog_final.txt",
+      "name": "Hybrid",
+      "tag": "previous best",
+      "about": "Polymorph + Necropotence + reanimation. The best list until the new mulligans (research/21)."
+    },
+    {
+      "file": "poly_rog_final_no_depletion.txt",
+      "name": "Hybrid, no depletion lands",
+      "tag": "",
+      "about": "The Hybrid with Glimmervoid and Underground River instead of Peat Bog and Sandstone Needle."
+    },
+    {
+      "file": "poly_rog_final_flare.txt",
+      "name": "Hybrid, Symmetry → Flare",
+      "tag": "",
+      "about": "The Hybrid with Scheming Symmetry swapped for Flare of Duplication: +0.33 against the field (research/30), still about 0.8 behind the Pact lists."
+    }
+  ],
+  "older": [
+    {
+      "file": "poly_rog_protected_t2.txt",
+      "name": "Protected Turn-2",
+      "about": "The same cards as the Poly-Reanimator, saved earlier under this name."
+    },
+    {
+      "file": "poly_rog_reviewed.txt",
+      "name": "Hybrid, reviewed version",
+      "about": "The Hybrid before the exploration round's swaps (research/20)."
+    },
+    {
+      "file": "poly_rog_overnight_necro.txt",
+      "name": "Hybrid, overnight version",
+      "about": "The overnight study's pick (research/18)."
+    },
+    {
+      "file": "poly_rog_overnight_reanimator.txt",
+      "name": "Poly-Reanimator, overnight version",
+      "about": "An early Poly-Reanimator (research/18)."
+    },
+    {
+      "file": "poly_rog_overnight_poly_only.txt",
+      "name": "Pure Poly, overnight version",
+      "about": "Polymorph only (research/18)."
+    },
+    {
+      "file": "poly_rog_overnight_no_depletion.txt",
+      "name": "Hybrid, overnight version without depletion lands",
+      "about": "research/18."
+    }
+  ]
+}

@@ -166,72 +166,213 @@
   .cardlist { color: var(--ink2); font-size: 12.5px; }
   pre.raw { margin: 6px 0; padding: 8px 10px; background: var(--wash); border-radius: 6px; font-size: 12px; overflow-x: auto; }
   [hidden] { display: none !important; }
+  /* ---- layout of the five tabs */
+  .stack { display: grid; gap: 14px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 980px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  .kicker { color: var(--ink2); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 2px; }
+  .hero h2 { font-size: 24px; margin: 0 0 4px; }
+  .hero .about { color: var(--ink2); max-width: 80ch; margin: 0 0 12px; }
+  .hero .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .banner { margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: var(--warn-bg); color: var(--warn-ink); font-size: 13px; }
+  .pill { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; background: var(--wash); color: var(--ink2); vertical-align: middle; }
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li { padding: 8px 0; border-bottom: 1px solid var(--grid); }
+  .news li:last-child { border-bottom: 0; }
+  .news .when { color: var(--ink2); font-size: 12px; }
+  .news b { display: block; }
+  .news span.txt { color: var(--ink2); font-size: 13px; }
+  .news .pending { color: var(--warn-ink); background: var(--warn-bg); border-radius: 8px; padding: 0 6px; font-size: 11.5px; margin-left: 6px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px; }
+  .toc a { text-decoration: none; padding: 4px 10px; border: 1px solid var(--border); border-radius: 14px; color: var(--ink); font-size: 13px; }
+  .toc a:hover { background: var(--wash); }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 4px 0 10px; }
+  td.best, tr.best td:first-child { font-weight: 700; }
+  td .moe { color: var(--ink2); font-size: 11.5px; margin-left: 3px; }
+  .simhead { display: grid; gap: 8px; justify-items: start; }
+  .simhead > p { justify-self: stretch; }
+  .simhead .pick { margin: 0; justify-self: stretch; }
+  .rules li { margin: 3px 0; }
+  .names td:first-child { white-space: nowrap; font-weight: 600; }
+  .names td { text-align: left; vertical-align: top; }
+  /* ---- card gallery tab */
+  #view-lists .gbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 10px; }
+  #view-lists .gbar label { color: var(--ink2); font-size: 13px; }
+  #view-lists .gbar select { width: auto; max-width: 340px; margin-left: 4px; }
+  #gSummary { color: var(--ink2); margin: 0 0 8px; }
+  #gSummary b { color: var(--ink); }
+  #gSummary .plus { color: var(--up); font-weight: 600; } #gSummary .minus { color: var(--down); font-weight: 600; }
+  #galOut .ggroup { margin: 16px 0 4px; }
+  #galOut h3 { font-size: 15px; margin: 0 0 8px; } #galOut h3 .n, #galOut h4 .n { color: var(--ink2); font-weight: 400; font-size: 13px; margin-left: 6px; }
+  #galOut h4 { font-size: 13px; font-weight: 600; color: var(--ink2); margin: 12px 0 6px; } #galOut .ggrid + h4, #galOut ul + h4 { margin-top: 14px; }
+  #galOut .ggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--gw, 146px), 1fr)); gap: 8px; }
+  #galOut .gcard { position: relative; border-radius: 4.5% / 3.3%; overflow: hidden; background: var(--wash); aspect-ratio: 488 / 680; cursor: zoom-in; }
+  #galOut .gcard img { width: 100%; height: 100%; display: block; position: relative; z-index: 1; }
+  #galOut .gcard .alt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; text-align: center; font-size: 12px; color: var(--ink2); }
+  #galOut .gcard .badge { position: absolute; top: 6px; right: 6px; min-width: 22px; padding: 1px 6px; border-radius: 10px; font-size: 12px; font-weight: 700; background: rgba(0,0,0,.75); color: #fff; text-align: center; z-index: 2; }
+  #galOut .gcard .tag { position: absolute; left: 6px; top: 6px; padding: 1px 7px; border-radius: 10px; font-size: 12px; font-weight: 700; color: #fff; z-index: 2; }
+  #galOut .gcard.onlyA::after, #galOut .gcard.onlyB::after { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: 2; pointer-events: none; }
+  #galOut .gcard.onlyA::after { border: 4px solid var(--up); } #galOut .gcard.onlyA .tag { background: #0a7a1e; }
+  #galOut .gcard.onlyB::after { border: 4px dashed var(--down); } #galOut .gcard.onlyB { opacity: .45; } #galOut .gcard.onlyB .tag { background: #b3261e; }
+  #galOut.gtext { columns: 3 260px; column-gap: 28px; }
+  #galOut.gtext .ggroup { break-inside: avoid; margin-top: 0; padding-bottom: 12px; }
+  #galOut.gtext ul { list-style: none; margin: 0; padding: 0; } #galOut.gtext li { padding: 1px 0; cursor: zoom-in; }
+  #galOut.gtext li.onlyA { color: var(--up); } #galOut.gtext li.onlyB { color: var(--down); text-decoration: line-through; }
+  #gZoom { max-width: min(760px, 94vw); }
+  #mullBox { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); padding: 12px 14px; margin: 12px 0 16px; }
+  #mullBox .mhead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; } #mullBox h3 { margin: 0; font-size: 16px; }
+  #mullBox .mhint { margin: 6px 0 10px; color: var(--ink2); }
+  #mullBox .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--gw, 146px), 1fr)); gap: 8px; }
+  #mullBox .gcard { position: relative; border-radius: 4.5% / 3.3%; overflow: hidden; background: var(--wash); aspect-ratio: 488 / 680; cursor: zoom-in; }
+  #mullBox .gcard img { width: 100%; height: 100%; display: block; position: relative; z-index: 1; }
+  #mullBox .gcard .alt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; text-align: center; font-size: 12px; color: var(--ink2); }
+  #mullBox.pick .gcard { cursor: pointer; }
+  #mullBox .gcard.bot img { opacity: .35; } #mullBox .gcard.bot::after { content: 'Bottom'; position: absolute; inset: auto 0 10px; text-align: center; z-index: 2; font-weight: 700; color: #fff; text-shadow: 0 0 4px #000, 0 0 2px #000; }
+  #mullBox .gcard.drawn::after { content: attr(data-t); position: absolute; left: 6px; top: 6px; padding: 1px 7px; border-radius: 10px; font-size: 12px; font-weight: 700; background: var(--btn); color: var(--btn-ink); z-index: 2; }
+  #mullBox .runbar { margin-top: 10px; } #mullBox .btn.powder { border-color: var(--s2); }
+  #mullBox .mlog { margin-top: 8px; font-size: 13px; color: var(--ink2); } #mullBox .mlog div { margin-top: 2px; }
+  #gZoom .zoom { display: flex; flex-wrap: wrap; gap: 16px; }
+  #gZoom .zoom img { width: 300px; max-width: 100%; border-radius: 14px; }
+  #gZoom .zinfo { flex: 1 1 260px; min-width: 0; }
+  #gZoom .ztype { color: var(--ink2); margin-bottom: 8px; } #gZoom .ztext { white-space: pre-wrap; margin-bottom: 10px; }
+  #gZoom .zsim { background: var(--wash); border-radius: 6px; padding: 8px 10px; font-size: 13px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Rograkh / Silas deck lab</h1>
+  <h1>Poly Rog lab</h1>
   <nav id="tabs">
-    <button data-tab="home" aria-pressed="true">Guide and findings</button>
-    <button data-tab="test" aria-pressed="false">Test a list</button>
-    <button data-tab="impact" aria-pressed="false">Card impact</button>
-    <button data-tab="games" aria-pressed="false">Sample games</button>
-    <button data-tab="compare" aria-pressed="false">Compare lists</button>
+    <button data-tab="overview" aria-pressed="true">Overview</button>
+    <button data-tab="lists" aria-pressed="false">Lists</button>
+    <button data-tab="results" aria-pressed="false">Results</button>
+    <button data-tab="simulator" aria-pressed="false">Simulator</button>
+    <button data-tab="guide" aria-pressed="false">Guide</button>
   </nav>
   <span class="spacer"></span>
   <button class="btn" id="theme" title="Switch between light and dark">Theme: auto</button>
 </header>
 
 <main>
-  <div class="pick" id="pick" hidden>
-    <label for="deck">List</label>
-    <select id="deck"></select>
-    <span class="meta" id="meta"></span>
+  <!-- ============================== Overview -->
+  <div id="view-overview" class="stack">
+    <section class="panel hero" id="ovHero"><p class="sub">Loading…</p></section>
+    <div class="two">
+      <section class="panel" id="ovRank">
+        <h2>How our lists rank</h2>
+        <div class="ctl"><span class="seg-ctl" id="ovPod"></span></div>
+        <div id="ovRankChart"></div>
+        <p class="sub" id="ovRankNote"></p>
+      </section>
+      <section class="panel">
+        <h2>What's new</h2>
+        <ul class="news" id="ovNews"></ul>
+      </section>
+    </div>
+    <section class="panel"><h2>Open questions</h2><ul class="plain" id="ovOpen"></ul></section>
   </div>
 
-  <!-- ============================== Test a list -->
-  <!-- ============================== Guide and findings -->
-  <div id="view-home">
+  <!-- ============================== Results -->
+  <div id="view-results" class="stack" hidden>
+    <nav class="toc" aria-label="Sections">
+      <a href="#rsRank">Ranking</a><a href="#rsSwaps">Card swaps</a><a href="#rsField">The tournament field</a><a href="#rsMull">Mulligans</a><a href="#findings">Earlier studies</a>
+    </nav>
+    <section class="panel" id="rsRank">
+      <h2>Ranking of our lists</h2>
+      <p class="sub" id="rsRankSub"></p>
+      <div class="ctl"><label class="chk meta"><input type="checkbox" id="rsRace"> Count games an opponent wins before our attempt</label></div>
+      <div class="tablewrap" id="rsRankTable"></div>
+    </section>
+    <section class="panel" id="rsSwaps">
+      <h2>Card swaps</h2>
+      <p class="sub">Each row is one change to a list, played on the same games as the list without it. Points of win rate; the line is the 95% margin. A hollow dot could be chance.</p>
+      <div class="ctl"><span class="seg-ctl" id="rsSwapPod"></span></div>
+      <div id="rsSwapChart"></div>
+    </section>
+    <section class="panel" id="rsField">
+      <h2>The tournament field</h2>
+      <p class="sub">TopDeck events of the last two months (research/27_topdeck). The "TopDeck field" pod plays our attempts against these real tables.</p>
+      <div id="rsFieldOut"></div>
+    </section>
+    <section class="panel" id="rsMull">
+      <h2>Mulligans</h2>
+      <p class="take">Hands are kept by what they add to the win rate, not by speed alone (research/25, checked in research/26). That is worth 3 to 4 points of win rate for every list: bare sevens go back more often, and protected sixes and fives are kept.</p>
+      <ul class="plain rules">
+        <li><b>First seven:</b> keep turn-1 lines, turn-2 lines with usable protection, the natural Breach line, and turn-3 lines with a free counterspell and more. Throw back bare turn-2 polymorphs, bare turn-3 lines and hands with no line.</li>
+        <li><b>Free mulligan seven:</b> also keep turn-2 Entomb + reanimation and turn-3 lines with one free counterspell.</li>
+        <li><b>Six:</b> keep any turn-2 line. <b>Five:</b> keep any sure line. <b>Four:</b> keep any four.</li>
+        <li>Always: a seven with Griselbrand goes back unless it can cast Necropotence; from six cards on, Griselbrand can go to the bottom. Serum Powder follows the London mulligan.</li>
+      </ul>
+    </section>
+    <section class="panel" id="findings"><h2>Earlier studies</h2><p class="sub" id="findStatus">Loading…</p><p class="banner">These come from before the win-rate model (research/13 and earlier). They rank lists by speed and protection, not by win rate, and are kept for reference.</p></section>
+  </div>
+
+  <!-- ============================== Guide -->
+  <div id="view-guide" class="stack" hidden>
     <section class="panel">
       <h2>What this is</h2>
-      <p class="lead">A simulator for one Commander deck: <b>Rograkh, Son of Rohgahh</b> with <b>Silas Renn, Seeker Adept</b>. It plays hundreds of thousands of opening hands and answers one question: <b>how soon can a list cast its win, and how often with a counterspell to back it up?</b></p>
+      <p class="lead">A lab for one cEDH deck: <b>Rograkh, Son of Rohgahh</b> with <b>Silas Renn, Seeker Adept</b> (U/B/R). It finds the list that wins the most games against a real tournament table.</p>
       <div class="steps">
-        <div class="step"><b>1. The plan</b><span>Rograkh costs nothing, so he is in play on turn 1. Any polymorph effect turns him into the only creature card in the deck, Griselbrand, and the deck wins from there. Necropotence is the second way to win.</span></div>
-        <div class="step"><b>2. What is counted</b><span>The turn on which that win is cast, and what protection is still in hand at that moment. Nobody else plays: there are no opponents in the simulated game.</span></div>
-        <div class="step"><b>3. How lists are compared</b><span>Two lists play the same shuffles, so they only differ in the games where the changed cards mattered. That makes very small differences measurable.</span></div>
-        <div class="step"><b>4. What this page holds</b><span>Below: the words used, then every result collected so far. The other tabs let you change a list and run it yourself.</span></div>
+        <div class="step"><b>1. The plan</b><span>Rograkh costs nothing, so he is in play on turn 1. A polymorph effect turns him into Griselbrand, the deck's only creature; Entomb and reanimation get Griselbrand too. Griselbrand draws into Underworld Breach + Lion's Eye Diamond + Brain Freeze, finished by Mnemonic Betrayal or Praetor's Grasp on an opponent's Thassa's Oracle.</span></div>
+        <div class="step"><b>2. Our side is played out</b><span>The Rust engine plays hundreds of thousands of games of our deck: mulligans, every line each turn, the fastest win attempt and the protection still in hand.</span></div>
+        <div class="step"><b>3. Opponents come in as chances</b><span>Real opposing lists (48 Blue Farm lists, and 25,461 tables from TopDeck) give the chance that each attempt resolves, and a second model says how often a resolved Griselbrand or Necropotence then wins.</span></div>
+        <div class="step"><b>4. Lists are compared on the same games</b><span>Two lists play the same shuffles, so they differ only where the changed cards mattered. Differences of a tenth of a point can be measured.</span></div>
       </div>
+    </section>
+    <section class="panel">
+      <h2>Our lists</h2>
+      <p class="sub">The names used everywhere on this page. Files are in decks/custom.</p>
+      <div class="tablewrap" id="guideNames"></div>
     </section>
     <section class="panel">
       <h2>The words used here</h2>
       <dl class="gloss">
-        <div><dt>Win attempt</dt><dd>The moment the list casts a spell that wins the game if it resolves: a polymorph effect with Rograkh in play, or Necropotence. It is counted when it is <b>cast</b>.</dd></div>
-        <div><dt>Turn 1, by turn 2, by turn 3</dt><dd>The share of games with an attempt on turn 1; on turn 1 or 2; on turn 1, 2 or 3. "By turn 2: 88%" means 88 games in 100 have gone for the win before turn 3.</dd></div>
-        <div><dt>Win and Necro</dt><dd>Reported apart. <b>Win</b> is a polymorph into Griselbrand. <b>Necro</b> is Necropotence cast: almost a win, but it still has to find one.</dd></div>
-        <div><dt>Backup</dt><dd>Protection that is still usable when the attempt is cast. <b>Free</b>: Force of Will with a blue card to pitch, Pact of Negation, Fierce Guardianship or Deflecting Swat with a commander in play, Daze, Mental Misstep, or Defense Grid, Vexing Bauble or an equipped Conqueror's Flail in play. <b>Paid</b>: a one-mana counterspell or red blast with the mana left over. Bounce spells are not backup.</dd></div>
-        <div><dt>Resolves</dt><dd>The chance that the attempt gets past three opponents. It comes from what 48 tournament Blue Farm lists hold on that turn, and from the backup in our hand. "Resolves by turn 2: 40%" means 40 games in 100 have an attempt that gets through before turn 3.</dd></div>
-        <div><dt>Score</dt><dd>One number for a whole list, used to rank lists: 1.5 for an attempt on turn 1, 1 on turn 2, 0.1 on turn 3, each multiplied by its chance to resolve. Older studies used a simpler score; each result says which.</dd></div>
-        <div><dt>Points</dt><dd>Percentage points. "+0.5 points by turn 2" is 5 more games in 1,000 with an attempt by turn 2.</dd></div>
-        <div><dt>Paired games</dt><dd>Game number 17 gets the same shuffle in both lists, and a new card sits where the old one was. Only the games where the swap mattered differ, so the comparison is far sharper than two separate runs.</dd></div>
-        <div><dt>± margin</dt><dd>How far a measured difference could be off by chance (95%). A <b>filled dot</b> is a difference larger than its margin: real. A <b>hollow dot</b> is within the margin: it could be nothing.</dd></div>
-        <div><dt>Against an empty slot, against another card</dt><dd>"Against an empty slot" asks whether a card does anything at all. "Against another card" asks whether it does more than the best alternative: the question that decides whether it stays.</dd></div>
-        <div><dt>Package</dt><dd>Cards that only make sense together, such as Entomb with Reanimate. They are taken out or put in as a group.</dd></div>
-        <div><dt>Mulligan</dt><dd>London mulligan with one free. A hand is kept when it is sure to cast an attempt by turn 2. A hand with Griselbrand in it goes back unless it can cast Necropotence. Serum Powder exiles a hand that is not a keep and draws a new one.</dd></div>
-        <div><dt>Never-cut core</dt><dd>Cards the searches may not remove: Griselbrand, the polymorph effects, the cards that win after the attempt, the core fast mana and the five-colour lands.</dd></div>
-        <div><dt>Not found</dt><dd>A polymorph was cast, but Griselbrand was no longer in the library (exiled by Tainted Pact or Demonic Consultation). That game scores nothing.</dd></div>
+        <div><dt>Win rate</dt><dd>The share of games the list wins against a pod in the model: the attempt resolves, then Griselbrand (or Necropotence) wins, plus the games won later after a failed attempt.</dd></div>
+        <div><dt>Pods</dt><dd><b>TopDeck field</b>: real tables from recent events. <b>3 Blue Farm</b>: three Tymna/Kraum decks, the hardest common table, with removal counted. <b>2 Blue Farm + 1 other</b>: one of them swapped for a deck that does not interact.</dd></div>
+        <div><dt>Win attempt</dt><dd>The spell that wins if it resolves: a polymorph with Rograkh in play, a reanimation spell on Griselbrand, or Necropotence. Counted when it is <b>cast</b>.</dd></div>
+        <div><dt>Turn 1, by turn 2, by turn 3</dt><dd>The share of games with an attempt on turn 1; on turn 1 or 2; on turn 1, 2 or 3.</dd></div>
+        <div><dt>Backup</dt><dd>Protection usable when the attempt is cast. <b>Free</b>: Force of Will with a blue card, Pact of Negation, Fierce Guardianship or Deflecting Swat with a commander out, Daze, Mental Misstep, Flare of Duplication, or Defense Grid / Vexing Bauble in play. <b>Paid</b>: a one-mana counterspell or red blast with mana left over.</dd></div>
+        <div><dt>Points, ± margin</dt><dd>Percentage points of win rate. The margin is how far a difference could be off by chance (95%): a <b>filled dot</b> is clear of it, a <b>hollow dot</b> could be nothing.</dd></div>
+        <div><dt>Paired games</dt><dd>Game 17 gets the same shuffle in both lists, with the new card where the old one was. Only games where the swap mattered differ.</dd></div>
+        <div><dt>Stand-ins</dt><dd>Cards that are held rather than cast early are simulated as stand-ins: Peer into the Abyss for a held Demonic Consultation, Yawgmoth's Will for a held Tainted Pact. The lists on disk have the real cards.</dd></div>
       </dl>
     </section>
-    <section class="panel" id="findings"><h2>What the studies found</h2><p class="sub" id="findStatus">Loading…</p></section>
     <section class="panel">
-      <h2>What the simulator does not see</h2>
-      <ul class="plain">
-        <li>Life is not tracked (Ancient Tomb, Necropotence, fetchlands), and nothing is played after the attempt.</li>
-        <li>Opposing hate cards such as Grafdigger's Cage are not modelled. Opposing counterspells are, as a chance, in "Resolves".</li>
-        <li>The best list here is the fastest and best-protected one, which is not always the list that wins the most games.</li>
+      <h2>House rules and rulings the model follows</h2>
+      <ul class="plain rules">
+        <li>No creatures but Griselbrand; U/B/R only. The polymorph core, fast mana and rainbow lands stay; Proteus Staff can go.</li>
+        <li>Keep the Breach line, Mnemonic Betrayal, Praetor's Grasp and the rituals. No plain mono-coloured lands unless they do more.</li>
+        <li>Never: Crosis's Catacombs, Undiscovered Paradise, Tendo Ice Bridge, Holdout Settlement, Survivors' Encampment.</li>
+        <li>Hold Demonic Consultation until Griselbrand has resolved. Tainted Pact may be cast early.</li>
+        <li>Deflecting Swat, Misdirection, Redirect Lightning and Ricochet Trap stop counterspells. Flare of Duplication copies our instants and sorceries or an opponent's counterspell (never an enchantment); on polymorph lines only hard cast.</li>
+        <li>A spare tutor may fetch protection. Mana empties between steps. Mana Vault and Grim Monolith never untap, except through Keys to the House.</li>
+        <li>Removal does not matter against a resolved Griselbrand, except Orcish Bowmasters: two activations, then stop. Reanimation cannot be stopped by removal on Rograkh.</li>
+        <li>Blue Farm's commanders are not out early: no Fierce Guardianship or Swat from them on our turns 1 to 3.</li>
       </ul>
-      <p class="sub">Every study, with its scripts and raw results, is in the <code>research/</code> folder of the repository.</p>
+    </section>
+    <section class="panel">
+      <h2>What the model does not see</h2>
+      <ul class="plain">
+        <li>Life is not tracked in our games (Ancient Tomb, fetch lands); the after-attempt model counts it where it matters.</li>
+        <li>Opposing stax and graveyard hate are counted in the field study but do not act in our games.</li>
+        <li>Opponents racing us count only Thassa's Oracle, Demonic Consultation and Ad Nauseam wins.</li>
+        <li>Every study, with its scripts and raw results, is in the research/ folder; research/CONTEXT.md sums them up.</li>
+      </ul>
     </section>
   </div>
+
+  <!-- ============================== Simulator -->
+  <div id="view-simulator" class="stack" hidden>
+  <section class="panel simhead">
+    <h2>Simulator</h2>
+    <p class="sub">Plays our deck on its own and measures speed: how soon a list casts its win attempt, and with what protection. Use it to try a change quickly. The win rates on Overview and Results come from the full research runs, which add the opponents.</p>
+    <span class="seg-ctl" id="simNav"><button data-v="test" aria-pressed="true">Try changes</button><button data-v="impact" aria-pressed="false">Card impact</button><button data-v="games" aria-pressed="false">Sample games</button><button data-v="compare" aria-pressed="false">Speed of every list</button></span>
+    <div class="pick" id="pick">
+      <label for="deck">List</label>
+      <select id="deck"></select>
+      <span class="meta" id="meta"></span>
+    </div>
+  </section>
 
   <div id="view-test" class="cols" hidden>
     <section class="panel" id="left">
@@ -256,6 +397,15 @@
       <div class="settings">
         <label>Games per list
           <select id="games"><option>1000</option><option selected>2500</option><option>5000</option><option>10000</option></select></label>
+        <label>Compare with
+          <select id="baseline">
+            <option value="same" selected>the original list, same settings</option>
+            <option value="nowheel">the original list, wheels never cast</option>
+            <option value="nopowder">the original list, Serum Powder not used</option>
+          </select></label>
+      </div>
+      <details class="more" style="margin:0 0 10px"><summary>More settings (wheels, Jeska's Will, Serum Powder, Diabolic Intent)</summary>
+      <div class="settings" style="margin-top:8px">
         <label>Wheel of Fortune, Windfall, Timetwister
           <select id="wheel">
             <option value="0">Never cast</option>
@@ -270,15 +420,10 @@
           </select></label>
         <label>Jeska's Will makes
           <select id="jeska"><option value="4">4 red</option><option value="5">5 red</option><option value="6">6 red</option><option value="7">7 red</option></select></label>
-        <label>Compare with
-          <select id="baseline">
-            <option value="same" selected>the original list, same settings</option>
-            <option value="nowheel">the original list, wheels never cast</option>
-            <option value="nopowder">the original list, Serum Powder not used</option>
-          </select></label>
         <label class="chk"><input type="checkbox" id="usePowder" checked> Use Serum Powder in mulligans</label>
         <label class="chk"><input type="checkbox" id="intentLED" checked> Lion's Eye Diamond in response to Diabolic Intent</label>
       </div>
+      </details>
       <div class="runbar">
         <button class="btn primary" id="run">Run simulation</button>
         <button class="btn" id="stop" hidden>Stop</button>
@@ -352,6 +497,32 @@
     <div id="cmpChart"></div>
     <details class="more" open><summary>All figures</summary><div class="tablewrap"><table id="cmp"></table></div></details>
   </section>
+  </div>
+
+  <!-- ============================== Card gallery -->
+  <section id="view-lists" class="panel" hidden>
+    <h2>Lists</h2>
+    <p class="sub">Any list as card images, grouped by what the cards do. Pick a second list to see what changed. Click a card for its text and how the simulator plays it.</p>
+    <p class="sub" id="gAbout"></p>
+    <div class="gbar">
+      <label>List <select id="gDeck"></select></label>
+      <label>Compare with <select id="gCmp"></select></label>
+      <span class="seg-ctl" id="gView"><button data-v="img" aria-pressed="true">Images</button><button data-v="txt" aria-pressed="false">Text</button></span>
+      <label>Size <input id="gSize" type="range" min="100" max="240" value="146" aria-label="Card size"></label>
+      <button class="btn primary" id="gCopy" title="Copies the list in Moxfield's import format">Copy list</button>
+      <button class="btn" id="mStart" title="Shuffle this list and draw an opening hand">Practise a mulligan</button>
+      <span class="meta" id="gMsg"></span>
+    </div>
+    <div id="mullBox" hidden>
+      <div class="mhead"><h3 id="mTitle">Opening hand</h3><span class="meta" id="mInfo"></span></div>
+      <p class="mhint" id="mHint"></p>
+      <div class="mgrid" id="mHand"></div>
+      <div class="runbar" id="mBtns"></div>
+      <div class="mlog" id="mLog"></div>
+    </div>
+    <div id="gSummary"></div>
+    <div id="galOut"></div>
+  </section>
 </main>
 
 <dialog id="dlg">
@@ -362,6 +533,8 @@
   <div id="impMsg" class="msg" hidden></div>
   <div class="runbar"><button class="btn primary" id="impOk">Create list</button><button class="btn" id="impCancel">Cancel</button></div>
 </dialog>
+<dialog id="gZoom"><div class="zoom"><img id="gzImg" alt=""><div class="zinfo"><button class="btn" id="gzClose" style="float:right">Close</button>
+  <h2 id="gzName"></h2><div class="ztype" id="gzType"></div><div class="ztext" id="gzText"></div><div class="zsim" id="gzSim"></div></div></div></dialog>
 <div id="tip" role="tooltip" hidden></div>
 <img id="cardimg" alt="" hidden>
 
@@ -395,7 +568,7 @@ let imgTimer = 0;
 function previewOn(node, name) {
   if (name.startsWith('[')) return;
   node.addEventListener('mouseenter', (e) => { clearTimeout(imgTimer); const x = e.clientX, y = e.clientY; imgTimer = setTimeout(() => {
-    const im = $('cardimg'); im.src = 'https://api.scryfall.com/cards/named?format=image&version=normal&exact=' + encodeURIComponent(name);
+    const im = $('cardimg'); im.src = '/img?n=' + encodeURIComponent(name);
     im.style.left = (x + 280 > innerWidth ? Math.max(4, x - 264) : x + 24) + 'px'; im.style.top = Math.max(4, Math.min(innerHeight - 348, y - 120)) + 'px'; im.hidden = false; }, 350); });
   node.addEventListener('mouseleave', () => { clearTimeout(imgTimer); $('cardimg').hidden = true; });
 }
@@ -460,21 +633,18 @@ const ROLES = [
   ['blank', 'Not simulated', 'These only fill a slot (they keep their colour for Chrome Mox and Force of Will). Swapping one of these for another one changes nothing in the numbers.'],
 ];
 const IMP_HINT = 'Not measured yet. This plays the list once per card, so expect five to fifteen minutes at 1,000 games; results are remembered, and a second visit is instant.';
-let decks = [], deck = null, removed = [], added = [], job = null, stopFlag = false, tab = 'home';
+let decks = [], deck = null, removed = [], added = [], job = null, stopFlag = false, tab = 'overview';
 const closed = new Set(['blank', 'land']); // card groups the reader has folded away
 
+const DECK_GROUPS = [['Our lists', 'Our lists'], ['Older lists', 'Older versions'], ['Saved lists', 'Saved here'], ['Starting lists', 'The two starting lists'], ['Tournament lists', 'Tournament lists, last three months (EDHTop16)']];
+const bestId = () => (decks.find(d => d.group === 'Our lists') || decks[0]).id;
 async function loadDecks(selectId) {
   const first = !decks.length;
   const r = await api('/api/decks'); decks = r.decks;
   if (first) $('jeska').value = String(r.defaults.jeska);
   const sel = $('deck'); sel.textContent = '';
-  for (const g of ['My lists', 'Saved edits', 'Tournament lists']) {
-    const items = decks.filter(d => d.group === g); if (!items.length) continue;
-    const og = el('optgroup', { label: g === 'Tournament lists' ? 'Tournament lists, last three months (EDHTop16)' : g === 'Saved edits' ? 'Saved here' : g });
-    for (const d of items) og.append(el('option', { value: d.id, text: d.title }));
-    sel.append(og);
-  }
-  sel.value = selectId && decks.find(d => d.id === selectId) ? selectId : (decks.find(d => d.id === 'mine:B') ? 'mine:B' : decks[0].id);
+  fillDeckSelect(sel);
+  sel.value = selectId && decks.find(d => d.id === selectId) ? selectId : bestId();
   await loadDeck();
 }
 async function loadDeck() {
@@ -483,10 +653,19 @@ async function loadDeck() {
   const m = deck.meta, meta = $('meta'); meta.textContent = '';
   if (m) meta.append(`${m.event} · ${m.wins}-${m.losses}-${m.draws} · `, el('a', { href: m.url, target: '_blank', rel: 'noopener', text: 'list on EDHTop16' }));
   $('results').textContent = ''; $('results').append(el('p', { class: 'hint', text: 'Change cards if you like, then press "Run simulation". With no changes you get this list\'s own numbers; with changes, the original and the edited list side by side on the same shuffles.' }));
-  $('saveBox').hidden = true; $('del').hidden = deck.group !== 'Saved edits'; $('find').value = ''; $('status').textContent = '';
+  $('saveBox').hidden = true; $('del').hidden = deck.group !== 'Saved lists'; $('find').value = ''; $('status').textContent = '';
   $('impOut').textContent = ''; $('impOut').append(el('p', { class: 'hint', text: IMP_HINT })); impRows = []; $('impStatus').textContent = '';
   $('gOut').textContent = ''; $('gMore').hidden = true; $('gStatus').textContent = '';
   renderCards();
+}
+function fillDeckSelect(sel, none) {
+  sel.textContent = ''; if (none) sel.append(el('option', { value: '', text: '(nothing)' }));
+  for (const [g, label] of DECK_GROUPS) {
+    const items = decks.filter(d => d.group === g); if (!items.length) continue;
+    const og = el('optgroup', { label });
+    for (const d of items) og.append(el('option', { value: d.id, text: d.title + (d.tag ? ` (${d.tag})` : '') }));
+    sel.append(og);
+  }
 }
 const liveCards = () => { const gone = removed.slice(); return deck.cards.filter(c => { const i = gone.indexOf(c.name); if (i >= 0) { gone.splice(i, 1); return false; } return true; }).concat(added); };
 const current = () => liveCards().map(c => c.name);
@@ -713,7 +892,7 @@ async function restore(r) {
   $('usePowder').checked = r.powder !== false; $('intentLED').checked = r.led !== false; syncSettings();
   for (const n of r.removed) if (current().includes(n)) removed.push(n);
   for (const n of r.added) await addCard(n);
-  renderCards(); showTab('test'); scrollTo({ top: 0 });
+  renderCards(); showTab('simulator'); showSim('test'); scrollTo({ top: 0 });
 }
 $('histClear').addEventListener('click', () => { store.set('rog.runs', []); renderHistory(); });
 
@@ -825,10 +1004,10 @@ function simpleTable(head, rows) {
   return el('div', { class: 'tablewrap' }, t);
 }
 const fold = (title, node, open) => { const d = el('details', { class: 'more' }, el('summary', { text: title }), node); if (open) d.open = true; return d; };
-async function renderFindings() {
-  const box = $('findings'); let F;
-  try { F = await api('/api/findings'); } catch (e) { $('findStatus').textContent = 'No results file yet. Run "node tools/build_findings.js" in the repository.'; return; }
-  $('findStatus').textContent = `Collected from the research folder on ${F.built}. ${F.measure}`;
+function renderFindings(F) {
+  const box = $('findings');
+  if (!F) { $('findStatus').textContent = 'No results file yet. Run "node tools/build_findings.js" in the repository.'; return; }
+  $('findStatus').textContent = F.measure;
   if (F.lists && F.lists.length) {
     const last = F.lists[F.lists.length - 1], first = F.lists[0];
     box.append(el('h3', { text: 'The list, stage by stage' }),
@@ -899,32 +1078,338 @@ async function renderFindings() {
   if (F.finalList) box.append(fold(`The final list (${F.finalList.length} cards)`, el('p', { class: 'cardlist', text: F.finalList.join(' · ') })));
 }
 
+// ---------------------------------------------------------------- card gallery
+const gK = (s) => new Set(s.split(' '));
+// Sections in page order, each split into sub-groups; a card goes to the first sub-group whose kinds (or names) it matches.
+const G_SECTIONS = [
+  ['Griselbrand and the win', [
+    ['Griselbrand', gK('GRISEL')],
+    ['Breach loop', gK('BREACH LED BFREEZE')],
+    ['Finishers', gK('BETRAYAL GRASP CONSULT PACT ORACLE')]]],
+  ['Polymorph', [['', gK('POLY TRANSMOG SCRAMBLE CHAOS DIVERGENT LUKKA PSTAFF SHADOW')]]],
+  ['Reanimation', [
+    ['Griselbrand to the graveyard', gK('ENTOMB BURIED')],
+    ['Reanimation spells', gK('REANIMATE ANIMATE GORYO EXHUME SHALLOW NECROMANCY')]]],
+  ['Tutors', [
+    ['To the top of the library', gK('VAMP MYSTICAL SEAL SYMM PERSONAL LDVAULT'), ['Scheming Symmetry']],
+    ['To hand', gK('DT INTENT GAMBLE BESEECH GRIMTUT INFERNAL WISHCLAW')]]],
+  ['Counterspells', [
+    ['Free', gK('FOW PACTNEG FIERCE SWAT DAZE MISDIR COMMANDEER MISSTEP SHOAL FON')],
+    ['One mana: counters, blasts and redirects', gK('CTR_U OFFER BLAST_R REDIRL OVERMASTER ROLLICK'), ['Redirect Lightning', 'Ricochet Trap']],
+    ['Protection on the battlefield', gK('GRID BAUBLE FLAIL')]]],
+  ['Necropotence and card draw', [
+    ['Necropotence and Ad Nauseam', gK('NECRO ADN'), ['Necrodominance']],
+    ['Wheels', gK('WHEEL WINDFALL TWISTER'), ['Borne Upon a Wind', 'Final Fortune']],
+    ['Draw and cantrips', gK('REMORA RHYSTIC BRAINSTORM PONDER PREORDAIN PROBE LOOTING DRAW2 STUDY')]]],
+  ['Fast mana', [
+    ['Rituals', gK('DARKRIT CABAL CULLING RITE PLUNGE RAIN SSG JESKA RIT3R STRIKE SEETHING FLARE REVERSAL STRINGS TWIDDLE CHAIN')],
+    ['Artifact mana', gK('CHROME DIAMOND OPAL AMBER PETAL SOLRING VAULT MONOLITH BASALT SIGNET FELLWAR DRUM MANTLE AMULET RELIC SAURON GILDED MOONSNARE KEY STAR SIG_UB SIG_UR SIG_BR')]]],
+  ['Lands', [
+    ['Lands that make extra mana', gK('TOMB CITY VEIN CAVERNS TOWER NEEDLE DEPL_B DEPL_U SACL_U SACL_B SACL_R WORKSHOP GATES')],
+    ['Fetch lands', gK('FETCH_ALL FETCH_BRUR FETCH_UBUR FETCH_BRUB')],
+    ['Duals and any-colour lands', null]]],
+  ['Other', [['', null]]],
+];
+/** [section, sub-group] for a card. */
+function gGroupOf(c) {
+  for (const [sec, subs] of G_SECTIONS) for (const [sub, keys, names] of subs) if ((names && names.includes(c.name)) || (keys && c.key && keys.has(c.key))) return [sec, sub];
+  if (c.key && /^ROCK_/.test(c.key)) return ['Fast mana', 'Artifact mana'];
+  const t = c.type || '';
+  if (/\bLand\b/.test(t)) return ['Lands', 'Duals and any-colour lands'];
+  if (/Artifact/.test(t) && /\bAdd\b/.test(c.text)) return ['Fast mana', 'Artifact mana'];
+  if (/Instant|Sorcery/.test(t) && /\bAdd\b/.test(c.text)) return ['Fast mana', 'Rituals'];
+  if (/Instant|Sorcery/.test(t) && /[Cc]ounter target/.test(c.text)) return ['Counterspells', 'One mana: counters, blasts and redirects'];
+  return ['Other', ''];
+}
+const gEsc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const gImg = (n) => '/img?n=' + encodeURIComponent(n);
+const gCache = new Map(); let gA = null, gB = null, gView = 'img', gReady = false;
+const gName = (id) => ((decks.find(d => d.id === id) || {}).title) || id;
+/** Copies a list (from /api/gallery) in Moxfield's import format; msg shows the outcome for a few seconds. */
+async function copyList(g, msg) {
+  const text = '~~Commanders~~\n' + g.commanders.map(c => '1 ' + c.name).join('\n') + '\n\n~~Mainboard~~\n' + g.cards.map(c => c.count + ' ' + c.name).join('\n') + '\n';
+  try { await navigator.clipboard.writeText(text); msg.textContent = 'Copied: paste it into Moxfield\'s bulk edit.'; } catch (e) { msg.textContent = 'Could not copy: ' + e.message; }
+  setTimeout(() => { msg.textContent = ''; }, 3000);
+}
+async function gLoad(id) { if (!gCache.has(id)) gCache.set(id, await api('/api/gallery?id=' + encodeURIComponent(id))); return gCache.get(id); }
+function gInit() {
+  if (gReady) return; gReady = true;
+  fillDeckSelect($('gDeck')); fillDeckSelect($('gCmp'), true);
+  const h = new URLSearchParams(location.hash.slice(1)); // a link may name the lists: #tab=lists&gDeck=...&gCmp=...
+  $('gDeck').value = h.get('gDeck') || store.get('rog.gDeck', bestId()); if ($('gDeck').selectedIndex < 0) $('gDeck').value = bestId();
+  $('gCmp').value = h.get('gCmp') ?? store.get('rog.gCmp', ''); if ($('gCmp').selectedIndex < 0) $('gCmp').value = '';
+  $('gDeck').onchange = () => { store.set('rog.gDeck', $('gDeck').value); gRender(); };
+  $('gCmp').onchange = () => { store.set('rog.gCmp', $('gCmp').value); gRender(); };
+  for (const b of $('gView').children) b.onclick = () => { gView = b.dataset.v; for (const x of $('gView').children) x.setAttribute('aria-pressed', String(x === b)); gRender(); };
+  $('gSize').oninput = (e) => $('galOut').style.setProperty('--gw', e.target.value + 'px');
+  $('gCopy').onclick = () => { if (gA) copyList(gA, $('gMsg')); };
+  $('galOut').addEventListener('click', (e) => {
+    const node = e.target.closest('[data-n]'); if (!node) return;
+    const all = (gA ? gA.cards.concat(gA.commanders) : []).concat(gB ? gB.cards.concat(gB.commanders) : []);
+    const c = all.find(x => x.name === node.dataset.n); if (c) gShow(c);
+  });
+  $('gzClose').onclick = () => $('gZoom').close();
+  $('gZoom').addEventListener('click', (e) => { if (e.target === $('gZoom')) $('gZoom').close(); });
+  mInit();
+}
+/** The zoomed card: image, rules text and how the simulator plays it. */
+function gShow(c) {
+    $('gzImg').src = gImg(c.name); $('gzImg').alt = c.name; $('gzName').textContent = c.name + (c.cost ? '  ' + c.cost : '');
+    $('gzType').textContent = c.type; $('gzText').textContent = c.text;
+    $('gzSim').textContent = 'Simulator: ' + (c.key ? 'kind ' + c.key : 'recognised from its rules text') + (c.note ? ' (' + c.note + ')' : '');
+    $('gZoom').showModal();
+}
+
+// ---------------------------------------------------------------- mulligan practice (London mulligan, first mulligan free)
+// M: lib (top first), hand, exiled (Serum Powder), mulls taken, phase 'decide' | 'bottom' | 'kept', bot (hand indexes to put
+// on the bottom), draws (cards drawn after keeping).
+let M = null;
+const shuffle = (a) => { const r = new Uint32Array(a.length); crypto.getRandomValues(r); for (let i = a.length - 1; i > 0; i--) { const j = r[i] % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const mToBottom = () => Math.max(0, M.mulls - 1);
+function mInit() {
+  $('mStart').onclick = () => mReset();
+  $('mHand').addEventListener('click', (e) => {
+    const node = e.target.closest('[data-i]'); if (!node) return;
+    const i = +node.dataset.i, c = M.cards[node.dataset.k === 'd' ? M.draws[i] : M.hand[i]];
+    if (M.phase === 'bottom' && node.dataset.k === 'h') {
+      if (M.bot.has(i)) M.bot.delete(i); else if (M.bot.size < mToBottom()) M.bot.add(i);
+      mRender();
+    } else if (c) gShow(c);
+  });
+}
+/** A fresh game: the list shuffled, seven cards drawn, no mulligans taken. */
+function mReset() {
+  if (!gA) return;
+  const cards = []; for (const c of gA.cards) for (let i = 0; i < c.count; i++) cards.push(c);
+  M = { id: $('gDeck').value, cards, lib: shuffle(cards.map((_, i) => i)), hand: [], exiled: [], mulls: 0, phase: 'decide', bot: new Set(), draws: [], log: [] };
+  M.hand = M.lib.splice(0, 7);
+  $('mullBox').hidden = false; $('mStart').textContent = 'New game';
+  mRender();
+}
+function mMulligan() {
+  M.lib.push(...M.hand); M.hand = []; shuffle(M.lib); M.mulls++;
+  M.log.push(M.mulls === 1 ? 'Mulligan 1 (free).' : `Mulligan ${M.mulls}.`);
+  M.hand = M.lib.splice(0, 7); mRender();
+}
+function mPowder() {
+  // Serum Powder: exile the whole hand (all seven, before any bottoming) and draw that many; not a mulligan.
+  M.exiled.push(...M.hand); M.log.push('Serum Powder: exiled ' + M.hand.map(i => M.cards[i].name).join(', ') + '.');
+  const n = M.hand.length; M.hand = M.lib.splice(0, n); mRender();
+}
+function mKeep() { M.bot = new Set(); M.phase = mToBottom() ? 'bottom' : 'kept'; if (M.phase === 'kept') M.log.push('Kept 7.'); mRender(); }
+function mBottom() {
+  const idx = [...M.bot].sort((a, b) => a - b), gone = idx.map(i => M.hand[i]);
+  M.lib.push(...gone); M.hand = M.hand.filter((_, i) => !M.bot.has(i)); M.bot = new Set(); M.phase = 'kept';
+  M.log.push(`Kept ${M.hand.length}; on the bottom: ${gone.map(i => M.cards[i].name).join(', ')}.`); mRender();
+}
+function mDraw() { if (M.lib.length) M.draws.push(M.lib.shift()); mRender(); }
+function mRender() {
+  const box = $('mullBox'), n = mToBottom(), powder = M.phase === 'decide' && M.hand.some(i => M.cards[i].name === 'Serum Powder');
+  box.classList.toggle('pick', M.phase === 'bottom');
+  $('mTitle').textContent = M.phase === 'kept' ? `Kept hand: ${M.hand.length} cards` : M.mulls ? `Opening hand after ${M.mulls} mulligan${M.mulls > 1 ? 's' : ''}` : 'Opening hand';
+  $('mInfo').textContent = `Library ${M.lib.length}` + (M.exiled.length ? ` · exiled ${M.exiled.length}` : '');
+  $('mHint').textContent = M.phase === 'decide' ? (n ? `Keep, and you put ${n} card${n > 1 ? 's' : ''} on the bottom (London mulligan; the first mulligan is free).` : M.mulls ? 'The first mulligan is free: keep, and you keep all seven.' : 'Keep or mulligan. The first mulligan is free.')
+    : M.phase === 'bottom' ? `Click ${n} card${n > 1 ? 's' : ''} to put on the bottom (${M.bot.size} of ${n} chosen).`
+    : 'Draw to see the next cards. Click a card for its text.';
+  const card = (i, k, j, extra) => { const c = M.cards[i]; return `<div class="gcard ${extra || ''}" data-k="${k}" data-i="${j}"${k === 'd' ? ` data-t="Draw ${j + 1}"` : ''} title="${gEsc(c.name)}"><span class="alt">${gEsc(c.name)}</span><img src="${gImg(c.name)}" alt="${gEsc(c.name)}" onerror="this.remove()"></div>`; };
+  $('mHand').innerHTML = M.hand.map((i, j) => card(i, 'h', j, M.bot.has(j) ? 'bot' : '')).join('') + M.draws.map((i, j) => card(i, 'd', j, 'drawn')).join('');
+  const btns = $('mBtns'); btns.textContent = '';
+  const b = (text, on, cls, dis) => { const x = el('button', { class: 'btn ' + (cls || ''), text }); x.onclick = on; if (dis) x.disabled = true; btns.append(x); };
+  if (M.phase === 'decide') {
+    b(n ? `Keep (bottom ${n})` : 'Keep', mKeep, 'primary');
+    b(M.mulls ? 'Mulligan again' : 'Mulligan (free)', mMulligan, '', M.mulls >= 7);
+    if (powder) b('Serum Powder: exile this hand, draw 7', mPowder, 'powder', M.lib.length < 7);
+  } else if (M.phase === 'bottom') {
+    b('Put them on the bottom', mBottom, 'primary', M.bot.size !== n);
+    b('Back', () => { M.phase = 'decide'; M.bot = new Set(); mRender(); });
+  }
+  b('Draw a card', mDraw, M.phase === 'kept' ? 'primary' : '', M.phase !== 'kept' || !M.lib.length);
+  if (M.phase !== 'kept') btns.lastChild.title = 'Keep a hand first';
+  b('Reset', mReset);
+  b('Close', () => { box.hidden = true; $('mStart').textContent = 'Practise a mulligan'; });
+  $('mLog').innerHTML = M.log.map(t => `<div>${gEsc(t)}</div>`).join('');
+}
+async function gRender() {
+  gInit();
+  const ida = $('gDeck').value, idb = $('gCmp').value;
+  try { gA = await gLoad(ida); gB = idb && idb !== ida ? await gLoad(idb) : null; }
+  catch (e) { $('gSummary').textContent = e.message; return; }
+  if (M && !$('mullBox').hidden && M.id !== ida) mReset(); // a new list: a new game
+  const rows = new Map();
+  for (const c of gA.cards) rows.set(c.name, Object.assign({}, c, { st: 'both' }));
+  if (gB) {
+    const inB = new Set(gB.cards.map(c => c.name));
+    for (const r of rows.values()) if (!inB.has(r.name)) r.st = 'onlyA';
+    for (const c of gB.cards) if (!rows.has(c.name)) rows.set(c.name, Object.assign({}, c, { st: 'onlyB' }));
+  }
+  const groups = new Map(G_SECTIONS.map(([sec, subs]) => [sec, new Map(subs.map(([sub]) => [sub, []]))]));
+  for (const r of rows.values()) { const [sec, sub] = gGroupOf(r); groups.get(sec).get(sub).push(r); }
+  for (const m of groups.values()) for (const l of m.values()) l.sort((x, y) => (x.cmc - y.cmc) || x.name.localeCompare(y.name));
+  const total = gA.cards.reduce((t, c) => t + c.count, 0) + gA.commanders.length;
+  let sum = `<b>${gEsc(gName(ida))}</b>: ${total} cards. Commanders: ${gA.commanders.map(c => gEsc(c.name)).join(' + ')}.`;
+  if (gA.missing && gA.missing.length) sum += ` No card data for: ${gEsc(gA.missing.join(', '))}.`;
+  if (gB) {
+    const plus = [...rows.values()].filter(r => r.st === 'onlyA').map(r => r.name), minus = [...rows.values()].filter(r => r.st === 'onlyB').map(r => r.name);
+    sum += `<div><span class="plus">Only in ${gEsc(gName(ida))} (${plus.length}):</span> ${gEsc(plus.join(', ') || 'none')}</div>`;
+    sum += `<div><span class="minus">Only in ${gEsc(gName(idb))} (${minus.length}):</span> ${gEsc(minus.join(', ') || 'none')}</div>`;
+  }
+  $('gSummary').innerHTML = sum;
+  const da = decks.find(d => d.id === ida); $('gAbout').textContent = da && da.about ? da.about : '';
+  // [section, [[sub-group, cards]]], empty ones left out
+  const sections = [['Commanders', [['', gA.commanders.map(c => Object.assign({}, c, { st: 'both' }))]]]]
+    .concat([...groups].map(([sec, m]) => [sec, [...m].filter(([, l]) => l.length)]).filter(([, subs]) => subs.length));
+  const countIn = (l) => l.filter(r => r.st !== 'onlyB').reduce((t, r) => t + r.count, 0);
+  const out = $('galOut'), img = gView === 'img';
+  const cardHtml = (r) => img
+    ? `<div class="gcard ${r.st}" data-n="${gEsc(r.name)}" title="${gEsc(r.name)}"><span class="alt">${gEsc(r.name)}</span>` +
+      `<img loading="lazy" src="${gImg(r.name)}" alt="${gEsc(r.name)}" onerror="this.remove()">` +
+      (r.st === 'onlyA' ? '<span class="tag">+</span>' : r.st === 'onlyB' ? '<span class="tag">−</span>' : '') +
+      (r.count > 1 ? `<span class="badge">${r.count}</span>` : '') + '</div>'
+    : `<li class="${r.st}" data-n="${gEsc(r.name)}">${r.count > 1 ? r.count + ' ' : ''}${gEsc(r.name)}</li>`;
+  out.className = img ? '' : 'gtext';
+  out.innerHTML = sections.map(([sec, subs]) => `<div class="ggroup"><h3>${gEsc(sec)}<span class="n">${subs.reduce((t, [, l]) => t + countIn(l), 0)}</span></h3>` +
+    subs.map(([sub, l]) => (sub && (subs.length > 1 || sub !== sec) ? `<h4>${gEsc(sub)}<span class="n">${countIn(l)}</span></h4>` : '') +
+      (img ? `<div class="ggrid">${l.map(cardHtml).join('')}</div>` : `<ul>${l.map(cardHtml).join('')}</ul>`)).join('') + '</div>').join('');
+}
+
+// ---------------------------------------------------------------- overview and results: the current picture
+let FD = null, ovPod = 'field_removal', rsPod = 'field_removal';
+const MAIN_PODS = ['field_removal', '3farm_removal', '2farm_removal'];
+const POD_BLURB = { field_removal: 'real tables from recent TopDeck events', '3farm_removal': 'three Tymna/Kraum decks: the hardest table', '2farm_removal': 'two of them and a deck that does not interact' };
+const podName = (k) => ((FD && FD.current && FD.current.pods.find(p => p.key === k)) || { name: k }).name;
+function segCtl(box, items, cur, on) {
+  box.textContent = '';
+  for (const [v, label] of items) { const b = el('button', { 'data-v': v, 'aria-pressed': String(v === cur), text: label }); b.addEventListener('click', () => { for (const x of box.children) x.setAttribute('aria-pressed', String(x === b)); on(v); }); box.append(b); }
+}
+function openList(id) { gInit(); $('gDeck').value = id; store.set('rog.gDeck', id); showTab('lists'); scrollTo({ top: 0 }); }
+async function openSim(id) { showTab('simulator'); showSim('test'); if (deck && deck.id === id) return; $('deck').value = id; try { await loadDeck(); } catch (e) { $('status').textContent = e.message; } }
+function renderOverview() {
+  const C = FD && FD.current, hero = $('ovHero'); hero.textContent = '';
+  const best = decks.find(d => d.group === 'Our lists');
+  if (!best) { hero.append(el('p', { class: 'sub', text: 'No lists found in decks/custom.' })); return; }
+  const pend = FD && (FD.timeline || []).find(t => t.pending);
+  if (pend) hero.append(el('p', { class: 'banner', text: `In progress: ${pend.title.toLowerCase()} (${pend.study}). The win rates on this page are from before them and will move when they finish.` }));
+  hero.append(el('p', { class: 'kicker', text: 'Current best list' }), el('h2', { text: best.title }), el('p', { class: 'about', text: best.about || '' }));
+  const row = C && C.ranking.find(r => r.deck === best.id);
+  if (row) {
+    const tiles = el('div', { class: 'tiles' });
+    for (const k of MAIN_PODS) if (row.pods[k]) tiles.append(el('div', { class: 'tile' }, el('div', { class: 'lab', text: 'Win rate vs ' + podName(k) }), el('div', { class: 'val', text: row.pods[k].v.toFixed(1) + '%' }), el('div', { class: 'was', text: POD_BLURB[k] })));
+    hero.append(tiles, el('p', { class: 'sub', text: `Simulated (${C.source}). ${C.model}` }));
+  }
+  const msg = el('span', { class: 'meta' });
+  hero.append(el('div', { class: 'actions' },
+    el('button', { class: 'btn primary', text: 'See the cards', onclick: () => openList(best.id) }),
+    el('button', { class: 'btn', text: 'Copy for Moxfield', onclick: async () => { try { copyList(await gLoad(best.id), msg); } catch (e) { msg.textContent = e.message; } } }),
+    el('button', { class: 'btn', text: 'Try changes in the simulator', onclick: () => openSim(best.id) }), msg));
+  if (C) { segCtl($('ovPod'), MAIN_PODS.map(k => [k, podName(k)]), ovPod, (v) => { ovPod = v; renderOvRank(); }); renderOvRank(); } else $('ovRank').hidden = true;
+  const ul = $('ovNews'); ul.textContent = '';
+  for (const t of ((FD && FD.timeline) || []).slice(0, 6)) ul.append(el('li', null, el('span', { class: 'when', text: `${t.date} · ${t.study}` }), t.pending ? el('span', { class: 'pending', text: 'running' }) : null, el('b', { text: t.title }), el('span', { class: 'txt', text: t.text })));
+  const oq = $('ovOpen'); oq.textContent = ''; for (const q of ((FD && FD.open) || [])) oq.append(el('li', { text: q }));
+}
+function renderOvRank() {
+  const C = FD.current, rows = C.ranking.filter(r => r.pods[ovPod]).sort((a, b) => b.pods[ovPod].v - a.pods[ovPod].v);
+  const box = $('ovRankChart'); box.textContent = ''; if (!rows.length) return;
+  const top = rows[0].pods[ovPod].v;
+  const ch = barChart([{ tip: podName(ovPod), rows: rows.map((r, i) => ({ label: r.name, strong: i === 0, n: 100, parts: [{ v: r.pods[ovPod].v, cls: 'c1', name: 'win rate' }], end: r.pods[ovPod].v.toFixed(1) + '%' + (i ? `  ${pts2(r.pods[ovPod].v - top)}` : '') })) }], 60, false);
+  ch.style.setProperty('--lab', '230px'); ch.style.setProperty('--end', '96px'); box.append(ch);
+  $('ovRankNote').textContent = 'Win rate in percent; after it, the gap to the top list in points. Gaps under about half a point are close to a tie: the model still leaves some things out.';
+}
+function renderResults() {
+  const C = FD && FD.current;
+  if (!C) { for (const id of ['rsRank', 'rsSwaps', 'rsField']) $(id).hidden = true; return; }
+  $('rsRace').onchange = renderRsRank; renderRsRank();
+  segCtl($('rsSwapPod'), MAIN_PODS.concat(['3farm']).filter(k => C.pods.some(p => p.key === k)).map(k => [k, podName(k)]), rsPod, (v) => { rsPod = v; renderRsSwaps(); }); renderRsSwaps();
+  renderRsField();
+}
+function renderRsRank() {
+  const C = FD.current, race = $('rsRace').checked;
+  $('rsRankSub').textContent = `Win rate in percent, with its 95% margin, sorted by the TopDeck field. ${C.source}, ${C.date}. ${C.model}` + (race ? ' Here a game an opponent wins (Thassa\'s Oracle, Consultation, Ad Nauseam) before our attempt counts as a loss.' : '');
+  const pods = ['field_removal', '3farm_removal', '2farm_removal', '3farm'].filter(k => C.pods.some(p => p.key === k));
+  const val = (r, k) => ((race ? r.race : r.pods) || {})[k];
+  const rows = C.ranking.slice().sort((a, b) => ((val(b, pods[0]) || { v: 0 }).v - (val(a, pods[0]) || { v: 0 }).v));
+  const best = Object.fromEntries(pods.map(k => [k, Math.max(...rows.map(r => (val(r, k) || { v: -1 }).v))]));
+  const t = el('table'); t.append(el('thead', null, el('tr', null, ...['List', ...pods.map(podName), 'Attempt by turn 2', 'Griselbrand wins on the spot'].map(h => el('th', { text: h })))));
+  const tb = el('tbody');
+  for (const r of rows) {
+    const name = el('td', null, r.deck ? el('a', { href: '#', text: r.name, onclick: (e) => { e.preventDefault(); openList(r.deck); } }) : r.name);
+    const cells = pods.map(k => { const v = val(r, k); return v ? el('td', { class: v.v === best[k] ? 'best' : '' }, v.v.toFixed(2), el('span', { class: 'moe', text: '±' + v.moe.toFixed(2) })) : el('td', { text: '–' }); });
+    tb.append(el('tr', null, name, ...cells, el('td', { text: r.by2.toFixed(1) + '%' }), el('td', { text: r.spot.toFixed(1) + '%' })));
+  }
+  t.append(tb); $('rsRankTable').textContent = ''; $('rsRankTable').append(t);
+}
+function renderRsSwaps() {
+  const C = FD.current, order = [...new Set(C.decisions.map(d => d.into))];
+  const rows = C.decisions.filter(d => d.pods[rsPod]).sort((a, b) => order.indexOf(a.into) - order.indexOf(b.into) || b.pods[rsPod].d - a.pods[rsPod].d)
+    .map(d => ({ group: 'Changes to the ' + d.into, label: d.swap, name: `${d.into}: ${d.swap}`, d: d.pods[rsPod].d, moe: d.pods[rsPod].moe }));
+  $('rsSwapChart').textContent = ''; $('rsSwapChart').append(forest(rows, true, 2));
+}
+function renderRsField() {
+  const f = FD.current.field, out = $('rsFieldOut'); out.textContent = '';
+  if (!f) { out.append(el('p', { class: 'sub', text: 'research/27_topdeck/field_summary.json is missing.' })); return; }
+  const mean = (dist) => Object.entries(dist).reduce((t, [k, v]) => t + k * v, 0);
+  out.append(el('div', { class: 'tiles' },
+    el('div', { class: 'tile' }, el('div', { class: 'lab', text: 'Decks in the field that play blue' }), el('div', { class: 'val', text: p1(f.blue) }), el('div', { class: 'was', text: `Blue Farm alone: ${p1(f.bf)}` })),
+    el('div', { class: 'tile' }, el('div', { class: 'lab', text: 'Blue opponents at our table' }), el('div', { class: 'val', text: mean(f.oppBlue).toFixed(1) }), el('div', { class: 'was', text: 'of three, on average' })),
+    el('div', { class: 'tile' }, el('div', { class: 'lab', text: 'Blue Farm opponents at our table' }), el('div', { class: 'val', text: mean(f.oppBf).toFixed(2) }), el('div', { class: 'was', text: `none at ${p1(f.oppBf[0])} of tables` }))));
+  const dist = (d, title) => ({ title, rows: [0, 1, 2, 3].map(k => ({ label: k === 1 ? '1 opponent' : `${k} opponents`, n: 1000, parts: [{ v: 1000 * (d[k] || 0), cls: 'c1', name: 'share of tables' }], end: p1(d[k] || 0) })) });
+  out.append(el('h3', { text: 'How many of our three opponents are…' }), barChart([dist(f.oppBf, '…Blue Farm'), dist(f.oppBlue, '…blue')], 100, false));
+  const CAT = [['A', 'Free counterspells'], ['B', 'One-mana counterspells'], ['G', 'Counterspells costing two or more'], ['C', 'Other ways to stop a spell'], ['D', 'Creature removal'], ['E', 'Artifact answers'], ['F', 'Tutors'], ['H', 'Stax'], ['R', 'Graveyard hate']];
+  out.append(el('h3', { text: 'Interaction at a table' }), el('p', { class: 'sub', text: 'Cards of each kind in the three opposing decks together, on average.' }),
+    simpleTable(['Kind of card', 'Cards at the table'], CAT.filter(([k]) => f.table[k] != null).map(([k, n]) => [n, f.table[k].toFixed(1)])));
+}
+function renderGuideNames() {
+  const rows = decks.filter(d => d.group === 'Our lists' || d.group === 'Older lists');
+  const t = el('table', { class: 'names' }), tb = el('tbody');
+  t.append(el('thead', null, el('tr', null, ...['Name', 'What it is', 'File'].map(h => el('th', { text: h, style: 'text-align:left' })))));
+  for (const d of rows) tb.append(el('tr', null, el('td', null, el('a', { href: '#', text: d.title, onclick: (e) => { e.preventDefault(); openList(d.id); } }), d.tag ? el('span', { class: 'pill', text: d.tag }) : null), el('td', { text: d.about || '' }), el('td', { class: 'meta', text: d.id.replace(/^custom:/, '') })));
+  t.append(tb); $('guideNames').textContent = ''; $('guideNames').append(t);
+}
+
 // ---------------------------------------------------------------- tabs and start
+const TABS = ['overview', 'lists', 'results', 'simulator', 'guide'], SIMS = ['test', 'impact', 'games', 'compare'];
+const LEGACY = { home: 'overview', gallery: 'lists', test: 'simulator', impact: 'simulator', games: 'simulator', compare: 'simulator' };
+let sim = 'test';
 function showTab(t) {
-  if (!['home', 'test', 'impact', 'games', 'compare'].includes(t)) t = 'home';
+  t = LEGACY[t] || t; if (!TABS.includes(t)) t = 'overview';
   tab = t;
   for (const b of $('tabs').children) b.setAttribute('aria-pressed', String(b.dataset.tab === t));
-  for (const v of ['home', 'test', 'impact', 'games', 'compare']) $('view-' + v).hidden = v !== t;
-  $('pick').hidden = t === 'compare' || t === 'home';
-  if (t === 'compare') refreshCompare().catch(e => { $('cmpStatus').textContent = e.message; });
+  for (const v of TABS) $('view-' + v).hidden = v !== t;
+  if (t === 'lists') gRender().catch(e => { $('gSummary').textContent = e.message; });
+  if (t === 'simulator') showSim(sim);
+}
+function showSim(s) {
+  if (!SIMS.includes(s)) s = 'test';
+  sim = s;
+  for (const b of $('simNav').children) b.setAttribute('aria-pressed', String(b.dataset.v === s));
+  for (const v of SIMS) $('view-' + v).hidden = v !== s;
+  $('pick').hidden = s === 'compare';
+  if (s === 'compare' && tab === 'simulator') refreshCompare().catch(e => { $('cmpStatus').textContent = e.message; });
 }
 for (const b of $('tabs').children) b.addEventListener('click', () => showTab(b.dataset.tab));
-// A link can carry a starting point: #deck=mine:B&remove=Card A|Card B&add=Card C&wheelKeep=2&baseline=nowheel&run  (also &tab=compare, &theme=light)
+for (const b of $('simNav').children) b.addEventListener('click', () => showSim(b.dataset.v));
+// A link can carry a starting point: #tab=lists&gDeck=...&gCmp=..., or for the simulator
+// #deck=custom:x.txt&remove=Card A|Card B&add=Card C&wheelKeep=2&baseline=nowheel&run (&sim=impact|games|compare, &theme=light)
 async function start() {
   const p = new URLSearchParams(location.hash.slice(1));
   setTheme(p.get('theme') || store.get('rog.theme', 'auto'));
-  await loadDecks(p.get('deck'));
-  for (const id of SET_IDS.concat(['impGames', 'impMetric', 'gFilter'])) if (p.get(id) && [...$(id).options].some(o => o.value === p.get(id))) $(id).value = p.get(id);
+  let simOk = true;
+  try { await loadDecks(p.get('deck')); } catch (e) { simOk = false; $('results').textContent = 'The simulator is not running here (' + e.message + '). Start the lab with "Deck lab.cmd" or "npm run gui" to use it.'; }
+  FD = await api('/api/findings').catch(() => null);
+  renderOverview(); renderResults(); renderGuideNames(); renderFindings(FD);
+  if (simOk) {
+    for (const id of SET_IDS.concat(['impGames', 'impMetric', 'gFilter'])) if (p.get(id) && [...$(id).options].some(o => o.value === p.get(id))) $(id).value = p.get(id);
+    for (const n of (p.get('remove') || '').split('|').filter(Boolean)) if (current().includes(n)) removed.push(n);
+    for (const n of (p.get('add') || '').split('|').filter(Boolean)) await addCard(n);
+    renderCards();
+  }
   syncSettings(); renderHistory();
-  for (const n of (p.get('remove') || '').split('|').filter(Boolean)) if (current().includes(n)) removed.push(n);
-  for (const n of (p.get('add') || '').split('|').filter(Boolean)) await addCard(n);
-  renderCards();
-  showTab(p.get('tab') || (p.has('deck') || p.has('run') || p.has('add') || p.has('remove') ? 'test' : 'home'));
+  const pt = p.get('tab');
+  sim = SIMS.includes(pt) ? pt : SIMS.includes(p.get('sim')) ? p.get('sim') : 'test';
+  showTab(pt || (p.has('deck') || p.has('run') || p.has('add') || p.has('remove') ? 'simulator' : 'overview'));
   if (p.has('cmpTurn')) { const b = [...$('cmpTurn').children].find(x => x.dataset.v === p.get('cmpTurn')); if (b) b.click(); }
-  if (p.has('run')) { if (tab === 'impact') runImpact(); else if (tab === 'games') showGames(false); else if (tab === 'test') run(); }
+  if (simOk && p.has('run') && tab === 'simulator') { if (sim === 'impact') runImpact(); else if (sim === 'games') showGames(false); else if (sim === 'test') run(); }
 }
-renderFindings();
-start().catch(e => { $('results').textContent = e.message; });
+start().catch(e => { $('ovHero').textContent = e.message; });
 </script>
 </body>
 </html>

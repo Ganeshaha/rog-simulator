@@ -81,6 +81,8 @@ pub struct World {
     pub kind_ids: Vec<Vec<Id>>,
     pub land_kind: Vec<bool>,
     pub tomb_kind: Option<usize>,
+    /// research/34_ad_nauseam: mana value by card id (data/cards.json), read only with `--adn-life` (else empty)
+    pub mv: Vec<i32>,
 }
 
 pub fn is_land_kind(k: &str) -> bool {
@@ -117,7 +119,8 @@ impl World {
         let kind_ids = trace.kinds.iter().map(|v| v.iter().map(|n| rules.id(n).unwrap()).collect()).collect();
         let land_kind = trace.kind_keys.iter().map(|k| is_land_kind(k)).collect();
         let tomb_kind = trace.key_index.get("TOMB").copied();
-        World { trace, rules, kind_ids, land_kind, tomb_kind }
+        let mv = if rules.cfg.adn_life { crate::adn::mana_values(&rules) } else { vec![] };
+        World { trace, rules, kind_ids, land_kind, tomb_kind, mv }
     }
     pub fn kind(&self, k: &str) -> Option<usize> { self.trace.key_index.get(k).copied() }
 }
@@ -152,6 +155,8 @@ pub struct Position {
     pub goryo: bool,
     /// research/21_exploration: the line was Ad Nauseam (no Griselbrand in play after it; used with --adn-fix)
     pub adn: bool,
+    /// research/34_ad_nauseam: Rograkh on the battlefield at the attempt (a body to sacrifice after Ad Nauseam)
+    pub rog: bool,
 }
 
 /// Mana value of the winning spell (data/cards.json; a test checks the table against the file). Beseech the Mirror is handled
@@ -212,7 +217,9 @@ pub fn position_res(w: &World, g: &Game) -> Result<Position, Skip> {
         w.trace.kind_keys[ki].clone()
     };
     if let Some(i) = hand.iter().position(|x| *x == gone) { hand.remove(i); }
-    if let Some(i) = lib.iter().position(|x| x == "GRISEL") { lib.remove(i); }
+    // research/34_ad_nauseam (--adn-life): after Ad Nauseam Griselbrand stays in the library (8 life when revealed)
+    let keep_gris = spell == "Ad Nauseam" && w.rules.cfg.adn_life;
+    if !keep_gris { if let Some(i) = lib.iter().position(|x| x == "GRISEL") { lib.remove(i); } }
     let played = played_lands(&g.lines);
     let fetches = played.iter().filter(|(_, n)| w.rules.fetch_names.iter().any(|f| n.contains(f.as_str()))).count() as i32;
     if bf.iter().any(|x| x == "LED") && !led_gy { hand.push("LED".into()); }
@@ -229,8 +236,11 @@ pub fn position_res(w: &World, g: &Game) -> Result<Position, Skip> {
         bf_land: bf.iter().map(|s| kix(s).map_or(false, |i| w.land_kind[i])).collect(),
         bf_tomb: bf.iter().map(|s| s == "TOMB").collect(),
         wishclaw: bf.iter().any(|s| s == "WISHCLAW"),
+        // research/32: rocks still tapped at the attempt ("*" marks an untapped permanent in the state line)
+        chain: chain_on_rocks(&split_ids(m.bf).iter().filter(|x| !x.ends_with('*')).map(|x| x.as_str()).collect::<Vec<_>>(),
+            bf.iter().filter(|s| kix(s).map_or(false, |i| w.land_kind[i])).count()),
     };
-    Ok(Position { core, hand: hand.iter().filter_map(|s| kix(s)).collect(), lib: lib.iter().filter_map(|s| kix(s)).collect(), bf: bf_idx, turn: g.turn, reanimate, goryo, adn })
+    Ok(Position { core, hand: hand.iter().filter_map(|s| kix(s)).collect(), lib: lib.iter().filter_map(|s| kix(s)).collect(), bf: bf_idx, turn: g.turn, reanimate, goryo, adn, rog: bf.iter().any(|s| s == "ROG") })
 }
 
 /// Draws cards of kinds without replacement, as `take` does on the shuffled kind lists.

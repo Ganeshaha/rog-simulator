@@ -53,6 +53,8 @@ impl Lab {
 impl Drop for Lab { fn drop(&mut self) { let _ = self.child.kill(); } }
 
 /// The same three bytes, straight from the engine.
+/// The settings the lab starts from: Cfg::default() plus the default win weights (research/25_win_weights, as run and optimize).
+fn lab_cfg() -> Cfg { let mut c = Cfg::default(); default_win_weights(&mut c, false); c }
 fn direct(deck: &Deck, cfg: &Cfg, n: usize) -> Vec<u8> {
     let (deck, cfg) = (deck.clone(), cfg.clone());
     big_stack(move || {
@@ -107,30 +109,30 @@ fn lab_process() {
 
     // a run: two sides with different settings, the second one owed only its later games
     let n = 230;
-    let mut wheel = Cfg::default();
+    let mut wheel = lab_cfg();
     for (k, v) in [("wheel", "1"), ("wheelKeep", "1"), ("oppHand", "4"), ("usePowder", "false")] { assert!(wheel.set(k, v)); }
     let (res, errors) = lab.run("j1", n, vec![
         json!({ "names": poly.names, "cards": sub_db(&poly.names, &db), "cfg": {}, "from": 0 }),
         json!({ "names": classic.names, "cards": sub_db(&classic.names, &db), "cfg": { "wheel": 1, "wheelKeep": 1, "oppHand": 4, "usePowder": false }, "from": 60 }),
     ]);
     ok("run: no game failed", errors == 0);
-    ok("run: the polymorph list gives the engine's own bytes", res[0] == direct(&poly, &Cfg::default(), n));
+    ok("run: the polymorph list gives the engine's own bytes", res[0] == direct(&poly, &lab_cfg(), n));
     let want = direct(&classic, &wheel, n);
     ok("run: settings are applied (wheels on, Serum Powder off) and the games before `from` are left alone", res[1][..180].iter().all(|&b| b == 0) && res[1][180..] == want[180..]);
-    ok("run: the wheel settings change something", want != direct(&classic, &Cfg::default(), n));
+    ok("run: the wheel settings change something", want != direct(&classic, &lab_cfg(), n));
 
     // a list that cannot be built fails as a whole, and the other side still runs
     let (res, errors) = lab.run("j2", 40, vec![
         json!({ "names": ["No Such Card"], "cards": {}, "cfg": {}, "from": 0 }),
         json!({ "names": poly.names, "cards": sub_db(&poly.names, &db), "cfg": {}, "from": 0 }),
     ]);
-    ok("run: an unknown card fails every game of that side only", errors == 40 && res[1] == direct(&poly, &Cfg::default(), 40));
+    ok("run: an unknown card fails every game of that side only", errors == 40 && res[1] == direct(&poly, &lab_cfg(), 40));
 
     // traces
     lab.tell(json!({ "op": "trace", "id": 3, "names": poly.names, "cards": sub_db(&poly.names, &db), "cfg": {}, "seed": SEED, "start": 0, "max": 300, "count": 2, "filter": "t1" }));
     let t = lab.hear();
     let games = t["games"].as_array().cloned().unwrap_or_default();
-    let bytes = direct(&poly, &Cfg::default(), 300);
+    let bytes = direct(&poly, &lab_cfg(), 300);
     let first_t1: Vec<usize> = (0..300).filter(|&g| bytes[3 * g] & 3 == 1).take(2).collect();
     ok("trace: the first two turn-1 games, by number", t["id"] == 3 && t["error"] == "" && games.len() == 2
         && games.iter().zip(&first_t1).all(|(g, &want)| g["game"] == want + 1 && g["turn"] == 1));

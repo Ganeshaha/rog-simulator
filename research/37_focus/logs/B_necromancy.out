@@ -1,0 +1,5 @@
+convert: 0.25s
+convert: 0.27s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+B_necromancy       6.6  60.9  88.9 | 29.65  0.00  0.29   0.73 |  82.7  14.1   0.0 |  31.32 +/- 0.13    42.17 +/- 0.16    37.90 +/- 0.14    46.22 +/- 0.16    40.48 +/- 0.15
+quick B_necromancy done

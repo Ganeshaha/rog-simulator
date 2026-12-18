@@ -19,12 +19,14 @@ mod expand;
 mod plan;
 mod game;
 mod deck;
+pub mod ww;
 
 pub use tables::*;
 pub use expand::*;
 pub use plan::*;
 pub use game::*;
 pub use deck::*;
+pub use ww::{WinWeights, attempt_class_of, prot_cell, default_win_weights, line_turn, DEFAULT_WW};
 
 use std::collections::HashMap;
 use std::hash::{BuildHasherDefault, Hasher};
@@ -45,30 +47,52 @@ pub const T_LEG: u16 = 128;
 pub const T_TOK: u16 = 256;
 
 // ---------------------------------------------------------------- backup (protection for the attempt)
-pub const P_FOW: u16 = 1;
-pub const P_PACT: u16 = 2;
-pub const P_FIERCE: u16 = 4;
-pub const P_SWAT: u16 = 8;
-pub const P_DAZE: u16 = 16;
-pub const P_MISDIR: u16 = 32;
-pub const P_CMDR: u16 = 64;
-pub const P_MISSTEP: u16 = 128;
-pub const P_CTRU: u16 = 256;
-pub const P_BLAST: u16 = 512;
-pub const P_FON: u16 = 1024;
+/// research/28_field: the protection mask is 32 bits wide (it was u16, and bits 1..32768 were all used). Bits 0..15 are the
+/// pieces of before, unchanged; Flare of Duplication has bits 16 and 17.
+pub type Bk = u32;
+pub const P_FOW: Bk = 1;
+pub const P_PACT: Bk = 2;
+pub const P_FIERCE: Bk = 4;
+pub const P_SWAT: Bk = 8;
+pub const P_DAZE: Bk = 16;
+pub const P_MISDIR: Bk = 32;
+pub const P_CMDR: Bk = 64;
+pub const P_MISSTEP: Bk = 128;
+pub const P_CTRU: Bk = 256;
+pub const P_BLAST: Bk = 512;
+pub const P_FON: Bk = 1024;
 /// Defense Grid on the battlefield (in hand it protects nothing)
-pub const P_GRID: u16 = 2048;
+pub const P_GRID: Bk = 2048;
 /// Vexing Bauble on the battlefield, with a mana left to sacrifice it once the attempt has resolved
-pub const P_BAUBLE: u16 = 4096;
+pub const P_BAUBLE: Bk = 4096;
 /// Conqueror's Flail on one of our creatures
-pub const P_FLAIL: u16 = 8192;
+pub const P_FLAIL: Bk = 8192;
 /// the free counterspells in hand: Vexing Bauble in play counters them as well
-pub const P_HAND_FREE: u16 = P_FOW | P_PACT | P_FIERCE | P_SWAT | P_DAZE | P_MISDIR | P_CMDR | P_MISSTEP | P_SHOAL;
+pub const P_HAND_FREE: Bk = P_FOW | P_PACT | P_FIERCE | P_SWAT | P_DAZE | P_MISDIR | P_CMDR | P_MISSTEP | P_SHOAL;
 /// Disrupting Shoal with another blue card to exile
-pub const P_SHOAL: u16 = 16384;
+pub const P_SHOAL: Bk = 16384;
 /// the attempt cannot be countered: Boseiju's mana paid for it, or Mistrise Village's ability was used first
-pub const P_UNC: u16 = 32768;
-pub const PROT_FREE: u16 = P_HAND_FREE | P_GRID | P_BAUBLE | P_FLAIL | P_UNC;
+pub const P_UNC: Bk = 32768;
+/// research/28_field (owner's rulings, 2026-12-18): Flare of Duplication cast for free by sacrificing a nontoken red creature
+/// (Rograkh) that the attempt does not need. It copies an opponent's counterspell aimed at the attempt, with the copy
+/// retargeted at that counterspell (or copies our own instant or sorcery: the copy resolves if the original is countered).
+/// Either way it answers one counterspell, a free counterspell of ours. Not on the lines that target Rograkh (polymorphs,
+/// Proteus Staff, Lukka, Shifting Shadow): sacrificing him fizzles them.
+pub const P_FLARE: Bk = 1 << 16;
+/// research/28_field: Flare of Duplication hard cast ({1}{R}{R} left after the attempt), on any line; a paid counterspell
+/// like Force of Negation hard cast
+pub const P_FLARE_HARD: Bk = 1 << 17;
+/// research/30_engine_fixes (`--splitKinds true`): the red blast that can be cast is Redirect Lightning, which also changes
+/// the target of an ability (Otawara's channel, Orcish Bowmasters' trigger). Always together with P_BLAST; it adds nothing
+/// to the protection cell of before (prot_cell), only to the typed bits of the result word (see optimize).
+pub const P_RL: Bk = 1 << 18;
+pub const PROT_FREE: Bk = P_HAND_FREE | P_GRID | P_BAUBLE | P_FLAIL | P_UNC | P_FLARE;
+/// names of the bits after the sixteen of PROT_NAMES in tables.rs
+pub const PROT_NAMES_X: [&str; 3] = ["Flare of Duplication (free, Rograkh sacrificed)", "Flare of Duplication (hard cast)", "(the red blast is Redirect Lightning)"];
+/// The protection bits of a card in hand (PB of tables.rs, widened): Flare of Duplication has none of its own there, it is
+/// decided per attempt in `backup_mask`; for the planner's "is there protection in hand" it counts as both.
+#[inline]
+pub fn pb(k: u8) -> Bk { if k == FLARE { P_FLARE | P_FLARE_HARD } else { PB[k as usize] as Bk } }
 
 #[inline]
 pub fn kt(k: u8) -> u16 { KT[k as usize] }
@@ -76,14 +100,16 @@ pub fn kt(k: u8) -> u16 { KT[k as usize] }
 pub fn km(k: u8) -> u8 { KM[k as usize] }
 #[inline]
 pub fn is_blank(k: u8) -> bool { (k >= BLANK0 && k < NEW0) || k == REMORA || k == RHYSTIC }
-pub fn bk_level(m: u16) -> u8 { if m & PROT_FREE != 0 { 2 } else if m != 0 { 1 } else { 0 } }
-pub fn prot_names(m: u16) -> Vec<&'static str> {
-    (0..PROT_NAMES.len()).filter(|i| m & (1 << i) != 0).map(|i| PROT_NAMES[i]).collect()
+pub fn bk_level(m: Bk) -> u8 { if m & PROT_FREE != 0 { 2 } else if m != 0 { 1 } else { 0 } }
+pub fn prot_names(m: Bk) -> Vec<&'static str> {
+    let mut v: Vec<&'static str> = (0..PROT_NAMES.len()).filter(|i| m & (1 << i) != 0).map(|i| PROT_NAMES[i]).collect();
+    for (i, n) in PROT_NAMES_X.iter().enumerate() { if m & (1 << (16 + i)) != 0 { v.push(n); } }
+    v
 }
 /// Overmaster only protects an instant or sorcery. Its bit is the red blasts' own: for any other attempt it counts for
 /// nothing, unless a red blast is in hand as well.
-pub fn spell_only(bk: u16, hand: &Hand, k: u8) -> u16 {
-    if bk & P_BLAST != 0 && kt(k) & (T_INST | T_SORC) == 0 && !hand.contains(&BLAST_R) { bk & !P_BLAST } else { bk }
+pub fn spell_only(bk: Bk, hand: &Hand, k: u8) -> Bk {
+    if bk & P_BLAST != 0 && kt(k) & (T_INST | T_SORC) == 0 && !hand.contains(&BLAST_R) && !hand.contains(&REDIRL) { bk & !(P_BLAST | P_RL) } else { bk }
 }
 pub fn kid(key: &str) -> Option<u8> { KN.iter().position(|&k| k == key).map(|i| i as u8) }
 
@@ -408,22 +434,30 @@ impl PayMemo {
 
 /// Which backup pieces are usable once the attempt has been cast. rm1/rm2: cards leaving the hand for the attempt,
 /// pools: possible mana pools after paying for it, cmd_on: a commander is still on the battlefield.
-pub fn backup_mask(memo: &mut PayMemo, hand: &[u8], bf: &[u16], mut rm1: i32, mut rm2: i32, pools: &[Pool], cmd_on: bool, minus_shot: bool) -> u16 {
-    let mut present: u16 = 0;
+/// research/28_field: `flare` says what Flare of Duplication in hand can do for this attempt: 0 nothing (the list's Flare is a
+/// ritual copy only, `--flareProt false`), 1 hard cast only (the attempt targets Rograkh), 2 also free by sacrificing a
+/// nontoken red creature on the battlefield (the attempt does not need it). Without Flare in hand the mask is the one of before.
+pub fn backup_mask(memo: &mut PayMemo, hand: &[u8], bf: &[u16], mut rm1: i32, mut rm2: i32, pools: &[Pool], cmd_on: bool, minus_shot: bool, flare: u8) -> Bk {
+    let mut present: Bk = 0;
     let mut blue = 0;
+    let mut has_flare = false;
+    let mut has_rl = false;
     for &k in hand {
         if k as i32 == rm1 { rm1 = -1; continue; }
         if k as i32 == rm2 { rm2 = -1; continue; }
         if km(k) & U != 0 { blue += 1; }
-        present |= PB[k as usize] & !(P_GRID | P_BAUBLE | P_FLAIL | P_UNC);
+        if k == FLARE { has_flare = true; }
+        if k == REDIRL { has_rl = true; }
+        present |= PB[k as usize] as Bk & !(P_GRID | P_BAUBLE | P_FLAIL | P_UNC);
     }
-    let mut grid: u16 = 0;
+    let mut grid: Bk = 0;
     for &c in bf {
         let k = (c & 255) as u8;
         if k == GRID { grid |= P_GRID; } else if k == BAUBLE { grid |= P_BAUBLE; } else if k == FLAIL && (c >> 10) & 1 != 0 { grid |= P_FLAIL; }
     }
     if grid & P_BAUBLE != 0 { present &= !P_HAND_FREE; }
-    if present == 0 { return grid; }
+    let flare_on = has_flare && flare > 0;
+    if present == 0 && !flare_on { return grid; }
     let mut m = grid | (present & (P_PACT | P_MISSTEP));
     if blue >= 2 { m |= present & (P_FOW | P_MISDIR | P_SHOAL); }
     if blue >= 3 { m |= present & P_CMDR; }
@@ -431,23 +465,66 @@ pub fn backup_mask(memo: &mut PayMemo, hand: &[u8], bf: &[u16], mut rm1: i32, mu
     if present & P_DAZE != 0 {
         for &c in bf { if IS_ISLAND[(c & 255) as usize] != 0 { m |= P_DAZE; break; } }
     }
+    let mut shots: i32 = if minus_shot { -1 } else { 0 };
+    for &c in bf { let k = (c & 255) as u8; if k == PETAL || k == TREASURE { shots += 1; } }
+    let mut can = |g: i32, u: i32, r: i32| -> bool {
+        for p in pools {
+            let mut q = *p;
+            if shots > 0 { q[7] += shots; }
+            if !memo.pay(&q, g, u, 0, r).is_empty() { return true; }
+        }
+        false
+    };
     if present & (P_CTRU | P_BLAST | P_FON) != 0 {
-        let mut shots: i32 = if minus_shot { -1 } else { 0 };
-        for &c in bf { let k = (c & 255) as u8; if k == PETAL || k == TREASURE { shots += 1; } }
-        let mut can = |g: i32, u: i32, r: i32| -> bool {
-            for p in pools {
-                let mut q = *p;
-                if shots > 0 { q[7] += shots; }
-                if !memo.pay(&q, g, u, 0, r).is_empty() { return true; }
-            }
-            false
-        };
         if present & P_CTRU != 0 && can(0, 1, 0) { m |= P_CTRU; }
-        if present & P_BLAST != 0 && can(0, 0, 1) { m |= P_BLAST; }
+        if present & P_BLAST != 0 && can(0, 0, 1) { m |= P_BLAST; if has_rl { m |= P_RL; } }
         if present & P_FON != 0 && can(1, 2, 0) { m |= P_FON; }
+    }
+    if flare_on {
+        // free: a nontoken red creature to sacrifice (it is our turn); Vexing Bauble in play counters a spell cast for no mana
+        let red = bf.iter().any(|&c| { let k = (c & 255) as u8; kt(k) & T_CRE != 0 && kt(k) & T_TOK == 0 && km(k) & R != 0 });
+        if flare == 2 && red && grid & P_BAUBLE == 0 { m |= P_FLARE; } else if can(1, 0, 2) { m |= P_FLARE_HARD; }
     }
     m
 }
+
+/// research/30_engine_fixes (Cfg::tutor_prot): the protection of an attempt when a tutored card left in hand (W_ANY or W_IS
+/// not spent on the line: not rm1 / rm2) may be fetched as protection instead. Every protection kind of the list still in the
+/// library is tried in place of the wildcard; the best by the win-weights value of the attempt (class `cls`, turn `turn`) is
+/// kept, the first in `Ctx::prot_kinds` on a tie (without a table: by protection level). Returns (mask, wildcard, kind); the
+/// wildcard is 0 when the plain mask is as good or there is nothing to fetch.
+pub fn tutor_prot_mask(ctx: &mut Ctx, s: &St, bf: &[u16], rm1: i32, rm2: i32, pools: &[Pool], cmd_on: bool, minus_shot: bool, flare: u8, cls: u32, turn: i32, base: Bk) -> (Bk, i32, i32) {
+    if !ctx.tutor_prot { return (base, 0, 0); }
+    let (mut r1, mut r2) = (rm1, rm2);
+    let mut w: i32 = 0;
+    for &k in s.hand.iter() {
+        if k as i32 == r1 { r1 = -1; continue; }
+        if k as i32 == r2 { r2 = -1; continue; }
+        if k == W_ANY && w == 0 { w = W_ANY as i32; }
+        if k == W_IS && w != W_ANY as i32 { w = W_IS as i32; }
+    }
+    if w == 0 { return (base, 0, 0); }
+    let score = |ctx: &Ctx, bk: Bk| -> (i32, f64) {
+        let lvl = bk_level(bk) as i32;
+        match &ctx.ww { Some(t) => (if lvl >= ctx.need_backup.min(2) { 1 } else { 0 }, t.value(cls, false, turn, bk)), None => (lvl, (bk.count_ones() as f64)) }
+    };
+    let mut best = (base, 0i32, 0i32);
+    let mut bs = score(ctx, base);
+    let kinds = ctx.prot_kinds.clone();
+    for x in kinds {
+        if !lib_avail(s, ctx, x) { continue; }
+        let mut h: Vec<u8> = s.hand.iter().copied().collect();
+        if let Some(i) = h.iter().position(|&k| k as i32 == w) { h[i] = x; } else { continue; }
+        let bk = backup_mask(&mut ctx.memo, &h, bf, rm1, rm2, pools, cmd_on, minus_shot, flare) | (base & P_UNC);
+        let sc = score(ctx, bk);
+        if sc.0 > bs.0 || (sc.0 == bs.0 && sc.1 > bs.1 + 1e-12) { bs = sc; best = (bk, w, x as i32); }
+    }
+    best
+}
+
+/// `Ctx::flare` from its fields (so it can be an argument next to `&mut ctx.memo`)
+#[inline]
+pub fn flare_mode(flare_prot: bool, sac_ok: bool) -> u8 { if !flare_prot { 0 } else if sac_ok { 2 } else { 1 } }
 
 // ---------------------------------------------------------------- position keys and the visited set
 /// Every field of the state packed into 16-bit units (the battlefield in sorted order, so two orders of the same
@@ -681,6 +758,50 @@ pub struct Cfg {
     /// Peat Bog, Ebon Stronghold and Phyrexian Tower (sacrificing a creature) can pay for Vampiric Tutor in the upkeep.
     /// false: as before (they cannot).
     pub upkeep_lands: bool,
+    /// research/25_win_weights: the value table of an attempt (see `ww`), `--winWeights <file>`; None (`--winWeights false`, the
+    /// default of `Cfg::default()`; the binaries load ww::DEFAULT_WW unless given `--winWeights false`): the mulligans of before,
+    /// byte for byte
+    pub win_weights: Option<std::sync::Arc<WinWeights>>,
+    /// with win weights: 2 (default) keeps a hand when V of its best keep is at least the expected V of mulliganing once more
+    /// (optimal stopping, thresholds by simulation for the list, see `Game::mull_values`), and bottoms by V; 1 keeps by the rule
+    /// of before (any sure line by keepTurn) and only bottoms by V
+    pub ww_mull: i32,
+    /// with win weights: the stopping thresholds per mulligan (`--mullValues v0,v1,...`, from `optimize mull`); empty: simulated
+    /// when first needed
+    pub mull_values: Vec<f64>,
+    /// with win weights: hands per mulligan level for the simulated thresholds
+    pub mull_hands: i32,
+    /// research/26_verify_mull: with win weights, the mulligan does not know the game's drawn turn of the first opposing
+    /// creature (Divergent Transformations' second target, `Ctx::opp_cre_turn`, a fact about the opponents' future draws): a
+    /// hand with Divergent is valued as the expectation over that turn's odds (OPP_CREATURE). false (default): as before, the
+    /// mulligan's planner sees the game's own draw.
+    pub mull_div_blind: bool,
+    /// research/26_verify_mull (a what-if): with win weights, the value of a hand with no sure line by turn 3, per hand size
+    /// (`--mullNoLine v7,v6,v5,v4,v3`; measured by `optimize calib --keepN n`). Such a hand is then kept (best cards by
+    /// priority) when that value is at least the value of mulliganing again. Empty (default): no sure line = mulligan, as before.
+    pub mull_no_line: Vec<f64>,
+    /// research/28_field: Flare of Duplication in hand protects the attempt (`backup_mask`, P_FLARE / P_FLARE_HARD), as the
+    /// owner ruled. false: it only copies a ritual, the model of research/16. A list without Flare is the same either way.
+    pub flare_prot: bool,
+    /// research/28_field: the game log (run --trace) names every card Tainted Pact or Demonic Consultation exiles. Log only.
+    pub dig_log: bool,
+    /// research/30_engine_fixes (owner's ruling): with the attempt in hand, a tutor that is not needed for it may fetch
+    /// protection (Force of Will, Pact of Negation, Fierce Guardianship, Deflecting Swat, ... or Defense Grid). The win checks
+    /// try every protection card left in the library for a spare tutored card and keep the one worth most by the win-weights
+    /// table (by protection level without one). false (default): as before, a spare tutor fetches nothing.
+    pub tutor_prot: bool,
+    /// research/30_engine_fixes: Redirect Lightning and Scheming Symmetry are kinds of their own (REDIRL, SYMM) instead of a red
+    /// blast and Imperial Seal. The engine plays them the same; the result word can then tell Redirect Lightning from the other
+    /// blasts, and an earlier Scheming Symmetry (the opponent's free tutor). false (default): the kinds of before.
+    pub split_kinds: bool,
+    /// research/30_engine_fixes: `optimize` writes the typed bits of the result word (bits 21..29: Deflecting Swat, Redirect
+    /// Lightning, Force of Will / Pact of Negation, a library search on the attempt turn, lands, a spell cast for no mana this
+    /// turn, Scheming Symmetry on an earlier turn). false (default): the word of before.
+    pub word_extra: bool,
+    /// 2026-12-18 (owner): not the starting player with Gemstone Caverns put in play before the game, Vampiric or Mystical
+    /// Tutor is cast on an opponent's turn before our first, with the Caverns' mana: the Caverns has untapped again by our
+    /// turn 1. Modelled as the turn-1 upkeep tutor paid by the Caverns without tapping it. false: as before.
+    pub caverns0: bool,
 }
 impl Default for Cfg {
     fn default() -> Self {
@@ -689,14 +810,24 @@ impl Default for Cfg {
             opp_hand: 6, p_first: 0.25, ragavan_hits: true, necro: true, oracle: true, divergent_strict: false, use_powder: true,
             prefer_backup: true, wheel: 0, wheel_keep: 0, wheel_cf: true, intent_led: true, cantrips: true, max_nodes: 150000, wait_backup: 0, keep_prot: 0, offer_treasure: true, remora_draws: 0, rhystic_draws: 0, tapped_lands: 3, powder_keeps: 0,
             breach_win: true, breach_fuel: 3, consult_safe: true, powder_london: false, redirect_stops: true, divergent_odds: true, upkeep_lands: true,
+            win_weights: None, ww_mull: 2, mull_values: Vec::new(), mull_hands: 8000, mull_div_blind: false, mull_no_line: Vec::new(),
+            flare_prot: true, dig_log: false, tutor_prot: false, split_kinds: false, word_extra: false, caverns0: false,
         }
     }
 }
 impl Cfg {
+    /// research/26: the value of a hand of `keep_n` cards with no sure line (`--mullNoLine`), None when not given.
+    pub fn no_line_value(&self, keep_n: usize) -> Option<f64> {
+        if self.mull_no_line.is_empty() { return None; }
+        let i = 7usize.saturating_sub(keep_n).min(self.mull_no_line.len() - 1);
+        Some(self.mull_no_line[i])
+    }
     /// The setting names (the --flags), oldest first.
-    pub const KEYS: [&'static str; 38] = ["maxTurn", "keepTurn", "floor", "t3at", "keepRisk", "gambleMin", "gambleMinPlay", "noMull", "K", "vT3", "oppHand",
+    pub const KEYS: [&'static str; 50] = ["maxTurn", "keepTurn", "floor", "t3at", "keepRisk", "gambleMin", "gambleMinPlay", "noMull", "K", "vT3", "oppHand",
         "pFirst", "ragavanHits", "necro", "oracle", "divergentStrict", "usePowder", "preferBackup", "wheel", "wheelKeep", "wheelCF", "intentLED", "cantrips", "maxNodes", "waitBackup", "keepProt", "offerTreasure", "remoraDraws", "rhysticDraws", "tappedLands", "powderKeeps",
-        "breachWin", "breachFuel", "consultSafe", "powderLondon", "redirectStops", "divergentOdds", "upkeepLands"];
+        "breachWin", "breachFuel", "consultSafe", "powderLondon", "redirectStops", "divergentOdds", "upkeepLands",
+        "winWeights", "wwMull", "mullValues", "mullHands", "mullDivBlind", "mullNoLine", "flareProt", "digLog",
+        "tutorProt", "splitKinds", "wordExtra", "caverns0"];
     /// `--key value` on the command line: booleans are "true" or not, numbers as JS `+value`.
     pub fn set(&mut self, key: &str, val: &str) -> bool {
         let num = || -> f64 { let v = val.trim(); if v.is_empty() { 0.0 } else { v.parse::<f64>().unwrap_or(f64::NAN) } };
@@ -711,6 +842,16 @@ impl Cfg {
             "wheelCF" => self.wheel_cf = b, "intentLED" => self.intent_led = b, "cantrips" => self.cantrips = b, "maxNodes" => self.max_nodes = num() as i64, "waitBackup" => self.wait_backup = int(), "keepProt" => self.keep_prot = int(), "offerTreasure" => self.offer_treasure = b, "remoraDraws" => self.remora_draws = int(), "rhysticDraws" => self.rhystic_draws = int(), "tappedLands" => self.tapped_lands = int(), "powderKeeps" => self.powder_keeps = int(),
             "breachWin" => self.breach_win = b, "breachFuel" => self.breach_fuel = int(), "consultSafe" => self.consult_safe = b,
             "powderLondon" => self.powder_london = b, "redirectStops" => self.redirect_stops = b, "divergentOdds" => self.divergent_odds = b, "upkeepLands" => self.upkeep_lands = b,
+            "winWeights" => {
+                self.win_weights = if val == "false" || val.trim().is_empty() { None } else {
+                    let p = if std::path::Path::new(val).exists() { std::path::PathBuf::from(val) } else { repo_root().join(val) };
+                    Some(std::sync::Arc::new(WinWeights::load(&p.to_string_lossy()).unwrap_or_else(|e| { eprintln!("{e}"); std::process::exit(1) })))
+                };
+            }
+            "wwMull" => self.ww_mull = int(), "mullHands" => self.mull_hands = int(), "mullDivBlind" => self.mull_div_blind = b, "flareProt" => self.flare_prot = b, "digLog" => self.dig_log = b,
+            "tutorProt" => self.tutor_prot = b, "splitKinds" => self.split_kinds = b, "wordExtra" => self.word_extra = b, "caverns0" => self.caverns0 = b,
+            "mullNoLine" => self.mull_no_line = val.split(',').filter(|x| !x.trim().is_empty()).map(|x| x.trim().parse::<f64>().unwrap_or(f64::NAN)).collect(),
+            "mullValues" => self.mull_values = val.split(',').filter(|x| !x.trim().is_empty()).map(|x| x.trim().parse::<f64>().unwrap_or(f64::NAN)).collect(),
             _ => return false,
         }
         true
@@ -750,6 +891,8 @@ pub struct Ctx {
     pub opp_cre_turn: i32,
     /// see Cfg::upkeep_lands
     pub upkeep_lands: bool,
+    /// see Cfg::caverns0
+    pub caverns0: bool,
     pub risk: i32,
     pub max_risk: i32,
     pub fut: Option<Vec<u8>>,
@@ -776,6 +919,13 @@ pub struct Ctx {
     pub gris_gone: bool,
     pub has_cantrip: bool,
     pub wheel_goal: bool,
+    /// see Cfg::flare_prot
+    pub flare_prot: bool,
+    /// research/30_engine_fixes, see Cfg::tutor_prot: the protection kinds of the list a spare tutored card may be, in the order
+    /// tried (ties keep the first), and the value table that chooses among them
+    pub tutor_prot: bool,
+    pub prot_kinds: Vec<u8>,
+    pub ww: Option<std::sync::Arc<WinWeights>>,
     pub memo: PayMemo,
     pub seen: Seen,
     pub vbuf: Vec<Vec<Act>>,
@@ -791,6 +941,10 @@ impl Ctx {
         let n = self.need_cre[k as usize] as i32;
         if k == DIVERGENT && n == 1 && (s.t < self.opp_cre_turn || (!self.not_first && s.t <= 1)) { 2 } else { n }
     }
+    /// research/28_field: what Flare of Duplication can do for an attempt (`backup_mask`'s `flare`): `sac_ok`, the attempt does
+    /// not need our creature (it is not a polymorph, Proteus Staff, Lukka or Shifting Shadow aimed at Rograkh)
+    #[inline]
+    pub fn flare(&self, sac_ok: bool) -> u8 { flare_mode(self.flare_prot, sac_ok) }
     /// Silas (1UB) is only worth a branch when a second body / legendary / artifact does something
     pub fn silas_useful(&self, s: &St) -> bool {
         for &c in s.bf.iter() {
@@ -838,6 +992,13 @@ pub fn make_ctx(deck: &Deck, cfg: &Cfg) -> Ctx {
     wt_any.extend(slow_poly.iter().copied());
     if breach { wt_any.extend([BREACH, BFREEZE]); } // Lion's Eye Diamond is in WANY_ORDER already
     wt_any.extend(WANY_ORDER.iter().copied().filter(|&k| h(k)));
+    // research/30_engine_fixes: a tutored card may be protection. Defense Grid as the tutored card is cast like any rock, and
+    // only while the search wants protection (see expand); the counterspells are taken in the win checks (tutor_prot_mask).
+    let prot_kinds: Vec<u8> = if cfg.tutor_prot {
+        [PACTNEG, FOW, SWAT, FIERCE, MISDIR, DAZE, SHOAL, COMMANDEER, MISSTEP, FON, REDIRL, BLAST_R, CTR_U, OFFER, FLARE].into_iter()
+            .filter(|&k| h(k) && (k != FLARE || cfg.flare_prot)).collect()
+    } else { Vec::new() };
+    if cfg.tutor_prot && h(GRID) { wt_any.push(GRID); }
     let mut wt_is: Vec<u8> = win_kinds.iter().copied().filter(|&k| kt(k) & (T_INST | T_SORC) != 0).collect();
     if breach { wt_is.push(BFREEZE); }
     wt_is.extend(WIS_ORDER.iter().copied().filter(|&k| h(k)));
@@ -850,14 +1011,15 @@ pub fn make_ctx(deck: &Deck, cfg: &Cfg) -> Ctx {
         lib: [0; NK], is_win, need_cre, win_kinds, wt_any, wt_is, wt_so, wt_cs, breach, breach_fuel: cfg.breach_fuel, gyn_cap: (cfg.breach_fuel + 2).clamp(0, 63),
         consult_safe: cfg.consult_safe, poly_deck, has,
         opp_hand: cfg.opp_hand, ragavan_hits: cfg.ragavan_hits, gamble_min: cfg.gamble_min_play, last_turn: cfg.max_turn, max_nodes: cfg.max_nodes,
-        not_first: true, opp_cre_turn: 1, upkeep_lands: cfg.upkeep_lands, risk: 2, max_risk: 2, fut: None, budget_hit: false, nodes: 0, no_necro: false, oracle, need_backup: 0, want_backup: false, wait_backup: cfg.wait_backup, offer_on: cfg.offer_treasure && h(OFFER), tapped_lands: cfg.tapped_lands,
+        not_first: true, opp_cre_turn: 1, upkeep_lands: cfg.upkeep_lands, caverns0: cfg.caverns0, risk: 2, max_risk: 2, fut: None, budget_hit: false, nodes: 0, no_necro: false, oracle, need_backup: 0, want_backup: false, wait_backup: cfg.wait_backup, offer_on: cfg.offer_treasure && h(OFFER), tapped_lands: cfg.tapped_lands,
         has_necro_goal: is_win[NECRO as usize] != 0, has_other_goal,
         // Griselbrand is the only way the list wins (polymorphs, no Ad Nauseam, no Oracle combo): once he is exiled only Necropotence is left
         gris_only: h(GRISEL) && (polyish || rean) && is_win[ADN as usize] == 0 && !oracle, rean,
         // In such a list Tainted Pact as a tutor can exile him: lines without it are preferred
         pact_risk: h(PACT) && h(GRISEL) && (polyish || rean) && is_win[ADN as usize] == 0 && !oracle,
         has_wheel: h(WHEEL) || h(WINDFALL) || h(TWISTER), wheel_on: cfg.wheel > 0, intent_led: cfg.intent_led,
-        gris_gone: false, has_cantrip: false, wheel_goal: false,
+        gris_gone: false, has_cantrip: false, wheel_goal: false, flare_prot: cfg.flare_prot,
+        tutor_prot: cfg.tutor_prot && !prot_kinds.is_empty(), prot_kinds, ww: if cfg.tutor_prot { cfg.win_weights.clone() } else { None },
         memo: PayMemo::default(), seen: Seen::default(), vbuf: Vec::new(),
     }
 }

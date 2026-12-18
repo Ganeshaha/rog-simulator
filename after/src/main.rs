@@ -18,10 +18,17 @@ const USAGE: &str = "rogsim-after: analysis scripts of research/13..15 in Rust
   pipeline --label NAME (--trace FILE ...)|(--conv FILE ...) --stats FILE ... [--samples 5] [--seed N] [--out-dir DIR] [--final] [--sens]
   rate     <mode> <label> ... | <mode> --diff A B [C D ...] | <mode> --dd A B C D   [--runs-dir research/16_engine_additions/runs] [--necro-factor 1]
            [--necro-cycle DIR [--cycle-variant low|central|high] [--race-scale 1]]   (research/21: the Necropotence turn-cycle model)
+           [--values FILE]   (research/25: after-attempt values of the first list, per pod, for the engine's mulligan weights)
+           (research/28: DIR may be a comma-separated list; the field pods are added as columns when every list has them)
+           [--race-before DIR]   (research/26: an attempt on turn t x (1 - P(an opponent has won before it)), from DIR/cycle_<pod>.json
+                                  race, variant --cycle-variant, x --race-scale; the same for every list)
   verify   <trace> <dump.json> ...
   scenarios [--otawara] [--otawara-cost] [--trials 200000] [--seed 20261219] [--out-dir DIR] [--cards data/cards.json] [--extra-cards research/10_opponents/cards_extra.json] [--lists research/10_opponents/lists]
   cycle    [--trials 200000] [--seed 20261221] [--out-dir DIR] [--cards ...] [--extra-cards ...] [--lists ...]   (research/21: Necropotence turn-cycle tables)
   verify-pod <pod_dump.json> [--cards ...] [--extra-cards ...] [--lists ...]
+  scenarios|cycle --field FILE --field-cards FILE [--field-extra]   (research/28: each trial is an observed TopDeck table, its three
+           decks through the same rules; writes scn_field_removal(_qlow, _qhigh).json / cycle_field_removal.json; --field-extra
+           maps research/27's interaction groups onto the flags and writes *_field_removal_x*)
 
 rule switches (defaults = run_all.sh): --extra \"Burnt Offering;Sacrifice\" --strict 1 --no-intent 1 --opal 1 --grasp 1 --loop 0
   --standin \"Peer into the Abyss=Demonic Consultation;Yawgmoth's Will=Tainted Pact\"      --threads N (default 8; 0 = all cores)
@@ -34,14 +41,14 @@ const SWITCHES: [&str; 7] = ["--extra", "--strict", "--no-intent", "--opal", "--
 fn spec(cmd: &str) -> Option<(Vec<&'static str>, Vec<&'static str>, usize, usize)> {
     let sw = |v: &[&'static str]| -> Vec<&'static str> { let mut o = v.to_vec(); o.extend(SWITCHES); o };
     Some(match cmd {
-        "convert" => (vec!["--with-necro", "--legacy", "--all-variants", "--dominance", "--goryo-exile", "--adn-fix"], sw(&["--necro-cap", "--samples", "--seed", "--out", "--keep", "--threads", "--necro-early", "--necro-main"]), 1, 1),
+        "convert" => (vec!["--with-necro", "--legacy", "--all-variants", "--dominance", "--goryo-exile", "--adn-fix", "--gris2", "--adn-own", "--necro-gris", "--adn-life", "--led-loop"], sw(&["--necro-cap", "--adn-margin", "--led-fuel", "--samples", "--seed", "--out", "--keep", "--threads", "--necro-early", "--necro-main"]), 1, 1),
         "necro" => (vec![], sw(&["--samples", "--seed", "--keep", "--out", "--threads"]), 1, 1),
         "winrate" => (vec![], vec!["--judge", "--necro", "--necro-model", "--after", "--stuck", "--short", "--late", "--out", "--threads"], 2, 2),
         "pipeline" => (vec!["--final", "--sens"], sw(&["--label", "--trace", "--conv", "--stats", "--samples", "--seed", "--out-dir", "--out", "--keep", "--threads"]), 0, 0),
-        "rate" => (vec!["--diff", "--dd"], vec!["--runs-dir", "--necro-factor", "--threads", "--necro-cycle", "--cycle-variant", "--race-scale"], 2, 1000),
+        "rate" => (vec!["--diff", "--dd"], vec!["--runs-dir", "--necro-factor", "--threads", "--necro-cycle", "--cycle-variant", "--race-scale", "--values", "--race-before"], 2, 1000),
         "verify" => (vec![], vec!["--threads"], 2, 1000),
-        "cycle" => (vec![], vec!["--trials", "--seed", "--out-dir", "--cards", "--extra-cards", "--lists", "--threads"], 0, 0),
-        "scenarios" => (vec!["--otawara", "--otawara-cost"], vec!["--trials", "--seed", "--out-dir", "--cards", "--extra-cards", "--lists", "--threads"], 0, 0),
+        "cycle" => (vec!["--field-extra"], vec!["--trials", "--seed", "--out-dir", "--cards", "--extra-cards", "--lists", "--threads", "--field", "--field-cards"], 0, 0),
+        "scenarios" => (vec!["--otawara", "--otawara-cost", "--field-extra", "--typed"], vec!["--trials", "--seed", "--out-dir", "--cards", "--extra-cards", "--lists", "--threads", "--field", "--field-cards"], 0, 0),
         "verify-pod" => (vec![], vec!["--cards", "--extra-cards", "--lists", "--threads"], 1, 1),
         _ => return None,
     })
@@ -76,6 +83,9 @@ impl Args {
         c.strict = self.bool("--strict", c.strict); c.no_intent = self.bool("--no-intent", c.no_intent); c.opal = self.bool("--opal", c.opal);
         c.grasp = self.num("--grasp", c.grasp); c.loop_test = self.bool("--loop", c.loop_test);
         c.necro_cap = self.bool("--necro-cap", c.necro_cap); c.dominance = self.has("--dominance"); c.goryo_exile = self.has("--goryo-exile"); c.adn_fix = self.has("--adn-fix");
+        c.gris2 = self.has("--gris2"); c.adn_own = self.has("--adn-own"); c.necro_gris = self.has("--necro-gris");
+        c.adn_life = self.has("--adn-life"); c.adn_margin = self.num("--adn-margin", c.adn_margin);
+        c.led_loop = self.has("--led-loop"); c.led_fuel = self.num("--led-fuel", c.led_fuel);
         c.necro_early = self.num("--necro-early", c.necro_early); c.necro_main = self.bool("--necro-main", c.necro_main);
         c
     }
@@ -214,10 +224,29 @@ fn main() {
             let nf: f64 = a.num("--necro-factor", 1.0);
             // research/21_exploration: --necro-cycle DIR (cycle_<pod>.json from `cycle`) replaces the flat Necropotence value by the
             // turn-cycle model; --cycle-variant low|central|high, --race-scale X (default 1) for the sensitivity
+            // research/28_field: DIR may be several, comma separated; each pod's file is taken from the first that has it. The
+            // optional pods (rate::OPT_PODS) are loaded when a file is there, the three of before are needed
+            let find = |dirs: &str, p: &str| -> Option<String> { dirs.split(',').map(|d| format!("{}/cycle_{}.json", d.trim(), p)).find(|f| std::path::Path::new(f).exists()) };
+            let need = |dirs: &str, p: &str| -> String { find(dirs, p).unwrap_or_else(|| die(&format!("no cycle_{}.json in {}", p, dirs))) };
             let cyc: Option<std::collections::BTreeMap<String, rate::CycleModel>> = a.get("--necro-cycle").map(|cd| {
                 let var = a.get("--cycle-variant").map_or("central", |s| s.as_str()); let rs: f64 = a.num("--race-scale", 1.0);
-                rate::PODS.iter().map(|p| (p.to_string(), rate::CycleModel::load(&format!("{}/cycle_{}.json", cd, p), var, rs).unwrap_or_else(|e| die(&e)))).collect() });
-            let load = |labels: &[String]| -> Vec<rate::Lst> { labels.iter().map(|l| { let mut x = rate::Lst::load(&dir, l, nf).unwrap_or_else(|e| die(&e)); x.cycle = cyc.as_ref().map(|m| m.iter().map(|(k, v)| (k.clone(), rate::CycleModel { race: v.race, big: v.big, race_scale: v.race_scale })).collect()); x }).collect() };
+                let mut m: std::collections::BTreeMap<String, rate::CycleModel> = rate::PODS.iter().map(|p| (p.to_string(), rate::CycleModel::load(&need(cd, p), var, rs).unwrap_or_else(|e| die(&e)))).collect();
+                for p in rate::OPT_PODS { if let Some(f) = find(cd, p) { m.insert(p.to_string(), rate::CycleModel::load(&f, var, rs).unwrap_or_else(|e| die(&e))); } }
+                m });
+            // research/26_verify_mull: --race-before DIR, the chance an opponent has won before our attempt's turn (the same race
+            // chances as the cycle model, its variant and scale)
+            let rb: Option<std::collections::BTreeMap<String, [f64; 4]>> = a.get("--race-before").map(|cd| {
+                let var = a.get("--cycle-variant").map_or("central", |s| s.as_str()); let rs: f64 = a.num("--race-scale", 1.0);
+                let mut m: std::collections::BTreeMap<String, [f64; 4]> = rate::PODS.iter().map(|p| { let m = rate::CycleModel::load(&need(cd, p), var, 1.0).unwrap_or_else(|e| die(&e)); (p.to_string(), rate::before_from_race(&m.race, rs)) }).collect();
+                for p in rate::OPT_PODS { if let Some(f) = find(cd, p) { let c = rate::CycleModel::load(&f, var, 1.0).unwrap_or_else(|e| die(&e)); m.insert(p.to_string(), rate::before_from_race(&c.race, rs)); } }
+                m });
+            let load = |labels: &[String]| -> Vec<rate::Lst> { labels.iter().map(|l| { let mut x = rate::Lst::load(&dir, l, nf).unwrap_or_else(|e| die(&e)); x.cycle = cyc.as_ref().map(|m| m.iter().map(|(k, v)| (k.clone(), rate::CycleModel { race: v.race, big: v.big, race_scale: v.race_scale })).collect()); x.race_before = rb.clone(); x }).collect() };
+            // research/25_win_weights: --values FILE writes the after-attempt values of the first list (for the engine's mulligan weights)
+            if let Some(vf) = a.get("--values") {
+                let ls = load(&a.pos[1..2]);
+                let v = rate::values_json(&ls[0]).unwrap_or_else(|e| die(&e));
+                std::fs::write(vf, serde_json::to_string_pretty(&v).unwrap()).unwrap_or_else(|e| die(&e.to_string()));
+            }
             let lines = if a.has("--dd") { rate::dd_line(&load(&a.pos[1..])).map(|l| vec![l]) }
                 else if a.has("--diff") { rate::diff_table(&load(&a.pos[1..])) } else { rate::table(&load(&a.pos[1..])) };
             for l in lines.unwrap_or_else(|e| die(&e)) { println!("{}", l); }
@@ -238,6 +267,13 @@ fn main() {
         }
         "scenarios" | "verify-pod" | "cycle" => {
             let rd = |p: &str| -> Value { serde_json::from_slice(&std::fs::read(p).unwrap_or_else(|e| die(&format!("{}: {}", p, e)))).unwrap_or_else(|e| die(&e.to_string())) };
+            // research/28_field: --field FILE --field-cards FILE, the observed tables instead of the Blue Farm lists
+            let field = a.get("--field").map(|f| {
+                if argv[0] == "verify-pod" { die("verify-pod has no field mode"); }
+                let fc = a.get("--field-cards").unwrap_or_else(|| die("--field needs --field-cards"));
+                rogsim_after::pod::Pod::new_field(&rd(fc), &rd(f), a.has("--field-extra")).unwrap_or_else(|e| die(&e))
+            });
+            if field.is_none() && (a.has("--field-cards") || a.has("--field-extra")) { die("--field-cards / --field-extra need --field"); }
             let mut db = rd(a.get("--cards").map_or("data/cards.json", |s| s.as_str()));
             let ex = rd(a.get("--extra-cards").map_or("research/10_opponents/cards_extra.json", |s| s.as_str()));
             for (k, v) in ex.as_object().unwrap() { db[k.as_str()] = v.clone(); }
@@ -245,16 +281,21 @@ fn main() {
             let mut files: Vec<_> = std::fs::read_dir(dir).unwrap_or_else(|e| die(&format!("{}: {}", dir, e))).filter_map(|e| e.ok()).map(|e| e.path()).filter(|p| p.extension().map_or(false, |x| x == "txt")).collect();
             files.sort();
             let lists: Vec<String> = files.iter().map(|f| std::fs::read_to_string(f).unwrap()).collect();
-            let pod = rogsim_after::pod::Pod::new(&db, &lists).unwrap_or_else(|e| die(&e));
+            let pod = match field { Some(p) => p, None => rogsim_after::pod::Pod::new(&db, &lists).unwrap_or_else(|e| die(&e)) };
             if argv[0] == "cycle" {
                 // research/21_exploration: the Necropotence turn-cycle tables, one per pod (the removal pods have the same
                 // tables as their counterspell-only twins: removal plays no part in the cycle model)
                 let trials: usize = a.num("--trials", 200000); let seed: u64 = a.num("--seed", 20261221);
                 let dir = a.get("--out-dir").cloned().unwrap_or(".".into());
                 std::fs::create_dir_all(&dir).ok();
-                for (name, farms) in [("3farm_removal", 3usize), ("2farm_removal", 2), ("3farm", 3)] {
+                let fname = if pod.extra { "field_removal_x" } else { "field_removal" };
+                let bf_pods = [("3farm_removal", 3usize), ("2farm_removal", 2), ("3farm", 3)];
+                let field_pods = [(fname, 3usize)];
+                let list: &[(&str, usize)] = if pod.tables.is_empty() { &bf_pods } else { &field_pods };
+                for &(name, farms) in list {
                     let c = rogsim_after::pod::necro_cycle(&pod, farms, trials, seed);
-                    let note = format!("{} Blue Farm opponents; Necropotence turn cycle (research/21_exploration), {} trials", farms, trials);
+                    let note = if pod.tables.is_empty() { format!("{} Blue Farm opponents; Necropotence turn cycle (research/21_exploration), {} trials", farms, trials) }
+                        else { format!("research/28_field: the three opponents of an observed TopDeck table ({} tables){}; Necropotence turn cycle, {} trials", pod.tables.len(), if pod.extra { ", --field-extra" } else { "" }, trials) };
                     std::fs::write(format!("{}/cycle_{}.json", dir, name), serde_json::to_string_pretty(&c.to_json(&note)).unwrap()).unwrap_or_else(|e| die(&e.to_string()));
                     let j = c.to_json(&note);
                     for v in ["low", "central", "high", "harsh"] { println!("{} {}: race by our Necropotence turn 1/2/3 = {:.3} / {:.3} / {:.3}; attempts {:.3}, wins {:.3} per opponent turn", name, v,
@@ -273,6 +314,7 @@ fn main() {
                 std::fs::create_dir_all(&dir).ok();
                 rogsim_after::pod::OTAWARA.store(a.has("--otawara"), std::sync::atomic::Ordering::Relaxed);
                 rogsim_after::pod::OTAWARA_COST.store(a.has("--otawara-cost"), std::sync::atomic::Ordering::Relaxed);
+                rogsim_after::pod::TYPED.store(a.has("--typed"), std::sync::atomic::Ordering::Relaxed);
                 for (name, v) in rogsim_after::pod::scenarios(&pod, trials, seed) {
                     std::fs::write(format!("{}/{}", dir, name), serde_json::to_string(&v).unwrap()).unwrap_or_else(|e| die(&e.to_string()));
                     println!("wrote {}/{}", dir, name);

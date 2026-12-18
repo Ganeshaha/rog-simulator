@@ -24,3 +24,7 @@ research/*/tmp/
 research/18_overnight/old_noLondon/
 # raw web pages fetched for research/19_web (other sites' HTML; the extracted lists are kept)
 research/19_web/raw/
+research/27_topdeck/raw/
+research/27_topdeck/field/
+data/images/
+target_*/

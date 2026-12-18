@@ -1,6 +1,8 @@
 'use strict';
 /*
- * Deck lab: a local page for editing a Rograkh/Silas list and seeing what the change does to the numbers.
+ * Deck lab: a local page for the Rograkh/Silas lists. Tabs: Overview (the best list and the ranking), Lists (card images
+ * grouped by role, kept in data/images/), Results (gui/findings.json, built by tools/build_findings.js), Simulator (edit a
+ * list and see what the change does to its speed) and Guide. List names come from gui/lists.json.
  *
  *   node gui/server.js     then open http://localhost:4517  (opened for you; --no-open to skip, --port N, --threads N)
  *
@@ -20,6 +22,7 @@ const crypto = require('crypto');
 const { spawn, spawnSync } = require('child_process');
 const readline = require('readline');
 const SF = require('../tools/scryfall.js');
+const KINDS = require('../tools/kinds.js');
 
 const ROOT = path.join(__dirname, '..');
 const CACHE = path.join(ROOT, 'data', 'cache');
@@ -36,13 +39,22 @@ const MINE = [
   ['mine:B', 'decks/poly_rog.txt', 'Poly Rog (polymorph into Griselbrand)'],
 ];
 const ord = (n) => n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3rd' : n + 'th';
+// Names for the lists in decks/custom (gui/lists.json): "Our lists" first, in that order, then the older ones, then any other
+// saved list under the first line of its comment.
+function listNames() { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'lists.json'), 'utf8')); } catch (e) { return { ours: [], older: [] }; } }
 function listDecks() {
-  const out = [];
-  for (const [id, file, title] of MINE) if (fs.existsSync(path.join(ROOT, file))) out.push({ id, group: 'My lists', title, file });
-  if (fs.existsSync(CUSTOM)) for (const f of fs.readdirSync(CUSTOM).filter(f => f.endsWith('.txt')).sort()) {
-    const first = fs.readFileSync(path.join(CUSTOM, f), 'utf8').split(/\r?\n/)[0] || '';
-    out.push({ id: 'custom:' + f, group: 'Saved edits', title: first.startsWith('# ') ? first.slice(2) : f.replace(/\.txt$/, ''), file: 'decks/custom/' + f });
-  }
+  const out = [], N = listNames(), named = new Map();
+  N.ours.forEach((x, i) => named.set(x.file, { ...x, group: 'Our lists', order: i }));
+  N.older.forEach((x, i) => named.set(x.file, { ...x, group: 'Older lists', order: 100 + i }));
+  const custom = fs.existsSync(CUSTOM) ? fs.readdirSync(CUSTOM).filter(f => f.endsWith('.txt')).sort() : [];
+  const rows = custom.map((f) => {
+    const n = named.get(f), first = fs.readFileSync(path.join(CUSTOM, f), 'utf8').split(/\r?\n/)[0] || '';
+    const note = first.startsWith('# ') ? first.slice(2) : '';
+    return n ? { id: 'custom:' + f, group: n.group, title: n.name, tag: n.tag || '', about: n.about || note, file: 'decks/custom/' + f, order: n.order }
+      : { id: 'custom:' + f, group: 'Saved lists', title: note ? note.replace(/\s*\(.*$/, '').slice(0, 90) : f.replace(/\.txt$/, ''), about: note, file: 'decks/custom/' + f, order: 1000 };
+  }).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+  for (const { order, ...r } of rows) out.push(r);
+  for (const [id, file, title] of MINE) if (fs.existsSync(path.join(ROOT, file))) out.push({ id, group: 'Starting lists', title, file });
   const idx = path.join(ROOT, 'decks', 'tournament', 'index.json');
   if (fs.existsSync(idx)) for (const e of JSON.parse(fs.readFileSync(idx, 'utf8')))
     out.push({ id: 'tour:' + e.id, group: 'Tournament lists', title: `${ord(e.standing)} of ${e.players} · ${e.player} · ${e.date}`, file: e.file,
@@ -83,6 +95,7 @@ const KEY_NOTE = {
   SHADOW: 'cast on Rograkh; counted as a win in the next upkeep, when it turns him into Griselbrand', PSTAFF: 'counted as a win when it is activated ({2}{U}, at sorcery speed); once on the battlefield its ability cannot be countered',
   DIVERGENT: 'second target: an opponent\'s creature when there is one (30% / 70% / 90% of games on turns 1 / 2 / 3), else a second creature of ours',
   REVERSAL: 'untaps the mana rocks', STRINGS: 'untaps the two permanents that give the most mana (cipher is not simulated)', TWIDDLE: 'untaps the permanent that gives the most mana',
+  CHAIN: 'returns our own tapped Mana Vault / Grim Monolith / Sol Ring / moxen to hand to cast again untapped; each copy after the first sacrifices a tapped land (bouncing opponents\' permanents is not simulated)',
   SNAP: 'returns Rograkh (recast for free) and untaps two lands', INFERNAL: "only as a tutor with an empty hand (Lion's Eye Diamond in response)",
   PERSONAL: 'a sorcery to the top of the library', LDVAULT: 'treated as: any card to the top of the library, in your own main phase',
   DEPL_B: 'enters tapped, two uses of BB; can pay for Vampiric Tutor in the upkeep (the second B is lost)', DEPL_U: 'enters tapped, two uses of UU', SACL_U: 'enters tapped; can be sacrificed for UU', SACL_B: 'enters tapped; can be sacrificed for BB, also for Vampiric Tutor in the upkeep (the second B is lost)', SACL_R: 'enters tapped; can be sacrificed for RR',
@@ -237,7 +250,7 @@ function startLab() {
   });
   return new Promise((resolve, reject) => { asked.set('hello', { resolve, reject }); tell({ op: 'hello' }); }).then((m) => { labInfo = { threads: m.threads, defaults: m.defaults }; });
 }
-const tell = (m) => { lab.stdin.write(JSON.stringify(m) + '\n'); };
+const tell = (m) => { if (!lab) throw new Error('No simulator running (started with --no-lab).'); lab.stdin.write(JSON.stringify(m) + '\n'); };
 /** A request with one answer (classify, trace). */
 const ask = (m) => new Promise((resolve, reject) => { m.id = nextAsk++; asked.set(m.id, { resolve, reject }); tell(m); });
 function onChunk(m) {
@@ -307,6 +320,16 @@ async function api(req, res, url) {
     if (bad.length) return send(res, 500, { error: 'No card data for: ' + bad.join(', ') });
     await classify(names);
     return send(res, 200, { id: d.id, title: d.title, group: d.group, meta: d.meta || null, commanders, cards: names.map(cardView) });
+  }
+  if (p === '/api/gallery') { // the Card gallery tab: a list's cards with their kind, no simulation needed
+    const d = findDeck(url.searchParams.get('id')); if (!d) return send(res, 404, { error: 'No such list.' });
+    const { names, commanders } = readList(d.file);
+    let bad = []; try { bad = await ensureNames(names.concat(commanders)); } catch (e) { /* offline: show what we have */ }
+    const counts = new Map(); for (const n of names) counts.set(n, (counts.get(n) || 0) + 1);
+    const view = (n, count) => { const c = info(n) || {}; return { name: n, count, key: KINDS.NAME2KEY[n] || null, type: c.type_line || '', cost: c.mana_cost || '',
+      cmc: c.cmc || 0, text: c.oracle_text || '', produces: c.produced_mana || [], note: NAME_NOTE[n] || KEY_NOTE[KINDS.NAME2KEY[n]] || '' }; };
+    return send(res, 200, { id: d.id, title: d.title, group: d.group, missing: bad,
+      commanders: commanders.map(n => view(n, 1)), cards: [...counts].map(([n, k]) => view(n, k)) });
   }
   if (p === '/api/suggest') {
     const q = (url.searchParams.get('q') || '').trim().toLowerCase(); if (q.length < 2) return send(res, 200, { names: [] });
@@ -385,7 +408,7 @@ async function api(req, res, url) {
   }
   if (p === '/api/delete' && req.method === 'POST') {
     const body = await readBody(req); const d = findDeck(body.deckId);
-    if (!d || d.group !== 'Saved edits') return send(res, 400, { error: 'Only lists saved here can be deleted.' });
+    if (!d || d.group !== 'Saved lists') return send(res, 400, { error: 'Only lists saved here can be deleted.' });
     fs.unlinkSync(path.join(ROOT, d.file));
     return send(res, 200, { ok: true });
   }
@@ -404,23 +427,58 @@ function saveList(title, cards) {
   fs.writeFileSync(path.join(CUSTOM, slug + '.txt'), ['# ' + title, '~~Commanders~~', '1 Rograkh, Son of Rohgahh', '1 Silas Renn, Seeker Adept', '', '~~Mainboard~~'].concat(cards.map(nm => '1 ' + nm)).join('\n') + '\n');
   return 'custom:' + slug + '.txt';
 }
+// ---------------------------------------------------------------- card images (Card gallery tab, card previews)
+// Scryfall's image for a card, fetched once by exact name and kept in data/images/ (gitignored). Only the card name is sent.
+const IMAGES = path.join(ROOT, 'data', 'images');
+let noLab = false;
+let imgQueue = Promise.resolve();
+const imgFile = (name) => path.join(IMAGES, name.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '') + '.jpg');
+async function cardImage(res, name) {
+  name = SF.front(name).slice(0, 200); if (!name) return send(res, 400, 'No card name.', 'text/plain');
+  const file = imgFile(name);
+  if (!fs.existsSync(file)) {
+    // one download at a time, about two a second, backing off when Scryfall says to slow down
+    const job = imgQueue.then(async () => {
+      if (fs.existsSync(file)) return;
+      const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+      let r;
+      for (let tries = 0; tries < 4; tries++) {
+        r = await fetch('https://api.scryfall.com/cards/named?format=image&version=normal&exact=' + encodeURIComponent(name), { headers: { 'User-Agent': 'rog-simulator/1.0', Accept: 'image/*' } });
+        await wait(600);                       // the card-name endpoint allows about two requests a second
+        if (r.status !== 429) break;
+        await wait(3000 * (tries + 1));        // rate limited: back off and try again
+      }
+      if (!r.ok) throw new Error('Scryfall has no image for ' + name + ' (HTTP ' + r.status + ')');
+      fs.mkdirSync(IMAGES, { recursive: true });
+      fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
+    });
+    imgQueue = job.catch(() => {});
+    await job;
+  }
+  res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'max-age=604800' });
+  res.end(fs.readFileSync(file));
+}
 async function main() {
   const args = process.argv.slice(2); const pi = args.indexOf('--port'); const port = pi >= 0 ? +args[pi + 1] : 4517;
   const ti = args.indexOf('--threads'); if (ti >= 0 && +args[ti + 1] > 0) labArgs = ['--threads', String(Math.round(+args[ti + 1]))];
-  buildLab();
-  ENGINE = crypto.createHash('sha1').update(fs.readFileSync(EXE)).digest('hex').slice(0, 12);
-  await startLab();
-  process.on('exit', () => { closing = true; try { lab.kill(); } catch (e) { /* already gone */ } });
-  const stale = pruneCache(); if (stale) console.log(`Removed ${stale} saved results from an older version of the simulator.`);
+  noLab = args.includes('--no-lab'); // for working on the page: no simulator is built or started (runs fail; the card gallery works)
+  if (!noLab) {
+    buildLab();
+    ENGINE = crypto.createHash('sha1').update(fs.readFileSync(EXE)).digest('hex').slice(0, 12);
+    await startLab();
+    process.on('exit', () => { closing = true; try { lab.kill(); } catch (e) { /* already gone */ } });
+    const stale = pruneCache(); if (stale) console.log(`Removed ${stale} saved results from an older version of the simulator.`);
+  }
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://localhost');
     if (url.pathname === '/' || url.pathname === '/index.html') return send(res, 200, fs.readFileSync(path.join(__dirname, 'index.html')), 'text/html; charset=utf-8');
+    if (url.pathname === '/img') return cardImage(res, String(url.searchParams.get('n') || '')).catch((e) => { if (!res.headersSent) send(res, 502, String(e && e.message || e), 'text/plain'); });
     if (!url.pathname.startsWith('/api/')) return send(res, 404, 'Not found', 'text/plain');
     api(req, res, url).catch((e) => { console.error(e); if (!res.headersSent) send(res, 500, { error: String(e && e.message || e) }); });
   });
   server.listen(port, '127.0.0.1', () => {
     const link = `http://localhost:${port}`;
-    console.log(`Deck lab running at ${link}   (${labInfo.threads} simulation threads; Ctrl+C to stop)`);
+    console.log(`Deck lab running at ${link}   (${noLab ? 'no simulator: --no-lab' : labInfo.threads + ' simulation threads'}; Ctrl+C to stop)`);
     if (!args.includes('--no-open')) require('child_process').exec(process.platform === 'win32' ? `start "" "${link}"` : process.platform === 'darwin' ? `open "${link}"` : `xdg-open "${link}"`, () => {});
   });
 }

@@ -94,7 +94,8 @@ fn class_rules_match_the_cards() {
     };
     let counters = [("Swan Song", F_SWAN), ("An Offer You Can't Refuse", F_OFFER), ("Spell Pierce", F_PIERCE), ("Flusterstorm", F_FLUSTER), ("Miscast", F_MISCAST)];
     let spells = [(1, "Necropotence"), (2, "Polymorph"), (2, "Chaos Mutation"), (3, "Transmogrify"), (4, "Divergent Transformations"),
-        (5, "Reality Scramble"), (6, "Lukka, Coppercoat Outcast"), (7, "Reanimate"), (8, "Beseech the Mirror"), (9, "Beseech the Mirror"), (10, "Proteus Staff")];
+        (5, "Reality Scramble"), (6, "Lukka, Coppercoat Outcast"), (7, "Reanimate"), (8, "Beseech the Mirror"), (9, "Beseech the Mirror"), (10, "Proteus Staff"),
+        (13, "Ad Nauseam")];
     for (cls, spell) in spells {
         let t = type_of(spell);
         let rule = class_rule(cls);
@@ -109,5 +110,9 @@ fn class_rules_match_the_cards() {
     assert!(class_rule(7).misstep && !class_rule(7).removal);
     // Beseech the Mirror casting Necropotence: a sorcery spell, no creature involved
     assert!(!class_rule(9).removal && class_rule(9).paid & (F_FLUSTER | F_MISCAST) == (F_FLUSTER | F_MISCAST));
-    assert_eq!(CLASS_KEYS.len(), NCLS);
+    // research/30_engine_fixes: the typed tables add class 13, Ad Nauseam (an instant: Commandeer, no Misdirection, no blast)
+    assert_eq!(CLASS_KEYS.len(), NCLS_T);
+    assert_eq!(NCLS + 1, NCLS_T);
+    let adn = class_rule(13);
+    assert!(adn.counter && !adn.removal && !adn.blast && adn.com == 2 && adn.mis == 0 && !adn.misstep);
 }

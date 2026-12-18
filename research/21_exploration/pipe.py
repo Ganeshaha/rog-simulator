@@ -22,12 +22,21 @@ D = os.environ.get('RUNS', 'research/21_exploration/runs') + '/%s/%s' % (mode, l
 T = 'research/21_exploration/tmp'
 os.makedirs(D, exist_ok=True); os.makedirs(T, exist_ok=True)
 STATS_SEEDS = [101] if mode == 'quick' else [101, 202, 303, 404]
-TRACE_SEEDS = [20261217 + 1000 * i for i in range(5 if mode == 'quick' else 10)]
-TRACE_GAMES = 2000 if mode == 'quick' else 4000
+# Rough screens (2026-12-18): STATS_GAMES / TRACE_N / TRACE_GAMES override the sizes (defaults unchanged); use them with a RUNS
+# directory of their own so rough results never mix with quick or full ones.
+STATS_GAMES = os.environ.get('STATS_GAMES', '100000')
+TRACE_SEEDS = [20261217 + 1000 * i for i in range(int(os.environ.get('TRACE_N', 5 if mode == 'quick' else 10)))]
+TRACE_GAMES = int(os.environ.get('TRACE_GAMES', 2000 if mode == 'quick' else 4000))
 PODS = ['3farm_removal', '2farm_removal', '3farm']
 POD_DIR = os.environ.get('PODS', 'research/20_adversarial/pods_otacost')   # research/18_overnight/pods (research/17 + warned-Staff rows) with Otawara counted as removal (scenarios --otawara)
-OPT, RUN = os.path.abspath('target/release/optimize.exe'), os.path.abspath('target/release/run.exe')
-AFTER = os.path.abspath('after/target/release/rogsim-after.exe')
+# research/28_field: the field pods (observed TopDeck tables; rogsim-after scenarios --field [--field-extra]), rescored from the same
+# games as the others; their tables live in FIELD_PODS. FIELD=0 leaves them out (the pipeline of before).
+FIELD_DIR = os.environ.get('FIELD_PODS', 'research/28_field/pods')
+if os.environ.get('FIELD', '1') != '0': PODS += ['field_removal', 'field_removal_x']
+def pod_dir(pod): return FIELD_DIR if pod.startswith('field_') else POD_DIR
+OPT = os.path.abspath(os.environ.get('OPT', 'target/release/optimize.exe'))   # env overrides: binaries built elsewhere (CARGO_TARGET_DIR)
+RUN = os.path.abspath(os.environ.get('RUN', 'target/release/run.exe'))
+AFTER = os.path.abspath(os.environ.get('AFTER', 'after/target/release/rogsim-after.exe'))
 THREADS = os.environ.get('THREADS', '24')
 TTHREADS = os.environ.get('TTHREADS', '4')
 if not os.path.exists(D + '/list.txt'):
@@ -50,13 +59,13 @@ for s in STATS_SEEDS:
     out = '%s/stats_%s_%d.json' % (D, first, s)
     dump0 = '%s/dump_%s_%d.bin' % (D, first, s)
     if not os.path.exists(out):
-        subprocess.run([OPT, 'stats', '--deck', deck, '--weights', '1,1,0.1', '--keepProt', '1000', '--resist', '%s/scn_%s.json' % (POD_DIR, first),
-                        '--threads', THREADS, '--games', '100000', '--seed', str(s), '--dump', dump0, '--json', out] + extra,
+        subprocess.run([OPT, 'stats', '--deck', deck, '--weights', '1,1,0.1', '--keepProt', '1000', '--resist', '%s/scn_%s.json' % (pod_dir(first), first),
+                        '--threads', THREADS, '--games', STATS_GAMES, '--seed', str(s), '--dump', dump0, '--json', out] + extra,
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for pod in PODS[1:]:
         o2 = '%s/stats_%s_%d.json' % (D, pod, s)
         if os.path.exists(o2): continue
-        subprocess.run([OPT, 'rescore', '--from', dump0, '--deck', deck, '--weights', '1,1,0.1', '--resist', '%s/scn_%s.json' % (POD_DIR, pod),
+        subprocess.run([OPT, 'rescore', '--from', dump0, '--deck', deck, '--weights', '1,1,0.1', '--resist', '%s/scn_%s.json' % (pod_dir(pod), pod),
                         '--seed', str(s), '--dump', '%s/dump_%s_%d.bin' % (D, pod, s), '--json', o2] + extra,
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 sw = extra[extra.index('--staffWarned') + 1] if '--staffWarned' in extra else 'central'

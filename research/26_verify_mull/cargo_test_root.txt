@@ -1,0 +1,170 @@
+   Compiling rogsim v2.0.0 ()
+    Finished `release` profile [optimized + debuginfo] target(s) in 37.49s
+     Running unittests src\lib.rs (target\release\build\rogsim/75422e57e335e9c7\out\rogsim-75422e57e335e9c7.exe)
+
+running 2 tests
+test util::tests::mulberry_matches_js ... ok
+test util::tests::to_fixed_rounds_half_up ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src\bin\chart_csv.rs (target\release\build\rogsim/f52909e68222435f\out\chart_csv-f52909e68222435f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\lab.rs (target\release\build\rogsim/ddbc1bb344a82661\out\lab-ddbc1bb344a82661.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\optimize.rs (target\release\build\rogsim/4286ef4f738e07be\out\optimize-4286ef4f738e07be.exe)
+
+running 4 tests
+test tests::attempt_classes ... ok
+test tests::staff_warned_table ... ok
+test tests::reanimate2_class ... ok
+test tests::class_tables ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running unittests src\bin\run.rs (target\release\build\rogsim/d84de08c9182aa61\out\run-d84de08c9182aa61.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\run_dack.rs (target\release\build\rogsim/cc7a3f19ba69d7ec\out\run_dack-cc7a3f19ba69d7ec.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\test_audit17.rs (target\release\build\rogsim/6b5f19090a780cbc\out\test_audit17-6b5f19090a780cbc.exe)
+
+running 8 tests
+test breach_fuel_is_three ... ok
+test redirect_switch ... ok
+test kind_names_in_list_files ... ok
+test ebon_stronghold_and_tower_pay_vampiric_in_the_upkeep ... ok
+test divergent_second_target_odds ... ok
+test peat_bog_pays_vampiric_in_the_upkeep ... ok
+test serum_powder_both_ways ... ok
+test proteus_staff_cast_this_turn_or_before ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 45.23s
+
+     Running tests\test_breach.rs (target\release\build\rogsim/c6ff0b85a3a09157\out\test_breach-c6ff0b85a3a09157.exe)
+
+running 6 tests
+test flare_not_with_culling_the_weak ... ok
+test natural_breach_off_is_the_old_engine ... ok
+test flare_doubles_desperate_ritual ... ok
+test natural_breach_t2_via_mystical ... ok
+test consultation_not_cast_for_a_polymorph ... ok
+test natural_breach_short_of_fuel ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\test_cards.rs (target\release\build\rogsim/d9a1b5b5a2371fcd\out\test_cards-d9a1b5b5a2371fcd.exe)
+
+running 1 test
+test cards_for_imported_lists ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests\test_dack.rs (target\release\build\rogsim/8d9b1bfde156d799\out\test_dack-8d9b1bfde156d799.exe)
+
+running 2 tests
+test tables_match_js_order ... ok
+test scenarios ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\test_drum_mantle.rs (target\release\build\rogsim/b238cc0e59b0510c\out\test_drum_mantle-b238cc0e59b0510c.exe)
+
+running 1 test
+test drum_and_mantle_share_rograkhs_tap ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\test_lab.rs (target\release\build\rogsim/6d8b7101d3d17510\out\test_lab-6d8b7101d3d17510.exe)
+
+running 1 test
+test lab_process has been running for over 60 seconds
+test lab_process ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 101.40s
+
+     Running tests\test_new_lands.rs (target\release\build\rogsim/0eeb5cc22f2e9347\out\test_new_lands-0eeb5cc22f2e9347.exe)
+
+running 1 test
+test new_lands_are_classified ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\test_rules.rs (target\release\build\rogsim/1db92c4166ad28de\out\test_rules-1db92c4166ad28de.exe)
+
+running 3 tests
+test glimmervoid ... ok
+test tainted_pact_in_a_griselbrand_only_list ... ok
+test tainted_pact_and_consultation_as_tutors ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\test_sim.rs (target\release\build\rogsim/c4b9818a84b0a549\out\test_sim-c4b9818a84b0a549.exe)
+
+running 10 tests
+test bauble_and_flail ... ok
+test offer_treasures ... ok
+test deck_b_polymorph ... ok
+test colour_requirements ... ok
+test oracle_combo_and_necro_vs_win ... ok
+test backup_protection ... ok
+test current_list_cards ... ok
+test deck_a_necropotence_ad_nauseam ... ok
+test rulings_audit ... ok
+test payment_routine_vs_brute_force ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\test_speed.rs (target\release\build\rogsim/d4381bfb1ebea117\out\test_speed-d4381bfb1ebea117.exe)
+
+running 6 tests
+test card_draw_from_the_bottomed_cards ... ok
+test slow_polymorphs ... ok
+test tutors ... ok
+test lands ... ok
+test rituals_and_untap_spells ... ok
+test card_draw ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\test_verify26.rs (target\release\build\rogsim/ff6da0076e6d78a4\out\test_verify26-ff6da0076e6d78a4.exe)
+
+running 2 tests
+test divergent_blind_is_the_expectation ... ok
+test race_discount_in_the_value_table ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\test_win_weights.rs (target\release\build\rogsim/fc9531c0e07c3410\out\test_win_weights-fc9531c0e07c3410.exe)
+
+running 6 tests
+test switch_off_is_the_old_rule ... ok
+test table_loads_and_more_protection_is_never_worse ... ok
+test turn_and_protection_order ... ok
+test bottoming_keeps_protection ... ok
+test griselbrand_rule_kept ... ok
+test stopping_rule ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+
+   Doc-tests rogsim
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

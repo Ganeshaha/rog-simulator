@@ -1,0 +1,14 @@
+ND_held_wwr mullValues 0.314033,0.289519,0.260025,0.212129,0.153105,0.098261
+convert: 0.52s
+convert: 0.52s
+convert: 0.55s
+convert: 0.55s
+convert: 0.50s
+convert: 0.54s
+convert: 0.56s
+convert: 0.55s
+convert: 0.58s
+convert: 0.53s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm          
+ND_held_wwr        7.4  69.8  90.9 | 34.36  6.73  0.24   0.57 |  83.0  14.4  51.0 |  32.90 +/- 0.03    43.29 +/- 0.04    38.49 +/- 0.03
+full ND_held_wwr done

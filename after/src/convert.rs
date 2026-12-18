@@ -7,7 +7,10 @@ use serde_json::{json, Map, Value};
 
 /// the outcome of one position over its samples
 #[derive(Clone, Default)]
-pub struct PosRes { pub n: u64, pub wins: f64, pub stuck: f64, pub acts: [u64; 6] }
+pub struct PosRes { pub n: u64, pub wins: f64, pub stuck: f64, pub acts: [u64; 6],
+    /// research/34_ad_nauseam (--adn-life): sums over the samples of stopped for life, library empty, pieces but no win, cards revealed, life left,
+    /// wins by `wins_xc` alone
+    pub adn: [f64; 6] }
 
 /// one draw: library, hand, battlefield cards from the kinds, as the random part of `sample()` does
 pub fn draw_position(w: &World, p: &Position, rng: &mut Rng) -> (Vec<Id>, Vec<Id>, Vec<Option<Id>>) {
@@ -33,6 +36,14 @@ pub fn run_positions(w: &World, pos: &[Position], samples: usize, cap: i32, orac
             if core.seal > 0 {
                 let drawn: Vec<Id> = lib.iter().chain(hand.iter()).copied().chain(out.iter().flatten().copied()).collect();
                 core.seal = imperial_seals(w, core.seal, &drawn, &mut rng);
+            }
+            // research/34_ad_nauseam: Ad Nauseam paid card by card in life (no stuck value: nothing stays to draw again)
+            if w.rules.cfg.adn_life && p.adn {
+                let a = w.rules.adn_core(&w.mv, &core, p.rog, &lib, &hand, &out, oracle);
+                r.n += 1; r.wins += a.win; r.acts[0] += 1;
+                r.adn[0] += (a.stop == 1) as i32 as f64; r.adn[1] += (a.stop == 2) as i32 as f64; r.adn[2] += (1.0 - a.win) * a.pieces as i32 as f64;
+                r.adn[3] += a.cards as f64; r.adn[4] += a.life as f64; r.adn[5] += a.plain;
+                continue;
             }
             let (win, pc, acts) = w.rules.sample_core(&core, &lib, &hand, &out, cap, oracle);
             r.n += 1; r.wins += win; r.stuck += (1.0 - win) * (pc as i32 as f64); r.acts[acts as usize] += 1;
@@ -64,6 +75,17 @@ pub struct ConvertResult {
     pub attempt_turns: Vec<(i32, u64)>,
     pub gris: Vec<(String, Tally)>,
     pub reanimate: (u64, f64),
+    /// research/30_engine_fixes: the same tallies with Griselbrand held to two activations (`--gris2`), and the Ad Nauseam
+    /// positions apart (`--adn-own`); empty without them
+    pub gris2: Vec<(String, Tally)>,
+    pub adn: Vec<(String, Tally)>,
+    /// research/34_ad_nauseam: per key (T1..T3, all) the Ad Nauseam sums [samples, wins, stopped for life, library empty,
+    /// pieces but no win, cards revealed, life left, wins by wins_xc alone]; empty without --adn-life
+    pub adn_life: Vec<(String, [f64; 8])>,
+}
+fn tally_add(v: &mut Vec<(String, Tally)>, key: String, r: &PosRes) {
+    let i = match v.iter().position(|x| x.0 == key) { Some(i) => i, None => { v.push((key, Tally::default())); v.len() - 1 } };
+    v[i].1.add(r);
 }
 
 pub fn convert(w: &World, samples: usize, seed: u64) -> ConvertResult {
@@ -71,11 +93,30 @@ pub fn convert(w: &World, samples: usize, seed: u64) -> ConvertResult {
     let res = run_positions(w, &pos, samples, 5, true, seed);
     let mut gris: Vec<(String, Tally)> = vec![];
     let mut reanimate = (0u64, 0.0f64);
-    for (p, r) in pos.iter().zip(&res) {
+    let (mut gris2, mut adn): (Vec<(String, Tally)>, Vec<(String, Tally)>) = (vec![], vec![]);
+    let mut adn_life: Vec<(String, [f64; 8])> = vec![];
+    // research/30: the two-activation outcomes, on their own random streams (seed + 1), only with --gris2
+    let res2 = if w.rules.cfg.gris2 { run_positions(w, &pos, samples, 2, true, seed.wrapping_add(1)) } else { vec![] };
+    for (i, (p, r)) in pos.iter().zip(&res).enumerate() {
         // research/21_exploration: Goryo's Vengeance exiles Griselbrand at the end step: no stuck value (--goryo-exile)
         let r0;
         // and Ad Nauseam leaves no Griselbrand in play either (--adn-fix)
         let r = if (w.rules.cfg.goryo_exile && p.goryo) || (w.rules.cfg.adn_fix && p.adn) { r0 = PosRes { stuck: 0.0, ..*r }; &r0 } else { r };
+        if w.rules.cfg.adn_own && p.adn {
+            // Ad Nauseam: its own value; no opposing Bowmasters cap (it draws no card)
+            for key in [format!("T{}", p.turn), "all".to_string()] {
+                tally_add(&mut adn, key.clone(), r);
+                if w.rules.cfg.adn_life {
+                    let j = match adn_life.iter().position(|x| x.0 == key) { Some(j) => j, None => { adn_life.push((key, [0.0; 8])); adn_life.len() - 1 } };
+                    let e = &mut adn_life[j].1; e[0] += r.n as f64; e[1] += r.wins; for q in 0..6 { e[2 + q] += r.adn[q]; }
+                }
+            }
+            continue;
+        }
+        if !res2.is_empty() {
+            let r2 = if (w.rules.cfg.goryo_exile && p.goryo) || (w.rules.cfg.adn_fix && p.adn) { PosRes { stuck: 0.0, ..res2[i] } } else { res2[i].clone() };
+            for key in [format!("T{}", p.turn), "all".to_string()] { tally_add(&mut gris2, key, &r2); }
+        }
         for key in [format!("T{}", p.turn), "all".to_string()] {
             let i = match gris.iter().position(|x| x.0 == key) { Some(i) => i, None => { gris.push((key, Tally::default())); gris.len() - 1 } };
             gris[i].1.add(r);
@@ -86,7 +127,7 @@ pub fn convert(w: &World, samples: usize, seed: u64) -> ConvertResult {
     for g in &w.trace.games {
         match attempt_turns.iter_mut().find(|x| x.0 == g.turn) { Some(x) => x.1 += 1, None => attempt_turns.push((g.turn, 1)) }
     }
-    ConvertResult { trace_games: w.trace.games.len(), samples, positions: pos.len(), attempt_turns, gris, reanimate }
+    ConvertResult { trace_games: w.trace.games.len(), samples, positions: pos.len(), attempt_turns, gris, reanimate, gris2, adn, adn_life }
 }
 
 impl ConvertResult {
@@ -106,6 +147,21 @@ impl ConvertResult {
         o.insert("gris".into(), Value::Object(g));
         o.insert("reanimate".into(), json!({"n": self.reanimate.0, "wins": self.reanimate.1}));
         o.insert("se".into(), Value::Object(se));
+        // research/30_engine_fixes: written only when tallied, so the files of before are unchanged
+        for (name, v) in [("gris2", &self.gris2), ("adn", &self.adn)] {
+            if v.is_empty() { continue; }
+            let mut g = Map::new();
+            for (k, t) in v { g.insert(k.clone(), json!({"n": t.n, "wins": t.wins, "stuck": t.stuck})); }
+            o.insert(name.into(), Value::Object(g));
+        }
+        if !self.adn_life.is_empty() {
+            let mut g = Map::new();
+            for (k, e) in &self.adn_life {
+                let n = e[0].max(1.0);
+                g.insert(k.clone(), json!({"n": e[0], "wins": e[1] / n, "stop_life": e[2] / n, "stop_library": e[3] / n, "pieces_no_win": e[4] / n, "cards": e[5] / n, "life": e[6] / n, "wins_plain": e[7] / n}));
+            }
+            o.insert("adn_life".into(), Value::Object(g));
+        }
         Value::Object(o)
     }
 }

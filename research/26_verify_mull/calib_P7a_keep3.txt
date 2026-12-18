@@ -1,0 +1,9 @@
+20000 first sevens, 3 kept and played; worth by the table research/25_win_weights/ww_P7a_3farm_removal.json
+  kind of hand (line of the seven)                   share   mean V    worth    w - V     +/-
+  no sure line by turn 3                             87.9%    0.080    0.104   +0.024   0.000
+  turn 3 polymorph, bare                              8.0%    0.142    0.153   +0.011   0.002
+  turn 3 reanimation, bare                            2.9%    0.236    0.228   -0.008   0.004
+  turn 2 polymorph, bare                              0.9%    0.250    0.243   -0.006   0.006
+  turn 2 reanimation, bare                            0.3%    0.307    0.298   -0.009   0.009
+  turn 1 reanimation, bare                            0.0%    0.426    0.424   -0.002   0.009
+  all                                               100.0%    0.092    0.114   +0.022

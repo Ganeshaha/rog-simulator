@@ -39,6 +39,23 @@ pub fn otawara_payable(other_lands: i32, rocks: i32, turns: i32) -> bool {
     other_lands.min(turns.max(0)) + rocks >= cost
 }
 const OTAWARA_NAME: &str = "Otawara, Soaring City";
+/// research/30_engine_fixes (`scenarios --typed`): the tables say which of the stops are of a kind only some of our protection
+/// answers, and add the opposing cards of research/29's item 9. A row is then [free, paid, missteps, p, o, w, h, a]:
+///  o: Otawara's channel among the paid stops (an ability: only Deflecting Swat and Redirect Lightning answer it);
+///  w: Orcish Bowmasters among the paid stops (a creature spell whose trigger kills Rograkh: countered by Force of Will, Pact of
+///     Negation, Daze; its trigger redirected by Deflecting Swat or Redirect Lightning, which leaves Bowmasters in play);
+///  h: Bowmasters held against an attempt it cannot stop (Reanimate and the other reanimation spells): not a stop, but if it
+///     is not countered it is cast when Griselbrand draws, and he is held to two activations (owner's ruling);
+///  a: Opposition Agent ({2}{B}, flash, from the opponent's second turn): it takes over a library search of ours on the
+///     attempt turn (countered by Force of Will, Pact of Negation, Daze). Not part of `paid`; used only for a game whose
+///     attempt turn had a search.
+/// Dispel counters an instant (Divergent Transformations, Ad Nauseam): a paid stop for those; for any other attempt it
+/// counters one of our instant counterspells, so it is counted as a paid stop when the opponents hold another stop as well.
+/// Lavinia, Azorius Renegade (on the battlefield from the opponent's second turn): "lavinia" by turn, the chance one is out.
+/// Ad Nauseam gets a table of its own ("cls_adn", class 13). Off: the tables of before, byte for byte.
+pub static TYPED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+fn typed() -> bool { TYPED.load(std::sync::atomic::Ordering::Relaxed) }
+const G_AGENT: u32 = 1; const G_DISPEL: u32 = 2; const G_LAVINIA: u32 = 4;
 
 const THREE_SPELLS: [f64; 4] = [0.0, 1.00, 0.33, 0.33];
 const TWO_SPELLS: [f64; 4] = [0.0, 1.00, 0.72, 0.40];
@@ -89,6 +106,15 @@ pub struct Pod {
     pub cards: Cards,
     pub decks: Vec<Vec<usize>>,
     flags: Vec<u32>,
+    /// research/30_engine_fixes: flags of the typed tables (G_AGENT, G_DISPEL, G_LAVINIA)
+    flags2: Vec<u32>,
+    /// research/28_field: the observed tables (three decks each) of the field mode; empty for the Blue Farm pods
+    pub tables: Vec<[usize; 3]>,
+    /// research/28_field, `--field-extra` only: per deck, its commander is not Blue Farm's (Fierce Guardianship / Deflecting
+    /// Swat counted from its second turn)
+    early_cmdr: Vec<bool>,
+    /// research/28_field: `--field-extra` (the research/27 interaction groups mapped onto the flags, a sensitivity)
+    pub extra: bool,
 }
 const F_ENGINE3: u32 = 1; const F_ENGINE_MORE: u32 = 2; const F_TUTOR: u32 = 4; const F_PACT: u32 = 8; const F_FORCE: u32 = 16; const F_ONE_MANA: u32 = 32;
 const F_CMDR: u32 = 64; const F_SILENCE: u32 = 128; const F_TRAP: u32 = 256; const F_REMORA: u32 = 512; const F_COMMANDEER: u32 = 1024; const F_MISDIR: u32 = 2048;
@@ -96,13 +122,31 @@ const F_SNAPBACK: u32 = 4096; const F_MISSTEP: u32 = 8192; const F_PAID_NECRO: u
 const F_REM1: u32 = 1 << 17; const F_REM2: u32 = 1 << 18; const F_REMF: u32 = 1 << 19;
 const F_OTA: u32 = 1 << 29;
 const F_WB: u32 = 1 << 25; const F_WK: u32 = 1 << 26; const F_WKF: u32 = 1 << 27; const F_WT: u32 = 1 << 28;
+/// research/28_field, `--field-extra` only: two-mana counterspells (live from the opponent's second turn, as a paid answer)
+const F_CTR2: u32 = 1 << 30;
+/// research/28_field, `--field-extra` only: Daze (a free counterspell when we have no mana to spare, DAZE_OPP of the time)
+const F_DAZE: u32 = 1 << 31;
+const DAZE_OPP: f64 = 0.7;
+/// research/28_field, `--field-extra`: cards of research/27's interaction groups (scripts/analyze.py) that no Blue Farm list
+/// plays, mapped onto the flags of the same function. Without the switch the field decks use the Blue Farm flags alone (a
+/// card with no flag is passive).
+const X_REM1: [&str; 5] = ["Lightning Bolt", "Fatal Push", "Dismember", "Snap", "Lava Dart"];
+const X_REMF: [&str; 3] = ["Gut Shot", "Solitude", "Thunderclap"];
+const X_REM2: [&str; 5] = ["Abrupt Decay", "Abrade", "Cyclonic Rift", "Fire Covenant", "Soul Partition"];
+const X_CTR2: [&str; 11] = ["Counterspell", "Mana Drain", "Arcane Denial", "Negate", "Dovin's Veto", "Memory Lapse", "Remand", "Muddle the Mixture",
+    "Saw It Coming", "Lose Focus", "Delay"];
+/// Blue Farm's commanders (research/27: "Kraum, Ludevic's Opus / Tymna the Weaver")
+const BF_CMD: [&str; 2] = ["Kraum, Ludevic's Opus", "Tymna the Weaver"];
 pub const F_SWAN: u32 = 1 << 20; pub const F_OFFER: u32 = 1 << 21; pub const F_PIERCE: u32 = 1 << 22; pub const F_FLUSTER: u32 = 1 << 23; pub const F_MISCAST: u32 = 1 << 24;
 
 /// The kinds of attempt with a table of their own (research/17_audit_fixes), after the two tables of before ("poly": the
 /// mix of polymorph kinds by the KINDS shares, "necro"). The optimiser picks the table by the kind of each attempt.
-pub const CLASS_KEYS: [&str; 13] = ["poly", "necro", "cls_poly_blue", "cls_poly_red", "cls_divergent", "cls_scramble", "cls_lukka", "cls_reanimate",
-    "cls_beseech", "cls_beseech_necro", "cls_staff_cast", "cls_staff_bf", "cls_reanimate2"];
+pub const CLASS_KEYS: [&str; 14] = ["poly", "necro", "cls_poly_blue", "cls_poly_red", "cls_divergent", "cls_scramble", "cls_lukka", "cls_reanimate",
+    "cls_beseech", "cls_beseech_necro", "cls_staff_cast", "cls_staff_bf", "cls_reanimate2", "cls_adn"];
+/// the classes of before; research/30's typed tables add class 13, Ad Nauseam
 pub const NCLS: usize = 13;
+pub const NCLS_T: usize = 14;
+fn ncls() -> usize { if typed() { NCLS_T } else { NCLS } }
 /// What can stop one class of attempt.
 pub struct ClassRule {
     /// counterspells can hit it (false: Proteus Staff's ability, only creature removal stops it)
@@ -138,6 +182,9 @@ pub fn class_rule(c: usize) -> ClassRule {
         // research/20_adversarial: the other reanimation spells (Animate Dead, Necromancy, Goryo's Vengeance, Exhume, Shallow
         // Grave): they do not target Rograkh, so removal does not stop them, and their mana value is two or more (no Misstep)
         12 => r(true, ALL5, false, false, 2, 0, false),
+        // research/30_engine_fixes: Ad Nauseam, an instant (mana value 5) with no target: every one-mana counterspell, no blast
+        // (it is black), no removal, Commandeer always, Misdirection never
+        13 => r(true, ALL5, false, false, 2, 0, false),
         _ => r(true, ALL5, false, true, 1, 1, false),
     }
 }
@@ -159,9 +206,46 @@ impl Pod {
             if deck.len() != 98 { return Err(format!("list {} has {} cards, not 98", li, deck.len())); }
             decks.push(deck);
         }
-        let mut land = vec![]; let mut fast = vec![]; let mut blue = vec![]; let mut flags = vec![]; let mut rock = vec![];
+        Pod::from_parts(db, idx, names, decks, false, false)
+    }
+    /// research/28_field: the field mode. `field`: research/27_topdeck/field/field.json ("names"; "decks", each {"cmd", "cards":
+    /// [[name index, count], ...]}, the mainboard of 98 or 99 cards; "tables", each three deck indices: the opponents of a blue
+    /// seat in an observed Swiss pod). `db`: card data by name (cards_field.json); a name without data is a blank non-land.
+    /// `extra`: `--field-extra` (see X_REM1 ...).
+    pub fn new_field(db: &Value, field: &Value, extra: bool) -> Result<Pod, String> {
+        let names: Vec<String> = field["names"].as_array().ok_or("field: no names")?.iter().map(|x| x.as_str().unwrap_or("").to_string()).collect();
+        let mut idx: HashMap<String, usize> = HashMap::new();
+        for (i, n) in names.iter().enumerate() { idx.entry(n.clone()).or_insert(i); }
+        let mut decks = vec![]; let mut early = vec![];
+        for (di, d) in field["decks"].as_array().ok_or("field: no decks")?.iter().enumerate() {
+            let mut deck = vec![];
+            for e in d["cards"].as_array().ok_or("field: deck without cards")? {
+                let (i, n) = (e[0].as_u64().ok_or("field: bad card")? as usize, e[1].as_u64().ok_or("field: bad count")? as usize);
+                if i >= names.len() { return Err(format!("field: deck {} names card {} of {}", di, i, names.len())); }
+                for _ in 0..n { deck.push(idx[&names[i]]); }
+            }
+            if deck.len() != 98 && deck.len() != 99 { return Err(format!("field: deck {} has {} cards, not 98 or 99", di, deck.len())); }
+            decks.push(deck);
+            let cmd = d["cmd"].as_str().unwrap_or("");
+            early.push(!cmd.split(" / ").all(|c| BF_CMD.contains(&c)));
+        }
+        let mut tables = vec![];
+        for t in field["tables"].as_array().ok_or("field: no tables")? {
+            let a = t.as_array().filter(|a| a.len() == 3).ok_or("field: a table is not three decks")?;
+            let mut x = [0usize; 3];
+            for j in 0..3 { x[j] = a[j].as_u64().ok_or("field: bad table")? as usize; if x[j] >= decks.len() { return Err("field: table names a missing deck".into()); } }
+            tables.push(x);
+        }
+        if tables.is_empty() { return Err("field: no tables".into()); }
+        let mut p = Pod::from_parts(db, idx, names, decks, true, extra)?;
+        p.tables = tables; p.early_cmdr = early;
+        Ok(p)
+    }
+    /// card properties and flags; `blank_ok`: a card without data is a blank non-land (field mode) instead of an error
+    fn from_parts(db: &Value, idx: HashMap<String, usize>, names: Vec<String>, decks: Vec<Vec<usize>>, blank_ok: bool, extra: bool) -> Result<Pod, String> {
+        let mut land = vec![]; let mut fast = vec![]; let mut blue = vec![]; let mut flags = vec![]; let mut rock = vec![]; let mut flags2 = vec![];
         for n in &names {
-            let c = db.get(n).ok_or(format!("card not in the database: {}", n))?;
+            let c = match db.get(n) { Some(c) => c, None if blank_ok => &Value::Null, None => return Err(format!("card not in the database: {}", n)) };
             let (l, f, b, _tl) = info(c);
             let is_ritual = contains(&RITUAL, n);
             land.push(l); blue.push(b);
@@ -177,9 +261,13 @@ impl Pod {
             s(contains(&REMOVAL_1, n), F_REM1); s(contains(&REMOVAL_2, n), F_REM2); s(contains(&REMOVAL_FREE, n), F_REMF);
             s(contains(&WARN_BOUNCE, n), F_WB); s(contains(&WARN_KILL, n), F_WK); s(contains(&WARN_KILL_FREE, n), F_WKF); s(contains(&WARN_TUTOR, n), F_WT);
             s(n == OTAWARA_NAME, F_OTA); s(n == "Swan Song", F_SWAN); s(n == "An Offer You Can't Refuse", F_OFFER); s(n == "Spell Pierce", F_PIERCE); s(n == "Flusterstorm", F_FLUSTER); s(n == "Miscast", F_MISCAST);
+            if extra {
+                s(contains(&X_REM1, n), F_REM1); s(contains(&X_REMF, n), F_REMF); s(contains(&X_REM2, n), F_REM2); s(contains(&X_CTR2, n), F_CTR2); s(n == "Daze", F_DAZE);
+            }
             flags.push(fl);
+            flags2.push(if n == "Opposition Agent" { G_AGENT } else if n == "Dispel" { G_DISPEL } else if n == "Lavinia, Azorius Renegade" { G_LAVINIA } else { 0 });
         }
-        Ok(Pod { cards: Cards { idx, land, fast, blue, rock, names }, decks, flags })
+        Ok(Pod { cards: Cards { idx, land, fast, blue, rock, names }, decks, flags, flags2, tables: vec![], early_cmdr: vec![], extra })
     }
     fn f(&self, c: usize, fl: u32) -> bool { self.flags[c] & fl != 0 }
     pub fn names(&self) -> &[String] { &self.cards.names }
@@ -231,26 +319,27 @@ impl Pod {
 
 fn rnd(rng: &mut Rng) -> f64 { (rng.next_u64() >> 11) as f64 / (1u64 << 53) as f64 }
 
-type Cell = (i32, i32, i32);
+/// (free, paid, missteps) and research/30's typed counts (o, w, h, a), zero without --typed
+type Cell = (i32, i32, i32, i32, i32, i32, i32);
 type Table = BTreeMap<(usize, u8), BTreeMap<Cell, u64>>;    // (0 poly / 1 necro, T) -> cell counts
 
 /// `ans[t]`: Blue Farm opponents seen on our turn t, those holding a Proteus Staff answer card (bounce, or creature kill in the
 /// pods with removal), those holding one or a tutor that can find one
-struct Acc { tab: Table, unc: Vec<Table>, warned: Vec<Table>, ans: [[u64; 3]; 4] }
+struct Acc { tab: Table, unc: Vec<Table>, warned: Vec<Table>, ans: [[u64; 3]; 4], lav: [u64; 4] }
 /// What one class of attempt faces on one turn, summed over the opponents.
 #[derive(Default, Clone, Copy)]
-struct Faced { free: i32, paid: i32, fstop: i32, pstop: i32, mis: i32 }
-impl Acc { fn new() -> Acc { Acc { tab: BTreeMap::new(), unc: vec![BTreeMap::new(); 3], warned: vec![BTreeMap::new(); 3], ans: [[0; 3]; 4] } }
+struct Faced { free: i32, paid: i32, fstop: i32, pstop: i32, mis: i32, o: i32, w: i32, h: i32, a: i32, dsp: i32 }
+impl Acc { fn new() -> Acc { Acc { tab: BTreeMap::new(), unc: vec![BTreeMap::new(); 3], warned: vec![BTreeMap::new(); 3], ans: [[0; 3]; 4], lav: [0; 4] } }
     fn merge(&mut self, o: Acc) {
         for (k, v) in o.tab { let e = self.tab.entry(k).or_default(); for (c, n) in v { *e.entry(c).or_default() += n; } }
         for (i, t) in o.unc.into_iter().enumerate() { for (k, v) in t { let e = self.unc[i].entry(k).or_default(); for (c, n) in v { *e.entry(c).or_default() += n; } } }
-        for t in 0..4 { for j in 0..3 { self.ans[t][j] += o.ans[t][j]; } }
+        for t in 0..4 { for j in 0..3 { self.ans[t][j] += o.ans[t][j]; } self.lav[t] += o.lav[t]; }
         for (i, t) in o.warned.into_iter().enumerate() { for (k, v) in t { let e = self.warned[i].entry(k).or_default(); for (c, n) in v { *e.entry(c).or_default() += n; } } }
     }
 }
 
 /// `pods(farms, removal, seed)` of scenarios.py. Trials run in chunks of 1000 on all cores, each chunk with its own stream.
-pub fn pods(pod: &Pod, farms: usize, removal: bool, trials: usize, seed: u64) -> (Table, Vec<Table>, Vec<Table>, [[u64; 3]; 4]) {
+pub fn pods(pod: &Pod, farms: usize, removal: bool, trials: usize, seed: u64) -> (Table, Vec<Table>, Vec<Table>, [[u64; 3]; 4], [u64; 4]) {
     let chunks = (trials + 999) / 1000;
     let accs: Vec<Acc> = (0..chunks).into_par_iter().map(|ci| {
         let mut rng = Rng::new(seed, ci as u64, 1);
@@ -266,18 +355,21 @@ pub fn pods(pod: &Pod, farms: usize, removal: bool, trials: usize, seed: u64) ->
     }).collect();
     let mut total = Acc::new();
     for a in accs { total.merge(a); }
-    (total.tab, total.unc, total.warned, total.ans)
+    (total.tab, total.unc, total.warned, total.ans, total.lav)
 }
 
 fn one_trial(pod: &Pod, farms: usize, removal: bool, rng: &mut Rng, rq: &mut [Rng; 3], rq2: &mut [Rng; 3], rw: &mut Rng, acc: &mut Acc) {
     let seat = rng.below(4);
-    let mut pool = [0usize, 1, 2]; rng.shuffle(&mut pool);
-    let seats = &pool[..farms];                                   // random.sample(range(3), farms)
-    let opp: Vec<(Vec<usize>, Vec<usize>, bool)> = seats.iter().map(|&i| {
-        let deck = &pod.decks[rng.below(pod.decks.len())];
-        let (h, l, _) = pod.mulligan(deck, 1, rng);
-        (h, l, i < seat)
-    }).collect();
+    // (hand, library, seated before us, --field-extra: a commander that is not Blue Farm's)
+    let opp: Vec<(Vec<usize>, Vec<usize>, bool, bool)> = if pod.tables.is_empty() {
+        let mut pool = [0usize, 1, 2]; rng.shuffle(&mut pool);
+        let seats = &pool[..farms];                                   // random.sample(range(3), farms)
+        seats.iter().map(|&i| {
+            let deck = &pod.decks[rng.below(pod.decks.len())];
+            let (h, l, _) = pod.mulligan(deck, 1, rng);
+            (h, l, i < seat, false)
+        }).collect()
+    } else { field_seats(pod, seat, rng) };
     let u = rnd(rng); let u2 = rnd(rng); let uc = rnd(rng); let blue_poly = rnd(rng) < BLUE_POLY;
     let uk = rnd(rng);
     let (com_rule, mis_rule) = KINDS.iter().find(|k| uk < k.0).map(|k| (k.1, k.2)).unwrap();
@@ -285,11 +377,15 @@ fn one_trial(pod: &Pod, farms: usize, removal: bool, rng: &mut Rng, rq: &mut [Rn
     for t in 1..=3usize {
         let (mut free, mut paid, mut fstop, mut pstop) = ([0i32; 2], [0i32; 2], [0i32; 2], [0i32; 2]);
         let mut mis = 0i32;
-        let mut fc = [Faced::default(); NCLS];
+        let mut tx = [(0i32, 0i32, 0i32, 0i32); 2];   // research/30, typed: (o, w, a, Dispel) of the tables "poly" and "necro"
+        let mut fc = [Faced::default(); NCLS_T];
+        let nc = ncls();
+        let ty = typed();
+        let mut lav = false;
         // research/18_overnight, Proteus Staff in play after a warned turn cycle, per variant: (free, free stops, live paid stops, missteps)
         let mut wv = [(0i32, 0i32, 0i32, 0i32); 3];
         let live = |rule: u8| -> i32 { match rule { 2 => 1, 0 => 0, _ => (uc < CREATURE[t]) as i32 } };
-        for (hand, lib, before) in &opp {
+        for (hand, lib, before, early_cmdr) in &opp {
             let turns: i32 = if *before { t as i32 } else { t as i32 - 1 };
             let take = (turns + if turns >= 1 { EXTRA[t] as i32 } else { 0 }).max(0) as usize;
             let mut cards: Vec<usize> = hand.clone(); cards.extend(lib.iter().take(take));
@@ -305,16 +401,33 @@ fn one_trial(pod: &Pod, farms: usize, removal: bool, rng: &mut Rng, rq: &mut [Rn
             let mut both = forces;
             for &c in &cards { if pod.f(c, F_PACT) && rnd(rng) < PACT_USED { both += 1; } }
             let trap = if u < THREE_SPELLS[t] { cnt(F_TRAP) } else { 0 };
+            // research/28_field, --field-extra only (the flags and early_cmdr are never set without it): Daze when we have no
+            // mana to spare, two-mana counterspells from the opponent's second turn, Fierce Guardianship / Deflecting Swat of a
+            // commander that is not Blue Farm's from its second turn
+            let (mut xfree, mut xpaid) = (0, 0);
+            if pod.extra {
+                for &c in &cards { if pod.f(c, F_DAZE) && rnd(rng) < DAZE_OPP { xfree += 1; } }
+                if turns >= 2 { xpaid += cnt(F_CTR2); if *early_cmdr { xfree += cnt(F_CMDR); } }
+            }
             // the class tables (2..): the same cards, each class with its own rule
             let silence_live = turns >= 1 && u2 < TWO_SPELLS[t];
-            for ci in 2..NCLS {
+            if ty && turns >= 2 && cards.iter().any(|&c| pod.flags2[c] & G_LAVINIA != 0) { lav = true; }
+            let cnt2 = |fl: u32| cards.iter().filter(|&&c| pod.flags2[c] & fl != 0).count() as i32;
+            for ci in 2..nc {
                 let r = class_rule(ci);
                 let f = &mut fc[ci];
+                if ty {
+                    // research/30: the typed counts (see TYPED); Otawara and Bowmasters stay in `paid` as before
+                    if removal && r.removal && turns >= 1 { f.o += ota; if turns >= 2 { f.w += cnt(F_REM2); } }
+                    if removal && !r.removal && turns >= 2 && (ci == 7 || ci == 12) { f.h += cnt(F_REM2); }
+                    if turns >= 2 { f.a += cnt2(G_AGENT); }
+                    if turns >= 1 { let d = cnt2(G_DISPEL); if ci == 4 || ci == 13 { f.paid += d; } else { f.dsp += d; } }
+                }
                 let lv = |rule: u8| -> i32 { match rule { 2 => 1, 0 => 0, _ => (uc < CREATURE[t]) as i32 } };
                 // free counterspells (Force of Will / Negation, Pact) stop it if it can be countered; they fight over the
                 // removal either way. Mindbreak Trap counters (exiles) spells only.
                 f.free += both;
-                if r.counter { f.free += trap; f.fstop += trap; }
+                if r.counter { f.free += trap + xfree; f.fstop += trap + xfree; f.paid += xpaid; }
                 let mut spare = blue - 2 * forces;
                 if r.counter && cnt(F_COMMANDEER) > 0 && spare >= 3 && lv(r.com) == 1 { spare -= 3; f.free += 1; f.fstop += 1; }
                 if r.counter && cnt(F_MISDIR) > 0 && spare >= 2 && lv(r.mis) == 1 { spare -= 2; f.free += 1; f.fstop += 1; }
@@ -354,6 +467,7 @@ fn one_trial(pod: &Pod, farms: usize, removal: bool, rng: &mut Rng, rq: &mut [Rn
                 }
             }
             both += trap; fstop[0] += trap; fstop[1] += trap;
+            for w in 0..2 { free[w] += xfree; fstop[w] += xfree; paid[w] += xpaid; }
             free[0] += both; free[1] += both;
             let mut spare = blue - 2 * forces;
             if cnt(F_COMMANDEER) > 0 && spare >= 3 { spare -= 3; free[1] += 1; free[0] += live(com_rule); fstop[1] += 1; fstop[0] += live(com_rule); }
@@ -372,35 +486,62 @@ fn one_trial(pod: &Pod, farms: usize, removal: bool, rng: &mut Rng, rq: &mut [Rn
                 }
             }
             if removal { let rem = cnt(F_REMF); free[0] += rem; fstop[0] += rem; }
+            if ty {
+                if removal && turns >= 1 { tx[0].0 += ota; if turns >= 2 { tx[0].1 += cnt(F_REM2); } }
+                if turns >= 2 { tx[0].2 += cnt2(G_AGENT); tx[1].2 += cnt2(G_AGENT); }
+                if turns >= 1 { tx[0].3 += cnt2(G_DISPEL); tx[1].3 += cnt2(G_DISPEL); }
+            }
         }
-        fc[0] = Faced { free: free[0], paid: paid[0], fstop: fstop[0], pstop: pstop[0], mis };
-        fc[1] = Faced { free: free[1], paid: paid[1], fstop: fstop[1], pstop: pstop[1], mis };
-        for (w, f) in fc.iter().enumerate() {
-            *acc.tab.entry((w, t as u8)).or_default().entry((f.free.min(4), f.paid.min(4), f.mis.min(3))).or_default() += 1;
+        fc[0] = Faced { free: free[0], paid: paid[0], fstop: fstop[0], pstop: pstop[0], mis, o: tx[0].0, w: tx[0].1, h: 0, a: tx[0].2, dsp: tx[0].3 };
+        fc[1] = Faced { free: free[1], paid: paid[1], fstop: fstop[1], pstop: pstop[1], mis, o: 0, w: 0, h: 0, a: tx[1].2, dsp: tx[1].3 };
+        if ty {
+            if lav { acc.lav[t] += 1; }
+            // Dispel against an attempt that is not an instant: it counters one of our counterspells, so it counts only when
+            // the opponents hold another stop
+            for f in fc.iter_mut().take(nc) { if f.dsp > 0 && f.free + f.paid > 0 { f.paid += f.dsp; } }
+        }
+        for (w, f) in fc.iter().enumerate().take(nc) {
+            let p = f.paid.min(4);
+            let (o, ww) = if ty { let o = f.o.min(2).min(p); (o, f.w.min(2).min(p - o)) } else { (0, 0) };
+            let key = if ty { (f.free.min(4), p, f.mis.min(3), o, ww, f.h.min(2), f.a.min(2)) } else { (f.free.min(4), p, f.mis.min(3), 0, 0, 0, 0) };
+            *acc.tab.entry((w, t as u8)).or_default().entry(key).or_default() += 1;
         }
         for (vi, e) in wv.iter().enumerate() {
-            let cell = if e.1 + e.2 > 0 { (e.0.min(4), e.2.min(4), e.3.min(3)) } else { (0, 0, 0) };
+            let cell = if e.1 + e.2 > 0 { (e.0.min(4), e.2.min(4), e.3.min(3), 0, 0, 0, 0) } else { (0, 0, 0, 0, 0, 0, 0) };
             *acc.warned[vi].entry((0, t as u8)).or_default().entry(cell).or_default() += 1;
         }
         for (fi, f) in QF.iter().enumerate() {
             let q = (Q[t] * f).min(1.0);
-            for (w, f) in fc.iter().enumerate() {
+            for (w, f) in fc.iter().enumerate().take(nc) {
                 let r = if w < 12 { &mut rq[fi] } else { &mut rq2[fi] };
                 let ls = (0..f.pstop).filter(|_| rnd(r) < q).count() as i32;
                 let lc = (0..f.paid - f.pstop).filter(|_| rnd(r) < q).count() as i32;
-                let cell = if f.fstop + ls > 0 { (f.free.min(4), (ls + lc).min(4), f.mis.min(3)) } else { (0, 0, 0) };
+                let cell = if f.fstop + ls > 0 { (f.free.min(4), (ls + lc).min(4), f.mis.min(3), 0, 0, 0, 0) } else { (0, 0, 0, 0, 0, 0, 0) };
                 *acc.unc[fi].entry((w, t as u8)).or_default().entry(cell).or_default() += 1;
             }
         }
     }
 }
 
-fn table_json(t: &Table, trials: usize) -> Value {
+/// research/28_field: one observed table, its three decks in a random order at the three seats around ours (`seat`, 0..3),
+/// each with its mulligan (the same rule as Blue Farm's).
+fn field_seats(pod: &Pod, seat: usize, rng: &mut Rng) -> Vec<(Vec<usize>, Vec<usize>, bool, bool)> {
+    let tb = pod.tables[rng.below(pod.tables.len())];
+    let mut ord = [0usize, 1, 2]; rng.shuffle(&mut ord);
+    (0..3).map(|i| {
+        let d = tb[ord[i]];
+        let (h, l, _) = pod.mulligan(&pod.decks[d], 1, rng);
+        (h, l, i < seat, pod.early_cmdr.get(d).copied().unwrap_or(false))
+    }).collect()
+}
+
+fn table_json(t: &Table, trials: usize, ty: bool) -> Value {
     let mut o = Map::new();
-    for (w, wn) in CLASS_KEYS.iter().enumerate() {
+    for (w, wn) in CLASS_KEYS.iter().enumerate().take(ncls()) {
         let mut m = Map::new();
         for tt in 1..=3u8 {
-            let rows: Vec<Value> = t.get(&(w, tt)).map(|v| v.iter().map(|(c, n)| json!([c.0, c.1, c.2, *n as f64 / trials as f64])).collect()).unwrap_or_default();
+            let rows: Vec<Value> = t.get(&(w, tt)).map(|v| v.iter().map(|(c, n)| if ty { json!([c.0, c.1, c.2, *n as f64 / trials as f64, c.3, c.4, c.5, c.6]) }
+                else { json!([c.0, c.1, c.2, *n as f64 / trials as f64]) }).collect()).unwrap_or_default();
             m.insert(tt.to_string(), Value::Array(rows));
         }
         o.insert(wn.to_string(), Value::Object(m));
@@ -411,8 +552,12 @@ fn table_json(t: &Table, trials: usize) -> Value {
 /// the five files scenarios.py writes (plus _qlow / _qhigh for the two removal pods with two or more Blue Farm decks)
 pub fn scenarios(pod: &Pod, trials: usize, seed: u64) -> Vec<(String, Value)> {
     let mut out = vec![];
-    for (name, farms, removal) in [("3farm", 3usize, false), ("3farm_removal", 3, true), ("2farm", 2, false), ("2farm_removal", 2, true), ("1farm_removal", 1, true)] {
-        let (tab, unc, warned, ans) = pods(pod, farms, removal, trials, seed);
+    // research/28_field: the field mode writes its one pod (three observed opponents, removal counted)
+    let field_pods: [(&str, usize, bool); 1] = [(if pod.extra { "field_removal_x" } else { "field_removal" }, 3, true)];
+    let bf_pods: [(&str, usize, bool); 5] = [("3farm", 3usize, false), ("3farm_removal", 3, true), ("2farm", 2, false), ("2farm_removal", 2, true), ("1farm_removal", 1, true)];
+    let list: &[(&str, usize, bool)] = if pod.tables.is_empty() { &bf_pods } else { &field_pods };
+    for &(name, farms, removal) in list {
+        let (tab, unc, warned, ans, lav) = pods(pod, farms, removal, trials, seed);
         // research/18_overnight: the share of Blue Farm opponents holding an answer to a Proteus Staff in play on our turn t
         // (an answer card; an answer card or a tutor that can find one), before the chances u and qw of the warned table
         let ansj = { let mut m = Map::new(); for t in 1..=3usize { let a = ans[t]; let d = a[0].max(1) as f64;
@@ -421,10 +566,16 @@ pub fn scenarios(pod: &Pod, trials: usize, seed: u64) -> Vec<(String, Value)> {
         let wj = |vi: usize| -> Value { let mut m = Map::new(); for tt in 1..=3u8 {
             let rows: Vec<Value> = warned[vi].get(&(0, tt)).map(|v| v.iter().map(|(c, n)| json!([c.0, c.1, c.2, *n as f64 / trials as f64])).collect()).unwrap_or_default();
             m.insert(tt.to_string(), Value::Array(rows)); } Value::Object(m) };
-        let note = format!("{} Blue Farm opponents of three{}, {} pods; written by research/10_opponents/scenarios.py (Rust port)", farms, if removal { ", creature removal counted" } else { "" }, trials);
+        let note = if pod.tables.is_empty() { format!("{} Blue Farm opponents of three{}, {} pods; written by research/10_opponents/scenarios.py (Rust port)", farms, if removal { ", creature removal counted" } else { "" }, trials) }
+            else { format!("research/28_field: the three opponents of an observed TopDeck table ({} tables), creature removal counted{}, {} pods; rogsim-after scenarios --field", pod.tables.len(), if pod.extra { ", research/27's interaction groups mapped onto the flags (--field-extra)" } else { "" }, trials) };
         let q = |f: f64| -> Value { let mut m = Map::new(); for t in 1..=3usize { let v = if f == 1.0 { Q[t] } else { format!("{:.3}", Q[t] * f).parse().unwrap() }; m.insert(t.to_string(), json!(v)); } Value::Object(m) };
-        let mk = |f: f64, ui: usize| -> Value { json!({"q": q(f), "daze": 0.75, "answer": 0.5, "note": note, "pods": table_json(&tab, trials), "pods_unc": table_json(&unc[ui], trials),
-            "staff_warned": wj(0), "staff_warned_low": wj(1), "staff_warned_high": wj(2), "staff_answer_share": ansj.clone()}) };
+        let lavj = { let mut m = Map::new(); for t in 1..=3usize { m.insert(t.to_string(), json!(lav[t] as f64 / trials as f64)); } Value::Object(m) };
+        let mk = |f: f64, ui: usize| -> Value {
+            let mut v = json!({"q": q(f), "daze": 0.75, "answer": 0.5, "note": note, "pods": table_json(&tab, trials, typed()), "pods_unc": table_json(&unc[ui], trials, false),
+                "staff_warned": wj(0), "staff_warned_low": wj(1), "staff_warned_high": wj(2), "staff_answer_share": ansj.clone()});
+            if typed() { v["typed"] = json!(true); v["lavinia"] = lavj.clone(); }
+            v
+        };
         out.push((format!("scn_{}.json", name), mk(1.0, 0)));
         if removal && farms >= 2 {
             out.push((format!("scn_{}_qlow.json", name), mk(0.6, 1)));
@@ -518,7 +669,9 @@ fn holds(p: &Pod, cc: &CycleCards, cards: &[usize], big: bool, cmdr: bool, rng: 
     let mut spare = blue - 2 * forces;
     if cnt(F_COMMANDEER) > 0 && spare >= 3 { spare -= 3; free += 1; }
     let dispel = cards.iter().filter(|&&c| cc.dispel[c]).count() as i32;
-    let one = cards.iter().filter(|&&c| p.flags[c] & ALL5 != 0).count() as i32;
+    // research/28_field, --field-extra only: two-mana counterspells as paid answers, Daze as a free one when we have no mana to spare
+    let one = cards.iter().filter(|&&c| p.flags[c] & ALL5 != 0).count() as i32 + cnt(F_CTR2);
+    for &c in cards { if p.f(c, F_DAZE) && rnd(rng) < DAZE_OPP { free += 1; } }
     if big {
         free += cnt(F_TRAP);
         if cmdr { free += cnt(F_CMDR); }
@@ -548,13 +701,18 @@ pub fn necro_cycle(pod: &Pod, farms: usize, trials: usize, seed: u64) -> Cycle {
         let n = if ci + 1 == chunks { trials - ci * 1000 } else { 1000 };
         for _ in 0..n {
             let seat = rng.below(4);
-            let mut pool = [0usize, 1, 2]; rng.shuffle(&mut pool);
             // (hand, library, seated before us, place in the turn cycle that follows our turn: those after us first)
-            let opp: Vec<(Vec<usize>, Vec<usize>, bool, usize)> = pool[..farms].iter().map(|&i| {
-                let deck = &pod.decks[rng.below(pod.decks.len())];
-                let (h, l, _) = pod.mulligan(deck, 1, &mut rng);
-                (h, l, i < seat, if i >= seat { i - seat } else { i + 3 })
-            }).collect();
+            let opp: Vec<(Vec<usize>, Vec<usize>, bool, usize)> = if pod.tables.is_empty() {
+                let mut pool = [0usize, 1, 2]; rng.shuffle(&mut pool);
+                pool[..farms].iter().map(|&i| {
+                    let deck = &pod.decks[rng.below(pod.decks.len())];
+                    let (h, l, _) = pod.mulligan(deck, 1, &mut rng);
+                    (h, l, i < seat, if i >= seat { i - seat } else { i + 3 })
+                }).collect()
+            } else {
+                // research/28_field: an observed table (its three decks, seats 0..2 around ours)
+                field_seats(pod, seat, &mut rng).into_iter().enumerate().map(|(i, (h, l, b, _))| (h, l, b, if i >= seat { i - seat } else { i + 3 })).collect()
+            };
             for t in 1..=3i32 {
                 for (vi, &(_, qw)) in CYCLE_VARIANTS.iter().enumerate() {
                     let r = &mut rv[vi];
@@ -592,7 +750,7 @@ pub fn necro_cycle(pod: &Pod, farms: usize, trials: usize, seed: u64) -> Cycle {
                         let (ff, pp, mm) = holds(pod, &cc, &cards, true, vi == HARSH && k >= 2, r);
                         f += ff; pd += (0..pp).filter(|_| rnd(r) < qw).count() as i32; ms += mm;
                     }
-                    *big[vi][t as usize].entry((f.min(4), pd.min(4), ms.min(3))).or_default() += 1;
+                    *big[vi][t as usize].entry((f.min(4), pd.min(4), ms.min(3), 0, 0, 0, 0)).or_default() += 1;
                 }
             }
         }

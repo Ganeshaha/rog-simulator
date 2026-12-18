@@ -1,0 +1,27 @@
+20000 first sevens, 4 kept and played; worth by the table research/25_win_weights/ww_3farm_removal.json
+  kind of hand (line of the seven)                   share   mean V    worth    w - V     +/-
+  no sure line by turn 3                             56.5%    0.080    0.127   +0.047   0.001
+  turn 2 polymorph, bare                             10.2%    0.251    0.235   -0.016   0.002
+  turn 3 polymorph, bare                              7.5%    0.169    0.187   +0.018   0.002
+  turn 3 Necropotence, bare                           7.0%    0.169    0.184   +0.015   0.002
+  turn 2 Necropotence, bare                           6.2%    0.213    0.208   -0.005   0.001
+  turn 3 reanimation, bare                            5.2%    0.266    0.244   -0.021   0.003
+  turn 2 reanimation, bare                            3.1%    0.320    0.290   -0.030   0.004
+  turn 1 Necropotence, bare                           0.9%    0.252    0.250   -0.002   0.002
+  turn 3 polymorph, 1 free                            0.5%    0.325    0.336   +0.011   0.013
+  turn 3 Necropotence, 1 free                         0.5%    0.258    0.281   +0.023   0.010
+  turn 3 reanimation, 1 free                          0.4%    0.467    0.458   -0.009   0.016
+  turn 2 Necropotence, 1 free                         0.3%    0.335    0.324   -0.011   0.011
+  turn 1 polymorph, bare                              0.3%    0.430    0.415   -0.015   0.008
+  turn 2 Necropotence, paid/Daze/Misstep only         0.2%    0.271    0.265   -0.006   0.008
+  turn 1 reanimation, bare                            0.2%    0.454    0.456   +0.001   0.018
+  turn 3 Necropotence, paid/Daze/Misstep only         0.2%    0.234    0.273   +0.040   0.022
+  turn 3 reanimation, paid/Daze/Misstep only          0.2%    0.348    0.364   +0.016   0.023
+  turn 2 polymorph, 1 free                            0.1%    0.507    0.481   -0.026   0.017
+  turn 3 polymorph, paid/Daze/Misstep only            0.1%    0.283    0.291   +0.008   0.023
+  turn 2 polymorph, paid/Daze/Misstep only            0.1%    0.388    0.327   -0.061   0.024
+  turn 2 reanimation, 1 free                          0.1%    0.585    0.594   +0.009   0.019
+  turn 1 Necropotence, paid/Daze/Misstep only         0.1%    0.302    0.299   -0.004   0.011
+  turn 1 Necropotence, 1 free                         0.0%    0.363    0.361   -0.001   0.000
+  turn 2 reanimation, paid/Daze/Misstep only          0.0%    0.466    0.468   +0.002   0.047
+  all                                               100.0%    0.146    0.171   +0.025

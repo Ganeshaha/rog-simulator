@@ -1,0 +1,5 @@
+convert: 0.25s
+convert: 0.24s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+A_flare            6.6  61.5  89.7 | 29.69  0.00  0.31   0.89 |  82.8  13.7   0.0 |  31.34 +/- 0.12    42.21 +/- 0.14    38.04 +/- 0.13    46.31 +/- 0.14    40.56 +/- 0.14
+quick A_flare done

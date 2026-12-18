@@ -1,0 +1,5 @@
+convert: 0.35s
+convert: 0.35s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+A_ldv_cut_redirl   6.5  60.8  90.4 | 29.32  0.00  0.32   0.97 |  83.3  13.4   0.0 |  31.11 +/- 0.11    42.10 +/- 0.13    37.96 +/- 0.13    46.31 +/- 0.14    40.43 +/- 0.13
+quick A_ldv_cut_redirl done

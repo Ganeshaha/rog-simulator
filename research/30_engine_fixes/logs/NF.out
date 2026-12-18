@@ -1,0 +1,14 @@
+NF mullValues 0.334643,0.309338,0.278263,0.225994,0.160961,0.102112
+convert: 0.93s
+convert: 0.87s
+convert: 1.20s
+convert: 1.12s
+convert: 1.22s
+convert: 0.92s
+convert: 0.91s
+convert: 0.71s
+convert: 0.62s
+convert: 0.63s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+NF                 7.0  67.5  91.3 | 31.98  5.65  0.21   0.55 |  83.6  13.9  53.1 |  31.40 +/- 0.03    41.88 +/- 0.03    37.51 +/- 0.03    45.70 +/- 0.04    40.29 +/- 0.03
+full NF done

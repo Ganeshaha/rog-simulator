@@ -1,0 +1,14 @@
+P7a_wwn mullValues 0.340445,0.313944,0.281501,0.229216,0.166733,0.112767
+convert: 0.25s
+convert: 0.26s
+convert: 0.23s
+convert: 0.22s
+convert: 0.22s
+convert: 0.26s
+convert: 0.26s
+convert: 0.27s
+convert: 0.25s
+convert: 0.22s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm          
+P7a_wwn            6.2  62.8  90.2 | 31.81  0.00  0.31   0.73 |  81.3  14.7   0.0 |  33.02 +/- 0.03    44.09 +/- 0.03    39.67 +/- 0.03
+full P7a_wwn done

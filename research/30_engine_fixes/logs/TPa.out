@@ -1,0 +1,14 @@
+TPa mullValues 0.343733,0.315935,0.281687,0.223187,0.151131,0.091657
+convert: 0.41s
+convert: 0.42s
+convert: 0.38s
+convert: 0.40s
+convert: 0.37s
+convert: 0.36s
+convert: 0.37s
+convert: 0.37s
+convert: 0.36s
+convert: 0.43s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+TPa                6.2  62.7  90.3 | 29.55  0.00  0.26   0.70 |  82.3  14.4   0.0 |  31.19 +/- 0.03    42.17 +/- 0.04    38.11 +/- 0.03    46.40 +/- 0.04    40.63 +/- 0.03
+full TPa done

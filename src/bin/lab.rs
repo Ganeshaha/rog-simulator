@@ -100,6 +100,8 @@ fn side_of(v: &Value) -> Result<(Deck, Cfg), String> {
     let db: &CardDb = obj(v, "cards").unwrap_or(&empty);
     let deck = sim::deck_from_names(&names, db)?;
     let mut cfg = Cfg::default();
+    // research/25_win_weights: the mulligans by V are on unless the page sends winWeights "false"
+    sim::default_win_weights(&mut cfg, obj(v, "cfg").is_some_and(|c| c.contains_key("winWeights")));
     if let Some(c) = obj(v, "cfg") {
         for (k, x) in c {
             let s = match x { Value::String(s) => s.clone(), other => other.to_string() };

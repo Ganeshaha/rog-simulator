@@ -1,0 +1,14 @@
+NDh mullValues 0.329829,0.304065,0.272813,0.220861,0.157413,0.099571
+convert: 0.64s
+convert: 0.66s
+convert: 0.71s
+convert: 0.73s
+convert: 0.64s
+convert: 0.62s
+convert: 0.61s
+convert: 0.61s
+convert: 0.63s
+convert: 0.62s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+NDh                7.3  68.0  90.7 | 31.78  5.89  0.21   0.56 |  82.9  14.5  52.4 |  31.04 +/- 0.03    41.30 +/- 0.04    36.86 +/- 0.03    45.01 +/- 0.04    39.75 +/- 0.04
+full NDh done

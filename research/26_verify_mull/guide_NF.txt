@@ -1,0 +1,503 @@
+thresholds (expected V of mulliganing again): 0.327 / 0.303 / 0.273 / 0.224 / 0.161 / 0.102
+
+=== first seven (keep 7); kept when V >= 0.303
+  kept overall: 19.2%
+  no sure line by turn 3                            50.7% of hands   kept   0.0%   mean V 0.000
+  turn 2 polymorph, bare                            14.1% of hands   kept   9.5%   mean V 0.253
+  turn 3 polymorph, bare                             6.3% of hands   kept   0.0%   mean V 0.167
+  turn 2 Necropotence, bare                          4.2% of hands   kept   0.0%   mean V 0.216
+  turn 2 reanimation, bare                           3.4% of hands   kept  94.1%   mean V 0.331
+  turn 2 polymorph, paid/Daze/Misstep only           3.0% of hands   kept  99.4%   mean V 0.453
+  turn 3 polymorph, paid/Daze/Misstep only           2.8% of hands   kept  52.1%   mean V 0.361
+  turn 2 polymorph, 1 free                           2.2% of hands   kept 100.0%   mean V 0.496
+  turn 3 polymorph, 1 free                           2.0% of hands   kept  95.8%   mean V 0.331
+  turn 3 reanimation, bare                           1.6% of hands   kept   0.0%   mean V 0.275
+  turn 3 Necropotence, bare                          1.5% of hands   kept   0.0%   mean V 0.170
+  turn 1 polymorph, bare                             1.0% of hands   kept 100.0%   mean V 0.427
+  turn 1 Necropotence, bare                          0.8% of hands   kept   0.0%   mean V 0.254
+  turn 2 Necropotence, paid/Daze/Misstep only        0.8% of hands   kept  61.2%   mean V 0.308
+  turn 2 Necropotence, 1 free                        0.8% of hands   kept  95.6%   mean V 0.339
+  turn 2 reanimation, 1 free                         0.5% of hands   kept 100.0%   mean V 0.602
+  turn 2 reanimation, paid/Daze/Misstep only         0.5% of hands   kept 100.0%   mean V 0.550
+  turn 3 reanimation, paid/Daze/Misstep only         0.5% of hands   kept 100.0%   mean V 0.457
+  turn 3 Necropotence, 1 free                        0.5% of hands   kept   0.0%   mean V 0.267
+  turn 3 Necropotence, paid/Daze/Misstep only        0.5% of hands   kept  14.8%   mean V 0.229
+  turn 2 polymorph, free + more                      0.4% of hands   kept 100.0%   mean V 0.652
+  turn 3 polymorph, free + more                      0.4% of hands   kept 100.0%   mean V 0.525
+  turn 3 reanimation, 1 free                         0.3% of hands   kept 100.0%   mean V 0.512
+  turn 1 reanimation, bare                           0.3% of hands   kept 100.0%   mean V 0.444
+  turn 2 Necropotence, free + more                   0.2% of hands   kept 100.0%   mean V 0.386
+  turn 3 Necropotence, free + more                   0.1% of hands   kept  88.9%   mean V 0.335
+  turn 1 Necropotence, 1 free                        0.1% of hands   kept 100.0%   mean V 0.363
+  turn 1 Necropotence, paid/Daze/Misstep only        0.1% of hands   kept  42.9%   mean V 0.301
+  turn 1 polymorph, 1 free                           0.1% of hands   kept 100.0%   mean V 0.681
+  turn 2 reanimation, free + more                    0.1% of hands   kept 100.0%   mean V 0.758
+  turn 3 reanimation, free + more                    0.1% of hands   kept 100.0%   mean V 0.625
+  turn 1 polymorph, paid/Daze/Misstep only           0.1% of hands   kept 100.0%   mean V 0.516
+  turn 1 reanimation, paid/Daze/Misstep only         0.1% of hands   kept 100.0%   mean V 0.578
+  turn 1 polymorph, free + more                      0.0% of hands   kept 100.0%   mean V 0.732
+  -- no sure line by turn 3
+     MULLIGAN  V 0.000: Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Flusterstorm or Dispel, Mox Amber, Badlands, Mental Misstep, Defense Grid, Volcanic Island
+     MULLIGAN  V 0.000: Reanimate, Arid Mesa or Wooded Foothills, Phyrexian Tower, a red blast, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Springleaf Drum, Sol Ring
+     MULLIGAN  V 0.000: Entomb, Animate Dead, Paradise Mantle, Divergent Transformations, Mox Opal, Force of Will, a red blast
+     MULLIGAN  V 0.000: Force of Will, Wishclaw Talisman, Paradise Mantle, Bloodstained Mire or Polluted Delta or Scalding Tarn, Chaos Mutation, a red blast, Cabal Ritual
+  -- turn 2 polymorph, bare
+     KEEP      V 0.310: Mystical Tutor, Serum Powder, City of Traitors, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Lukka, Coppercoat Outcast, a five-colour land, Arid Mesa or Wooded Foothills
+     KEEP      V 0.310: Seething Song, Exotic Orchard, Culling the Weak, Sol Ring, Mox Opal, Lukka, Coppercoat Outcast, Gamble
+     KEEP      V 0.305: Pact of Negation, a five-colour land, Mox Opal, Lukka, Coppercoat Outcast, Mox Diamond, Chrome Mox, Phyrexian Tower
+     KEEP      V 0.422: a five-colour land, Ancient Tomb, Vampiric Tutor, Lion's Eye Diamond, Brain Freeze, Imperial Seal or Scheming Symmetry, Mox Opal
+     MULLIGAN  V 0.240: Badlands, Gamble, Demonic Tutor, Mnemonic Betrayal, Crystal Vein, Grim Monolith, Entomb
+     MULLIGAN  V 0.235: Chaos Mutation, Vampiric Tutor, Springleaf Drum, Crystal Vein, Imperial Seal or Scheming Symmetry, Grim Monolith, Demonic Tutor
+     MULLIGAN  V 0.235: Gamble, Final Fortune, Mana Vault, Polymorph, Thran Quarry, Culling the Weak, Divergent Transformations
+     MULLIGAN  V 0.235: Lotus Petal, Polymorph, Arid Mesa or Wooded Foothills, Rain of Filth, Underworld Breach, Underground Sea, Mox Diamond
+  -- turn 3 polymorph, bare
+     MULLIGAN  V 0.145: Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Beseech the Mirror, Marsh Flats or Verdant Catacombs, Borne Upon a Wind, Exhume, Chaos Mutation, Gamble
+     MULLIGAN  V 0.183: Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Diabolic Intent, Beseech the Mirror, Divergent Transformations, a five-colour land, Flusterstorm or Dispel, Springleaf Drum
+     MULLIGAN  V 0.155: Peat Bog, Cabal Ritual, Wishclaw Talisman, a five-colour land, Marsh Flats or Verdant Catacombs, Flooded Strand or Misty Rainforest, Phyrexian Tower
+     MULLIGAN  V 0.151: Vampiric Tutor, Arid Mesa or Wooded Foothills, Imperial Seal or Scheming Symmetry, Bloodstained Mire or Polluted Delta or Scalding Tarn, Force of Will, a five-colour land, Sol Ring
+  -- turn 2 Necropotence, bare
+     MULLIGAN  V 0.220: Diabolic Intent, Personal Tutor, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Reality Scramble, Peat Bog, Rain of Filth, Vampiric Tutor
+     MULLIGAN  V 0.199: Daze, a red blast, Seething Song, Griselbrand, Marsh Flats or Verdant Catacombs, Gamble, Dark Ritual
+     MULLIGAN  V 0.220: Chrome Mox, An Offer You Can't Refuse, Lotus Petal, Mox Opal, Imperial Seal or Scheming Symmetry, Underworld Breach, a red blast
+     MULLIGAN  V 0.204: Vampiric Tutor, Beseech the Mirror, Gamble, Sol Ring, Mystical Tutor, Arid Mesa or Wooded Foothills, Daze
+  -- turn 2 reanimation, bare
+     KEEP      V 0.312: Chrome Mox, Springleaf Drum, Marsh Flats or Verdant Catacombs, Wishclaw Talisman, Diabolic Intent, Reanimate, Blackcleave Cliffs or Luxury Suite or Blazemire Verge
+     KEEP      V 0.312: Mox Opal, Imperial Seal or Scheming Symmetry, Entomb, a five-colour land, Thran Quarry, a five-colour land, Diabolic Intent
+     KEEP      V 0.312: Personal Tutor, a red blast, Mystical Tutor, Flooded Strand or Misty Rainforest, Diabolic Intent, City of Traitors, Reanimate
+     KEEP      V 0.363: Shallow Grave, Defense Grid, a five-colour land, Culling the Weak, Bloodstained Mire or Polluted Delta or Scalding Tarn, Personal Tutor, Underworld Breach
+     MULLIGAN  V 0.293: Mnemonic Betrayal, Marsh Flats or Verdant Catacombs, Chrome Mox, Gamble, Mox Amber, Imperial Seal or Scheming Symmetry, Griselbrand
+     MULLIGAN  V 0.274: Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Demonic Tutor, Springleaf Drum, Personal Tutor, Wishclaw Talisman, Marsh Flats or Verdant Catacombs, Gamble
+     MULLIGAN  V 0.279: a five-colour land, Gamble, a five-colour land, Entomb, Praetor's Grasp, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Serum Powder
+     MULLIGAN  V 0.266: Flooded Strand or Misty Rainforest, a five-colour land, Personal Tutor, Springleaf Drum, a red blast, Reanimate, Volcanic Island
+  -- turn 2 polymorph, paid/Daze/Misstep only
+     KEEP      V 0.463: Mystical Tutor, Sandstone Needle, Mana Vault, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Vampiric Tutor, Chrome Mox, a red blast
+     KEEP      V 0.636: a red blast, Lotus Petal, Marsh Flats or Verdant Catacombs, Flooded Strand or Misty Rainforest, Seething Song, Mystical Tutor, Mental Misstep
+     KEEP      V 0.517: Mental Misstep, Vampiric Tutor, a five-colour land, Brain Freeze, Borne Upon a Wind, Underworld Breach, Mox Amber
+     KEEP      V 0.431: Lukka, Coppercoat Outcast, Desperate Ritual or Pyretic Ritual, Bloodstained Mire or Polluted Delta or Scalding Tarn, a red blast, Polymorph, Ancient Tomb, Lotus Petal
+     MULLIGAN  V 0.297: a five-colour land, Polymorph, Mental Misstep, Gemstone Caverns, Gamble, a red blast, Exhume
+  -- turn 3 polymorph, paid/Daze/Misstep only
+     KEEP      V 0.646: a five-colour land, Bloodstained Mire or Polluted Delta or Scalding Tarn, Paradise Mantle, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Defense Grid, Volcanic Island, Mystical Tutor
+     KEEP      V 0.308: Bloodstained Mire or Polluted Delta or Scalding Tarn, Sandstone Needle, Exhume, Paradise Mantle, Desperate Ritual or Pyretic Ritual, Flusterstorm or Dispel, Imperial Seal or Scheming Symmetry
+     KEEP      V 0.308: Vampiric Tutor, Personal Tutor, Rite of Flame, a five-colour land, Peat Bog, Flusterstorm or Dispel, Grim Monolith
+     KEEP      V 0.391: Lukka, Coppercoat Outcast, a five-colour land, Sol Ring, Chaos Mutation, Ancient Tomb, a red blast, Diabolic Intent
+     MULLIGAN  V 0.219: Volcanic Island, Imperial Seal or Scheming Symmetry, Marsh Flats or Verdant Catacombs, Mental Misstep, Chrome Mox, Pact of Negation, Imperial Seal or Scheming Symmetry
+     MULLIGAN  V 0.299: Reality Scramble, Springleaf Drum, Grim Monolith, Volcanic Island, Reanimate, Daze, a five-colour land
+     MULLIGAN  V 0.277: Imperial Seal or Scheming Symmetry, Mnemonic Betrayal, Mystical Tutor, a red blast, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Bloodstained Mire or Polluted Delta or Scalding Tarn, Mox Amber
+     MULLIGAN  V 0.226: Personal Tutor, Animate Dead, Chaos Mutation, Gemstone Caverns, Crystal Vein, Mental Misstep, Polymorph
+  -- turn 2 polymorph, 1 free
+     KEEP      V 0.525: Divergent Transformations, Mystical Tutor, a five-colour land, Deflecting Swat, Marsh Flats or Verdant Catacombs, Crystal Vein, Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+     KEEP      V 0.525: Imperial Seal or Scheming Symmetry, Pact of Negation, Divergent Transformations, Dark Ritual, Flusterstorm or Dispel, Peat Bog, Badlands
+     KEEP      V 0.499: Reality Scramble, Ancient Tomb, Imperial Seal or Scheming Symmetry, Reanimate, a five-colour land, Deflecting Swat, Praetor's Grasp
+     KEEP      V 0.509: Imperial Seal or Scheming Symmetry, Transmogrify, City of Traitors, Seething Song, a red blast, Bloodstained Mire or Polluted Delta or Scalding Tarn, Deflecting Swat
+  -- turn 3 polymorph, 1 free
+     KEEP      V 0.439: Exotic Orchard, Vampiric Tutor, a five-colour land, Arid Mesa or Wooded Foothills, Lukka, Coppercoat Outcast, Fierce Guardianship, Peat Bog
+     KEEP      V 0.342: Force of Will, a five-colour land, Mox Amber, Reality Scramble, Marsh Flats or Verdant Catacombs, Bloodstained Mire or Polluted Delta or Scalding Tarn, Chaos Mutation
+     KEEP      V 0.310: Misdirection, Personal Tutor, Arid Mesa or Wooded Foothills, An Offer You Can't Refuse, Desperate Ritual or Pyretic Ritual, Bloodstained Mire or Polluted Delta or Scalding Tarn, a five-colour land
+     KEEP      V 0.310: a five-colour land, Phyrexian Tower, Polymorph, Bloodstained Mire or Polluted Delta or Scalding Tarn, Force of Will, Jeska's Will, Flusterstorm or Dispel
+     MULLIGAN  V 0.277: Pact of Negation, Final Fortune, a five-colour land, Mox Opal, Mox Amber, a five-colour land, Gamble
+     MULLIGAN  V 0.277: Pact of Negation, Gamble, Praetor's Grasp, Personal Tutor, Serum Powder, a five-colour land, Desperate Ritual or Pyretic Ritual
+     MULLIGAN  V 0.264: Flooded Strand or Misty Rainforest, Wishclaw Talisman, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, City of Traitors, a red blast, Gamble, Pact of Negation
+     MULLIGAN  V 0.277: Mnemonic Betrayal, a five-colour land, Desperate Ritual or Pyretic Ritual, Paradise Mantle, Fierce Guardianship, Exotic Orchard, Gamble
+  -- turn 3 reanimation, bare
+     MULLIGAN  V 0.295: Diabolic Intent, Exhume, Arid Mesa or Wooded Foothills, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Lotus Petal, Beseech the Mirror
+     MULLIGAN  V 0.295: Vampiric Tutor, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Imperial Seal or Scheming Symmetry, Exhume, Cabal Ritual, Brain Freeze, Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+     MULLIGAN  V 0.248: Personal Tutor, a red blast, a red blast, a five-colour land, Chrome Mox, Reanimate, Rain of Filth
+     MULLIGAN  V 0.248: a red blast, Thran Quarry, Chaos Mutation, Flooded Strand or Misty Rainforest, Wishclaw Talisman, Reanimate, a five-colour land
+  -- turn 3 Necropotence, bare
+     MULLIGAN  V 0.169: Flooded Strand or Misty Rainforest, Misdirection, Marsh Flats or Verdant Catacombs, Phyrexian Tower, Bloodstained Mire or Polluted Delta or Scalding Tarn, Demonic Tutor, Underworld Breach
+     MULLIGAN  V 0.172: Necropotence, Exotic Orchard, Lotus Petal, Demonic Tutor, Personal Tutor, Beseech the Mirror, a red blast
+     MULLIGAN  V 0.172: Diabolic Intent, a red blast, Desperate Ritual or Pyretic Ritual, Arid Mesa or Wooded Foothills, Marsh Flats or Verdant Catacombs, Paradise Mantle, Blackcleave Cliffs or Luxury Suite or Blazemire Verge
+     MULLIGAN  V 0.157: Gamble, Flusterstorm or Dispel, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Marsh Flats or Verdant Catacombs, Mox Amber, Bloodstained Mire or Polluted Delta or Scalding Tarn, Flusterstorm or Dispel
+  -- turn 1 polymorph, bare
+     KEEP      V 0.414: Peat Bog, Desperate Ritual or Pyretic Ritual, Mox Diamond, Ancient Tomb, Sol Ring, Reality Scramble, Serum Powder
+     KEEP      V 0.432: Mox Diamond, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Mana Vault, Transmogrify, Brain Freeze, Marsh Flats or Verdant Catacombs, Cabal Ritual
+     KEEP      V 0.433: a five-colour land, Bloodstained Mire or Polluted Delta or Scalding Tarn, Beseech the Mirror, Chrome Mox, Borne Upon a Wind, Personal Tutor, Dark Ritual
+     KEEP      V 0.433: Beseech the Mirror, Desperate Ritual or Pyretic Ritual, Imperial Seal or Scheming Symmetry, Final Fortune, Chrome Mox, Flooded Strand or Misty Rainforest, Dark Ritual
+
+=== free mulligan, seven (keep 7); kept when V >= 0.273
+  kept overall: 20.8%
+  no sure line by turn 3                            51.1% of hands   kept   0.0%   mean V 0.000
+  turn 2 polymorph, bare                            12.8% of hands   kept   7.2%   mean V 0.251
+  turn 3 polymorph, bare                             6.0% of hands   kept   0.8%   mean V 0.170
+  turn 2 Necropotence, bare                          5.0% of hands   kept   0.0%   mean V 0.216
+  turn 2 reanimation, bare                           3.5% of hands   kept  98.6%   mean V 0.333
+  turn 3 polymorph, paid/Daze/Misstep only           3.0% of hands   kept  73.2%   mean V 0.347
+  turn 2 polymorph, paid/Daze/Misstep only           2.7% of hands   kept 100.0%   mean V 0.453
+  turn 2 polymorph, 1 free                           2.5% of hands   kept 100.0%   mean V 0.493
+  turn 3 polymorph, 1 free                           2.2% of hands   kept  99.2%   mean V 0.330
+  turn 3 Necropotence, bare                          1.7% of hands   kept   0.0%   mean V 0.170
+  turn 3 reanimation, bare                           1.6% of hands   kept  40.2%   mean V 0.267
+  turn 1 polymorph, bare                             1.0% of hands   kept 100.0%   mean V 0.422
+  turn 2 Necropotence, paid/Daze/Misstep only        0.8% of hands   kept  73.5%   mean V 0.310
+  turn 2 Necropotence, 1 free                        0.8% of hands   kept 100.0%   mean V 0.338
+  turn 2 reanimation, paid/Daze/Misstep only         0.7% of hands   kept 100.0%   mean V 0.554
+  turn 1 Necropotence, bare                          0.6% of hands   kept   0.0%   mean V 0.254
+  turn 3 reanimation, 1 free                         0.5% of hands   kept 100.0%   mean V 0.500
+  turn 3 reanimation, paid/Daze/Misstep only         0.5% of hands   kept 100.0%   mean V 0.496
+  turn 3 Necropotence, 1 free                        0.4% of hands   kept   0.0%   mean V 0.266
+  turn 3 polymorph, free + more                      0.4% of hands   kept 100.0%   mean V 0.516
+  turn 3 Necropotence, paid/Daze/Misstep only        0.4% of hands   kept   4.3%   mean V 0.234
+  turn 2 reanimation, 1 free                         0.3% of hands   kept 100.0%   mean V 0.597
+  turn 1 reanimation, bare                           0.3% of hands   kept 100.0%   mean V 0.454
+  turn 2 polymorph, free + more                      0.2% of hands   kept 100.0%   mean V 0.700
+  turn 3 reanimation, free + more                    0.2% of hands   kept 100.0%   mean V 0.683
+  turn 2 Necropotence, free + more                   0.1% of hands   kept 100.0%   mean V 0.397
+  turn 3 Necropotence, free + more                   0.1% of hands   kept 100.0%   mean V 0.315
+  turn 1 Necropotence, paid/Daze/Misstep only        0.1% of hands   kept  50.0%   mean V 0.321
+  turn 1 polymorph, 1 free                           0.1% of hands   kept 100.0%   mean V 0.680
+  turn 1 polymorph, paid/Daze/Misstep only           0.1% of hands   kept 100.0%   mean V 0.579
+  turn 2 reanimation, free + more                    0.1% of hands   kept 100.0%   mean V 0.744
+  turn 1 Necropotence, 1 free                        0.0% of hands   kept 100.0%   mean V 0.360
+  turn 1 Necropotence, free + more                   0.0% of hands   kept 100.0%   mean V 0.392
+  turn 1 reanimation, 1 free                         0.0% of hands   kept 100.0%   mean V 0.704
+  turn 1 reanimation, paid/Daze/Misstep only         0.0% of hands   kept 100.0%   mean V 0.781
+  -- no sure line by turn 3
+     MULLIGAN  V 0.000: Arid Mesa or Wooded Foothills, Dark Ritual, Rain of Filth, Polymorph, Griselbrand, Crystal Vein, Serum Powder
+     MULLIGAN  V 0.000: a red blast, Animate Dead, Transmogrify, Underworld Breach, Mox Amber, Gemstone Caverns, Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+     MULLIGAN  V 0.000: Jeska's Will, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Chaos Mutation, Personal Tutor, Pact of Negation, Culling the Weak, Force of Will
+     MULLIGAN  V 0.000: An Offer You Can't Refuse, Necropotence, Culling the Weak, Vampiric Tutor, Shallow Grave, Flusterstorm or Dispel, Animate Dead
+  -- turn 2 polymorph, bare
+     KEEP      V 0.310: Bloodstained Mire or Polluted Delta or Scalding Tarn, Mystical Tutor, Jeska's Will, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Lukka, Coppercoat Outcast, Exotic Orchard, Imperial Seal or Scheming Symmetry
+     KEEP      V 0.310: Jeska's Will, a five-colour land, Thran Quarry, Lukka, Coppercoat Outcast, Mystical Tutor, Beseech the Mirror, Borne Upon a Wind
+     KEEP      V 0.310: Bloodstained Mire or Polluted Delta or Scalding Tarn, Mox Opal, Vampiric Tutor, Thran Quarry, Desperate Ritual or Pyretic Ritual, Lukka, Coppercoat Outcast, a five-colour land
+     KEEP      V 0.310: Phyrexian Tower, Exotic Orchard, Chaos Mutation, Lukka, Coppercoat Outcast, Culling the Weak, Imperial Seal or Scheming Symmetry, Desperate Ritual or Pyretic Ritual
+     MULLIGAN  V 0.235: Imperial Seal or Scheming Symmetry, Mnemonic Betrayal, Peat Bog, Lotus Petal, a red blast, Marsh Flats or Verdant Catacombs, City of Traitors
+     MULLIGAN  V 0.266: Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Sol Ring, Marsh Flats or Verdant Catacombs, City of Traitors, Beseech the Mirror, Dark Ritual, Blackcleave Cliffs or Luxury Suite or Blazemire Verge
+     MULLIGAN  V 0.257: Transmogrify, Chrome Mox, Vampiric Tutor, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Demonic Tutor, City of Traitors, Underground Sea
+     MULLIGAN  V 0.257: Mana Vault, Phyrexian Tower, Chaos Mutation, Arid Mesa or Wooded Foothills, Exhume, Transmogrify, a five-colour land
+  -- turn 3 polymorph, bare
+     KEEP      V 0.351: Vampiric Tutor, Divergent Transformations, Brain Freeze, Underworld Breach, Imperial Seal or Scheming Symmetry, Serum Powder, Blackcleave Cliffs or Luxury Suite or Blazemire Verge
+     KEEP      V 0.312: Sol Ring, a five-colour land, Gamble, Borne Upon a Wind, Underworld Breach, Mana Vault, Brain Freeze
+     KEEP      V 0.351: Imperial Seal or Scheming Symmetry, Brain Freeze, Flooded Strand or Misty Rainforest, Arid Mesa or Wooded Foothills, Griselbrand, Volcanic Island, Vampiric Tutor
+     MULLIGAN  V 0.172: Defense Grid, Praetor's Grasp, Arid Mesa or Wooded Foothills, Seething Song, Diabolic Intent, Paradise Mantle, Peat Bog
+     MULLIGAN  V 0.172: Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Marsh Flats or Verdant Catacombs, Ancient Tomb, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Jeska's Will, Necropotence, Wishclaw Talisman
+     MULLIGAN  V 0.220: Brain Freeze, Personal Tutor, Underground Sea, Lukka, Coppercoat Outcast, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, a five-colour land, Final Fortune
+     MULLIGAN  V 0.172: a five-colour land, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Bloodstained Mire or Polluted Delta or Scalding Tarn, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Mox Diamond, Transmogrify, a five-colour land
+  -- turn 2 Necropotence, bare
+     MULLIGAN  V 0.218: Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Phyrexian Tower, Bloodstained Mire or Polluted Delta or Scalding Tarn, Polymorph, Flusterstorm or Dispel, Fierce Guardianship, Necropotence
+     MULLIGAN  V 0.220: a red blast, Paradise Mantle, Imperial Seal or Scheming Symmetry, Arid Mesa or Wooded Foothills, Mana Vault, Brain Freeze, Necropotence
+     MULLIGAN  V 0.206: Mystical Tutor, Lotus Petal, Bloodstained Mire or Polluted Delta or Scalding Tarn, a red blast, Beseech the Mirror, Shallow Grave, Personal Tutor
+     MULLIGAN  V 0.220: Cabal Ritual, Underground Sea, Borne Upon a Wind, Vampiric Tutor, Arid Mesa or Wooded Foothills, Defense Grid, Peat Bog
+  -- turn 2 reanimation, bare
+     KEEP      V 0.358: Animate Dead, Mystical Tutor, Misdirection, Mana Vault, Flooded Strand or Misty Rainforest, Wishclaw Talisman, Exhume
+     KEEP      V 0.363: Gemstone Caverns, Flooded Strand or Misty Rainforest, Divergent Transformations, Final Fortune, Culling the Weak, Beseech the Mirror, Exhume
+     KEEP      V 0.312: Final Fortune, Mystical Tutor, Rite of Flame, Cabal Ritual, a five-colour land, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Entomb
+     KEEP      V 0.312: Flusterstorm or Dispel, Personal Tutor, Cabal Ritual, a five-colour land, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Underworld Breach, Entomb
+     MULLIGAN  V 0.266: Praetor's Grasp, Chrome Mox, Gamble, Reanimate, Chaos Mutation, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Mox Amber
+     MULLIGAN  V 0.266: Springleaf Drum, Defense Grid, Reanimate, Bloodstained Mire or Polluted Delta or Scalding Tarn, Underground Sea, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Personal Tutor
+     MULLIGAN  V 0.266: Entomb, Beseech the Mirror, Flusterstorm or Dispel, Springleaf Drum, Flooded Strand or Misty Rainforest, Bloodstained Mire or Polluted Delta or Scalding Tarn, Phyrexian Tower
+  -- turn 3 polymorph, paid/Daze/Misstep only
+     KEEP      V 0.472: Crystal Vein, Thran Quarry, Vampiric Tutor, a red blast, Flusterstorm or Dispel, a five-colour land, Personal Tutor
+     KEEP      V 0.672: Divergent Transformations, Underground Sea, Rite of Flame, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Bloodstained Mire or Polluted Delta or Scalding Tarn, Defense Grid, Imperial Seal or Scheming Symmetry
+     KEEP      V 0.277: Bloodstained Mire or Polluted Delta or Scalding Tarn, Serum Powder, Badlands, Chrome Mox, Mystical Tutor, a red blast, Imperial Seal or Scheming Symmetry
+     KEEP      V 0.300: Culling the Weak, Lukka, Coppercoat Outcast, Mental Misstep, a five-colour land, Shallow Grave, Wishclaw Talisman, Springleaf Drum
+     MULLIGAN  V 0.226: Underground Sea, a five-colour land, Personal Tutor, Mental Misstep, Desperate Ritual or Pyretic Ritual, Marsh Flats or Verdant Catacombs, Flooded Strand or Misty Rainforest
+     MULLIGAN  V 0.221: Desperate Ritual or Pyretic Ritual, Daze, Springleaf Drum, a five-colour land, Demonic Tutor, Mental Misstep, Peat Bog
+     MULLIGAN  V 0.245: Crystal Vein, Sandstone Needle, Rain of Filth, Imperial Seal or Scheming Symmetry, Mental Misstep, a five-colour land, Mox Opal
+     MULLIGAN  V 0.245: Flooded Strand or Misty Rainforest, Flooded Strand or Misty Rainforest, Mental Misstep, a five-colour land, Jeska's Will, Imperial Seal or Scheming Symmetry, a five-colour land
+  -- turn 2 polymorph, paid/Daze/Misstep only
+     KEEP      V 0.612: Vampiric Tutor, Volcanic Island, Polymorph, Mox Amber, Mental Misstep, Grim Monolith, a red blast
+     KEEP      V 0.373: Desperate Ritual or Pyretic Ritual, a five-colour land, Mental Misstep, Chrome Mox, a five-colour land, Beseech the Mirror, Wishclaw Talisman
+     KEEP      V 0.414: Polymorph, Mana Vault, Daze, Arid Mesa or Wooded Foothills, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Lion's Eye Diamond, Animate Dead
+     KEEP      V 0.463: Exhume, Vampiric Tutor, Animate Dead, Gemstone Caverns, Transmogrify, Ancient Tomb, a red blast
+  -- turn 2 polymorph, 1 free
+     KEEP      V 0.392: Deflecting Swat, Necropotence, Chrome Mox, Gamble, Fierce Guardianship, Grim Monolith, Thran Quarry
+     KEEP      V 0.525: Divergent Transformations, Pact of Negation, Phyrexian Tower, Final Fortune, Jeska's Will, Flooded Strand or Misty Rainforest, Beseech the Mirror
+     KEEP      V 0.474: Serum Powder, Sol Ring, Marsh Flats or Verdant Catacombs, Imperial Seal or Scheming Symmetry, Deflecting Swat, Bloodstained Mire or Polluted Delta or Scalding Tarn, Lotus Petal
+     KEEP      V 0.474: Arid Mesa or Wooded Foothills, a red blast, Chaos Mutation, Deflecting Swat, Mana Vault, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Sol Ring
+  -- turn 3 polymorph, 1 free
+     KEEP      V 0.346: Gamble, a five-colour land, Deflecting Swat, Wishclaw Talisman, a red blast, Sol Ring, Mystical Tutor
+     KEEP      V 0.342: Deflecting Swat, Reality Scramble, Badlands, Flooded Strand or Misty Rainforest, Arid Mesa or Wooded Foothills, Flusterstorm or Dispel, Mystical Tutor
+     KEEP      V 0.310: Mox Amber, Personal Tutor, Lotus Petal, Bloodstained Mire or Polluted Delta or Scalding Tarn, Deflecting Swat, Imperial Seal or Scheming Symmetry, Flusterstorm or Dispel
+     KEEP      V 0.346: Thran Quarry, Pact of Negation, Wishclaw Talisman, a five-colour land, Jeska's Will, a five-colour land, Praetor's Grasp
+     MULLIGAN  V 0.264: Mnemonic Betrayal, Diabolic Intent, Chaos Mutation, Gamble, Culling the Weak, Chrome Mox, Deflecting Swat
+  -- turn 3 Necropotence, bare
+     MULLIGAN  V 0.172: Imperial Seal or Scheming Symmetry, Thran Quarry, a red blast, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Brain Freeze, Mox Amber, Chrome Mox
+     MULLIGAN  V 0.169: Bloodstained Mire or Polluted Delta or Scalding Tarn, Marsh Flats or Verdant Catacombs, Phyrexian Tower, Deflecting Swat, a five-colour land, Wishclaw Talisman, Blackcleave Cliffs or Luxury Suite or Blazemire Verge
+     MULLIGAN  V 0.172: Wishclaw Talisman, a five-colour land, Underworld Breach, a red blast, An Offer You Can't Refuse, Volcanic Island, Necropotence
+     MULLIGAN  V 0.172: Praetor's Grasp, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, a five-colour land, a red blast, Vampiric Tutor, Marsh Flats or Verdant Catacombs, a five-colour land
+  -- turn 3 reanimation, bare
+     KEEP      V 0.295: Wishclaw Talisman, Demonic Tutor, Shallow Grave, a five-colour land, Flooded Strand or Misty Rainforest, a red blast, Cabal Ritual
+     KEEP      V 0.295: Entomb, Chaos Mutation, Desperate Ritual or Pyretic Ritual, a red blast, Shallow Grave, Peat Bog, Polymorph
+     KEEP      V 0.289: Daze, Mox Amber, Desperate Ritual or Pyretic Ritual, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Thran Quarry, Exhume, Mystical Tutor
+     KEEP      V 0.295: Cabal Ritual, Diabolic Intent, Underground Sea, An Offer You Can't Refuse, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Desperate Ritual or Pyretic Ritual, Animate Dead
+     MULLIGAN  V 0.262: Peat Bog, Gamble, Arid Mesa or Wooded Foothills, Personal Tutor, Griselbrand, Seething Song, Mental Misstep
+     MULLIGAN  V 0.260: Gamble, Flooded Strand or Misty Rainforest, Springleaf Drum, Defense Grid, Flusterstorm or Dispel, Desperate Ritual or Pyretic Ritual, Exhume
+     MULLIGAN  V 0.224: Gamble, Seething Song, Bloodstained Mire or Polluted Delta or Scalding Tarn, Defense Grid, Desperate Ritual or Pyretic Ritual, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Entomb
+     MULLIGAN  V 0.265: Bloodstained Mire or Polluted Delta or Scalding Tarn, Animate Dead, Gamble, Praetor's Grasp, Sandstone Needle, Bloodstained Mire or Polluted Delta or Scalding Tarn, Peat Bog
+  -- turn 1 polymorph, bare
+     KEEP      V 0.422: a five-colour land, Cabal Ritual, Polymorph, Flusterstorm or Dispel, Arid Mesa or Wooded Foothills, Mox Amber, Chrome Mox
+     KEEP      V 0.432: Marsh Flats or Verdant Catacombs, Mox Opal, Mox Amber, Sandstone Needle, Transmogrify, Grim Monolith, a red blast
+     KEEP      V 0.432: Transmogrify, Rite of Flame, Mox Diamond, Flooded Strand or Misty Rainforest, Lion's Eye Diamond, An Offer You Can't Refuse, City of Traitors
+     KEEP      V 0.433: Rite of Flame, Dark Ritual, Lotus Petal, Defense Grid, Mox Amber, Borne Upon a Wind, Beseech the Mirror
+
+=== keep 6 (keep 6); kept when V >= 0.224
+  kept overall: 37.2%
+  no sure line by turn 3                            50.3% of hands   kept   0.0%   mean V 0.000
+  turn 2 polymorph, bare                            12.7% of hands   kept  95.4%   mean V 0.255
+  turn 3 polymorph, bare                             5.8% of hands   kept   1.7%   mean V 0.177
+  turn 2 reanimation, bare                           3.8% of hands   kept 100.0%   mean V 0.326
+  turn 2 Necropotence, bare                          3.5% of hands   kept   0.0%   mean V 0.216
+  turn 3 polymorph, paid/Daze/Misstep only           3.4% of hands   kept  99.0%   mean V 0.368
+  turn 3 Necropotence, bare                          2.6% of hands   kept   0.0%   mean V 0.171
+  turn 3 reanimation, bare                           2.4% of hands   kept  97.9%   mean V 0.276
+  turn 3 polymorph, 1 free                           2.3% of hands   kept 100.0%   mean V 0.338
+  turn 2 polymorph, paid/Daze/Misstep only           2.2% of hands   kept 100.0%   mean V 0.458
+  turn 2 polymorph, 1 free                           2.1% of hands   kept 100.0%   mean V 0.494
+  turn 3 reanimation, paid/Daze/Misstep only         1.1% of hands   kept 100.0%   mean V 0.484
+  turn 1 polymorph, bare                             0.9% of hands   kept 100.0%   mean V 0.416
+  turn 2 Necropotence, 1 free                        0.9% of hands   kept 100.0%   mean V 0.342
+  turn 3 reanimation, 1 free                         0.9% of hands   kept 100.0%   mean V 0.507
+  turn 2 Necropotence, paid/Daze/Misstep only        0.9% of hands   kept 100.0%   mean V 0.307
+  turn 1 Necropotence, bare                          0.6% of hands   kept 100.0%   mean V 0.253
+  turn 3 Necropotence, 1 free                        0.6% of hands   kept 100.0%   mean V 0.269
+  turn 2 reanimation, 1 free                         0.4% of hands   kept 100.0%   mean V 0.583
+  turn 3 Necropotence, paid/Daze/Misstep only        0.4% of hands   kept  91.7%   mean V 0.261
+  turn 2 reanimation, paid/Daze/Misstep only         0.4% of hands   kept 100.0%   mean V 0.512
+  turn 3 polymorph, free + more                      0.3% of hands   kept 100.0%   mean V 0.505
+  turn 2 polymorph, free + more                      0.3% of hands   kept 100.0%   mean V 0.669
+  turn 1 reanimation, bare                           0.3% of hands   kept 100.0%   mean V 0.447
+  turn 3 Necropotence, free + more                   0.2% of hands   kept 100.0%   mean V 0.319
+  turn 3 reanimation, free + more                    0.2% of hands   kept 100.0%   mean V 0.642
+  turn 1 Necropotence, 1 free                        0.1% of hands   kept 100.0%   mean V 0.362
+  turn 1 Necropotence, paid/Daze/Misstep only        0.1% of hands   kept 100.0%   mean V 0.312
+  turn 1 polymorph, paid/Daze/Misstep only           0.1% of hands   kept 100.0%   mean V 0.598
+  turn 2 Necropotence, free + more                   0.1% of hands   kept 100.0%   mean V 0.383
+  turn 1 reanimation, 1 free                         0.1% of hands   kept 100.0%   mean V 0.718
+  turn 2 reanimation, free + more                    0.1% of hands   kept 100.0%   mean V 0.759
+  turn 1 Necropotence, free + more                   0.0% of hands   kept 100.0%   mean V 0.385
+  turn 1 polymorph, 1 free                           0.0% of hands   kept 100.0%   mean V 0.694
+  turn 1 reanimation, free + more                    0.0% of hands   kept 100.0%   mean V 0.817
+  -- no sure line by turn 3
+     MULLIGAN  V 0.000: Mnemonic Betrayal, Ancient Tomb, Flusterstorm or Dispel, Daze, Final Fortune, Springleaf Drum, Beseech the Mirror
+     MULLIGAN  V 0.000: Dark Ritual, Sandstone Needle, Gemstone Caverns, Reanimate, Bloodstained Mire or Polluted Delta or Scalding Tarn, Arid Mesa or Wooded Foothills, Blackcleave Cliffs or Luxury Suite or Blazemire Verge
+     MULLIGAN  V 0.000: Animate Dead, Necropotence, a red blast, Force of Will, Diabolic Intent, a five-colour land, Entomb
+     MULLIGAN  V 0.000: Reanimate, Bloodstained Mire or Polluted Delta or Scalding Tarn, Badlands, a red blast, Marsh Flats or Verdant Catacombs, Flooded Strand or Misty Rainforest, Peat Bog
+  -- turn 2 polymorph, bare
+     KEEP      V 0.228: Underworld Breach, Crystal Vein, Gamble, Arid Mesa or Wooded Foothills, Sol Ring, Jeska's Will  | bottom: Serum Powder
+     KEEP      V 0.257: a five-colour land, City of Traitors, Transmogrify, Underground Sea, Springleaf Drum, Shallow Grave  | bottom: a five-colour land
+     KEEP      V 0.235: Chaos Mutation, Cabal Ritual, Bloodstained Mire or Polluted Delta or Scalding Tarn, Lion's Eye Diamond, Mystical Tutor, a five-colour land  | bottom: Defense Grid
+     KEEP      V 0.257: Ancient Tomb, Rite of Flame, Culling the Weak, Arid Mesa or Wooded Foothills, Sol Ring, Wishclaw Talisman  | bottom: a five-colour land
+     MULLIGAN  V 0.218: a five-colour land, Gamble, Phyrexian Tower, Reality Scramble, a five-colour land, Misdirection  | bottom: a red blast
+     MULLIGAN  V 0.213: Peat Bog, Paradise Mantle, Dark Ritual, Jeska's Will, An Offer You Can't Refuse, Gamble  | bottom: Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+     MULLIGAN  V 0.209: Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Gamble, Mana Vault, a five-colour land, Bloodstained Mire or Polluted Delta or Scalding Tarn, a five-colour land  | bottom: a red blast
+     MULLIGAN  V 0.213: Mox Diamond, Seething Song, Marsh Flats or Verdant Catacombs, Flooded Strand or Misty Rainforest, Gamble, Bloodstained Mire or Polluted Delta or Scalding Tarn  | bottom: Mnemonic Betrayal
+  -- turn 3 polymorph, bare
+     KEEP      V 0.289: Mox Diamond, Personal Tutor, Underworld Breach, Rite of Flame, Brain Freeze, Marsh Flats or Verdant Catacombs  | bottom: Force of Will
+     KEEP      V 0.351: Underworld Breach, Diabolic Intent, Exotic Orchard, Mystical Tutor, Bloodstained Mire or Polluted Delta or Scalding Tarn, Blackcleave Cliffs or Luxury Suite or Blazemire Verge  | bottom: Reality Scramble
+     KEEP      V 0.351: Phyrexian Tower, Beseech the Mirror, Wishclaw Talisman, Brain Freeze, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Underworld Breach  | bottom: Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+     KEEP      V 0.351: Underworld Breach, Imperial Seal or Scheming Symmetry, a five-colour land, a five-colour land, Vampiric Tutor, Flooded Strand or Misty Rainforest  | bottom: Lotus Petal
+     MULLIGAN  V 0.220: Borne Upon a Wind, Sandstone Needle, Wishclaw Talisman, Lukka, Coppercoat Outcast, a five-colour land, Shallow Grave  | bottom: Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+     MULLIGAN  V 0.214: Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Exotic Orchard, Misdirection, Lukka, Coppercoat Outcast, Jeska's Will, Diabolic Intent  | bottom: Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+     MULLIGAN  V 0.183: Divergent Transformations, Polymorph, Culling the Weak, Crystal Vein, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Marsh Flats or Verdant Catacombs  | bottom: Desperate Ritual or Pyretic Ritual
+     MULLIGAN  V 0.155: Paradise Mantle, Mnemonic Betrayal, Personal Tutor, Mox Amber, Sandstone Needle, Sol Ring  | bottom: Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+  -- turn 2 reanimation, bare
+     KEEP      V 0.312: Desperate Ritual or Pyretic Ritual, Entomb, Reanimate, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Mana Vault, Arid Mesa or Wooded Foothills  | bottom: Paradise Mantle
+     KEEP      V 0.307: Reanimate, Gemstone Caverns, a five-colour land, Gamble, Wishclaw Talisman, Griselbrand  | bottom: Grim Monolith
+     KEEP      V 0.312: Entomb, Marsh Flats or Verdant Catacombs, Arid Mesa or Wooded Foothills, Vampiric Tutor, Reanimate, Ancient Tomb  | bottom: Grim Monolith
+     KEEP      V 0.308: a five-colour land, Entomb, Crystal Vein, Imperial Seal or Scheming Symmetry, Daze, Lotus Petal  | bottom: Desperate Ritual or Pyretic Ritual
+  -- turn 2 Necropotence, bare
+     MULLIGAN  V 0.220: Personal Tutor, a five-colour land, Imperial Seal or Scheming Symmetry, a five-colour land, Underground Sea, Phyrexian Tower  | bottom: Cabal Ritual
+     MULLIGAN  V 0.197: Cabal Ritual, a red blast, Final Fortune, Peat Bog, Gamble, Flooded Strand or Misty Rainforest  | bottom: Mox Opal
+     MULLIGAN  V 0.220: Lukka, Coppercoat Outcast, a five-colour land, Lotus Petal, Bloodstained Mire or Polluted Delta or Scalding Tarn, Reality Scramble, Necropotence  | bottom: a five-colour land
+     MULLIGAN  V 0.220: Peat Bog, Bloodstained Mire or Polluted Delta or Scalding Tarn, Bloodstained Mire or Polluted Delta or Scalding Tarn, Thran Quarry, Mox Diamond, Demonic Tutor  | bottom: Exotic Orchard
+  -- turn 3 polymorph, paid/Daze/Misstep only
+     KEEP      V 0.646: Blackcleave Cliffs or Luxury Suite or Blazemire Verge, a five-colour land, Wishclaw Talisman, Chaos Mutation, Defense Grid, Ancient Tomb  | bottom: Mnemonic Betrayal
+     KEEP      V 0.472: Flusterstorm or Dispel, Personal Tutor, Springleaf Drum, a red blast, Marsh Flats or Verdant Catacombs, Imperial Seal or Scheming Symmetry  | bottom: Necropotence
+     KEEP      V 0.308: Imperial Seal or Scheming Symmetry, Volcanic Island, Bloodstained Mire or Polluted Delta or Scalding Tarn, Flusterstorm or Dispel, Personal Tutor, Desperate Ritual or Pyretic Ritual  | bottom: Grim Monolith
+     KEEP      V 0.328: Divergent Transformations, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Imperial Seal or Scheming Symmetry, Cabal Ritual, Peat Bog, a red blast  | bottom: Dark Ritual
+     MULLIGAN  V 0.218: Crystal Vein, Gamble, Borne Upon a Wind, Arid Mesa or Wooded Foothills, Mental Misstep, Blackcleave Cliffs or Luxury Suite or Blazemire Verge  | bottom: Marsh Flats or Verdant Catacombs
+     MULLIGAN  V 0.221: Daze, Mental Misstep, Imperial Seal or Scheming Symmetry, Demonic Tutor, Personal Tutor, Thran Quarry  | bottom: Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+  -- turn 3 Necropotence, bare
+     MULLIGAN  V 0.172: Diabolic Intent, a red blast, City of Traitors, Defense Grid, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Culling the Weak  | bottom: Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+     MULLIGAN  V 0.172: Brain Freeze, Demonic Tutor, Seething Song, a five-colour land, Diabolic Intent, Marsh Flats or Verdant Catacombs  | bottom: Final Fortune
+     MULLIGAN  V 0.172: Exotic Orchard, a five-colour land, Diabolic Intent, Bloodstained Mire or Polluted Delta or Scalding Tarn, An Offer You Can't Refuse, Crystal Vein  | bottom: Serum Powder
+     MULLIGAN  V 0.172: a five-colour land, Flusterstorm or Dispel, An Offer You Can't Refuse, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Marsh Flats or Verdant Catacombs, Demonic Tutor  | bottom: Praetor's Grasp
+  -- turn 3 reanimation, bare
+     KEEP      V 0.295: Dark Ritual, a five-colour land, Shallow Grave, a red blast, Wishclaw Talisman, Bloodstained Mire or Polluted Delta or Scalding Tarn  | bottom: a red blast
+     KEEP      V 0.295: Griselbrand, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Bloodstained Mire or Polluted Delta or Scalding Tarn, Mystical Tutor, Jeska's Will, Exhume  | bottom: Flooded Strand or Misty Rainforest
+     KEEP      V 0.295: Mana Vault, Wishclaw Talisman, Exotic Orchard, Personal Tutor, Shallow Grave, Peat Bog  | bottom: Praetor's Grasp
+     KEEP      V 0.295: Animate Dead, Mystical Tutor, Chaos Mutation, Springleaf Drum, Shallow Grave, Bloodstained Mire or Polluted Delta or Scalding Tarn  | bottom: Rite of Flame
+     MULLIGAN  V 0.220: Reanimate, Gamble, Lukka, Coppercoat Outcast, Mox Opal, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Flusterstorm or Dispel  | bottom: Praetor's Grasp
+     MULLIGAN  V 0.220: Marsh Flats or Verdant Catacombs, Griselbrand, Seething Song, Gamble, Imperial Seal or Scheming Symmetry, Defense Grid  | bottom: Necropotence
+     MULLIGAN  V 0.220: Sandstone Needle, Wishclaw Talisman, Personal Tutor, Serum Powder, Marsh Flats or Verdant Catacombs, Reanimate  | bottom: Desperate Ritual or Pyretic Ritual
+  -- turn 3 polymorph, 1 free
+     KEEP      V 0.310: Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Cabal Ritual, Vampiric Tutor, Pact of Negation, Bloodstained Mire or Polluted Delta or Scalding Tarn, Peat Bog  | bottom: Gamble
+     KEEP      V 0.310: Imperial Seal or Scheming Symmetry, a five-colour land, Bloodstained Mire or Polluted Delta or Scalding Tarn, a five-colour land, Mox Amber, Deflecting Swat  | bottom: a red blast
+     KEEP      V 0.346: Personal Tutor, Jeska's Will, Arid Mesa or Wooded Foothills, Sol Ring, Chaos Mutation, Misdirection  | bottom: Peat Bog
+     KEEP      V 0.301: Wishclaw Talisman, Mystical Tutor, Jeska's Will, a five-colour land, Personal Tutor, Fierce Guardianship  | bottom: Mox Diamond
+  -- turn 2 polymorph, paid/Daze/Misstep only
+     KEEP      V 0.720: Animate Dead, Lotus Petal, City of Traitors, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Defense Grid, Reality Scramble  | bottom: Exhume
+     KEEP      V 0.431: Bloodstained Mire or Polluted Delta or Scalding Tarn, City of Traitors, a red blast, Imperial Seal or Scheming Symmetry, Mox Amber, Desperate Ritual or Pyretic Ritual  | bottom: Bloodstained Mire or Polluted Delta or Scalding Tarn
+     KEEP      V 0.359: Mental Misstep, Jeska's Will, Transmogrify, Ancient Tomb, Necropotence, a five-colour land  | bottom: Wishclaw Talisman
+     KEEP      V 0.340: Polymorph, Mental Misstep, Flooded Strand or Misty Rainforest, Marsh Flats or Verdant Catacombs, Imperial Seal or Scheming Symmetry, a red blast  | bottom: Griselbrand
+  -- turn 2 polymorph, 1 free
+     KEEP      V 0.438: Arid Mesa or Wooded Foothills, Misdirection, Transmogrify, Rite of Flame, Gamble, Borne Upon a Wind  | bottom: a red blast
+     KEEP      V 0.467: Fierce Guardianship, Demonic Tutor, Sol Ring, Chrome Mox, Bloodstained Mire or Polluted Delta or Scalding Tarn, Deflecting Swat  | bottom: Mental Misstep
+     KEEP      V 0.474: Mox Amber, Demonic Tutor, Marsh Flats or Verdant Catacombs, Pact of Negation, Lotus Petal, Imperial Seal or Scheming Symmetry  | bottom: Brain Freeze
+     KEEP      V 0.474: Mox Amber, Pact of Negation, City of Traitors, Grim Monolith, Thran Quarry, Imperial Seal or Scheming Symmetry  | bottom: Flusterstorm or Dispel
+  -- turn 3 reanimation, paid/Daze/Misstep only
+     KEEP      V 0.340: Seething Song, Mox Diamond, Entomb, Peat Bog, Mental Misstep, Demonic Tutor  | bottom: a red blast
+     KEEP      V 0.495: Underground Sea, a five-colour land, Sandstone Needle, Vampiric Tutor, An Offer You Can't Refuse, Shallow Grave  | bottom: Blackcleave Cliffs or Luxury Suite or Blazemire Verge
+     KEEP      V 0.383: Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Exhume, Lotus Petal, Mental Misstep, Demonic Tutor, Marsh Flats or Verdant Catacombs  | bottom: a red blast
+     KEEP      V 0.340: Wishclaw Talisman, Mental Misstep, Entomb, Marsh Flats or Verdant Catacombs, Reality Scramble, City of Traitors  | bottom: Lion's Eye Diamond
+
+=== keep 5 (keep 5); kept when V >= 0.161
+  kept overall: 45.2%
+  no sure line by turn 3                            52.6% of hands   kept   0.0%   mean V 0.000
+  turn 2 polymorph, bare                            12.3% of hands   kept 100.0%   mean V 0.254
+  turn 3 polymorph, bare                             6.1% of hands   kept  66.8%   mean V 0.175
+  turn 2 Necropotence, bare                          4.3% of hands   kept 100.0%   mean V 0.215
+  turn 2 reanimation, bare                           3.7% of hands   kept 100.0%   mean V 0.331
+  turn 3 Necropotence, bare                          3.5% of hands   kept  93.9%   mean V 0.171
+  turn 3 reanimation, bare                           3.5% of hands   kept 100.0%   mean V 0.274
+  turn 3 polymorph, paid/Daze/Misstep only           2.2% of hands   kept 100.0%   mean V 0.356
+  turn 3 polymorph, 1 free                           1.9% of hands   kept 100.0%   mean V 0.334
+  turn 2 polymorph, paid/Daze/Misstep only           1.2% of hands   kept 100.0%   mean V 0.436
+  turn 2 polymorph, 1 free                           1.1% of hands   kept 100.0%   mean V 0.491
+  turn 3 reanimation, paid/Daze/Misstep only         0.9% of hands   kept 100.0%   mean V 0.471
+  turn 3 Necropotence, paid/Daze/Misstep only        0.8% of hands   kept 100.0%   mean V 0.245
+  turn 2 Necropotence, paid/Daze/Misstep only        0.8% of hands   kept 100.0%   mean V 0.284
+  turn 1 polymorph, bare                             0.7% of hands   kept 100.0%   mean V 0.419
+  turn 3 reanimation, 1 free                         0.7% of hands   kept 100.0%   mean V 0.500
+  turn 1 Necropotence, bare                          0.7% of hands   kept 100.0%   mean V 0.253
+  turn 2 Necropotence, 1 free                        0.7% of hands   kept 100.0%   mean V 0.335
+  turn 3 Necropotence, 1 free                        0.6% of hands   kept 100.0%   mean V 0.267
+  turn 2 reanimation, 1 free                         0.4% of hands   kept 100.0%   mean V 0.575
+  turn 2 reanimation, paid/Daze/Misstep only         0.3% of hands   kept 100.0%   mean V 0.520
+  turn 1 Necropotence, 1 free                        0.2% of hands   kept 100.0%   mean V 0.363
+  turn 1 reanimation, bare                           0.1% of hands   kept 100.0%   mean V 0.450
+  turn 3 Necropotence, free + more                   0.1% of hands   kept 100.0%   mean V 0.325
+  turn 3 reanimation, free + more                    0.1% of hands   kept 100.0%   mean V 0.646
+  turn 3 polymorph, free + more                      0.1% of hands   kept 100.0%   mean V 0.486
+  turn 1 Necropotence, paid/Daze/Misstep only        0.1% of hands   kept 100.0%   mean V 0.334
+  turn 2 Necropotence, free + more                   0.1% of hands   kept 100.0%   mean V 0.379
+  turn 1 Necropotence, free + more                   0.0% of hands   kept 100.0%   mean V 0.393
+  turn 1 polymorph, 1 free                           0.0% of hands   kept 100.0%   mean V 0.700
+  turn 1 polymorph, paid/Daze/Misstep only           0.0% of hands   kept 100.0%   mean V 0.647
+  turn 1 reanimation, paid/Daze/Misstep only         0.0% of hands   kept 100.0%   mean V 0.603
+  turn 1 reanimation, 1 free                         0.0% of hands   kept 100.0%   mean V 0.745
+  -- no sure line by turn 3
+     MULLIGAN  V 0.000: Desperate Ritual or Pyretic Ritual, Underworld Breach, Crystal Vein, Springleaf Drum, Sandstone Needle, Fierce Guardianship, Mox Opal
+     MULLIGAN  V 0.000: Daze, Sandstone Needle, Personal Tutor, Mnemonic Betrayal, Brain Freeze, a red blast, Underworld Breach
+     MULLIGAN  V 0.000: Personal Tutor, Deflecting Swat, Chaos Mutation, Mnemonic Betrayal, Entomb, Flusterstorm or Dispel, Underworld Breach
+     MULLIGAN  V 0.000: a red blast, Divergent Transformations, Final Fortune, Demonic Tutor, Wishclaw Talisman, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Force of Will
+  -- turn 2 polymorph, bare
+     KEEP      V 0.268: Cabal Ritual, Divergent Transformations, City of Traitors, Thran Quarry, Chrome Mox  | bottom: Peer into the Abyss or Burnt Offering or Yawgmoth's Will, a red blast
+     KEEP      V 0.251: Seething Song, Peat Bog, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Volcanic Island, Reality Scramble  | bottom: Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Mox Opal
+     KEEP      V 0.257: Desperate Ritual or Pyretic Ritual, Mox Diamond, Imperial Seal or Scheming Symmetry, Badlands, Peat Bog  | bottom: Flusterstorm or Dispel, Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+     KEEP      V 0.257: Marsh Flats or Verdant Catacombs, Lotus Petal, Thran Quarry, Personal Tutor, Jeska's Will  | bottom: Cabal Ritual, Exotic Orchard
+  -- turn 3 polymorph, bare
+     KEEP      V 0.167: Sandstone Needle, Imperial Seal or Scheming Symmetry, Misdirection, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Badlands  | bottom: Seething Song, Mnemonic Betrayal
+     KEEP      V 0.182: a five-colour land, Shallow Grave, Beseech the Mirror, Peat Bog, Serum Powder  | bottom: Griselbrand, Brain Freeze
+     KEEP      V 0.172: Cabal Ritual, Imperial Seal or Scheming Symmetry, Marsh Flats or Verdant Catacombs, Personal Tutor, Polymorph  | bottom: Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Mox Diamond
+     KEEP      V 0.183: Peat Bog, Underworld Breach, Divergent Transformations, Bloodstained Mire or Polluted Delta or Scalding Tarn, a five-colour land  | bottom: a red blast, Mox Opal
+     MULLIGAN  V 0.158: Gamble, Marsh Flats or Verdant Catacombs, Arid Mesa or Wooded Foothills, Arid Mesa or Wooded Foothills, Beseech the Mirror  | bottom: Misdirection, Reality Scramble
+     MULLIGAN  V 0.155: a five-colour land, Chaos Mutation, Culling the Weak, Bloodstained Mire or Polluted Delta or Scalding Tarn, Peat Bog  | bottom: Defense Grid, An Offer You Can't Refuse
+     MULLIGAN  V 0.155: Wishclaw Talisman, Bloodstained Mire or Polluted Delta or Scalding Tarn, Bloodstained Mire or Polluted Delta or Scalding Tarn, Ancient Tomb, Chaos Mutation  | bottom: Final Fortune, Mnemonic Betrayal
+     MULLIGAN  V 0.130: Personal Tutor, Chrome Mox, Volcanic Island, Chaos Mutation, Rite of Flame  | bottom: Borne Upon a Wind, Animate Dead
+  -- turn 2 Necropotence, bare
+     KEEP      V 0.220: Beseech the Mirror, Flooded Strand or Misty Rainforest, Badlands, Imperial Seal or Scheming Symmetry, Demonic Tutor  | bottom: Flusterstorm or Dispel, a red blast
+     KEEP      V 0.220: Mystical Tutor, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Wishclaw Talisman, Vampiric Tutor, Necropotence  | bottom: Flusterstorm or Dispel, Rain of Filth
+     KEEP      V 0.220: Bloodstained Mire or Polluted Delta or Scalding Tarn, a five-colour land, Gemstone Caverns, Marsh Flats or Verdant Catacombs, Imperial Seal or Scheming Symmetry  | bottom: Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Rite of Flame
+     KEEP      V 0.185: Necropotence, Personal Tutor, Chaos Mutation, Bloodstained Mire or Polluted Delta or Scalding Tarn, Arid Mesa or Wooded Foothills  | bottom: a red blast, Volcanic Island
+  -- turn 2 reanimation, bare
+     KEEP      V 0.363: Shallow Grave, Demonic Tutor, Arid Mesa or Wooded Foothills, Flooded Strand or Misty Rainforest, Mystical Tutor  | bottom: Wishclaw Talisman, Defense Grid
+     KEEP      V 0.363: Personal Tutor, Arid Mesa or Wooded Foothills, Griselbrand, Lion's Eye Diamond, a five-colour land  | bottom: a red blast, Diabolic Intent
+     KEEP      V 0.363: Mystical Tutor, Animate Dead, a five-colour land, Imperial Seal or Scheming Symmetry, Dark Ritual  | bottom: Mnemonic Betrayal, City of Traitors
+     KEEP      V 0.363: Animate Dead, Lotus Petal, Bloodstained Mire or Polluted Delta or Scalding Tarn, Mystical Tutor, a five-colour land  | bottom: Mox Opal, Sandstone Needle
+  -- turn 3 Necropotence, bare
+     KEEP      V 0.172: Bloodstained Mire or Polluted Delta or Scalding Tarn, Mana Vault, a five-colour land, Necropotence, Flooded Strand or Misty Rainforest  | bottom: Griselbrand, Mox Amber
+     KEEP      V 0.172: Blackcleave Cliffs or Luxury Suite or Blazemire Verge, a five-colour land, Paradise Mantle, Wishclaw Talisman, Flusterstorm or Dispel  | bottom: Final Fortune, Lotus Petal
+     KEEP      V 0.172: Diabolic Intent, Phyrexian Tower, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Crystal Vein, Bloodstained Mire or Polluted Delta or Scalding Tarn  | bottom: Seething Song, Jeska's Will
+     KEEP      V 0.172: Flooded Strand or Misty Rainforest, City of Traitors, Diabolic Intent, Badlands, Exotic Orchard  | bottom: Serum Powder, Underworld Breach
+     MULLIGAN  V 0.151: Force of Will, Flooded Strand or Misty Rainforest, a five-colour land, Gamble, Bloodstained Mire or Polluted Delta or Scalding Tarn  | bottom: Desperate Ritual or Pyretic Ritual, a red blast
+     MULLIGAN  V 0.154: a red blast, a five-colour land, Gamble, Demonic Tutor, a red blast  | bottom: Borne Upon a Wind, Griselbrand
+     MULLIGAN  V 0.159: Chrome Mox, Exotic Orchard, Wishclaw Talisman, Beseech the Mirror, Exhume  | bottom: Praetor's Grasp, Desperate Ritual or Pyretic Ritual
+     MULLIGAN  V 0.159: Personal Tutor, Mystical Tutor, Paradise Mantle, Cabal Ritual, Phyrexian Tower  | bottom: Final Fortune, Brain Freeze
+  -- turn 3 reanimation, bare
+     KEEP      V 0.295: Shallow Grave, Underworld Breach, Ancient Tomb, Bloodstained Mire or Polluted Delta or Scalding Tarn, Mystical Tutor  | bottom: Flusterstorm or Dispel, Mana Vault
+     KEEP      V 0.295: Desperate Ritual or Pyretic Ritual, Shallow Grave, Mox Amber, Arid Mesa or Wooded Foothills, Imperial Seal or Scheming Symmetry  | bottom: Reanimate, Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+     KEEP      V 0.295: Mystical Tutor, Exotic Orchard, Bloodstained Mire or Polluted Delta or Scalding Tarn, Exhume, Diabolic Intent  | bottom: An Offer You Can't Refuse, Final Fortune
+     KEEP      V 0.248: Diabolic Intent, City of Traitors, Flooded Strand or Misty Rainforest, Peat Bog, Mystical Tutor  | bottom: Grim Monolith, Ancient Tomb
+  -- turn 3 polymorph, paid/Daze/Misstep only
+     KEEP      V 0.328: Divergent Transformations, a five-colour land, a red blast, Demonic Tutor, Ancient Tomb  | bottom: Culling the Weak, Brain Freeze
+     KEEP      V 0.671: Cabal Ritual, Beseech the Mirror, Vampiric Tutor, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Defense Grid  | bottom: Serum Powder, Exhume
+     KEEP      V 0.328: Divergent Transformations, a red blast, Wishclaw Talisman, a five-colour land, City of Traitors  | bottom: Volcanic Island, Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+     KEEP      V 0.308: Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Paradise Mantle, Mana Vault, Flusterstorm or Dispel, Imperial Seal or Scheming Symmetry  | bottom: a red blast, Beseech the Mirror
+  -- turn 3 polymorph, 1 free
+     KEEP      V 0.303: Pact of Negation, a five-colour land, Vampiric Tutor, Sol Ring, Exotic Orchard  | bottom: a red blast, Deflecting Swat
+     KEEP      V 0.368: Divergent Transformations, Bloodstained Mire or Polluted Delta or Scalding Tarn, Deflecting Swat, Flooded Strand or Misty Rainforest, Crystal Vein  | bottom: Mox Diamond, Final Fortune
+     KEEP      V 0.346: Thran Quarry, Rite of Flame, Imperial Seal or Scheming Symmetry, Personal Tutor, Fierce Guardianship  | bottom: Bloodstained Mire or Polluted Delta or Scalding Tarn, Mystical Tutor
+     KEEP      V 0.342: Bloodstained Mire or Polluted Delta or Scalding Tarn, Reality Scramble, Personal Tutor, Thran Quarry, Pact of Negation  | bottom: a red blast, Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+  -- turn 2 polymorph, paid/Daze/Misstep only
+     KEEP      V 0.414: Daze, Marsh Flats or Verdant Catacombs, Mox Amber, Sol Ring, Imperial Seal or Scheming Symmetry  | bottom: Reality Scramble, Desperate Ritual or Pyretic Ritual
+     KEEP      V 0.463: Transmogrify, a red blast, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Crystal Vein, Imperial Seal or Scheming Symmetry  | bottom: Gamble, a five-colour land
+     KEEP      V 0.414: Imperial Seal or Scheming Symmetry, Daze, Phyrexian Tower, Polymorph, Bloodstained Mire or Polluted Delta or Scalding Tarn  | bottom: Exotic Orchard, An Offer You Can't Refuse
+     KEEP      V 0.340: Exotic Orchard, Mental Misstep, Crystal Vein, Personal Tutor, Mana Vault  | bottom: Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+  -- turn 2 polymorph, 1 free
+     KEEP      V 0.474: a five-colour land, Fierce Guardianship, Ancient Tomb, Mox Amber, Polymorph  | bottom: Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Cabal Ritual
+     KEEP      V 0.499: a five-colour land, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Reality Scramble, Mana Vault, Pact of Negation  | bottom: Bloodstained Mire or Polluted Delta or Scalding Tarn, Rain of Filth
+     KEEP      V 0.470: Pact of Negation, Mystical Tutor, Dark Ritual, Badlands, Arid Mesa or Wooded Foothills  | bottom: Borne Upon a Wind, Misdirection
+     KEEP      V 0.509: a five-colour land, Transmogrify, Dark Ritual, Flooded Strand or Misty Rainforest, Pact of Negation  | bottom: Reanimate, Peat Bog
+
+=== keep 4 (keep 4); kept when V >= 0.102
+  kept overall: 42.3%
+  no sure line by turn 3                            57.7% of hands   kept   0.0%   mean V 0.000
+  turn 2 polymorph, bare                            10.3% of hands   kept 100.0%   mean V 0.252
+  turn 3 polymorph, bare                             7.7% of hands   kept 100.0%   mean V 0.171
+  turn 3 Necropotence, bare                          6.5% of hands   kept 100.0%   mean V 0.169
+  turn 2 Necropotence, bare                          6.0% of hands   kept 100.0%   mean V 0.213
+  turn 3 reanimation, bare                           5.0% of hands   kept 100.0%   mean V 0.266
+  turn 2 reanimation, bare                           2.8% of hands   kept 100.0%   mean V 0.323
+  turn 1 Necropotence, bare                          0.8% of hands   kept 100.0%   mean V 0.252
+  turn 3 polymorph, 1 free                           0.6% of hands   kept 100.0%   mean V 0.329
+  turn 3 Necropotence, 1 free                        0.6% of hands   kept 100.0%   mean V 0.257
+  turn 3 reanimation, 1 free                         0.4% of hands   kept 100.0%   mean V 0.479
+  turn 2 Necropotence, 1 free                        0.3% of hands   kept 100.0%   mean V 0.339
+  turn 1 reanimation, bare                           0.2% of hands   kept 100.0%   mean V 0.452
+  turn 2 Necropotence, paid/Daze/Misstep only        0.2% of hands   kept 100.0%   mean V 0.277
+  turn 3 Necropotence, paid/Daze/Misstep only        0.2% of hands   kept 100.0%   mean V 0.250
+  turn 3 polymorph, paid/Daze/Misstep only           0.1% of hands   kept 100.0%   mean V 0.265
+  turn 1 Necropotence, 1 free                        0.1% of hands   kept 100.0%   mean V 0.363
+  turn 1 polymorph, bare                             0.1% of hands   kept 100.0%   mean V 0.421
+  turn 2 polymorph, paid/Daze/Misstep only           0.1% of hands   kept 100.0%   mean V 0.390
+  turn 1 Necropotence, paid/Daze/Misstep only        0.1% of hands   kept 100.0%   mean V 0.282
+  turn 2 polymorph, 1 free                           0.1% of hands   kept 100.0%   mean V 0.486
+  turn 2 reanimation, 1 free                         0.1% of hands   kept 100.0%   mean V 0.585
+  turn 3 reanimation, paid/Daze/Misstep only         0.1% of hands   kept 100.0%   mean V 0.374
+  -- no sure line by turn 3
+     MULLIGAN  V 0.000: Entomb, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Lion's Eye Diamond, Mental Misstep, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Sol Ring, Bloodstained Mire or Polluted Delta or Scalding Tarn
+     MULLIGAN  V 0.000: Brain Freeze, Dark Ritual, Deflecting Swat, a five-colour land, Desperate Ritual or Pyretic Ritual, Divergent Transformations, Phyrexian Tower
+     MULLIGAN  V 0.000: Volcanic Island, Chaos Mutation, Flusterstorm or Dispel, a five-colour land, Flooded Strand or Misty Rainforest, Phyrexian Tower, a five-colour land
+     MULLIGAN  V 0.000: Exotic Orchard, Entomb, Force of Will, Chaos Mutation, Reality Scramble, Underworld Breach, Chrome Mox
+  -- turn 2 polymorph, bare
+     KEEP      V 0.230: Flooded Strand or Misty Rainforest, Flooded Strand or Misty Rainforest, Vampiric Tutor, Polymorph  | bottom: Gamble, a five-colour land, Force of Will
+     KEEP      V 0.266: Mox Amber, Arid Mesa or Wooded Foothills, Beseech the Mirror, Peat Bog  | bottom: Lion's Eye Diamond, Polymorph, Bloodstained Mire or Polluted Delta or Scalding Tarn
+     KEEP      V 0.257: Transmogrify, Sol Ring, a five-colour land, a five-colour land  | bottom: Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Wishclaw Talisman, Mnemonic Betrayal
+     KEEP      V 0.251: Marsh Flats or Verdant Catacombs, Sol Ring, a five-colour land, Reality Scramble  | bottom: a red blast, Dark Ritual, Borne Upon a Wind
+  -- turn 3 polymorph, bare
+     KEEP      V 0.155: Wishclaw Talisman, Imperial Seal or Scheming Symmetry, Bloodstained Mire or Polluted Delta or Scalding Tarn, Sol Ring  | bottom: Peer into the Abyss or Burnt Offering or Yawgmoth's Will, a red blast, Mnemonic Betrayal
+     KEEP      V 0.162: Grim Monolith, Bloodstained Mire or Polluted Delta or Scalding Tarn, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Vampiric Tutor  | bottom: Misdirection, Pact of Negation, a red blast
+     KEEP      V 0.155: Bloodstained Mire or Polluted Delta or Scalding Tarn, Polymorph, a five-colour land, Demonic Tutor  | bottom: Mox Diamond, Wishclaw Talisman, Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+     KEEP      V 0.171: Peat Bog, Badlands, Bloodstained Mire or Polluted Delta or Scalding Tarn, Reality Scramble  | bottom: Reanimate, Animate Dead, Mnemonic Betrayal
+  -- turn 3 Necropotence, bare
+     KEEP      V 0.169: Necropotence, a five-colour land, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Blackcleave Cliffs or Luxury Suite or Blazemire Verge  | bottom: Peer into the Abyss or Burnt Offering or Yawgmoth's Will, Lion's Eye Diamond, Misdirection
+     KEEP      V 0.172: Necropotence, Springleaf Drum, Flooded Strand or Misty Rainforest, Mox Amber  | bottom: Divergent Transformations, Entomb, Polymorph
+     KEEP      V 0.172: Imperial Seal or Scheming Symmetry, Peat Bog, Desperate Ritual or Pyretic Ritual, Cabal Ritual  | bottom: a red blast, Volcanic Island, Borne Upon a Wind
+     KEEP      V 0.172: Necropotence, a five-colour land, Exotic Orchard, Badlands  | bottom: a red blast, Defense Grid, Animate Dead
+  -- turn 2 Necropotence, bare
+     KEEP      V 0.220: Bloodstained Mire or Polluted Delta or Scalding Tarn, Imperial Seal or Scheming Symmetry, Reality Scramble, Culling the Weak  | bottom: Peer into the Abyss or Burnt Offering or Yawgmoth's Will, a red blast, Flusterstorm or Dispel
+     KEEP      V 0.220: Imperial Seal or Scheming Symmetry, Volcanic Island, a five-colour land, Demonic Tutor  | bottom: Praetor's Grasp, Rain of Filth, Gamble
+     KEEP      V 0.220: Gemstone Caverns, Chrome Mox, Imperial Seal or Scheming Symmetry, Necropotence  | bottom: Paradise Mantle, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Praetor's Grasp
+     KEEP      V 0.206: a five-colour land, Beseech the Mirror, Mox Diamond, Vampiric Tutor  | bottom: Animate Dead, a red blast, Underworld Breach
+  -- turn 3 reanimation, bare
+     KEEP      V 0.248: Exotic Orchard, Imperial Seal or Scheming Symmetry, Underworld Breach, Entomb  | bottom: Brain Freeze, Borne Upon a Wind, Mox Opal
+     KEEP      V 0.287: Animate Dead, Imperial Seal or Scheming Symmetry, Imperial Seal or Scheming Symmetry, a five-colour land  | bottom: City of Traitors, Fierce Guardianship, Personal Tutor
+     KEEP      V 0.248: Reanimate, Imperial Seal or Scheming Symmetry, Peat Bog, City of Traitors  | bottom: Seething Song, a red blast, Mox Opal
+     KEEP      V 0.224: Exhume, Personal Tutor, Springleaf Drum, Blackcleave Cliffs or Luxury Suite or Blazemire Verge  | bottom: Sandstone Needle, Chaos Mutation, Brain Freeze
+  -- turn 2 reanimation, bare
+     KEEP      V 0.363: Volcanic Island, a five-colour land, Entomb, Exhume  | bottom: Phyrexian Tower, Final Fortune, Borne Upon a Wind
+     KEEP      V 0.312: Entomb, Imperial Seal or Scheming Symmetry, a five-colour land, a five-colour land  | bottom: Underground Sea, Flooded Strand or Misty Rainforest, a red blast
+     KEEP      V 0.312: Reanimate, Mystical Tutor, Blackcleave Cliffs or Luxury Suite or Blazemire Verge, Exotic Orchard  | bottom: Wishclaw Talisman, Rain of Filth, Chrome Mox
+     KEEP      V 0.312: a five-colour land, Demonic Tutor, Entomb, Vampiric Tutor  | bottom: Brain Freeze, a red blast, Cabal Ritual

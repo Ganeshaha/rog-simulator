@@ -1,0 +1,26 @@
+20000 first sevens, 5 kept and played; worth by the table research/25_win_weights/ww_P7a_3farm_removal.json
+  kind of hand (line of the seven)                   share   mean V    worth    w - V     +/-
+  no sure line by turn 3                             49.6%    0.080    0.140   +0.060   0.001
+  turn 2 polymorph, bare                             13.9%    0.254    0.242   -0.013   0.002
+  turn 3 polymorph, bare                             13.3%    0.168    0.190   +0.022   0.002
+  turn 3 reanimation, bare                            5.4%    0.270    0.251   -0.018   0.003
+  turn 2 reanimation, bare                            4.5%    0.327    0.299   -0.028   0.003
+  turn 3 polymorph, paid/Daze/Misstep only            3.4%    0.349    0.311   -0.038   0.007
+  turn 3 polymorph, 1 free                            2.9%    0.314    0.327   +0.013   0.006
+  turn 2 polymorph, 1 free                            1.6%    0.484    0.452   -0.032   0.008
+  turn 2 polymorph, paid/Daze/Misstep only            1.2%    0.430    0.403   -0.027   0.010
+  turn 3 reanimation, paid/Daze/Misstep only          1.2%    0.447    0.366   -0.081   0.010
+  turn 1 polymorph, bare                              0.9%    0.422    0.418   -0.004   0.006
+  turn 3 reanimation, 1 free                          0.9%    0.500    0.465   -0.035   0.010
+  turn 2 reanimation, 1 free                          0.4%    0.584    0.549   -0.035   0.017
+  turn 2 reanimation, paid/Daze/Misstep only          0.3%    0.496    0.469   -0.026   0.019
+  turn 1 reanimation, bare                            0.2%    0.451    0.447   -0.005   0.012
+  turn 3 polymorph, free + more                       0.2%    0.431    0.431   +0.000   0.031
+  turn 1 polymorph, 1 free                            0.1%    0.698    0.697   -0.001   0.004
+  turn 3 reanimation, free + more                     0.1%    0.634    0.566   -0.068   0.058
+  turn 2 polymorph, free + more                       0.0%    0.688    0.688   +0.000   0.022
+  turn 1 polymorph, paid/Daze/Misstep only            0.0%    0.520    0.508   -0.012   0.038
+  turn 1 reanimation, 1 free                          0.0%    0.729    0.725   -0.004   0.009
+  turn 1 reanimation, paid/Daze/Misstep only          0.0%    0.468    0.455   -0.013   0.000
+  turn 2 reanimation, free + more                     0.0%    0.690    0.678   -0.013   0.000
+  all                                               100.0%    0.180    0.206   +0.025

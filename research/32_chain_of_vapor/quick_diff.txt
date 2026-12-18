@@ -1,0 +1,2 @@
+difference (win rate, points)                3farm_removal       2farm_removal       3farm               field_removal       field_removal_x  
+Q32_base - Q32_land                           +0.22 +/- 0.03       +0.26 +/- 0.04       +0.25 +/- 0.03       +0.25 +/- 0.04       +0.24 +/- 0.04   

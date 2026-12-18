@@ -1,0 +1,14 @@
+P0_ww mullValues 0.314243,0.288562,0.255291,0.200772,0.136658,0.088049
+convert: 0.28s
+convert: 0.29s
+convert: 0.23s
+convert: 0.24s
+convert: 0.28s
+convert: 0.28s
+convert: 0.23s
+convert: 0.23s
+convert: 0.24s
+convert: 0.24s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+P0_ww              5.0  61.4  90.9 | 29.68  0.00  0.33   0.75 |  80.4  16.3   0.0 |  31.32 +/- 0.03    42.80 +/- 0.03    40.74 +/- 0.03    47.35 +/- 0.03    40.91 +/- 0.03
+full P0_ww done

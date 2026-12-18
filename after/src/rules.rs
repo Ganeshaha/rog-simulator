@@ -65,11 +65,32 @@ pub struct Config {
     /// Griselbrand in play. With the switch: it costs five (not the default four), and a position that does not win on the
     /// spot is valued as short, not stuck (no Griselbrand stays to draw again next turn). Off: research/20.
     pub adn_fix: bool,
+    /// research/30_engine_fixes (`convert --gris2`): also tally every position with Griselbrand held to two activations
+    /// ("gris2": an opposing Orcish Bowmasters, owner's ruling)
+    pub gris2: bool,
+    /// research/30_engine_fixes (`convert --adn-own`): Ad Nauseam positions are tallied apart ("adn") and left out of "gris"
+    pub adn_own: bool,
+    /// research/30_engine_fixes (`convert --necro-gris`, audit item 8): the Necropotence model also wins through Griselbrand
+    /// in the big turn's main phase: Rograkh in play and a polymorph, or Entomb and a reanimation spell, among the seven cards
+    /// kept, paid with the turn's mana; Griselbrand then draws with the life left (7 a card set, at most five) and the line
+    /// goes on as the Griselbrand model's (`wins_x`, discards exiled: Necropotence is in play)
+    pub necro_gris: bool,
+    /// research/34_ad_nauseam (`convert --adn-life`, with --adn-own): an Ad Nauseam position reveals one card at a time, paying
+    /// its mana value in life (after the life already paid), and stops when the hand wins or life <= the highest mana value
+    /// left in the library + `adn_margin` (src/adn.rs). Off: the 7-cards-for-7-life model of before.
+    pub adn_life: bool,
+    pub adn_margin: i32,
+    /// research/34_ad_nauseam (`convert --led-loop`): in the Breach line of `wins_xc`, Lion's Eye Diamond is cracked and
+    /// escaped again with Breach in play (three other graveyard cards each time, 3 mana each), so the Diamond pays for more
+    /// than one crack while there is graveyard fuel to spare; `led_fuel` cards (the engine's `breach_fuel`, 3) stay for
+    /// the Brain Freeze loop. Off: one crack, as before.
+    pub led_loop: bool,
+    pub led_fuel: i32,
 }
 impl Config {
     /// the switches of run_all.sh / conv.py: EXTRA="Burnt Offering;Sacrifice" STRICT=1 NO_INTENT=1 OPAL=1, Grasp rule on
     pub fn review() -> Config {
-        Config { extra: vec!["Burnt Offering".into(), "Sacrifice".into()], strict: true, no_intent: true, opal: true, grasp: 1, loop_test: false, necro_cap: true, dominance: false, necro_early: 8, necro_main: false, goryo_exile: false, adn_fix: false }
+        Config { extra: vec!["Burnt Offering".into(), "Sacrifice".into()], strict: true, no_intent: true, opal: true, grasp: 1, loop_test: false, necro_cap: true, dominance: false, necro_early: 8, necro_main: false, goryo_exile: false, adn_fix: false, gris2: false, adn_own: false, necro_gris: false, adn_life: false, adn_margin: 1, led_loop: false, led_fuel: 3 }
     }
     /// the switches necro_model.py runs with (EXTRA empty, OPAL on); the others as given
     pub fn for_necro(&self) -> Config { Config { extra: vec![], opal: true, ..self.clone() } }
@@ -124,6 +145,8 @@ pub struct Rules {
     pub free_ctr: Set,
     pub perm: Vec<Option<i32>>,
     pub enters_tapped: Set,
+    /// research/32_chain_of_vapor: Chain of Vapor, when the trace's lists have it (None: every result is the one of before)
+    pub chain: Option<Id>,
 }
 
 impl Rules {
@@ -171,7 +194,8 @@ impl Rules {
         let extra: Vec<Id> = cfg.extra.iter().map(|e| id(e)).collect();
         let hand_tutor = HAND_TUTOR.iter().map(|(s, c)| (id(s), *c)).collect();
         let top_tutor = TOP_TUTOR.iter().map(|s| id(s)).collect();
-        Rules { cfg, index: index.clone(), names: all, k, land, fetch_names: fetch.to_vec(), shock, arts, net, pain, hand_tutor, top_tutor, extra, free_ctr, perm, enters_tapped }
+        let chain = index.get("Chain of Vapor").copied();
+        Rules { cfg, index: index.clone(), names: all, k, land, fetch_names: fetch.to_vec(), shock, arts, net, pain, hand_tutor, top_tutor, extra, free_ctr, perm, enters_tapped, chain }
     }
     pub fn id(&self, s: &str) -> Option<Id> { self.index.get(s).copied() }
     pub fn name(&self, i: Id) -> &str { &self.names[i as usize] }
@@ -193,6 +217,12 @@ impl Rules {
     /// need one; with none they make nothing. A land that enters tapped (Peat Bog, Ebon Stronghold, Sandstone Needle,
     /// Dwarven Ruins) gives nothing in the turn it is played.
     pub fn mana_b(&self, pool: &Set, land_drop: bool, lands_out: i32, led: bool, start: i32, art_bf: i32, bodies: i32) -> (i32, i32, i32) {
+        self.mana_c(pool, land_drop, lands_out, led, start, art_bf, bodies, (0, 0))
+    }
+    /// `mana_b` with research/32_chain_of_vapor's Chain of Vapor: `chain` = (cost, mana) of casting it on the tapped rocks the
+    /// position has on the battlefield (Chain's {U} and the rocks' recast, their mana; `PositionCore::chain`), used like a ritual
+    /// when Chain of Vapor is among the cards. (0, 0): no worthwhile target.
+    pub fn mana_c(&self, pool: &Set, land_drop: bool, lands_out: i32, led: bool, start: i32, art_bf: i32, bodies: i32, chain: (i32, i32)) -> (i32, i32, i32) {
         let k = &self.k;
         let lands = pool.and(&self.land);
         let mut spare = lands.len() as i32;
@@ -225,6 +255,7 @@ impl Rules {
         if bodies <= 0 { pop(&mut todo, k.culling); for &c in &self.extra { pop(&mut todo, c); } }
         if todo.iter().any(|e| e.0 == k.cabal) && todo.len() >= 5 { put(&mut todo, k.cabal, 2, 5); }
         if pool.has(k.rain) && lands_out >= 2 { put(&mut todo, k.rain, 1, lands_out); }
+        if let Some(c) = self.chain { if pool.has(c) && chain.1 > chain.0 { put(&mut todo, c, chain.0, chain.1); } }
         loop {
             match todo.iter().position(|e| e.1 <= m) {
                 None => break,
@@ -288,12 +319,16 @@ impl Rules {
     ///   Brain Freeze's two), so without the Diamond or a ritual the finisher's five mana (Mnemonic Betrayal or Praetor's
     ///   Grasp, then Thassa's Oracle) are charged.
     pub fn wins_x(&self, pool: &Set, stage1: &Set, lib: &Set, land_drop: bool, lands_out: i32, tops: i32, oracle: bool, start: i32, gy: &Set, art_bf: i32, bodies: i32, exile: bool) -> (f64, bool) {
+        self.wins_xc(pool, stage1, lib, land_drop, lands_out, tops, oracle, start, gy, art_bf, bodies, exile, (0, 0))
+    }
+    /// `wins_x` with Chain of Vapor's (cost, mana) on the position's tapped rocks (see `mana_c`)
+    pub fn wins_xc(&self, pool: &Set, stage1: &Set, lib: &Set, land_drop: bool, lands_out: i32, tops: i32, oracle: bool, start: i32, gy: &Set, art_bf: i32, bodies: i32, exile: bool, chain: (i32, i32)) -> (f64, bool) {
         let k = &self.k;
-        let (m0, m1, _free) = self.mana_b(pool, land_drop, lands_out, pool.has(k.led), start, art_bf, bodies);
+        let (m0, m1, _free) = self.mana_c(pool, land_drop, lands_out, pool.has(k.led), start, art_bf, bodies, chain);
         // the same without the cards that sacrifice a creature, for a way through Diabolic Intent with one body
         let (n0, n1) = if bodies == 1 && pool.has(k.intent) {
             let mut p = *pool; p.del(k.culling); for &c in &self.extra { p.del(c); }
-            let r = self.mana_b(&p, land_drop, lands_out, pool.has(k.led), start, art_bf, bodies); (r.0, r.1)
+            let r = self.mana_c(&p, land_drop, lands_out, pool.has(k.led), start, art_bf, bodies, chain); (r.0, r.1)
         } else { (m0, m1) };
         let budget = |u: &Used, u2: &Used| -> Option<(i32, i32)> {
             if u.has(k.intent) || u2.has(k.intent) {
@@ -327,7 +362,11 @@ impl Rules {
                     if self.cfg.grasp == 1 && (wb.used.has(k.grasp) || wf.used.has(k.grasp)) && !(pool.has(k.betrayal) || lib.has(k.betrayal)) { continue; }
                     pieces = true;
                     let Some((a0, a1)) = budget(&wb.used, &wf.used) else { continue };
-                    let ok = if led_exiles { wb.cost + wf.cost + fin_hand <= a0 } else { wb.cost <= a0 && wb.cost + wf.cost + loop_c <= a1 };
+                    let mut ok = if led_exiles { wb.cost + wf.cost + fin_hand <= a0 } else { wb.cost <= a0 && wb.cost + wf.cost + loop_c <= a1 };
+                    // research/34 (--led-loop): more Diamond cracks by escape, paid with spare graveyard fuel (`led_cracks`)
+                    if !ok && self.cfg.led_loop && !led_exiles && pool.has(k.led) && wb.cost <= a0 {
+                        ok = wf.cost <= a0 - wb.cost + 3 * self.led_cracks(pool, gy, &wf.used);
+                    }
                     if ok && wb.tops + wf.tops <= free1 { best = best.max(wb.chance * wf.chance); }
                 }
             }
@@ -346,6 +385,23 @@ impl Rules {
         }
         (best, pieces)
     }
+
+    /// research/34_ad_nauseam (`--led-loop`): how many times Lion's Eye Diamond can be cracked before Brain Freeze is found,
+    /// Breach in play: once, then once more per three graveyard cards to spare. Fuel: the graveyard (`gy`) and the cards the
+    /// Diamond discards (the pool but the lands and artifacts, which are played for mana, Breach and Brain Freeze); `led_fuel`
+    /// of them stay for the Brain Freeze loop (the engine's `breach_fuel`), and three more when the way to Brain Freeze uses a
+    /// card (a tutor or Grasp, discarded with the hand and escaped).
+    pub fn led_cracks(&self, pool: &Set, gy: &Set, used: &Used) -> i32 {
+        let k = &self.k;
+        let mut hand = *pool;
+        for c in [k.breach, k.freeze, k.wishstar] { hand.del(c); }
+        let fuel = hand.len() as i32 - hand.and(&self.land).len() as i32 - hand.and(&self.arts).len() as i32 + gy.len() as i32;
+        // a spell that fetched Brain Freeze from hand was discarded and is escaped (Brain Freeze itself, Entomb and Wishclaw on
+        // the battlefield need no escape)
+        let escaped = used.ids().iter().any(|&c| c != k.freeze && c != k.entomb && c != k.wishstar);
+        let spare = fuel - self.cfg.led_fuel - if escaped { 3 } else { 0 };
+        1 + spare.max(0) / 3
+    }
 }
 
 /// what `position()` of the Python extracts for one game that reaches a Griselbrand win attempt
@@ -357,6 +413,21 @@ pub struct PositionCore {
     pub bf_land: Vec<bool>,               // is the battlefield kind in LANDS
     pub bf_tomb: Vec<bool>,               // is it the kind TOMB
     pub wishclaw: bool,                   // 'WISHCLAW' on the battlefield
+    /// research/32_chain_of_vapor: (cost, mana) of Chain of Vapor on the tapped rocks on the battlefield (`chain_on_rocks`);
+    /// (0, 0) when none is worth it. Only read when Chain of Vapor is among the cards.
+    pub chain: (i32, i32),
+}
+
+/// research/32_chain_of_vapor: Chain of Vapor ({U}) returns our tapped Mana Vault (recast 1, taps for 3), Sol Ring (1, 2) or
+/// Grim Monolith (2, 3) to hand; each copy after the first costs a land (`lands` on the battlefield). `tapped`: those rocks
+/// tapped on the battlefield, by kind key. The best targets first, as long as the total nets mana: (cost, mana), or (0, 0).
+/// The moxen are left out (their condition is not in the position), and so is the land a copy costs Rain of Filth (an optimism).
+pub fn chain_on_rocks(tapped: &[&str], lands: usize) -> (i32, i32) {
+    let mut t: Vec<(i32, i32)> = tapped.iter().filter_map(|k| match *k { "VAULT" => Some((1, 3)), "SOLRING" => Some((1, 2)), "MONOLITH" => Some((2, 3)), _ => None }).collect();
+    t.sort_by(|a, b| (b.1 - b.0).cmp(&(a.1 - a.0)));
+    t.truncate(1 + lands);
+    let (c, m) = t.iter().fold((1, 0), |(c, m), x| (c + x.0, m + x.1));
+    if m > c { (c, m) } else { (0, 0) }
 }
 
 /// `bodies` for the rules of before (no limit on sacrifices)
@@ -409,7 +480,7 @@ impl Rules {
             let stage1 = if acts > 0 { hand_set.or(&Set::from_ids(sl(lib, 0, 7 * (acts as i64 - 1)))) } else { hand_set };
             let rest = Set::from_ids(sl(lib, drawn.len() as i64, lib.len() as i64));
             let pool = hand_set.or(&Set::from_ids(drawn));
-            let (w, pc) = self.wins_x(&pool, &stage1, &rest, p.land_drop, lands_out, tops, oracle, p.left, &Set::new(), art_bf, bodies, false);
+            let (w, pc) = self.wins_xc(&pool, &stage1, &rest, p.land_drop, lands_out, tops, oracle, p.left, &Set::new(), art_bf, bodies, false, p.chain);
             best = best.max(w); pieces = pieces || pc;
             if best < 1.0 && pool.has(k.led) {
                 for j in 1..acts as i64 {
@@ -417,7 +488,7 @@ impl Rules {
                     if !early.has(k.led) || self.mana(&early, p.land_drop, lands_out, false, p.left, art_bf).2 > 0 { continue; }
                     let late = Set::from_ids(sl(lib, 7 * j, 7 * acts as i64 - tops as i64));
                     let st = Set::from_ids(sl(lib, 7 * j, 7 * (acts as i64 - 1)));
-                    let (w, _pc) = self.wins_x(&late, &st, &rest, false, lands_out, tops, oracle, 3, &early, art_bf, bodies, false);
+                    let (w, _pc) = self.wins_xc(&late, &st, &rest, false, lands_out, tops, oracle, 3, &early, art_bf, bodies, false, p.chain);
                     best = best.max(w);
                     break;
                 }

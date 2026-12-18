@@ -24,8 +24,8 @@ pub struct Rec {
     pub beseech: bool,
     pub necro: bool,
     pub gris_stuck: bool,
-    pub bk: u16,
-    pub kept_bk: u16,
+    pub bk: Bk,
+    pub kept_bk: Bk,
     pub fail: Fail,
     pub gamble_miss: bool,
     pub fallbacks: i32,
@@ -42,11 +42,20 @@ pub struct Rec {
     /// the attempt is Proteus Staff's ability and the Staff was cast this turn (its artifact spell could be countered);
     /// false for a Staff that was already on the battlefield (the ability cannot be countered)
     pub staff_new: bool,
+    /// research/30_engine_fixes (read by optimize with --wordExtra): the attempt turn had a library search before the attempt
+    /// (a tutor other than Demonic Consultation / Tainted Pact, Entomb, a fetch land; Beseech the Mirror is one itself), the
+    /// lands on our battlefield at the attempt, a spell cast for no mana on the attempt turn, and Scheming Symmetry cast on an
+    /// earlier turn (an opponent has had its free tutor)
+    pub searched: bool,
+    pub lands: i32,
+    pub free_spell: bool,
+    pub symmetry: bool,
 }
 impl Default for Rec {
     fn default() -> Self {
         Rec { turn: 0, kept: 7, mulls: 0, kept_plan: 0, win: -1, beseech: false, necro: false, gris_stuck: false, bk: 0, kept_bk: 0, fail: Fail::None,
-            gamble_miss: false, fallbacks: 0, powder: 0, kept_wheel: 0, cf: None, wheel_turn: 0, wheels: 0, cantrips: 0, pact_necro: false, breach: false, staff_new: false }
+            gamble_miss: false, fallbacks: 0, powder: 0, kept_wheel: 0, cf: None, wheel_turn: 0, wheels: 0, cantrips: 0, pact_necro: false, breach: false, staff_new: false,
+            searched: false, lands: 0, free_spell: false, symmetry: false }
     }
 }
 
@@ -107,6 +116,12 @@ pub struct Game<'a> {
     pub no_wheel: bool,
     /// the turn Proteus Staff was cast (0: not yet)
     pub staff_turn: i32,
+    /// research/30_engine_fixes: the last turn with a library search, with a spell cast for no mana, and the first with Scheming Symmetry (0: none)
+    pub search_turn: i32,
+    pub free_turn: i32,
+    pub sym_turn: i32,
+    /// with win weights: V of the hand kept and the value of mulliganing again (for the log)
+    pub kept_v: Option<(f64, f64)>,
 }
 
 impl<'a> Game<'a> {
@@ -124,7 +139,7 @@ impl<'a> Game<'a> {
         ctx.gris_gone = false;
         ctx.has_cantrip = cfg.cantrips && (CANTRIPS.iter().any(|&k| ctx.has[k as usize] != 0)
             || (cfg.remora_draws > 0 && ctx.has[REMORA as usize] != 0) || (cfg.rhystic_draws > 0 && ctx.has[RHYSTIC as usize] != 0));
-        Game { deck, cfg, ctx, rng, lib, bottom: Vec::new(), stack: Vec::new(), log: None, namer: Namer::raw(), no_wheel: false, staff_turn: 0 }
+        Game { deck, cfg, ctx, rng, lib, bottom: Vec::new(), stack: Vec::new(), log: None, namer: Namer::raw(), no_wheel: false, staff_turn: 0, search_turn: 0, free_turn: 0, sym_turn: 0, kept_v: None }
     }
     fn n(&self, k: i32) -> String { self.namer.name(k) }
     fn logp(&mut self, line: String) { if let Some(l) = &mut self.log { l.push(line); } }
@@ -218,6 +233,10 @@ impl<'a> Game<'a> {
             }
         }
         let j = j as usize;
+        if self.cfg.dig_log && self.log.is_some() {
+            let names: Vec<String> = order[..j].iter().map(|&y| self.n(y as i32)).collect();
+            self.logp(format!("   dig exiles: {}", names.join("; ")));
+        }
         let mut gris = false;
         for i in 0..=j {
             self.ctx.lib[order[i] as usize] -= 1;
@@ -285,7 +304,7 @@ impl<'a> Game<'a> {
             let mut pri: i64 = 0;
             for &k in &sub { pri += (KEEP_PRI[k as usize] + KEEP_BONUS[k as usize]) as i64; }
             if self.cfg.keep_prot != 0 {
-                pri += self.cfg.keep_prot as i64 * bk_level(backup_mask(&mut self.ctx.memo, &sub, &KEPT_BF, -1, -1, &KEPT_POOL, true, false)) as i64;
+                pri += self.cfg.keep_prot as i64 * bk_level(backup_mask(&mut self.ctx.memo, &sub, &KEPT_BF, -1, -1, &KEPT_POOL, true, false, flare_mode(self.ctx.flare_prot, false))) as i64;
             }
             let score = risk as i64 * 100_000_000 + if necro { 10_000_000 } else { 0 } + turn as i64 * 1_000_000 + if sub.contains(&GRISEL) { 10_000 } else { 0 } - pri;
             if best.as_ref().is_none_or(|b| score < b.score) {
@@ -317,6 +336,152 @@ impl<'a> Game<'a> {
         let keep = (0..cards.len()).filter(|i| keep_idx.contains(i)).map(|i| cards[i]).collect();
         let rest = (0..cards.len()).filter(|i| !keep_idx.contains(i)).map(|i| cards[i]).collect();
         Keep { keep, rest, turn: 0, score: 0 }
+    }
+    // ---------------------------------------------------------------- research/25_win_weights: mulligans by V
+    /// V of a hand: the line the game would play from it (as `find_best` chooses during the game, protection tie-break
+    /// included) and that line's worth from the value table. Only the cards themselves count: no draw is known (the first two
+    /// draws never affect the mulligan). None without a sure line by `tmax`.
+    fn hand_value(&mut self, cards: &[u8], tmax: i32) -> Option<(f64, Line)> {
+        // research/26_verify_mull (--mullDivBlind): the turn of the first opposing creature is drawn at the start of the game
+        // (Game::new) and the planner reads it, so a Divergent hand's value would use a fact about the opponents' future draws.
+        // Blind: the value is its expectation over that turn's odds, as Game::new draws it; the line is the likeliest case's.
+        if self.cfg.mull_div_blind && self.cfg.divergent_odds && cards.contains(&DIVERGENT) && self.cfg.win_weights.is_some() {
+            let real = self.ctx.opp_cre_turn;
+            let late = self.cfg.win_weights.as_ref().map_or(0.0, |w| w.late);
+            let mut cases: Vec<(i32, f64)> = Vec::new();
+            let mut prev = 0.0;
+            for t in 1..=3i32 {
+                if t == 1 && !self.ctx.not_first { continue; }
+                cases.push((t, OPP_CREATURE[t as usize] - prev));
+                prev = OPP_CREATURE[t as usize];
+            }
+            cases.push((99, 1.0 - prev));
+            let (mut v, mut best): (f64, Option<(f64, Line)>) = (0.0, None);
+            let mut any = false;
+            for &(t, p) in &cases {
+                self.ctx.opp_cre_turn = t;
+                let r = self.hand_value_seen(cards, tmax);
+                match r {
+                    Some((vi, l)) => {
+                        any = true;
+                        v += p * vi;
+                        if best.as_ref().is_none_or(|b| p > b.0) { best = Some((p, l)); }
+                    }
+                    None => v += p * late,
+                }
+            }
+            self.ctx.opp_cre_turn = real;
+            return if any { best.map(|(_, l)| (v, l)) } else { None };
+        }
+        self.hand_value_seen(cards, tmax)
+    }
+    /// `hand_value` with the planner's `opp_cre_turn` as it stands.
+    fn hand_value_seen(&mut self, cards: &[u8], tmax: i32) -> Option<(f64, Line)> {
+        let ww = self.cfg.win_weights.clone()?;
+        let wb = self.ctx.want_backup;
+        self.ctx.want_backup = self.cfg.prefer_backup;
+        let r = self.eval_hand(cards, tmax);
+        self.ctx.want_backup = wb;
+        let r = r?;
+        let s0 = mk_state(cards);
+        let v0 = ww.line_value(&r, &s0);
+        // The draws before the attempt are not known, but their chance to bring free protection is: d draws by the attempt's
+        // turn (one a turn from turn 2, and on turn 1 unless we start), each a free counterspell of kind k with the library's
+        // share of k. A gain is counted per kind (the chance of two is small); paid protection is left out (its mana is not
+        // known), so this is still on the low side. Only the library's contents are used, never its order.
+        let d = (super::ww::line_turn(&r, &s0) - 1) as f64 + (1.0 - self.cfg.p_first);
+        let n: f64 = self.ctx.lib.iter().map(|&x| x.max(0) as f64).sum();
+        let mut v = v0;
+        if d > 0.0 && n > 0.0 && r.last().bk & P_UNC == 0 {
+            for k in 0..NK {
+                let pb = PB[k] as Bk & super::ww::P_DRAW_FREE;
+                if self.ctx.lib[k] <= 0 || pb == 0 || r.last().bk & pb != 0 { continue; }
+                let p = 1.0 - (1.0 - self.ctx.lib[k] as f64 / n).powf(d);
+                v += p * (ww.line_value_with(&r, &s0, pb) - v0);
+            }
+        }
+        Some((v, r))
+    }
+    /// The `keep_n` cards of `cards` whose line has the highest V (ties: the order of before: less risk, a real win, earlier,
+    /// no Griselbrand, card priorities). Griselbrand in a subset leaves it only its Necropotence lines (the owner's rule, as in
+    /// `best_keep`). None when no subset has a sure line by `tmax`.
+    fn best_keep_v(&mut self, cards: &[u8], keep_n: usize, tmax: i32) -> Option<(Keep, f64)> {
+        let n = cards.len();
+        let m = keep_n.min(n);
+        let mut best: Option<(Keep, f64)> = None;
+        let mut seen: HashSet<Vec<u8>> = HashSet::new();
+        let mut idx: Vec<usize> = Vec::new();
+        fn rec(g: &mut Game, cards: &[u8], m: usize, tmax: i32, start: usize, idx: &mut Vec<usize>, seen: &mut HashSet<Vec<u8>>, best: &mut Option<(Keep, f64)>) {
+            if idx.len() == m {
+                let sub: Vec<u8> = idx.iter().map(|&i| cards[i]).collect();
+                let mut key = sub.clone(); key.sort();
+                if !seen.insert(key) { return; }
+                let Some((v, l)) = g.hand_value(&sub, tmax) else { return };
+                let mut pri: i64 = 0;
+                for &k in &sub { pri += (KEEP_PRI[k as usize] + KEEP_BONUS[k as usize]) as i64; }
+                let score = l.risk as i64 * 100_000_000 + if l.necro { 10_000_000 } else { 0 } + l.turn as i64 * 1_000_000 + if sub.contains(&GRISEL) { 10_000 } else { 0 } - pri;
+                let better = match best { None => true, Some((b, bv)) => v > *bv + 1e-12 || ((v - *bv).abs() <= 1e-12 && score < b.score) };
+                if better {
+                    let rest = (0..cards.len()).filter(|i| !idx.contains(i)).map(|i| cards[i]).collect();
+                    *best = Some((Keep { keep: sub, rest, turn: l.turn, score }, v));
+                }
+                return;
+            }
+            let mut i = start;
+            while i + (m - idx.len()) <= cards.len() {
+                idx.push(i);
+                rec(g, cards, m, tmax, i + 1, idx, seen, best);
+                idx.pop();
+                i += 1;
+            }
+        }
+        rec(self, cards, m, tmax, 0, &mut idx, &mut seen, &mut best);
+        best
+    }
+    /// research/26_verify_mull (`optimize guide`): V of these cards as a kept hand and the line it is for (lines by maxTurn).
+    pub fn line_v(&mut self, cards: &[u8]) -> Option<(f64, Line)> { self.hand_value(cards, self.cfg.max_turn) }
+    /// For tests: the best keep of `keep_n` by V (lines by maxTurn) and its V.
+    pub fn keep_v(&mut self, cards: &[u8], keep_n: usize) -> Option<(Vec<u8>, f64)> { self.best_keep_v(cards, keep_n, self.cfg.max_turn).map(|(k, v)| (k.keep, v)) }
+    /// For tests: what the mulligan keeps of these cards after `mulls` mulligans (None: mulligan), with or without win weights.
+    pub fn keep_decision(&mut self, cards: &[u8], mulls: i32) -> Option<Vec<u8>> {
+        let keep_n = Game::keep_size(mulls);
+        let tmax = if keep_n as i32 <= self.cfg.t3at { self.cfg.max_turn } else { self.cfg.keep_turn };
+        let r = if self.cfg.win_weights.is_some() { self.decide_v(cards, keep_n, tmax, mulls) } else { self.best_keep(cards, keep_n, tmax) };
+        r.map(|k| k.keep)
+    }
+    /// keep_n after `mulls` mulligans (the first one is free)
+    pub fn keep_size(mulls: i32) -> usize { (7 - 0.max(mulls - 1)) as usize }
+    /// With win weights: the keep (if any) of these cards after `mulls` mulligans. wwMull 1: any sure line by `tmax`, the
+    /// subset by V. wwMull 2: the best subset by V when its V is at least the expected V of mulliganing again (`mull_values`);
+    /// at the floor any sure line.
+    fn decide_v(&mut self, cards: &[u8], keep_n: usize, tmax: i32, mulls: i32) -> Option<Keep> {
+        if self.cfg.ww_mull == 1 { return self.best_keep_v(cards, keep_n, tmax).map(|x| x.0); }
+        let (k, v) = match self.best_keep_v(cards, keep_n, self.cfg.max_turn) {
+            Some(x) => x,
+            None => { let nl = self.cfg.no_line_value(keep_n)?; (self.no_line_keep(cards, keep_n)?, nl) } // --mullNoLine
+        };
+        let mv = self.mull_values();
+        let thr = if keep_n as i32 <= self.cfg.floor { f64::NEG_INFINITY } else { mv.get(mulls as usize + 1).copied().unwrap_or(f64::NEG_INFINITY) };
+        if v >= thr { self.kept_v = Some((v, thr)); Some(k) } else { None }
+    }
+    /// research/26 (--mullNoLine): the keep of a hand with no sure line: the cards of highest priority, Griselbrand last (the
+    /// owner's rule: a seven with him and no Necropotence line is a mulligan; from six on he goes to the bottom).
+    fn no_line_keep(&self, cards: &[u8], keep_n: usize) -> Option<Keep> {
+        if keep_n >= cards.len() && self.ctx.gris_only && cards.contains(&GRISEL) { return None; }
+        let mut order: Vec<usize> = (0..cards.len()).collect();
+        order.sort_by_key(|&i| (cards[i] == GRISEL, -(KEEP_PRI[cards[i] as usize] as i32)));
+        let ki: Vec<usize> = order[..keep_n.min(cards.len())].to_vec();
+        Some(Keep { keep: (0..cards.len()).filter(|i| ki.contains(i)).map(|i| cards[i]).collect(),
+            rest: (0..cards.len()).filter(|i| !ki.contains(i)).map(|i| cards[i]).collect(), turn: 0, score: 0 })
+    }
+    /// The optimal-stopping thresholds of this list: M[L] = the expected V of the hand kept when L mulligans have been taken,
+    /// playing the rule from there on. M at the floor: the best keep of a random seven (late when it has no sure line);
+    /// above it M[L] = E[max(V of the best keep, M[L + 1])], with Serum Powder (--powderLondon) redrawing a hand that is not
+    /// kept. Simulated on `mullHands` random sevens per level with a fixed seed (the same numbers in every run of the list),
+    /// once per process and list; `--mullValues` gives them directly.
+    pub fn mull_values(&mut self) -> Vec<f64> {
+        if !self.cfg.mull_values.is_empty() { return self.cfg.mull_values.clone(); }
+        mull_values_for(self.deck, self.cfg)
     }
     /// Best `keep_n` cards that are sure to cast a wheel by turn cfg.wheel_keep, or None.
     fn wheel_keep(&mut self, cards: &[u8], keep_n: usize) -> Option<Keep> {
@@ -393,8 +558,10 @@ impl<'a> Game<'a> {
                 rec.kept_plan = r.map_or(0, |r| r.turn); rec.kept = 7; rec.mulls = 0;
                 return seven;
             }
+            let vmode = cfg.win_weights.is_some();
             loop { // the same mulligan again with a fresh seven after Serum Powder (--powderLondon)
-                if let Some(r) = self.best_keep(&seven, keep_n, tmax) {
+                let kept = if vmode { self.decide_v(&seven, keep_n, tmax, mulls) } else { self.best_keep(&seven, keep_n, tmax) };
+                if let Some(r) = kept {
                     self.to_bottom(&r.rest); rec.kept = keep_n as i32; rec.mulls = mulls; rec.kept_plan = r.turn;
                     return r.keep;
                 }
@@ -444,7 +611,8 @@ impl<'a> Game<'a> {
                         self.logp(t);
                     }
                     let hand: Vec<u8> = (0..keep_n).map(|_| self.draw_random()).collect();
-                    if let Some(r) = self.best_keep(&hand, keep_n, tmax) {
+                    let kept = if vmode { self.decide_v(&hand, keep_n, tmax, mulls) } else { self.best_keep(&hand, keep_n, tmax) };
+                    if let Some(r) = kept {
                         rec.kept = keep_n as i32; rec.mulls = mulls; rec.kept_plan = r.turn;
                         return r.keep;
                     }
@@ -454,7 +622,7 @@ impl<'a> Game<'a> {
                 }
             }
             if keep_n as i32 <= cfg.floor {
-                let h = self.heuristic_keep(&seven, keep_n);
+                let h = match if vmode { self.best_keep_v(&seven, keep_n, cfg.max_turn) } else { None } { Some((k, _)) => k, None => self.heuristic_keep(&seven, keep_n) };
                 self.to_bottom(&h.rest); rec.kept = keep_n as i32; rec.mulls = mulls; rec.kept_plan = 0;
                 return h.keep;
             }
@@ -858,6 +1026,9 @@ impl<'a> Game<'a> {
                 }
                 if self.log.is_some() { let t = describe(&a, &cur, &self.namer); self.logp(t); }
                 if a.t == AT::Cast && a.k == PSTAFF as i32 { self.staff_turn = cur.t; }
+                if a.lib && matches!(a.t, AT::Tutor | AT::Entomb | AT::Land) && !(a.t == AT::Tutor && (a.k == CONSULT as i32 || a.k == PACT as i32 || a.k == LDVAULT as i32)) { self.search_turn = cur.t; } // these dig, they do not search (Opposition Agent)
+                if a.t == AT::Cast && a.k >= 0 && (a.k as usize) < NK && kt(a.k as u8) & (T_LAND | T_TOK) == 0 && KC[a.k as usize] == [0, 0, 0, 0] { self.free_turn = cur.t; }
+                if (a.t == AT::Tutor || a.t == AT::Cast) && a.k == SYMM as i32 && self.sym_turn == 0 { self.sym_turn = cur.t; }
                 if a.win {
                     rec.turn = cur.t;
                     rec.win = if a.k == BESEECH as i32 { a.x } else { a.k };
@@ -865,6 +1036,10 @@ impl<'a> Game<'a> {
                     rec.necro = rec.win == NECRO as i32;
                     rec.breach = rec.win == BREACH as i32;
                     rec.staff_new = rec.win == PSTAFF as i32 && self.staff_turn == cur.t;
+                    rec.searched = self.search_turn == cur.t || rec.beseech;
+                    rec.free_spell = self.free_turn == cur.t;
+                    rec.symmetry = self.sym_turn != 0 && self.sym_turn < cur.t;
+                    rec.lands = cur.bf.iter().filter(|&&c| kt((c & 255) as u8) & T_LAND != 0).count() as i32;
                     if rec.win == PSTAFF as i32 && self.log.is_some() {
                         let t = format!("   Proteus Staff {}", if rec.staff_new { "was cast this turn: its spell could be countered, the ability cannot" } else { "was already on the battlefield: the ability cannot be countered" });
                         self.logp(t);
@@ -986,10 +1161,11 @@ impl<'a> Game<'a> {
         let mut rec = Rec::default();
         let hand = self.mulligan(&mut rec);
         // protection in the kept hand, before knowing how the game goes (assumes the Island / commander / spare mana will be there)
-        rec.kept_bk = backup_mask(&mut self.ctx.memo, &hand, &KEPT_BF, -1, -1, &KEPT_POOL, true, false);
+        rec.kept_bk = backup_mask(&mut self.ctx.memo, &hand, &KEPT_BF, -1, -1, &KEPT_POOL, true, false, flare_mode(self.ctx.flare_prot, false));
         if self.log.is_some() {
-            let t = format!("keep {} after {} mull(s): {}{}", rec.kept, rec.mulls, hand.iter().map(|&k| self.n(k as i32)).collect::<Vec<_>>().join(", "),
-                if self.ctx.not_first { "" } else { " [starting player]" });
+            let t = format!("keep {} after {} mull(s): {}{}{}", rec.kept, rec.mulls, hand.iter().map(|&k| self.n(k as i32)).collect::<Vec<_>>().join(", "),
+                if self.ctx.not_first { "" } else { " [starting player]" },
+                match self.kept_v { Some((v, m)) if m.is_finite() => format!(" (V {v:.3}; mulliganing again {m:.3})"), Some((v, _)) => format!(" (V {v:.3})"), None => String::new() });
             self.logp(t);
         }
         self.ctx.want_backup = self.cfg.prefer_backup;
@@ -1005,4 +1181,59 @@ pub fn at_name(t: AT) -> &'static str {
         AT::Exile => "exile", AT::Mana => "mana", AT::Led => "led", AT::Charge => "charge", AT::Equip => "equip", AT::Filter => "filter", AT::Untap => "untap",
         AT::Combat => "combat", AT::Pass => "pass", AT::Wheel => "wheel", AT::Entomb => "entomb", AT::Loot => "loot",
     }
+}
+
+/// See `Game::mull_values`. Cached per process by list and settings.
+pub fn mull_values_for(deck: &Deck, cfg: &Cfg) -> Vec<f64> {
+    use std::sync::{Mutex, OnceLock};
+    static CACHE: OnceLock<Mutex<HashMap<String, Vec<f64>>>> = OnceLock::new();
+    let key = format!("{:?}|{:?}", deck.cards, cfg);
+    let mut cache = CACHE.get_or_init(|| Mutex::new(HashMap::new())).lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(v) = cache.get(&key) { return v.clone(); }
+    let v = simulate_mull_values(deck, cfg);
+    cache.insert(key, v.clone());
+    v
+}
+/// The value of one random seven after `mulls` mulligans, given the thresholds of the later levels (`next`, None at the
+/// floor): the kept hand's V, or the value of mulliganing again. `i` numbers the hand (its own random stream).
+fn mull_hand_value(deck: &Deck, cfg: &Cfg, ctx: &mut Ctx, mulls: i32, next: Option<f64>, i: usize) -> f64 {
+    let mut g = Game::new(deck, cfg, ctx, Rng::new(0x5EED_0025 ^ ((i as u32).wrapping_add(1)).wrapping_mul(0x9E37_79B1) ^ ((mulls as u32) << 24)));
+    let keep_n = Game::keep_size(mulls);
+    let late = cfg.win_weights.as_ref().map_or(0.0, |w| w.late);
+    for _ in 0..4 { // Serum Powder may redraw a hand that is not kept a few times
+        let seven: Vec<u8> = (0..7).map(|_| g.draw_random()).collect();
+        let v = g.best_keep_v(&seven, keep_n, cfg.max_turn).map(|x| x.1)
+            .or(if keep_n >= 7 && g.ctx.gris_only && seven.contains(&GRISEL) { None } else { cfg.no_line_value(keep_n) });
+        match next {
+            None => return v.unwrap_or(late),
+            Some(m) => {
+                if let Some(v) = v { if v >= m { return v; } }
+                if !(cfg.use_powder && cfg.powder_london && seven.contains(&POWDER) && !seven.contains(&GRISEL)) { return m; }
+            }
+        }
+    }
+    next.unwrap_or(late)
+}
+fn simulate_mull_values(deck: &Deck, cfg: &Cfg) -> Vec<f64> {
+    let mut lf = 0;
+    while Game::keep_size(lf) as i32 > cfg.floor { lf += 1; }
+    let n = cfg.mull_hands.max(1) as usize;
+    let threads = std::thread::available_parallelism().map_or(4, |x| x.get()).min(24);
+    let mut m = vec![0.0f64; lf as usize + 1];
+    for l in (0..=lf).rev() {
+        let next = if l == lf { None } else { Some(m[l as usize + 1]) };
+        let mut vals = vec![0.0f64; n];
+        std::thread::scope(|sc| {
+            let chunks: Vec<&mut [f64]> = vals.chunks_mut(n.div_ceil(threads)).collect();
+            let per = n.div_ceil(threads);
+            for (ci, ch) in chunks.into_iter().enumerate() {
+                sc.spawn(move || {
+                    let mut ctx = make_ctx(deck, cfg);
+                    for (j, x) in ch.iter_mut().enumerate() { *x = mull_hand_value(deck, cfg, &mut ctx, l, next, ci * per + j); }
+                });
+            }
+        });
+        m[l as usize] = vals.iter().sum::<f64>() / n as f64;
+    }
+    m
 }

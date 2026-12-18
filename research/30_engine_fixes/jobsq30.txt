@@ -1,0 +1,7 @@
+- Q_TPa research/28_field/lists/TPa.txt research/25_win_weights/ww_P7a_3farm_removal.json
+- Q_CPb research/28_field/lists/CPb.txt research/25_win_weights/ww_P7a_3farm_removal.json
+- Q_TPa_a research/30_engine_fixes/lists/TPa_a.txt research/25_win_weights/ww_P7a_3farm_removal.json
+- Q_TPa_f research/30_engine_fixes/lists/TPa_f.txt research/25_win_weights/ww_P7a_3farm_removal.json
+- Q_TPa_i research/30_engine_fixes/lists/TPa_i.txt research/25_win_weights/ww_P7a_3farm_removal.json
+- Q_TPa_d research/30_engine_fixes/lists/TPa_d.txt research/25_win_weights/ww_P7a_3farm_removal.json
+- Q_CPb_a research/30_engine_fixes/lists/CPb_a.txt research/25_win_weights/ww_P7a_3farm_removal.json

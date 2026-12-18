@@ -48,12 +48,20 @@ pub type Gris = BTreeMap<String, (f64, f64, f64)>;
 #[derive(Clone, Debug, Default)]
 pub struct ConvFile { pub gris: BTreeMap<String, (f64, f64, f64)>, pub necro_n: f64, pub necro_wins: f64, pub positions: f64, pub trace_games: f64,
     /// research/21_exploration: Necropotence wins by (turn cast, protection cell) and samples by turn ("necro_cycle"; empty in older files)
-    pub cyc: BTreeMap<(i32, u8), f64>, pub cycn: [f64; 5], pub has_cycle: bool }
+    pub cyc: BTreeMap<(i32, u8), f64>, pub cycn: [f64; 5], pub has_cycle: bool,
+    /// research/30_engine_fixes: Griselbrand held to two activations ("gris2") and the Ad Nauseam positions ("adn"), by key
+    /// as "gris"; empty in files converted without --gris2 / --adn-own
+    pub gris2: BTreeMap<String, (f64, f64, f64)>, pub adn: BTreeMap<String, (f64, f64, f64)> }
 impl ConvFile {
     pub fn from_json(v: &Value) -> Result<ConvFile, String> {
         let g = v.get("gris").and_then(|x| x.as_object()).ok_or("conv file: no 'gris' (is it a convert_review.py file? use `winrate`)")?;
         let mut c = ConvFile::default();
         for (k, t) in g { c.gris.insert(k.clone(), (t["n"].as_f64().unwrap_or(0.0), t["wins"].as_f64().unwrap_or(0.0), t["stuck"].as_f64().unwrap_or(0.0))); }
+        for (name, dst) in [("gris2", &mut c.gris2), ("adn", &mut c.adn)] {
+            if let Some(g) = v.get(name).and_then(|x| x.as_object()) {
+                for (k, t) in g { dst.insert(k.clone(), (t["n"].as_f64().unwrap_or(0.0), t["wins"].as_f64().unwrap_or(0.0), t["stuck"].as_f64().unwrap_or(0.0))); }
+            }
+        }
         if let Some(n) = v.get("necro") { c.necro_n = n["n"].as_f64().unwrap_or(0.0); c.necro_wins = n.get("wins").and_then(|x| x.as_f64()).unwrap_or(0.0); }
         c.positions = v["positions"].as_f64().unwrap_or(0.0); c.trace_games = v["trace_games"].as_f64().unwrap_or(0.0);
         if let Some(cy) = v.get("necro_cycle").and_then(|x| x.as_object()) {
@@ -67,6 +75,17 @@ impl ConvFile {
         }
         Ok(c)
     }
+}
+
+/// research/30_engine_fixes: one of the extra tallies pooled as `pooled` pools "gris" (0: gris2, 1: adn)
+pub fn pooled_extra(cvs: &[&ConvFile], which: usize) -> Gris {
+    let mut g = Gris::new();
+    for t in ["T1", "T2", "T3", "all"] {
+        let (mut n, mut w, mut s) = (0.0, 0.0, 0.0);
+        for c in cvs { if let Some(x) = (if which == 0 { &c.gris2 } else { &c.adn }).get(t) { n += x.0; w += x.1; s += x.2; } }
+        if n > 0.0 { g.insert(t.to_string(), (w / n, s / n, 1.0 - (w + s) / n)); }
+    }
+    g
 }
 
 pub fn pooled(cvs: &[&ConvFile]) -> (Gris, Option<f64>) {
