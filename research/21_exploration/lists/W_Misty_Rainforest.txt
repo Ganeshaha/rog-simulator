@@ -1,0 +1,117 @@
+# research/21_exploration/lists/NF.txt with: Misty Rainforest=>#BLANK_0
+# research/21_exploration/lists/N4a.txt with: Goryo's Vengeance=>Animate Dead; Blood Crypt=>Flusterstorm; Ebon Stronghold=>Shallow Grave; Sulfurous Springs=>Blazemire Verge
+# research/18_overnight/lists/N3.txt with: Tarnished Citadel=>Exhume; Flusterstorm=>Goryo's Vengeance
+# research/18_overnight/lists/N2.txt with: Underground River=>Sandstone Needle
+# research/18_overnight/lists/N_rean.txt with: Watery Grave=>Rain of Filth
+# N_rean with Rain of Filth back for Watery Grave
+# research/18_overnight/lists/N0.txt with: Rain of Filth=>Entomb; Swan Song=>Reanimate
+# research/15_review/lists/A2_gamble.txt with: no change
+# N0: the recommended list as simulated (Consultation and Tainted Pact held: stand-ins Peer into the Abyss, Yawgmoth's Will)
+# research/15_review/lists/A_both_held.txt: Vexing Bauble -> Gamble
+# decks/custom/poly_rog_win_rate.txt: Demonic Consultation -> Peer into the Abyss; Tainted Pact -> Yawgmoth's Will
+# Poly Rog - best estimated win rate against three Blue Farm decks (2026-12-17, research/14_card_scan)
+# decks/custom/poly_rog_resolve_best.txt with four swaps: Miscast -> Burnt Offering, Underground River -> Mox Opal,
+# Reanimate -> Vexing Bauble, Entomb -> Underground River (back in). A resolved Griselbrand wins on the spot in 81% of games (was 72%).
+~~Commanders~~
+1 Silas Renn, Seeker Adept
+1 Rograkh, Son of Rohgahh
+
+~~Mainboard~~
+1 An Offer You Can't Refuse
+1 Ancient Tomb
+1 Arid Mesa
+1 Badlands
+1 Beseech the Mirror
+1 Blackcleave Cliffs
+1 Flusterstorm
+1 Bloodstained Mire
+1 Borne Upon a Wind
+1 Brain Freeze
+1 Cabal Ritual
+1 Chaos Mutation
+1 Chrome Mox
+1 City of Brass
+1 City of Traitors
+1 Command Tower
+1 Crystal Vein
+1 Culling the Weak
+1 Dark Ritual
+1 Daze
+1 Defense Grid
+1 Deflecting Swat
+1 Peer into the Abyss
+1 Demonic Tutor
+1 Desperate Ritual
+1 Diabolic Intent
+1 Divergent Transformations
+1 Shallow Grave
+1 Sandstone Needle
+1 Exotic Orchard
+1 Fierce Guardianship
+1 Final Fortune
+1 Flooded Strand
+1 Animate Dead
+1 Forbidden Orchard
+1 Force of Will
+1 Gemstone Caverns
+1 Gemstone Mine
+1 Grim Monolith
+1 Griselbrand
+1 Imperial Seal
+1 Jeska's Will
+1 Lion's Eye Diamond
+1 Lotus Petal
+1 Lukka, Coppercoat Outcast
+1 Luxury Suite
+1 Mana Confluence
+1 Mana Vault
+1 Marsh Flats
+1 Mental Misstep
+1 Burnt Offering
+1 Misdirection
+1 #BLANK_0
+1 Mnemonic Betrayal
+1 Mox Amber
+1 Mox Diamond
+1 Dispel
+1 Mystical Tutor
+1 Necropotence
+1 Pact of Negation
+1 Paradise Mantle
+1 Peat Bog
+1 Personal Tutor
+1 Phyrexian Tower
+1 Polluted Delta
+1 Polymorph
+1 Praetor's Grasp
+1 Pyretic Ritual
+1 Pyroblast
+1 Entomb
+1 Reality Scramble
+1 Gamble
+1 Red Elemental Blast
+1 Redirect Lightning
+1 Ricochet Trap
+1 Rite of Flame
+1 Scalding Tarn
+1 Scheming Symmetry
+1 Seething Song
+1 Serum Powder
+1 Sol Ring
+1 Springleaf Drum
+1 Starting Town
+1 Blazemire Verge
+1 Reanimate
+1 Yawgmoth's Will
+1 Exhume
+1 Thran Quarry
+1 Transmogrify
+1 Mox Opal
+1 Underground Sea
+1 Underworld Breach
+1 Vampiric Tutor
+1 Verdant Catacombs
+1 Volcanic Island
+1 Rain of Filth
+1 Wishclaw Talisman
+1 Wooded Foothills

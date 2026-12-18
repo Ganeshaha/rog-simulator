@@ -18,6 +18,13 @@ impl Rng {
         t = t.wrapping_add((t ^ (t >> 7)).wrapping_mul(61 | t)) ^ t;
         ((t ^ (t >> 14)) as f64) / 4294967296.0
     }
+    /// A second stream that does not move this one: for draws made beside the game (research/17_audit_fixes), so the
+    /// game's own shuffles stay as they were.
+    pub fn fork(&self, salt: u32) -> Rng {
+        let mut r = Rng(self.0 ^ salt.wrapping_mul(0x9E37_79B9));
+        r.next();
+        r
+    }
     /// Math.floor(rng() * n)
     #[inline]
     pub fn below(&mut self, n: usize) -> usize { (self.next() * n as f64).floor() as usize }

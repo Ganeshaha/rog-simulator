@@ -1,0 +1,7 @@
+N3_goryo_lux research/20_adversarial/lists/N3_goryo_lux.txt
+N3_goryo_dispel research/20_adversarial/lists/N3_goryo_dispel.txt
+N3_goryo_flus research/20_adversarial/lists/N3_goryo_flus.txt
+N3_goryo_anim research/20_adversarial/lists/N3_goryo_anim.txt
+N3_buried_citadel research/20_adversarial/lists/N3_buried_citadel.txt
+N3_exhume_citadel research/20_adversarial/lists/N3_exhume_citadel.txt
+N3_necromancy_citadel research/20_adversarial/lists/N3_necromancy_citadel.txt

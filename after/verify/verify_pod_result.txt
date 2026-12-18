@@ -1,0 +1,3 @@
+pod_info       inputs     176  mismatches 0
+pod_mulligan   inputs   20000  mismatches 0
+total mismatches: 0

@@ -1,0 +1,100 @@
+# source: https://edhtop16.com/tournament/siege-lobbycon-tournament/decklist/NeYYQSXrUvVsjoz6WNwCin93x6f2
+# event: (Federal Heights) SIEGE 10k Lobbycon Tournament - Battle of the Barracks; date 2026-06-12; standing 49 of 64; commanders: Rograkh + Reyhan
+1 Agadeem's Awakening // Agadeem, the Undercrypt
+1 Arcane Signet
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Balustrade Spy
+1 Beseech the Mirror
+1 Birds of Paradise
+1 Blackbloom Rogue // Blackbloom Bog
+1 Bloodsoaked Insight // Sanguine Morass
+1 Boggart Trawler // Boggart Bog
+1 Bridge from Below
+1 Bridgeworks Battle // Tanglespan Bridgeworks
+1 Cabal Ritual
+1 Cabal Therapy
+1 Chainer, Nightmare Adept
+1 Chancellor of the Tangle
+1 Chromatic Sphere
+1 Chromatic Star
+1 Chrome Mox
+1 Culling Ritual
+1 Culling the Weak
+1 Curse of Opulence
+1 Dark Ritual
+1 Deathrite Shaman
+1 Demonic Tutor
+1 Desperate Ritual
+1 Destroy the Evidence
+1 Devoted Druid
+1 Diabolic Intent
+1 Disciple of Freyalise // Garden of Freyalise
+1 Dread Return
+1 Eldritch Evolution
+1 Elves of Deep Shadow
+1 Elvish Spirit Guide
+1 Fell the Profane // Fell Mire
+1 Fellwar Stone
+1 Flare of Duplication
+1 Gamble
+1 Gene Pollinator
+1 Gilded Goose
+1 Goldhound
+1 Goro-Goro, Disciple of Ryusei
+1 Grim Monolith
+1 Hagra Mauling // Hagra Broodpit
+1 Hermit Druid
+1 Hogaak, Arisen Necropolis
+1 Ignoble Hierarch
+1 Imperial Seal
+1 Infernal Plunge
+1 Jack-o'-Lantern
+1 Jeska's Will
+1 Kazandu Mammoth // Kazandu Valley
+1 Lion's Eye Diamond
+1 Lively Dirge
+1 Lotus Petal
+1 Malakir Rebirth // Malakir Mire
+1 Mana Vault
+1 Manamorphose
+1 Master of Dark Rites
+1 Memnite
+1 Morselhoarder
+1 Mox Amber
+1 Mox Opal
+1 Necrotic Ooze
+1 Noxious Revival
+1 Ornithopter
+1 Paradise Mantle
+1 Pelakka Predation // Pelakka Caverns
+1 Pentad Prism
+1 Phantasmagorian
+1 Phyrexian Walker
+1 Pinnacle Monk // Mystic Peak
+1 Poxwalkers
+1 Pyretic Ritual
+1 Ragavan, Nimble Pilferer
+1 Revitalizing Repast // Old-Growth Grove
+1 Rite of Flame
+1 Seething Song
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Shield Sphere
+1 Simian Spirit Guide
+1 Sol Ring
+1 Spikefield Hazard // Spikefield Cave
+1 Springleaf Drum
+1 Stump Stomp // Burnwillow Clearing
+1 Summoner's Pact
+1 Sundering Eruption // Volcanic Fissure
+1 Sylvan Tutor
+1 Talisman of Resilience
+1 Tangled Florahedron // Tangled Vale
+1 Timeline Culler
+1 Tinder Wall
+1 Turntimber Symbiosis // Turntimber, Serpentine Wood
+1 Undercity Informer
+1 Vampiric Tutor
+1 Warren Soultrader
+1 Wheel of Fortune
+1 Wild Cantor
+1 Worldly Tutor

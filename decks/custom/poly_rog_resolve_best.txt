@@ -1,4 +1,6 @@
 # Poly Rog - best list against three Blue Farm decks (2026-12-17: turn 1 counts 1.5, turn 2 1, turn 3 0.1, each attempt for its chance to resolve)
+# One change by hand from research/11_resolve_search/final/list.txt: Mystical Dispute -> Dispel. The simulator plays the two as the
+# same card; Dispel is a hard counter for 91% of what Blue Farm stops us with, Mystical Dispute costs one mana against 69% and can be paid for.
 ~~Commanders~~
 1 Silas Renn, Seeker Adept
 1 Rograkh, Son of Rohgahh
@@ -60,7 +62,7 @@
 1 Mnemonic Betrayal
 1 Mox Amber
 1 Mox Diamond
-1 Mystical Dispute
+1 Dispel
 1 Mystical Tutor
 1 Necropotence
 1 Pact of Negation

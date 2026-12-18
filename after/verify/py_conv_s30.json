@@ -1,0 +1,45 @@
+{
+ "trace_games": 20000,
+ "samples": 30,
+ "attempt_turns": {
+  "2": 15756,
+  "0": 1684,
+  "1": 1553,
+  "3": 1007
+ },
+ "positions": 13488,
+ "gris": {
+  "T2": {
+   "n": 355800,
+   "wins": 291878.5366513055,
+   "stuck": 52065.35425778275
+  },
+  "all": {
+   "n": 404640,
+   "wins": 330104.7200352531,
+   "stuck": 60655.17087383628
+  },
+  "T1": {
+   "n": 29880,
+   "wins": 23131.215583572313,
+   "stuck": 5811.784416427702
+  },
+  "T3": {
+   "n": 18960,
+   "wins": 15094.967800374021,
+   "stuck": 2778.032199625956
+  }
+ },
+ "reanimate": {
+  "n": 0,
+  "wins": 0.0
+ },
+ "necro": {
+  "n": 144840,
+  "wins": 85877.31355030072,
+  "enabler cast, no win (mana or pieces)": 38149.68644969929,
+  "wins holding a free counterspell": 80198.29664390939,
+  "no Borne Upon a Wind or Final Fortune": 20048,
+  "enabler found, not two mana for it": 765
+ }
+}

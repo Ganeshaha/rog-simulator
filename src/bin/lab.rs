@@ -22,6 +22,7 @@
 //!   byte 1: turn of the first wheel | the same game without wheeling: turn << 2, Necropotence << 4 | Serum Powder used << 5
 //!           | first seven kept << 6 | kept for a wheel << 7
 //!   byte 2: a polymorph was cast but would not have found Griselbrand | Tainted Pact exiled Griselbrand (game lost) << 1
+//!           | the attempt is the natural Underworld Breach win << 2
 use mimalloc::MiMalloc;
 use rogsim::pool;
 use rogsim::sim::{self, CardDb, Cfg, Deck, Fail, Game, Namer, Rec};
@@ -66,10 +67,10 @@ fn panic_text(e: Box<dyn std::any::Any + Send>) -> String {
 }
 
 // ---------------------------------------------------------------- what a card is to the simulator
-const WINS: [&str; 16] = ["ADN", "POLY", "TRANSMOG", "SCRAMBLE", "CHAOS", "DIVERGENT", "LUKKA", "ORACLE", "SHADOW", "PSTAFF",
-    "REANIMATE", "ANIMATE", "GORYO", "EXHUME", "SHALLOW", "NECROMANCY"];
-const OTHER: [&str; 17] = ["ROLLICK", "CURSE", "ARTISAN", "RAGAVAN", "BIRGI", "GEIST", "FLARE", "POWDER", "VART2", "GRISEL", "BRAINSTORM", "PONDER", "PREORDAIN", "PROBE",
-    "LOOTING", "DRAW2", "STUDY"];
+const WINS: [&str; 17] = ["ADN", "POLY", "TRANSMOG", "SCRAMBLE", "CHAOS", "DIVERGENT", "LUKKA", "ORACLE", "SHADOW", "PSTAFF",
+    "REANIMATE", "ANIMATE", "GORYO", "EXHUME", "SHALLOW", "NECROMANCY", "BREACH"];
+const OTHER: [&str; 20] = ["ROLLICK", "CURSE", "ARTISAN", "RAGAVAN", "BIRGI", "GEIST", "FLARE", "POWDER", "VART2", "GRISEL", "BRAINSTORM", "PONDER", "PREORDAIN", "PROBE",
+    "LOOTING", "DRAW2", "STUDY", "BFREEZE", "BETRAYAL", "GRASP"];
 /// The group the page files a card kind under.
 fn role_of(key: &str) -> &'static str {
     let Some(k) = sim::kid(key) else { return "blank" };
@@ -105,7 +106,7 @@ fn side_of(v: &Value) -> Result<(Deck, Cfg), String> {
             if !cfg.set(k, &s) { return Err(format!("unknown setting {k}")); }
         }
     }
-    Ok((deck, cfg))
+    Ok((deck.for_cfg(&cfg), cfg))
 }
 
 /// One game, with the engine context put back the way a fresh one starts.
@@ -123,7 +124,7 @@ fn encode(r: &Rec, out: &mut [u8]) {
     out[0] = (r.turn | if r.necro { 4 } else { 0 } | (sim::bk_level(r.bk) as i32) << 3 | kept << 5) as u8;
     let cf = if r.wheel_turn != 0 { r.cf.as_ref().map_or(0, |c| c.turn << 2 | if c.necro { 16 } else { 0 }) } else { 0 };
     out[1] = (r.wheel_turn | cf | if r.powder != 0 { 32 } else { 0 } | if r.mulls == 0 { 64 } else { 0 } | if r.kept_wheel != 0 { 128 } else { 0 }) as u8;
-    out[2] = (if r.gris_stuck { 1 } else { 0 }) | (if r.fail == Fail::PactGris { 2 } else { 0 });
+    out[2] = (if r.gris_stuck { 1 } else { 0 }) | (if r.fail == Fail::PactGris { 2 } else { 0 }) | (if r.breach { 4 } else { 0 });
 }
 
 fn run_chunk(deck: &Deck, cfg: &Cfg, seed: u32, start: usize, count: usize) -> (Vec<u8>, usize, String) {
@@ -146,7 +147,7 @@ fn run_chunk(deck: &Deck, cfg: &Cfg, seed: u32, start: usize, count: usize) -> (
 fn keep(filter: &str, r: &Rec) -> bool {
     match filter {
         "t1" => r.turn == 1, "t2" => r.turn == 2, "t3" => r.turn == 3, "none" => r.turn == 0,
-        "win" => r.turn > 0 && !r.necro, "necro" => r.necro, "nogris" => r.gris_stuck, "pactloss" => r.fail == Fail::PactGris,
+        "win" => r.turn > 0 && !r.necro, "necro" => r.necro, "breach" => r.breach, "nogris" => r.gris_stuck, "pactloss" => r.fail == Fail::PactGris,
         "wheel" => r.wheel_turn != 0, "mull" => r.kept <= 5, "powder" => r.powder != 0,
         _ => true,
     }

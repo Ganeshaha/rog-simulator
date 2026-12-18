@@ -1,0 +1,100 @@
+# source: https://edhtop16.com/tournament/the-birdcage-vii-2fast2finch/decklist/80b5jUYIJmczePXlCq6Lg9S7Yo83
+# event: THE BIRDCAGE VII: 2FAST2FINCH; date 2026-07-25; standing 25 of 56; commanders: Rograkh + Dargo
+1 Altar of Dementia
+1 Altar of the Brood
+1 Ancient Tomb
+1 Arcane Signet
+1 Arena of Glory
+1 Arid Mesa
+1 Birgi, God of Storytelling // Harnfel, Horn of Bounty
+1 Blasting Station
+1 Bloodstained Mire
+1 Chrome Mox
+1 City of Traitors
+1 Crystal Vein
+1 Curse of Opulence
+1 Defense Grid
+1 Deflecting Swat
+1 Desperate Ritual
+1 Dragon's Rage Channeler
+1 Dualcaster Mage
+1 Emergence Zone
+1 Evendo Brushrazer
+1 Faithless Looting
+1 Final Fortune
+1 Fire Giant's Fury
+1 Flare of Duplication
+1 Flashback
+1 Fomori Vault
+1 Fork
+1 Gamble
+1 Gemstone Caverns
+1 Goblin Bombardment
+1 Goblin Engineer
+1 Goblin Welder
+1 Grapeshot
+1 Great Furnace
+1 Grim Monolith
+1 Grinding Station
+1 Guild Artisan
+1 Hexing Squelcher
+1 Hope of Ghirapur
+1 Imperial Recruiter
+1 Impulsive Pilferer
+1 Infernal Plunge
+1 Inventors' Fair
+1 Jeska's Will
+1 Last Chance
+1 Lion's Eye Diamond
+1 Lotus Petal
+1 Mana Vault
+1 Mishra's Workshop
+1 Molten Duplication
+1 Molten Gatekeeper
+1 Moonsilver Key
+1 Mountain
+1 Mox Amber
+1 Mox Diamond
+1 Mox Opal
+1 Paradise Mantle
+1 Phyrexian Altar
+1 Pinnacle Monk // Mystic Peak
+1 Powerbalance
+1 Prized Statue
+1 Pyretic Ritual
+1 Pyroblast
+1 Ragavan, Nimble Pilferer
+1 Raphael's Technique
+1 Reckless Handling
+1 Red Elemental Blast
+1 Redirect Lightning
+1 Relic of Legends
+1 Rite of Flame
+1 Runaway Steam-Kin
+1 Scalding Tarn
+1 Seething Song
+1 Sensei's Divining Top
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Simian Spirit Guide
+1 Skirk Prospector
+1 Snow-Covered Mountain
+1 Sokenzan, Crucible of Defiance
+1 Sol Ring
+1 Spider-Punk
+1 Springleaf Drum
+1 Sundering Eruption // Volcanic Fissure
+1 Tezzeret, Cruel Captain
+1 The Last Agni Kai
+1 Thermopod
+1 Treasonous Ogre
+1 Underworld Breach
+1 Urza's Saga
+1 Vexing Bauble
+1 Warrior's Oath
+1 Weftstalker Ardent
+1 Wheel of Fortune
+1 Wheel of Misfortune
+1 Will of the Jeskai
+1 Wooded Foothills
+1 Zenith Festival
+1 _____ Goblin

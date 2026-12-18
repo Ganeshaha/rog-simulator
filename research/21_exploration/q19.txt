@@ -1,0 +1,7 @@
+# round 9 around N11j (N9h + Goryo's Vengeance -> Blightstep Pathway): a second land back, or Goryo's back for another card
+N13a | N11j | Dispel=>Luxury Suite
+N13b | N11j | Exhume=>Luxury Suite
+N13c | N11j | Flusterstorm=>Luxury Suite
+N13d | N11j | Diabolic Intent=>Goryo's Vengeance
+N13e | N11j | Blackcleave Cliffs=>Goryo's Vengeance
+N13f | N11j | Diabolic Intent=>Luxury Suite

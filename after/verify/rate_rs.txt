@@ -1,0 +1,2 @@
+list                       T1   byT2   byT3 |   res2   res3  necro |  spot stuck  Nmod | 3farm_removal   2farm_removal   3farm          
+A2_gamble                7.88  85.24  91.20 |  30.73  31.87  10.20 |  82.8  15.2  66.9 |  31.28 +/- 0.03  41.41 +/- 0.03  36.85 +/- 0.03

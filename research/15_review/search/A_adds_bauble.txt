@@ -1,0 +1,41 @@
+decks/custom/poly_rog_win_rate.txt  (98 cards, 100,000 games)
+  T1   8.1   by T2  86.3   by T3  90.7   score  28.6   (win   5.3/ 64.6/ 67.4, Necro   2.9/ 21.7/ 23.4; not found  0.1, free backup by T2  23.9, any backup T1   1.8 by T2  31.8 by T3  32.5; resolves T1   4.3 by T2  31.6 by T3  32.5)
+
+What each candidate adds in the slot of Vexing Bauble (against a blank there), percentage points:
+  card                              score    +/-      T1    by T2   by T3
+  Sandstone Needle                  +0.29   0.01   -0.13   +0.67   +0.51
+  Glimmervoid                       +0.27   0.01   +0.01   +0.59   +0.43
+  Dwarven Ruins                     +0.26   0.01   -0.13   +0.64   +0.47
+  Darkslick Shores                  +0.26   0.01   -0.01   +0.61   +0.46
+  Morphic Pool                      +0.26   0.01   -0.01   +0.61   +0.46
+  Spell Pierce                      +0.25   0.01   +0.01   +0.01   +0.00
+  Mystical Dispute                  +0.25   0.01   +0.01   +0.01   +0.00
+  Miscast                           +0.25   0.01   +0.01   +0.01   +0.00
+  Overmaster                        +0.25   0.01   +0.02   +0.01   +0.01
+  Gamble                            +0.24   0.02   -0.28   +0.01   +0.43
+  Strike It Rich                    +0.24   0.01   -0.03   +0.52   +0.35
+  Steam Vents                       +0.24   0.01   -0.02   +0.48   +0.33
+  Jeweled Amulet                    +0.23   0.01   -0.04   +0.58   +0.40
+  Saprazzan Skerry                  +0.22   0.01   -0.09   +0.49   +0.41
+  Arcane Signet                     +0.22   0.01   -0.05   +0.42   +0.29
+  Spirebluff Canal                  +0.21   0.01   -0.02   +0.47   +0.33
+  Training Center                   +0.21   0.01   -0.02   +0.47   +0.33
+  Shivan Reef                       +0.21   0.01   -0.02   +0.47   +0.33
+  Svyelunite Temple                 +0.21   0.01   -0.09   +0.48   +0.39
+  Fellwar Stone                     +0.20   0.01   -0.06   +0.38   +0.28
+  Commandeer                        +0.20   0.01   +0.01   +0.01   +0.01
+  Infernal Plunge                   +0.17   0.01   +0.22   +0.24   +0.17
+  Proteus Staff                     +0.17   0.01   +0.11   +0.67   +0.60
+  Lim-Dûl's Vault                   +0.15   0.01   -0.10   +0.38   +0.34
+  Snap                              +0.13   0.01   +0.00   +0.15   +0.08
+  Flare of Duplication              +0.11   0.01   +0.12   +0.20   +0.13
+  Grim Tutor                        +0.10   0.01   +0.02   +0.42   +0.29
+  Dramatic Reversal                 +0.08   0.01   +0.03   +0.01   +0.02
+  Force of Negation                 +0.07   0.01   +0.01   +0.01   +0.01
+  Mindbreak Trap                    +0.07   0.00   +0.01   +0.01   +0.01
+  Infernal Tutor                    +0.03   0.01   +0.15   +0.62   +0.38
+  Sacrifice                         +0.02   0.00   +0.01   +0.03   +0.02
+  Entomb                            -0.03   0.00   +0.01   -0.03   -0.16
+  Reanimate                         -0.08   0.01   +0.00   +0.02   -0.13
+
+(550 s, 3,600,000 games simulated on 20 threads)

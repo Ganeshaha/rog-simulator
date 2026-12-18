@@ -1,0 +1,11 @@
+# round 4: the best adds of the add screen, with Shallow Grave's end-step exile counted (rerun)
+A_Shallow_Grave | N6b | Ebon Stronghold=>Shallow Grave
+N8b | N6b | Ebon Stronghold=>Shallow Grave
+N8a | N6b | Ebon Stronghold=>Swan Song
+N8c | N6b | Ebon Stronghold=>Rain of Filth
+N8d | N6b | Ebon Stronghold=>Shallow Grave;Diabolic Intent=>Swan Song
+N8e | N6b | Ebon Stronghold=>Swan Song;Dispel=>Shallow Grave
+N8g | N6b | Ebon Stronghold=>Shallow Grave;Diabolic Intent=>Rain of Filth
+N8h | N6b | Ebon Stronghold=>Swan Song;Diabolic Intent=>Shallow Grave
+N8i | N6b | Ebon Stronghold=>Swan Song;Blood Crypt=>Rain of Filth
+N8j | N6b | Ebon Stronghold=>Shallow Grave;Blood Crypt=>Swan Song

@@ -1,0 +1,100 @@
+# source: https://edhtop16.com/tournament/beyond-cedh-august/decklist/vPfkMcFuFiSrXn4e6B9Ted46kbP2
+# event: Beyond CEDH August; date 2026-08-22; standing 47 of 61; commanders: Rograkh + Ardenn
+1 Adaptive Omnitool
+1 Akroma's Will
+1 All That Glitters
+1 Ancient Den
+1 Ancient Tomb
+1 Arcane Signet
+1 Archivist of Oghma
+1 Arena of Glory
+1 Arid Mesa
+1 Aven Mindcensor
+1 Bloodforged Battle-Axe
+1 Boros Charm
+1 Buster Sword
+1 Chrome Mox
+1 City of Traitors
+1 Colossus Hammer
+1 Command Tower
+1 Commander's Plate
+1 Containment Priest
+1 Curse of Opulence
+1 Deflecting Swat
+1 Doorkeeper Thrull
+1 Dragonfire Blade
+1 Drannith Magistrate
+1 Eiganjo, Seat of the Empire
+1 Enlightened Tutor
+1 Esper Sentinel
+1 Fear of Missing Out
+1 Final Fortune
+1 Fireshrieker
+1 Flooded Strand
+1 Gemstone Caverns
+1 Genji Glove
+1 Great Furnace
+1 Greataxe
+1 Grim Monolith
+1 Inkmoth Nexus
+1 Inquisitor's Flail
+1 Jeska's Will
+1 Kediss, Emberclaw Familiar
+1 Kellan, the Fae-Blooded // Birthright Boon
+1 Lavaspur Boots
+1 Legion Leadership // Legion Stronghold
+1 Lightning Bolt
+1 Lizard Blades
+1 Lotus Petal
+1 Mana Vault
+1 Marsh Flats
+1 Mask of Avacyn
+1 Masterwork of Ingenuity
+1 Mishra's Workshop
+1 Mox Amber
+1 Mox Diamond
+1 Mox Opal
+1 Open the Armory
+1 Path to Exile
+1 Plains
+1 Plateau
+1 Plaza of Heroes
+1 Puresteel Paladin
+1 Pyroblast
+1 Ragavan, Nimble Pilferer
+1 Red Elemental Blast
+1 Redirect Lightning
+1 Reyav, Master Smith
+1 Sacred Foundry
+1 Scalding Tarn
+1 Sculpting Steel
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Sigarda's Aid
+1 Silence
+1 Simian Spirit Guide
+1 Slayers' Stronghold
+1 Sol Ring
+1 Spectator Seating
+1 Sram, Senior Edificer
+1 Steelshaper's Gift
+1 Stoneforge Mystic
+1 Strength-Testing Hammer
+1 Sunbaked Canyon
+1 Sunbillow Verge
+1 Sunforger
+1 Surge of Salvation
+1 Swiftfoot Boots
+1 Sword of Fire and Ice
+1 Sword of Forge and Frontier
+1 Swords to Plowshares
+1 Talisman of Conviction
+1 Tezzeret, Cruel Captain
+1 The Lonely Mountain
+1 The Mycosynth Gardens
+1 The One Ring
+1 Thran Power Suit
+1 Two-Handed Axe // Sweeping Cleave
+1 Untimely Malfunction
+1 Urza's Saga
+1 Witch Enchanter // Witch-Blessed Meadow
+1 Wrecking Ball Arm

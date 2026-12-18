@@ -1,0 +1,8 @@
+# round 10: P7a's weak slots for the Pathway (N side's find), and two last N11j checks
+P10a | P7a | Goryo's Vengeance=>Blightstep Pathway
+P10b | P7a | Proteus Staff=>Blightstep Pathway
+P10c | P7a | Diabolic Intent=>Blightstep Pathway
+P10d | P7a | Ebon Stronghold=>Blightstep Pathway
+P10e | P7a | Steam Vents=>Blightstep Pathway
+N14a | N11j | Shallow Grave=>Swan Song
+N14b | N11j | Diabolic Intent=>Swan Song

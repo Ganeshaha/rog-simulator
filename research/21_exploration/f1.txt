@@ -1,0 +1,3 @@
+N5a | N4a | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm
+N6b | N4a | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm;Sulfurous Springs=>Blazemire Verge
+P5e | P4a | Jeweled Amulet=>Animate Dead;Dispel=>Diabolic Intent;Dwarven Ruins=>Phyrexian Tower;Sulfurous Springs=>Blazemire Verge

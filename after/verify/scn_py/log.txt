@@ -1,0 +1,6 @@
+3farm          poly T1: nothing free  57.4%, nothing at all  36.9%  poly T2: nothing free  49.9%, nothing at all  15.5%  | uncounterable, nothing live stops it: poly T1  77.5%  poly T2  74.2%  necro T1  77.8%  necro T2  76.9%
+3farm_removal  poly T1: nothing free  52.8%, nothing at all  30.3%  poly T2: nothing free  43.5%, nothing at all   7.7%  | uncounterable, nothing live stops it: poly T1  68.3%  poly T2  50.1%  necro T1  77.8%  necro T2  76.9%
+2farm          poly T1: nothing free  69.1%, nothing at all  50.8%  poly T2: nothing free  62.8%, nothing at all  28.5%  | uncounterable, nothing live stops it: poly T1  84.4%  poly T2  81.9%  necro T1  84.6%  necro T2  83.8%
+2farm_removal  poly T1: nothing free  65.4%, nothing at all  44.1%  poly T2: nothing free  57.3%, nothing at all  17.8%  | uncounterable, nothing live stops it: poly T1  77.6%  poly T2  62.7%  necro T1  84.7%  necro T2  83.8%
+1farm_removal  poly T1: nothing free  81.0%, nothing at all  65.9%  poly T2: nothing free  75.8%, nothing at all  42.1%  | uncounterable, nothing live stops it: poly T1  88.0%  poly T2  79.1%  necro T1  92.0%  necro T2  91.5%
+python seconds 161.75791907310486

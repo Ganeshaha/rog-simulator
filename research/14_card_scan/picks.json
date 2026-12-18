@@ -1,0 +1,1502 @@
+[
+{
+"name": "Grapeshot",
+"cat": "GRISEL",
+"strength": 3,
+"why": "Two-mana storm card that wins on the spot after a huge spell count, red-aligned alternative to Brain Freeze."
+},
+{
+"name": "Gush",
+"cat": "GRISEL",
+"strength": 3,
+"why": "Free draw two by returning two Islands; free spell for storm count and card flow."
+},
+{
+"name": "Tendrils of Agony",
+"cat": "GRISEL",
+"strength": 3,
+"why": "Storm finisher that wins on the spot from a huge hand after rituals and a big draw."
+},
+{
+"name": "Yawgmoth's Will",
+"cat": "GRISEL",
+"strength": 3,
+"why": "For 2B replay Lion's Eye Diamond, rituals, Breach and other spells from the graveyard in the big-hand turn."
+},
+{
+"name": "Bazaar of Baghdad",
+"cat": "GRISEL",
+"strength": 2,
+"why": "Free draw 2 discard 3 each turn feeds Underworld Breach/LED graveyard and digs."
+},
+{
+"name": "Inner Fire",
+"cat": "GRISEL",
+"strength": 2,
+"why": "Adds R per card in hand, huge mana after Griselbrand draws."
+},
+{
+"name": "Mission Briefing",
+"cat": "GRISEL",
+"strength": 2,
+"why": "UU: surveil 2 and cast an instant or sorcery from the graveyard, e.g. a second Brain Freeze or ritual."
+},
+{
+"name": "Past in Flames",
+"cat": "GRISEL",
+"strength": 2,
+"why": "Gives graveyard instants/sorceries flashback; extra storm fuel with a huge hand."
+},
+{
+"name": "Soul Spike",
+"cat": "GRISEL",
+"strength": 2,
+"why": "Free (exile two black cards from hand): gain 4 life, for more Griselbrand draws."
+},
+{
+"name": "Claws of Gix",
+"cat": "GRISEL",
+"strength": 1,
+"why": "Zero-cost artifact that sacrifices permanents for life, which means more cards drawn from Griselbrand."
+},
+{
+"name": "Dream Halls",
+"cat": "GRISEL",
+"strength": 1,
+"why": "Lets us cast spells by discarding a card of the same colour once there is a huge hand (costs 5)."
+},
+{
+"name": "Exsanguinate",
+"cat": "GRISEL",
+"strength": 1,
+"why": "X drain spell as a compact way to win with leftover mana."
+},
+{
+"name": "Finale of Promise",
+"cat": "GRISEL",
+"strength": 1,
+"why": "Casts an instant and a sorcery from the graveyard for free, which fits Breach-style turns."
+},
+{
+"name": "Flashback",
+"cat": "GRISEL",
+"strength": 1,
+"why": "One mana to give an instant or sorcery in the graveyard flashback, for a second polymorph or ritual."
+},
+{
+"name": "Founding the Third Path",
+"cat": "GRISEL",
+"strength": 1,
+"why": "Casts a mana value 1-2 instant or sorcery from hand for free."
+},
+{
+"name": "Galvanic Relay",
+"cat": "GRISEL",
+"strength": 1,
+"why": "Storm spell that exiles many cards to play later; marginal."
+},
+{
+"name": "Grab the Prize",
+"cat": "GRISEL",
+"strength": 1,
+"why": "Discard a card to draw two; extra spell for storm count."
+},
+{
+"name": "Harness the Storm",
+"cat": "GRISEL",
+"strength": 1,
+"why": "Recast instants and sorceries from the graveyard for storm count and extra copies of spells."
+},
+{
+"name": "Invoke Calamity",
+"cat": "GRISEL",
+"strength": 1,
+"why": "Free casts of two spells total MV 6 or less from hand or graveyard, though it costs five."
+},
+{
+"name": "Isochron Scepter",
+"cat": "GRISEL",
+"strength": 1,
+"why": "Imprints a cheap instant (e.g. Dark Ritual) for repeated free casts at the cost of {2}."
+},
+{
+"name": "Maestros Ascendancy",
+"cat": "GRISEL",
+"strength": 1,
+"why": "Casts an instant or sorcery from the graveyard each turn by sacrificing a creature."
+},
+{
+"name": "Radiant Fountain",
+"cat": "GRISEL",
+"strength": 1,
+"why": "Untapped colourless land that gains 2 life for extra Griselbrand draws."
+},
+{
+"name": "Scroll Rack",
+"cat": "GRISEL",
+"strength": 1,
+"why": "2 mana artifact that cycles any number of cards from hand to dig for pieces."
+},
+{
+"name": "Skeletal Scrying",
+"cat": "GRISEL",
+"strength": 1,
+"why": "Instant that draws X by exiling graveyard cards; a free draw outlet with Griselbrand."
+},
+{
+"name": "Stunning Reversal",
+"cat": "GRISEL",
+"strength": 1,
+"why": "Insurance against dying from Griselbrand life payments: draws seven and goes to 1 life instead of losing."
+},
+{
+"name": "Surge of Brilliance",
+"cat": "GRISEL",
+"strength": 1,
+"why": "Draws a card for each spell cast from outside the hand (Breach casts)."
+},
+{
+"name": "Tarrian's Journal // The Tomb of Aclazotz",
+"cat": "GRISEL",
+"strength": 1,
+"why": "Discard-hand transform then cast a creature (Griselbrand) from the graveyard; slow but on-theme."
+},
+{
+"name": "Unfulfilled Desires",
+"cat": "GRISEL",
+"strength": 1,
+"why": "A 1UB enchantment that works as a loot outlet for life, 1 mana each time."
+},
+{
+"name": "Blackcleave Cliffs",
+"cat": "LAND",
+"strength": 3,
+"why": "Untapped fast land tapping B or R on turns 1-3 with no drawback."
+},
+{
+"name": "Morphic Pool",
+"cat": "LAND",
+"strength": 3,
+"why": "Untapped U/B dual in multiplayer Commander."
+},
+{
+"name": "Blazemire Verge",
+"cat": "LAND",
+"strength": 2,
+"why": "Untapped dual giving B always and R with a Swamp or Mountain."
+},
+{
+"name": "Blightstep Pathway // Searstep Pathway",
+"cat": "LAND",
+"strength": 2,
+"why": "Untapped B or R land (choose a side), no drawback."
+},
+{
+"name": "Choked Estuary",
+"cat": "LAND",
+"strength": 2,
+"why": "Untapped U/B dual land if an Island or Swamp card can be revealed."
+},
+{
+"name": "Cinder Marsh",
+"cat": "LAND",
+"strength": 2,
+"why": "Untapped land for B or R; its not-untapping drawback barely matters in a one or two turn deck."
+},
+{
+"name": "Crosis's Catacombs",
+"cat": "LAND",
+"strength": 2,
+"why": "Taps for U, B or R, bounce-land style (returns a non-Lair land), effectively ramps a land drop."
+},
+{
+"name": "Fiery Islet",
+"cat": "LAND",
+"strength": 2,
+"why": "Untapped blue or red source for 1 life, and it can be sacrificed to draw a card."
+},
+{
+"name": "Foreboding Ruins",
+"cat": "LAND",
+"strength": 2,
+"why": "Black or red land that enters untapped when a Swamp or Mountain is revealed."
+},
+{
+"name": "Frostboil Snarl",
+"cat": "LAND",
+"strength": 2,
+"why": "Blue or red land that enters untapped when an Island or Mountain is revealed."
+},
+{
+"name": "Gloomlake Verge",
+"cat": "LAND",
+"strength": 2,
+"why": "Untapped U/B dual that needs an Island or Swamp for black."
+},
+{
+"name": "Graven Cairns",
+"cat": "LAND",
+"strength": 2,
+"why": "B/R filter land turns one B or R into BB, BR or RR."
+},
+{
+"name": "Great Hall of the Biblioplex",
+"cat": "LAND",
+"strength": 2,
+"why": "Any colour of mana for instants and sorceries at 1 life; colourless otherwise."
+},
+{
+"name": "Hidden Lair",
+"cat": "LAND",
+"strength": 2,
+"why": "Untapped U or B land when it entered this turn or with a basic; colourless otherwise."
+},
+{
+"name": "Holdout Settlement",
+"cat": "LAND",
+"strength": 2,
+"why": "Tap Rograkh (summoning sick is fine) for any colour mana on turn 1."
+},
+{
+"name": "Horizon of Progress",
+"cat": "LAND",
+"strength": 2,
+"why": "Untapped rainbow-ish land at 1 life, plus a sacrifice-to-draw ability."
+},
+{
+"name": "Lake of the Dead",
+"cat": "LAND",
+"strength": 2,
+"why": "Sacrifice a Swamp to add BBBB, a big black burst for a Dark Ritual turn."
+},
+{
+"name": "Lotus Field",
+"cat": "LAND",
+"strength": 2,
+"why": "Hexproof land tapping for three mana of one colour after sacrificing two lands, net mana on turn 2."
+},
+{
+"name": "Lotus Vale",
+"cat": "LAND",
+"strength": 2,
+"why": "Untapped land for three mana of one colour; tap the two sacrificed lands first for net gain."
+},
+{
+"name": "Mount Doom",
+"cat": "LAND",
+"strength": 2,
+"why": "Untapped B/R land for 1 life."
+},
+{
+"name": "Murky Sewer",
+"cat": "LAND",
+"strength": 2,
+"why": "U/B dual, untapped once any player is at 13 or less life."
+},
+{
+"name": "Rainbow Vale",
+"cat": "LAND",
+"strength": 2,
+"why": "Untapped any-colour land, drawback irrelevant in a one-turn combo."
+},
+{
+"name": "Scorched Ruins",
+"cat": "LAND",
+"strength": 2,
+"why": "Sacrifice two untapped lands for a land tapping for four colourless."
+},
+{
+"name": "Shivan Reef",
+"cat": "LAND",
+"strength": 2,
+"why": "Untapped U/R painland that also taps for colourless."
+},
+{
+"name": "Spirebluff Canal",
+"cat": "LAND",
+"strength": 2,
+"why": "Untapped U/R dual on turns 1-3."
+},
+{
+"name": "Sulfurous Springs",
+"cat": "LAND",
+"strength": 2,
+"why": "Painland giving B or R untapped (or colourless for free)."
+},
+{
+"name": "Sunken Ruins",
+"cat": "LAND",
+"strength": 2,
+"why": "Filter land turns U/B into UU, UB or BB; colourless otherwise."
+},
+{
+"name": "Tainted Isle",
+"cat": "LAND",
+"strength": 2,
+"why": "Untapped U/B land (colourless otherwise) when a Swamp is present."
+},
+{
+"name": "Tainted Peak",
+"cat": "LAND",
+"strength": 2,
+"why": "Untapped B/R land (colourless otherwise) when a Swamp is present."
+},
+{
+"name": "Underground River",
+"cat": "LAND",
+"strength": 2,
+"why": "Untapped U/B painland."
+},
+{
+"name": "Aether Hub",
+"cat": "LAND",
+"strength": 1,
+"why": "Untapped land that gives one coloured mana via energy."
+},
+{
+"name": "Agadeem's Awakening // Agadeem, the Undercrypt",
+"cat": "LAND",
+"strength": 1,
+"why": "Land side enters untapped for 3 life; spell side reanimates (XBBB) later."
+},
+{
+"name": "Archaeological Dig",
+"cat": "LAND",
+"strength": 1,
+"why": "Untapped land, sacrifice for any colour of mana."
+},
+{
+"name": "Arena of Glory",
+"cat": "LAND",
+"strength": 1,
+"why": "Exert for RR once; untapped with a Mountain."
+},
+{
+"name": "Balduvian Trading Post",
+"cat": "LAND",
+"strength": 1,
+"why": "Taps for {C}{R} (two mana) by sacrificing an untapped Mountain."
+},
+{
+"name": "Cascade Bluffs",
+"cat": "LAND",
+"strength": 1,
+"why": "Filter land that turns U/R into UU, UR or RR."
+},
+{
+"name": "Crypt of the Eternals",
+"cat": "LAND",
+"strength": 1,
+"why": "Untapped land that filters 1 into U, B or R."
+},
+{
+"name": "Darkslick Shores",
+"cat": "LAND",
+"strength": 1,
+"why": "U/B dual that enters untapped early."
+},
+{
+"name": "Dormant Volcano",
+"cat": "LAND",
+"strength": 1,
+"why": "Taps for C and R, but needs a Mountain to return."
+},
+{
+"name": "Fell the Profane // Fell Mire",
+"cat": "LAND",
+"strength": 1,
+"why": "Modal land that taps for black untapped for 3 life, or can be cast as removal."
+},
+{
+"name": "Forsaken City",
+"cat": "LAND",
+"strength": 1,
+"why": "Any-colour land that can be untapped by exiling a card from hand, but it does not untap normally."
+},
+{
+"name": "Guildless Commons",
+"cat": "LAND",
+"strength": 1,
+"why": "Taps for two colourless, but enters tapped and bounces a land."
+},
+{
+"name": "Mirrodin's Core",
+"cat": "LAND",
+"strength": 1,
+"why": "Land that stores counters and later makes any colour."
+},
+{
+"name": "Plaza of Heroes",
+"cat": "LAND",
+"strength": 1,
+"why": "Land that can later give legendary Rograkh hexproof and indestructible, though it costs 3."
+},
+{
+"name": "Prismatic Vista",
+"cat": "LAND",
+"strength": 1,
+"why": "Free fetch for a basic land, thins deck and fixes colour."
+},
+{
+"name": "River Delta",
+"cat": "LAND",
+"strength": 1,
+"why": "Untapped U/B land that skips its next untap once."
+},
+{
+"name": "River of Tears",
+"cat": "LAND",
+"strength": 1,
+"why": "Untapped land giving U or B depending on a land drop."
+},
+{
+"name": "Riverpyre Verge",
+"cat": "LAND",
+"strength": 1,
+"why": "Untapped U/R land that needs an Island or Mountain."
+},
+{
+"name": "Rootwater Depths",
+"cat": "LAND",
+"strength": 1,
+"why": "Untapped U/B land, with a drawback that matters only after turn 1."
+},
+{
+"name": "Smoldering Marsh",
+"cat": "LAND",
+"strength": 1,
+"why": "B/R dual, untapped with two basics."
+},
+{
+"name": "Soldevi Excavations",
+"cat": "LAND",
+"strength": 1,
+"why": "Sacrifice an Island: taps for C and U (two mana from one land)."
+},
+{
+"name": "Stormcarved Coast",
+"cat": "LAND",
+"strength": 1,
+"why": "Untapped U/R dual early in the game."
+},
+{
+"name": "Sulfur Falls",
+"cat": "LAND",
+"strength": 1,
+"why": "U/R dual, untapped with an Island or Mountain."
+},
+{
+"name": "Sunken Hollow",
+"cat": "LAND",
+"strength": 1,
+"why": "U/B dual, untapped with two basics."
+},
+{
+"name": "Surveillance Room",
+"cat": "LAND",
+"strength": 1,
+"why": "Colourless land with a 1-mana any-colour filter plus surveil on entry."
+},
+{
+"name": "Tendo Ice Bridge",
+"cat": "LAND",
+"strength": 1,
+"why": "Colourless land with a one-shot any-colour use for fixing."
+},
+{
+"name": "Undiscovered Paradise",
+"cat": "LAND",
+"strength": 1,
+"why": "Untapped land that taps for any colour, but it returns to hand."
+},
+{
+"name": "Frantic Search",
+"cat": "MANA",
+"strength": 2,
+"why": "Untaps three lands for a net mana gain while cycling cards, and is a classic combo piece."
+},
+{
+"name": "Irencrag Feat",
+"cat": "MANA",
+"strength": 2,
+"why": "Four mana for seven red, a ritual for a big red burst (limits the next spell)."
+},
+{
+"name": "Mistvein Borderpost",
+"cat": "MANA",
+"strength": 2,
+"why": "Free U/B mana rock by returning a basic land."
+},
+{
+"name": "Sacrifice",
+"cat": "MANA",
+"strength": 2,
+"why": "B instant: sacrificing Griselbrand (MV 8) gives BBBBBBBB, a huge ritual from a huge hand."
+},
+{
+"name": "Veinfire Borderpost",
+"cat": "MANA",
+"strength": 2,
+"why": "Free fast mana, played by returning a basic land; taps for B or R, enters tapped."
+},
+{
+"name": "Barbed Sextant",
+"cat": "MANA",
+"strength": 1,
+"why": "1-mana artifact giving one mana of any colour (sacrificed) plus a card, mana-neutral fixing."
+},
+{
+"name": "Bucknard's Everfull Purse",
+"cat": "MANA",
+"strength": 1,
+"why": "Two-mana artifact that makes several Treasures for 1 more, so it could pay off on turn 2."
+},
+{
+"name": "Candelabra of Tawnos",
+"cat": "MANA",
+"strength": 1,
+"why": "One-mana artifact that untaps X lands, a possible mana multiplier."
+},
+{
+"name": "Drain Power",
+"cat": "MANA",
+"strength": 1,
+"why": "UU steals an opponent's lands' mana, a ritual of sorts if they have lands."
+},
+{
+"name": "Everflowing Chalice",
+"cat": "MANA",
+"strength": 1,
+"why": "Scalable mana rock, costs 2 for one colourless mana."
+},
+{
+"name": "Helm of Awakening",
+"cat": "MANA",
+"strength": 1,
+"why": "2-mana artifact making every spell cost 1 less."
+},
+{
+"name": "Krark-Clan Ironworks",
+"cat": "MANA",
+"strength": 1,
+"why": "Sacrificing Moxen, Petal and LED for extra colourless, though it costs four."
+},
+{
+"name": "Mana Seism",
+"cat": "MANA",
+"strength": 1,
+"why": "Sacrifice lands for colorless mana as a one-shot burst."
+},
+{
+"name": "Mind Stone",
+"cat": "MANA",
+"strength": 1,
+"why": "2 mana rock for turn 2 acceleration."
+},
+{
+"name": "Prized Statue",
+"cat": "MANA",
+"strength": 1,
+"why": "2 mana for a Treasure now and another when it hits the graveyard."
+},
+{
+"name": "Rousing Refrain",
+"cat": "MANA",
+"strength": 1,
+"why": "Suspend 1R for a big red ritual two turns later, only if the opponent holds cards."
+},
+{
+"name": "Shadowblood Egg",
+"cat": "MANA",
+"strength": 1,
+"why": "1-mana artifact that sacrifices for BR and a card, net-neutral cantrip mana."
+},
+{
+"name": "Sol Talisman",
+"cat": "MANA",
+"strength": 1,
+"why": "Suspend for 1 gives CC two turns later; slow but cheap."
+},
+{
+"name": "Terrarion",
+"cat": "MANA",
+"strength": 1,
+"why": "One-mana rock that later sacrifices for two coloured mana and replaces itself."
+},
+{
+"name": "The Soul Stone",
+"cat": "MANA",
+"strength": 1,
+"why": "Two-mana indestructible black mana rock with late reanimation upside."
+},
+{
+"name": "Wizard's Rockets",
+"cat": "MANA",
+"strength": 1,
+"why": "For 1, sacrifice for X mana of any colour in any combination, and it draws a card, but it enters tapped."
+},
+{
+"name": "Leyline of Anticipation",
+"cat": "OPENING",
+"strength": 2,
+"why": "Starts on the battlefield, giving all spells flash so the polymorph can be cast at instant speed."
+},
+{
+"name": "Duress",
+"cat": "OTHER",
+"strength": 2,
+"why": "B discard that strips Force of Will, Pact and other noncreature counters before going off."
+},
+{
+"name": "Show and Tell",
+"cat": "OTHER",
+"strength": 2,
+"why": "3-mana way to drop Griselbrand from hand (opponent also gets a free permanent)."
+},
+{
+"name": "Thoughtseize",
+"cat": "OTHER",
+"strength": 2,
+"why": "One-mana discard to strip a free counterspell or removal before the polymorph turn."
+},
+{
+"name": "As Foretold",
+"cat": "OTHER",
+"strength": 1,
+"why": "Makes spells free over turns, but slow and 3 mana."
+},
+{
+"name": "Blood Funnel",
+"cat": "OTHER",
+"strength": 1,
+"why": "2 mana: noncreature spells cost 2 less, but countered unless we sacrifice a creature."
+},
+{
+"name": "Distress",
+"cat": "OTHER",
+"strength": 1,
+"why": "BB discard that takes a counterspell before the combo turn."
+},
+{
+"name": "Sensei's Divining Top",
+"cat": "OTHER",
+"strength": 1,
+"why": "1-mana artifact that sets up the top of the library."
+},
+{
+"name": "Shadow of Doubt",
+"cat": "OTHER",
+"strength": 1,
+"why": "UB hybrid cantrip that stops opposing library searches (shuts off opposing tutors and fetches)."
+},
+{
+"name": "Thought Erasure",
+"cat": "OTHER",
+"strength": 1,
+"why": "Two-mana Grixis discard that also surveils to clear a counterspell."
+},
+{
+"name": "Valakut Awakening // Valakut Stoneforge",
+"cat": "OTHER",
+"strength": 1,
+"why": "Doubles as a land or as a wheel-style hand refill at instant speed."
+},
+{
+"name": "Altar of Bhaal // Bone Offering",
+"cat": "POLY",
+"strength": 2,
+"why": "2 mana artifact; {2}{B}, exile Rograkh to reanimate Griselbrand from the graveyard after Entomb."
+},
+{
+"name": "Identity Echo",
+"cat": "POLY",
+"strength": 2,
+"why": "3-mana enchantment, then 4 mana to exile Rograkh and put a creature from library onto the battlefield (Griselbrand)."
+},
+{
+"name": "Indomitable Creativity",
+"cat": "POLY",
+"strength": 2,
+"why": "X=1 destroys Rograkh and cheats a creature or artifact from library for RRRR, but can hit an artifact."
+},
+{
+"name": "Chase Inspiration",
+"cat": "PROTECT",
+"strength": 3,
+"why": "U instant giving our creature hexproof to save Rograkh from removal in response to the polymorph."
+},
+{
+"name": "Dive Down",
+"cat": "PROTECT",
+"strength": 3,
+"why": "U instant gives Rograkh hexproof to dodge removal in response to the polymorph."
+},
+{
+"name": "Essence Flux",
+"cat": "PROTECT",
+"strength": 3,
+"why": "One-mana blink saves Rograkh from removal in response to the polymorph."
+},
+{
+"name": "Foil",
+"cat": "PROTECT",
+"strength": 3,
+"why": "Free counterspell by discarding an Island and another card, protects our key spell."
+},
+{
+"name": "Magic Damper",
+"cat": "PROTECT",
+"strength": 3,
+"why": "One mana instant giving Rograkh hexproof in response to removal."
+},
+{
+"name": "Mistrise Village",
+"cat": "PROTECT",
+"strength": 3,
+"why": "Land: {U},{T} makes the next spell uncounterable, so the polymorph resolves through free counters."
+},
+{
+"name": "Mizzium Skin",
+"cat": "PROTECT",
+"strength": 3,
+"why": "U instant gives Rograkh hexproof in response to removal."
+},
+{
+"name": "Octopus Form",
+"cat": "PROTECT",
+"strength": 3,
+"why": "U instant gives hexproof and untaps the creature."
+},
+{
+"name": "Overmaster",
+"cat": "PROTECT",
+"strength": 3,
+"why": "R sorcery: next instant/sorcery (the polymorph) can't be countered, and it cantrips."
+},
+{
+"name": "Secret Identity",
+"cat": "PROTECT",
+"strength": 3,
+"why": "U instant giving Rograkh hexproof to dodge removal in response to the polymorph."
+},
+{
+"name": "Shore Up",
+"cat": "PROTECT",
+"strength": 3,
+"why": "U instant giving hexproof and untapping Rograkh against cheap removal."
+},
+{
+"name": "You See a Guard Approach",
+"cat": "PROTECT",
+"strength": 3,
+"why": "For U, gives Rograkh hexproof in response to removal while the polymorph resolves."
+},
+{
+"name": "Boseiju, Who Shelters All",
+"cat": "PROTECT",
+"strength": 2,
+"why": "Pay 2 life so an instant/sorcery (e.g. the polymorph or Necro-line) cannot be countered; enters tapped though."
+},
+{
+"name": "Change the Equation",
+"cat": "PROTECT",
+"strength": 2,
+"why": "1U hard counter for spells with MV 2 or less, such as Mental Misstep, Flusterstorm and Swan Song."
+},
+{
+"name": "Concerted Defense",
+"cat": "PROTECT",
+"strength": 2,
+"why": "One-mana soft counter for noncreature spells that can stop a cheap free counter attempt."
+},
+{
+"name": "Cradle of Safety",
+"cat": "PROTECT",
+"strength": 2,
+"why": "Flash aura for 1U giving our creature hexproof in response to removal."
+},
+{
+"name": "Deprive",
+"cat": "PROTECT",
+"strength": 2,
+"why": "UU counterspell with a land-return alternative cost, cheap protection."
+},
+{
+"name": "Diplomatic Immunity",
+"cat": "PROTECT",
+"strength": 2,
+"why": "1U aura gives Rograkh shroud against removal."
+},
+{
+"name": "Disruption Protocol",
+"cat": "PROTECT",
+"strength": 2,
+"why": "UU counter paid by tapping an artifact, good with Moxen and Petal."
+},
+{
+"name": "Divert",
+"cat": "PROTECT",
+"strength": 2,
+"why": "U changes the target of a removal spell aimed at Rograkh."
+},
+{
+"name": "Eldritch Immunity",
+"cat": "PROTECT",
+"strength": 2,
+"why": "Protection from each colour for a creature, costing a single colourless mana."
+},
+{
+"name": "Fleeting Reflection",
+"cat": "PROTECT",
+"strength": 2,
+"why": "Gives Rograkh hexproof and untaps it for two mana."
+},
+{
+"name": "Force Spike",
+"cat": "PROTECT",
+"strength": 2,
+"why": "One-mana soft counter that can stop an opponent's free counterspell, or a spell they cast in response."
+},
+{
+"name": "Intervene",
+"cat": "PROTECT",
+"strength": 2,
+"why": "One mana counter for a removal spell aimed at Rograkh."
+},
+{
+"name": "Keep Safe",
+"cat": "PROTECT",
+"strength": 2,
+"why": "Two mana counter for spells targeting our permanents (removal on Rograkh), cantrips."
+},
+{
+"name": "Lazotep Plating",
+"cat": "PROTECT",
+"strength": 2,
+"why": "Two mana instant giving us and our permanents hexproof for the turn."
+},
+{
+"name": "Mage's Guile",
+"cat": "PROTECT",
+"strength": 2,
+"why": "Two mana shroud on Rograkh in response to removal, cycles for U if unneeded."
+},
+{
+"name": "Malakir Rebirth // Malakir Mire",
+"cat": "PROTECT",
+"strength": 2,
+"why": "B instant returns a dying creature, and it doubles as a land."
+},
+{
+"name": "March of Swirling Mist",
+"cat": "PROTECT",
+"strength": 2,
+"why": "Exile blue cards to cut cost; phases Rograkh out to dodge removal."
+},
+{
+"name": "Nix",
+"cat": "PROTECT",
+"strength": 2,
+"why": "U counter that stops free spells like Force of Will pitched with no mana spent."
+},
+{
+"name": "Not Dead After All",
+"cat": "PROTECT",
+"strength": 2,
+"why": "B instant: creature returns if it dies to removal."
+},
+{
+"name": "Redirect",
+"cat": "PROTECT",
+"strength": 2,
+"why": "UU instant changes targets of a spell, e.g. redirect removal aimed at Rograkh."
+},
+{
+"name": "Return the Favor",
+"cat": "PROTECT",
+"strength": 2,
+"why": "RR spree instant that copies or redirects a spell/ability, can retarget an opposing removal spell."
+},
+{
+"name": "Shell Shield",
+"cat": "PROTECT",
+"strength": 2,
+"why": "U (kicked 1U) instant giving hexproof to Rograkh."
+},
+{
+"name": "Shunt",
+"cat": "PROTECT",
+"strength": 2,
+"why": "1RR instant changes the target of a removal spell aimed at Rograkh."
+},
+{
+"name": "Silver Shroud Costume",
+"cat": "PROTECT",
+"strength": 2,
+"why": "2-mana flash equipment attaches to Rograkh and gives shroud right away."
+},
+{
+"name": "Sirocco",
+"cat": "PROTECT",
+"strength": 2,
+"why": "1R: opponent discards blue instants (free counterspells) unless they pay 4 life."
+},
+{
+"name": "Slip Out the Back",
+"cat": "PROTECT",
+"strength": 2,
+"why": "U instant phases Rograkh out in response to removal."
+},
+{
+"name": "Snapback",
+"cat": "PROTECT",
+"strength": 2,
+"why": "Free (exile a blue card): bounce our own Rograkh in response to removal, then recast it for 0."
+},
+{
+"name": "Starlit Mantle",
+"cat": "PROTECT",
+"strength": 2,
+"why": "1U flash aura gives Rograkh hexproof in response to removal."
+},
+{
+"name": "Stubborn Denial",
+"cat": "PROTECT",
+"strength": 2,
+"why": "U counter for noncreature spells (Pact, Flusterstorm, Swan Song) when they try to stop our spell."
+},
+{
+"name": "Swerve",
+"cat": "PROTECT",
+"strength": 2,
+"why": "UR instant redirects a single-target removal spell away from Rograkh."
+},
+{
+"name": "Swiftfoot Boots",
+"cat": "PROTECT",
+"strength": 2,
+"why": "2 mana, equip 1: gives Rograkh hexproof against Swords and bounce."
+},
+{
+"name": "Thwart",
+"cat": "PROTECT",
+"strength": 2,
+"why": "Free counterspell by returning three Islands, usable on turn 1 or 2 if the mana base has Islands."
+},
+{
+"name": "U.S.S. Defiant, Mirror Migrant",
+"cat": "PROTECT",
+"strength": 2,
+"why": "Flash artifact for 2 that phases Rograkh out in response to removal, though it also phases out the polymorph target."
+},
+{
+"name": "Unified Will",
+"cat": "PROTECT",
+"strength": 2,
+"why": "For 1U, counters a spell when we control more creatures, which is true when Rograkh is out and opponents have none."
+},
+{
+"name": "Untimely Malfunction",
+"cat": "PROTECT",
+"strength": 2,
+"why": "For 1R, changes the target of a single-target spell, which redirects removal aimed at Rograkh."
+},
+{
+"name": "Veil of Secrecy",
+"cat": "PROTECT",
+"strength": 2,
+"why": "For 1U, shroud on Rograkh until end of turn to dodge targeted removal."
+},
+{
+"name": "Void Mirror",
+"cat": "PROTECT",
+"strength": 2,
+"why": "For 2, counters spells cast with no coloured mana, which hits Force of Will, Misstep and other free counters, but also our own colourless spells."
+},
+{
+"name": "Water Wings",
+"cat": "PROTECT",
+"strength": 2,
+"why": "For 1U, Rograkh gets hexproof until end of turn to dodge Swords or Chain of Vapor."
+},
+{
+"name": "Abjure",
+"cat": "PROTECT",
+"strength": 1,
+"why": "U counterspell with alt cost of sacrificing a blue permanent, if we have one."
+},
+{
+"name": "Aquitect's Defenses",
+"cat": "PROTECT",
+"strength": 1,
+"why": "Flash aura giving Rograkh hexproof in response to removal (2 mana)."
+},
+{
+"name": "Censor",
+"cat": "PROTECT",
+"strength": 1,
+"why": "Two-mana soft counter that also cycles for U."
+},
+{
+"name": "Chalice of the Void",
+"cat": "PROTECT",
+"strength": 1,
+"why": "Chalice for X=1 (2 mana) taxes their 1-MV counters like Misstep, Swan Song and Flusterstorm."
+},
+{
+"name": "Consign to Memory",
+"cat": "PROTECT",
+"strength": 1,
+"why": "U counter for triggered abilities or colorless spells, with replicate."
+},
+{
+"name": "Dash Hopes",
+"cat": "PROTECT",
+"strength": 1,
+"why": "BB counterspell that opponents can only stop by paying 5 life."
+},
+{
+"name": "Disrupt",
+"cat": "PROTECT",
+"strength": 1,
+"why": "U counter for instants and sorceries unless they pay 1."
+},
+{
+"name": "Drown in the Loch",
+"cat": "PROTECT",
+"strength": 1,
+"why": "UB counter that scales with the opponent's graveyard."
+},
+{
+"name": "Fork",
+"cat": "PROTECT",
+"strength": 1,
+"why": "Can copy a spell for RR, such as an opposing counterspell or our own key spell."
+},
+{
+"name": "Glint",
+"cat": "PROTECT",
+"strength": 1,
+"why": "2-mana instant giving Rograkh hexproof against removal in response."
+},
+{
+"name": "Illvoi Light Jammer",
+"cat": "PROTECT",
+"strength": 1,
+"why": "Flash equipment that gives hexproof to Rograkh on entering, 2 mana."
+},
+{
+"name": "Imp's Mischief",
+"cat": "PROTECT",
+"strength": 1,
+"why": "Change the target of a single-target spell (redirect removal), 2 mana."
+},
+{
+"name": "Lightning Greaves",
+"cat": "PROTECT",
+"strength": 1,
+"why": "Free-equip shroud protects Rograkh from removal, but shroud also blocks our own targeted polymorph unless equipped after."
+},
+{
+"name": "Louisoix's Sacrifice",
+"cat": "PROTECT",
+"strength": 1,
+"why": "U counter for noncreature spells or abilities, cheaper only by sacrificing a legendary creature (Rograkh)."
+},
+{
+"name": "Minor Misstep",
+"cat": "PROTECT",
+"strength": 1,
+"why": "U counter for mana value 1 or less spells such as Swords to Plowshares or free artifacts."
+},
+{
+"name": "Mystic Veil",
+"cat": "PROTECT",
+"strength": 1,
+"why": "1U flash aura gives Rograkh shroud."
+},
+{
+"name": "Neurok Stealthsuit",
+"cat": "PROTECT",
+"strength": 1,
+"why": "2 mana equipment that gives shroud, reattachable at instant speed for UU."
+},
+{
+"name": "Oblivion's Hunger",
+"cat": "PROTECT",
+"strength": 1,
+"why": "1B indestructible for Rograkh against destroy effects."
+},
+{
+"name": "Phantom Interference",
+"cat": "PROTECT",
+"strength": 1,
+"why": "U instant soft counter for one mana."
+},
+{
+"name": "Quicken",
+"cat": "PROTECT",
+"strength": 1,
+"why": "U cantrip that lets a sorcery polymorph be cast at instant speed."
+},
+{
+"name": "Reality Ripple",
+"cat": "PROTECT",
+"strength": 1,
+"why": "1U instant phases out Rograkh in response to removal."
+},
+{
+"name": "Reverberate",
+"cat": "PROTECT",
+"strength": 1,
+"why": "RR copy of an instant or sorcery, such as a counterspell or removal."
+},
+{
+"name": "Robe of Mirrors",
+"cat": "PROTECT",
+"strength": 1,
+"why": "U aura giving Rograkh shroud, but it also blocks our own polymorph targeting; only useful if cast after."
+},
+{
+"name": "Siren's Ruse",
+"cat": "PROTECT",
+"strength": 1,
+"why": "1U instant flickers Rograkh in response to removal."
+},
+{
+"name": "Specter's Shriek",
+"cat": "PROTECT",
+"strength": 1,
+"why": "B: exile a counterspell or removal spell from the opponent's hand."
+},
+{
+"name": "Spell Snare",
+"cat": "PROTECT",
+"strength": 1,
+"why": "U counters an MV2 spell such as Mental Misstep-timing or cheap removal."
+},
+{
+"name": "Spider-Sense",
+"cat": "PROTECT",
+"strength": 1,
+"why": "U via web-slinging (bounce tapped Rograkh, recast free): counters an instant or sorcery."
+},
+{
+"name": "Split Decision",
+"cat": "PROTECT",
+"strength": 1,
+"why": "1U: can copy or counter an instant or sorcery spell."
+},
+{
+"name": "Stifle",
+"cat": "PROTECT",
+"strength": 1,
+"why": "U counters triggered or activated abilities, e.g. opposing Chain of Vapor-style or trigger-based interaction."
+},
+{
+"name": "Stolen Stark Tech",
+"cat": "PROTECT",
+"strength": 1,
+"why": "1B flash, makes Rograkh indestructible until end of turn (not vs bounce/exile)."
+},
+{
+"name": "String of Disappearances",
+"cat": "PROTECT",
+"strength": 1,
+"why": "U instant bounces our own Rograkh to dodge removal; it costs 0 to recast."
+},
+{
+"name": "Test of Priorities",
+"cat": "PROTECT",
+"strength": 1,
+"why": "Instant for 1U that blinks Rograkh to dodge removal."
+},
+{
+"name": "Three Steps Ahead",
+"cat": "PROTECT",
+"strength": 1,
+"why": "U instant with spree: counter a spell for 1U total or copy an artifact."
+},
+{
+"name": "Twincast",
+"cat": "PROTECT",
+"strength": 1,
+"why": "For UU, copies an instant or sorcery, such as a counterspell or a tutor."
+},
+{
+"name": "Voyager Staff",
+"cat": "PROTECT",
+"strength": 1,
+"why": "For 1, then 2 and a sacrifice, exile Rograkh in response to removal and return it at end step."
+},
+{
+"name": "Wyll's Reversal",
+"cat": "PROTECT",
+"strength": 1,
+"why": "For 2R, redirects a targeted spell or ability, with a d20 roll that is often poor."
+},
+{
+"name": "Footsteps of the Goryo",
+"cat": "REANIMATE",
+"strength": 3,
+"why": "3-mana sorcery that returns Griselbrand from the graveyard to the battlefield for the turn, enough for the draw-and-win combo."
+},
+{
+"name": "Soul Exchange",
+"cat": "REANIMATE",
+"strength": 3,
+"why": "BB: exile Rograkh, return Griselbrand from graveyard to the battlefield (Entomb + this)."
+},
+{
+"name": "Lively Dirge",
+"cat": "REANIMATE",
+"strength": 2,
+"why": "Two or three mana Entomb effect (search a card into the graveyard) with optional cheap reanimation."
+},
+{
+"name": "Persist",
+"cat": "REANIMATE",
+"strength": 2,
+"why": "1B returns a nonlegendary creature (Griselbrand) from graveyard to battlefield as extra Reanimate."
+},
+{
+"name": "Sneak Attack",
+"cat": "REANIMATE",
+"strength": 2,
+"why": "Puts Griselbrand from hand onto the battlefield for R per activation; 4 mana to cast though."
+},
+{
+"name": "Stitch Together",
+"cat": "REANIMATE",
+"strength": 2,
+"why": "BB: returns Griselbrand to the battlefield with threshold (7 cards in graveyard)."
+},
+{
+"name": "Stronghold Gambit",
+"cat": "REANIMATE",
+"strength": 2,
+"why": "1R puts Griselbrand from hand onto the battlefield if it is the lowest-MV creature revealed."
+},
+{
+"name": "Victimize",
+"cat": "REANIMATE",
+"strength": 2,
+"why": "For 2B, sacrifice Rograkh to return Griselbrand (after Entomb) and another creature card from the graveyard."
+},
+{
+"name": "Blood for Bones",
+"cat": "REANIMATE",
+"strength": 1,
+"why": "Sacrifice Rograkh to return Griselbrand from graveyard to battlefield (4 mana, slightly expensive)."
+},
+{
+"name": "Contingency Plan",
+"cat": "REANIMATE",
+"strength": 1,
+"why": "Surveil 5 for 1U can put Griselbrand in the graveyard for a reanimation line."
+},
+{
+"name": "Ransack the Lab",
+"cat": "REANIMATE",
+"strength": 1,
+"why": "1B digs three cards deep and puts the rest in the graveyard, possibly Griselbrand."
+},
+{
+"name": "Merchant Scroll",
+"cat": "TUTOR",
+"strength": 3,
+"why": "1U tutor for a blue instant such as Force of Will or Brain Freeze."
+},
+{
+"name": "Spoils of the Vault",
+"cat": "TUTOR",
+"strength": 3,
+"why": "B instant names any card, finds it for a few life; cheap Griselbrand/Necropotence/Breach tutor."
+},
+{
+"name": "Tolaria West",
+"cat": "TUTOR",
+"strength": 3,
+"why": "Untapped-cost transmute for a 0-cost card (Lotus Petal, LED, Mox Diamond) while still playable as a blue land."
+},
+{
+"name": "Cruel Tutor",
+"cat": "TUTOR",
+"strength": 2,
+"why": "3 mana tutor for any card to the top of the library."
+},
+{
+"name": "Cunning Wish",
+"cat": "TUTOR",
+"strength": 2,
+"why": "Wish for an instant from outside the game (e.g. a counter or protection spell)."
+},
+{
+"name": "Death Wish",
+"cat": "TUTOR",
+"strength": 2,
+"why": "3 mana wish for any card outside the game, such as a polymorph spell."
+},
+{
+"name": "Demonic Bargain",
+"cat": "TUTOR",
+"strength": 2,
+"why": "3 mana tutor for any card to hand at the cost of exiling 13 cards."
+},
+{
+"name": "Demonic Counsel",
+"cat": "TUTOR",
+"strength": 2,
+"why": "2 mana tutor for any card with delirium."
+},
+{
+"name": "Diabolic Vision",
+"cat": "TUTOR",
+"strength": 2,
+"why": "UB look at five and take one, cheap pseudo-tutor."
+},
+{
+"name": "Doomsday",
+"cat": "TUTOR",
+"strength": 2,
+"why": "BBB sets up a five-card pile on top of the library."
+},
+{
+"name": "Gifts Ungiven",
+"cat": "TUTOR",
+"strength": 2,
+"why": "4-mana instant that puts Griselbrand and Entomb-style cards into the graveyard while tutoring others."
+},
+{
+"name": "Insatiable Avarice",
+"cat": "TUTOR",
+"strength": 2,
+"why": "B plus 2 tutors any card to library top, optional BB to draw three."
+},
+{
+"name": "Intuition",
+"cat": "TUTOR",
+"strength": 2,
+"why": "Three mana instant tutor for three cards, fills graveyard for Breach and Entomb effects."
+},
+{
+"name": "Plunge into Darkness",
+"cat": "TUTOR",
+"strength": 2,
+"why": "1B instant: pay life, look at that many cards and take one; also a life-for-card outlet."
+},
+{
+"name": "Profane Tutor",
+"cat": "TUTOR",
+"strength": 2,
+"why": "Suspend 2 for 1B then free unrestricted tutor; slow but cheap."
+},
+{
+"name": "Reckless Handling",
+"cat": "TUTOR",
+"strength": 2,
+"why": "1R tutors an artifact (LED, Moxen, Petal) to hand."
+},
+{
+"name": "Rhystic Tutor",
+"cat": "TUTOR",
+"strength": 2,
+"why": "2B tutor for any card; opponents may pay 2, but they are often tapped out or the tax is cheap to ignore."
+},
+{
+"name": "Solve the Equation",
+"cat": "TUTOR",
+"strength": 2,
+"why": "2U tutors an instant or sorcery such as Breach, Brain Freeze or Reanimate."
+},
+{
+"name": "Burning Wish",
+"cat": "TUTOR",
+"strength": 1,
+"why": "Two-mana wish for a sorcery from outside the game, if sideboard use is allowed."
+},
+{
+"name": "Dimir Machinations",
+"cat": "TUTOR",
+"strength": 1,
+"why": "Transmute for 3 fetches a 3 mana value card."
+},
+{
+"name": "Discover the Impossible",
+"cat": "TUTOR",
+"strength": 1,
+"why": "Digs five deep and can cast a cheap instant for free."
+},
+{
+"name": "Dizzy Spell",
+"cat": "TUTOR",
+"strength": 1,
+"why": "Transmute fetches a 1 mana value card (e.g. Lotus Petal, Necropotence-level staples at 1)."
+},
+{
+"name": "Eerie Procession",
+"cat": "TUTOR",
+"strength": 1,
+"why": "3-mana tutor for an Arcane card such as Footsteps of the Goryo."
+},
+{
+"name": "Fabricate",
+"cat": "TUTOR",
+"strength": 1,
+"why": "3-mana tutor for an artifact such as Lion's Eye Diamond."
+},
+{
+"name": "Insidious Dreams",
+"cat": "TUTOR",
+"strength": 1,
+"why": "Discard X to put X chosen cards on top of library at instant speed, four mana."
+},
+{
+"name": "Long-Term Plans",
+"cat": "TUTOR",
+"strength": 1,
+"why": "Instant tutor for any card third from the top, three mana."
+},
+{
+"name": "Muddle the Mixture",
+"cat": "TUTOR",
+"strength": 1,
+"why": "Transmute for a mana value 3 card, plus a UU counter."
+},
+{
+"name": "Resentful Revelation",
+"cat": "TUTOR",
+"strength": 1,
+"why": "1B instant-speed-ish dig that puts the rest in the graveyard, enabling Breach."
+},
+{
+"name": "Shred Memory",
+"cat": "TUTOR",
+"strength": 1,
+"why": "Transmute for 1BB finds a 2-MV card."
+},
+{
+"name": "Stargaze",
+"cat": "TUTOR",
+"strength": 1,
+"why": "XBB digs deep into the library and fills the graveyard, at the cost of life."
+},
+{
+"name": "Strategic Planning",
+"cat": "TUTOR",
+"strength": 1,
+"why": "1U digs three cards deep and puts the rest in the graveyard (could bin Griselbrand)."
+},
+{
+"name": "Tezzeret, Cruel Captain",
+"cat": "TUTOR",
+"strength": 1,
+"why": "Three mana planeswalker whose minus tutors a 0-1 cost artifact such as Lotus Petal or LED."
+},
+{
+"name": "Transmute Artifact",
+"cat": "TUTOR",
+"strength": 1,
+"why": "UU: sacrifice an artifact to put a better artifact (e.g. Mana Crypt) onto the battlefield."
+}
+]

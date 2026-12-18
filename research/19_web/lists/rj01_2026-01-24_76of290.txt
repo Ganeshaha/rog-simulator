@@ -1,0 +1,92 @@
+# source: https://edhtop16.com/tournament/the-royal-rumble-the-second-showdown-cedh-12k/decklist/VdV4L7YGmIereIMOuESPPJj6StJ2
+# event: THE ROYAL RUMBLE: THE SECOND SHOWDOWN CEDH 20K!!!; date 2026-01-24; standing 76 of 290; commanders: Rograkh + Jeska
+1 Ancient Tomb
+1 Anje's Ravager
+1 Arena of Glory
+1 Arid Mesa
+1 Battle Hymn
+1 Birgi, God of Storytelling // Harnfel, Horn of Bounty
+1 Blood Moon
+1 Bloodstained Mire
+1 Chrome Mox
+1 City of Traitors
+1 Claim the Firstborn
+1 Cloudstone Curio
+1 Conjurer's Bauble
+1 Conspicuous Snoop
+1 Crystal Vein
+1 Defense Grid
+1 Deflecting Swat
+1 Desperate Ritual
+1 Dire Fleet Daredevil
+1 Final Fortune
+1 Flare of Duplication
+1 Footfall Crater
+1 Gamble
+1 Gemstone Caverns
+1 Goblin Engineer
+1 Goblin Lackey
+1 Goblin Matron
+1 Goblin Recruiter
+1 Goblin Welder
+1 Great Furnace
+1 Grim Monolith
+1 Hexing Squelcher
+1 Imperial Recruiter
+1 Impulsive Pilferer
+1 Infernal Plunge
+1 Inventors' Fair
+1 Jeska's Will
+1 Kiki-Jiki, Mirror Breaker
+1 Last Chance
+1 Lion's Eye Diamond
+1 Lotus Petal
+1 Magus of the Moon
+1 Mana Vault
+1 Manifold Key
+1 Mines of Moria
+1 Mishra's Workshop
+1 Mogg Fanatic
+1 Moggcatcher
+9 Mountain
+1 Mox Amber
+1 Mox Diamond
+1 Mox Opal
+1 Paradise Mantle
+1 Pinnacle Monk // Mystic Peak
+1 Professional Face-Breaker
+1 Prophetic Ravings
+1 Pyre of Heroes
+1 Pyretic Ritual
+1 Pyroblast
+1 Ragavan, Nimble Pilferer
+1 Red Elemental Blast
+1 Redirect Lightning
+1 Relic of Legends
+1 Rite of Flame
+1 Runaway Steam-Kin
+1 Scalding Tarn
+1 Seething Song
+1 Sensei's Divining Top
+1 Simian Spirit Guide
+1 Skirk Prospector
+1 Skullclamp
+1 Snow-Covered Mountain
+1 Sokenzan, Crucible of Defiance
+1 Sol Ring
+1 Springleaf Drum
+1 Stadium Headliner
+1 Staff of Compleation
+1 Tezzeret, Cruel Captain
+1 The One Ring
+1 Torch Courier
+1 Treasonous Ogre
+1 Urza's Saga
+1 Vexing Bauble
+1 Voltaic Key
+1 Wandering Archaic // Explore the Vastlands
+1 Wheel of Fortune
+1 Wooded Foothills
+1 Yuffie, Materia Hunter
+1 Zealous Conscripts
+1 _____ Goblin

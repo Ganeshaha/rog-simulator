@@ -1,0 +1,6 @@
+# P side: Shallow Grave and the land slots of P5e
+P7a | P5e | Watery Grave=>Shallow Grave
+P7b | P5e | Luxury Suite=>Shallow Grave
+P7c | P5e | Steam Vents=>Shallow Grave
+P7e | P5e | Crystal Vein=>Shallow Grave
+P7f | P5e | Swan Song=>Shallow Grave

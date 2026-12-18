@@ -1,0 +1,16 @@
+# round 3, around N6b and P5e
+N7b | N6b | Goryo's Vengeance=>Swan Song
+N7c | N6b | Mental Misstep=>Swan Song
+N7e | N6b | Personal Tutor=>Swan Song
+N7h | N6b | Peat Bog=>Blightstep Pathway
+N7i | N6b | Sandstone Needle=>Blightstep Pathway
+N7j | N6b | Ebon Stronghold=>Blightstep Pathway
+N7k | N6b | Exhume=>Swan Song
+N7l | N6b | Thran Quarry=>Swan Song
+P6e | P5e | Exotic Orchard=>Necromancy
+P6f | P5e | Thran Quarry=>Necromancy
+P6g | P5e | Swan Song=>Necromancy
+P6h | P5e | Proteus Staff=>Flusterstorm
+P6i | P5e | Steam Vents=>Flusterstorm
+P6j | P5e | Watery Grave=>Flusterstorm
+P6k | P5e | Crystal Vein=>Flusterstorm

@@ -1,0 +1,15 @@
+research/14_card_scan/no_necro/list.txt  (98 cards, 200,000 games)
+  T1   6.4   by T2  78.4   by T3  85.6   score  26.1   (win   6.4/ 78.4/ 85.6, Necro   0.0/  0.0/  0.0; not found  0.1, free backup by T2  20.1, any backup T1   1.1 by T2  28.3 by T3  29.1; resolves T1   3.1 by T2  25.3 by T3  26.1)
+
+What each group is worth (the list with it, minus the list without it), percentage points.
+backup: share of games with an attempt by turn 2 that has protection.
+  group                                                       score    +/-      T1    by T2   by T3   backup   earlier    later
+  Tendo -> Saprazzan Skerry                                   -0.01   0.01   -0.06   -0.11   +0.12    -0.01      0.76     0.76
+  Tendo -> Gamble                                             +0.15   0.02   -0.11   +0.11   +0.43    -0.08      2.77     2.70
+  Tendo -> Skerry, River -> Consultation                      -0.25   0.02   -0.12   -0.48   -1.45    -0.14      2.91     3.96
+  Tendo -> Skerry, River -> blank (Consultation held)         -0.24   0.01   -0.08   -0.83   -0.42    -0.37      0.94     1.75
+  Tendo -> Skerry, Rain of Filth -> Intent                    -0.23   0.01   -0.03   -0.73   -0.41    -0.39      1.21     1.95
+  Tendo -> Skerry, both                                       -0.46   0.02   -0.09   -1.04   -1.93    -0.50      3.24     4.95
+  Tendo -> Skerry, both, Consultation held                    -0.46   0.02   -0.05   -1.44   -0.95    -0.73      1.37     2.90
+
+(425 s, 1,600,000 games simulated on 20 threads)

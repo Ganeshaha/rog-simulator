@@ -66,7 +66,9 @@ pub const P_FLAIL: u16 = 8192;
 pub const P_HAND_FREE: u16 = P_FOW | P_PACT | P_FIERCE | P_SWAT | P_DAZE | P_MISDIR | P_CMDR | P_MISSTEP | P_SHOAL;
 /// Disrupting Shoal with another blue card to exile
 pub const P_SHOAL: u16 = 16384;
-pub const PROT_FREE: u16 = P_HAND_FREE | P_GRID | P_BAUBLE | P_FLAIL;
+/// the attempt cannot be countered: Boseiju's mana paid for it, or Mistrise Village's ability was used first
+pub const P_UNC: u16 = 32768;
+pub const PROT_FREE: u16 = P_HAND_FREE | P_GRID | P_BAUBLE | P_FLAIL | P_UNC;
 
 #[inline]
 pub fn kt(k: u8) -> u16 { KT[k as usize] }
@@ -77,6 +79,11 @@ pub fn is_blank(k: u8) -> bool { (k >= BLANK0 && k < NEW0) || k == REMORA || k =
 pub fn bk_level(m: u16) -> u8 { if m & PROT_FREE != 0 { 2 } else if m != 0 { 1 } else { 0 } }
 pub fn prot_names(m: u16) -> Vec<&'static str> {
     (0..PROT_NAMES.len()).filter(|i| m & (1 << i) != 0).map(|i| PROT_NAMES[i]).collect()
+}
+/// Overmaster only protects an instant or sorcery. Its bit is the red blasts' own: for any other attempt it counts for
+/// nothing, unless a red blast is in hand as well.
+pub fn spell_only(bk: u16, hand: &Hand, k: u8) -> u16 {
+    if bk & P_BLAST != 0 && kt(k) & (T_INST | T_SORC) == 0 && !hand.contains(&BLAST_R) { bk & !P_BLAST } else { bk }
 }
 pub fn kid(key: &str) -> Option<u8> { KN.iter().position(|&k| k == key).map(|i| i as u8) }
 
@@ -169,6 +176,11 @@ pub struct St {
     pub dug: i32,
     /// Griselbrand is in the graveyard (Entomb, Buried Alive, a discard): the reanimation spells find him, the polymorphs do not
     pub gy: i32,
+    /// Cards in our graveyard, for the natural Underworld Breach win (`breach_win` in expand.rs). Counted only when that
+    /// win is on (otherwise always 0, so positions are told apart exactly as before), and only for cards known to go
+    /// there: spent instants and sorceries, sacrificed Lotus Petals, fetch and other sacrificed lands, discards. Kept at
+    /// no more than `Ctx::gyn_cap`, as nothing needs more.
+    pub gyn: i32,
     /// Only inside move generation: the free counterspell that An Offer You Can't Refuse countered in response to the spell
     /// being cast (see `Gen::offer_riders`). Moved to `Act::offer` and cleared before the position leaves `expand`.
     pub rider: u8,
@@ -177,7 +189,7 @@ pub struct St {
 pub fn mk_state(hand: &[u8]) -> St {
     let mut h: Vec<u8> = hand.to_vec();
     h.sort();
-    St { t: 1, ph: -1, hand: Hand::from_slice(&h), unk: 0, top: -1, bf: Bf::default(), pool: [0; 8], land: 0, pend: 0, rog_n: 0, sil_n: 0, taken: Hand::default(), fi: 0, dug: 0, gy: 0, rider: 0 }
+    St { t: 1, ph: -1, hand: Hand::from_slice(&h), unk: 0, top: -1, bf: Bf::default(), pool: [0; 8], land: 0, pend: 0, rog_n: 0, sil_n: 0, taken: Hand::default(), fi: 0, dug: 0, gy: 0, gyn: 0, rider: 0 }
 }
 
 pub fn rm_hand(s: &mut St, k: u8) {
@@ -224,6 +236,14 @@ pub fn lib_avail(s: &St, ctx: &Ctx, k: u8) -> bool {
     for &x in s.taken.iter() { if x == k { n -= 1; } }
     n > 0
 }
+/// `n` more cards in our graveyard (only counted when the natural Breach win is on, see `St::gyn`).
+#[inline]
+pub fn gy_add(s: &mut St, ctx: &Ctx, n: i32) {
+    if ctx.breach && n > 0 { s.gyn = (s.gyn + n).min(ctx.gyn_cap); }
+}
+/// A card of the natural Breach line itself.
+#[inline]
+pub fn breach_piece(k: u8) -> bool { k == BREACH || k == LED || k == BFREEZE }
 
 // ---------------------------------------------------------------- mana payment
 // pool[m] = number of floating mana units whose possible colours are bitmask m (m=0: colourless only).
@@ -395,7 +415,7 @@ pub fn backup_mask(memo: &mut PayMemo, hand: &[u8], bf: &[u16], mut rm1: i32, mu
         if k as i32 == rm1 { rm1 = -1; continue; }
         if k as i32 == rm2 { rm2 = -1; continue; }
         if km(k) & U != 0 { blue += 1; }
-        present |= PB[k as usize] & !(P_GRID | P_BAUBLE | P_FLAIL);
+        present |= PB[k as usize] & !(P_GRID | P_BAUBLE | P_FLAIL | P_UNC);
     }
     let mut grid: u16 = 0;
     for &c in bf {
@@ -440,7 +460,7 @@ pub fn key_fill(s: &St, b: &mut [u16; 512]) -> usize {
     let mut put = |b: &mut [u16; 512], v: i64| { b[n] = v as u16; n += 1; };
     put(b, (s.t | ((s.ph + 2) << 4) | (s.land << 6) | (s.pend << 7) | (s.rog_n << 8) | (s.sil_n << 12)) as i64);
     put(b, (s.unk | (s.fi << 8)) as i64);
-    put(b, ((s.top + 1) | (s.gy << 14) | (s.dug << 15)) as i64);
+    put(b, ((s.top + 1) | (s.gyn << 8) | (s.gy << 14) | (s.dug << 15)) as i64); // top + 1 < 256, gyn < 64
     let p = &s.pool;
     put(b, (p[0] | (p[1] << 8)) as i64);
     put(b, (p[2] | (p[3] << 8)) as i64);
@@ -633,6 +653,34 @@ pub struct Cfg {
     /// what-if: which burst lands enter tapped, as the cards say. 1: Sandstone Needle, Peat Bog, Saprazzan Skerry;
     /// 2: Dwarven Ruins, Ebon Stronghold, Svyelunite Temple; 3 (the real cards): both; 0: neither
     pub tapped_lands: i32,
+    /// the natural Underworld Breach win (Breach + Lion's Eye Diamond + Brain Freeze, no Griselbrand); false: the four cards
+    /// of that line are the blanks they were before (see `Deck::for_cfg`)
+    pub breach_win: bool,
+    /// cards (other than Lion's Eye Diamond and Brain Freeze) the graveyard must hold once the Diamond is cracked. 3 by the
+    /// cards (research/17_audit_fixes): Breach is cast first, so the first Brain Freeze has storm 1 or more and mills us for
+    /// six, more than the Diamond's escape exiles. It was 6 before (`--breachFuel 6`).
+    pub breach_fuel: i32,
+    /// Demonic Consultation is cast as a tutor before the attempt only for a card whose line does not need Griselbrand
+    /// afterwards: Necropotence or a piece of the natural Breach line. false: for any card, as before.
+    pub consult_safe: bool,
+    /// Serum Powder. false (the default, and the Comprehensive Rules of 2026-11-06): a mulligan draws seven and puts the cards
+    /// for it on the bottom at once (CR 103.5); Powder is used when the player could mulligan, that is when declaring again
+    /// (CR 103.5b), so it exiles the cards left in hand and draws as many. true (what research/16's card audit 2 asked for,
+    /// the London procedure as first printed): Powder exiles all seven and seven are drawn, the bottoming is chosen from
+    /// those. Kept as a what-if (research/17_audit_fixes).
+    pub powder_london: bool,
+    /// Deflecting Swat, Misdirection, Redirect Lightning and Ricochet Trap count as answers to a counterspell aimed at the
+    /// attempt: they change its target to the redirect spell itself, which is legal (ruled by the owner, research/17_audit_fixes),
+    /// so true is correct. false: they are blanks of their colour, counted as no protection at all (also not against removal
+    /// on Rograkh; see `Deck::for_cfg`); a what-if only.
+    pub redirect_stops: bool,
+    /// Divergent Transformations' second target is an opponent's creature, which exists on our turn 1 / 2 / 3 with chance
+    /// 30% / 70% / 90% (the guess of research/10_opponents/scenarios.py), never on turn 1 as the starting player. Drawn once
+    /// a game. false: as before (always, except on turn 1 as the starting player).
+    pub divergent_odds: bool,
+    /// Peat Bog, Ebon Stronghold and Phyrexian Tower (sacrificing a creature) can pay for Vampiric Tutor in the upkeep.
+    /// false: as before (they cannot).
+    pub upkeep_lands: bool,
 }
 impl Default for Cfg {
     fn default() -> Self {
@@ -640,13 +688,15 @@ impl Default for Cfg {
             max_turn: 3, keep_turn: 2, floor: 3, t3at: 0, keep_risk: 2, gamble_min: 3, gamble_min_play: 3, no_mull: false, k: 8, v_t3: 0.6,
             opp_hand: 6, p_first: 0.25, ragavan_hits: true, necro: true, oracle: true, divergent_strict: false, use_powder: true,
             prefer_backup: true, wheel: 0, wheel_keep: 0, wheel_cf: true, intent_led: true, cantrips: true, max_nodes: 150000, wait_backup: 0, keep_prot: 0, offer_treasure: true, remora_draws: 0, rhystic_draws: 0, tapped_lands: 3, powder_keeps: 0,
+            breach_win: true, breach_fuel: 3, consult_safe: true, powder_london: false, redirect_stops: true, divergent_odds: true, upkeep_lands: true,
         }
     }
 }
 impl Cfg {
     /// The setting names (the --flags), oldest first.
-    pub const KEYS: [&'static str; 31] = ["maxTurn", "keepTurn", "floor", "t3at", "keepRisk", "gambleMin", "gambleMinPlay", "noMull", "K", "vT3", "oppHand",
-        "pFirst", "ragavanHits", "necro", "oracle", "divergentStrict", "usePowder", "preferBackup", "wheel", "wheelKeep", "wheelCF", "intentLED", "cantrips", "maxNodes", "waitBackup", "keepProt", "offerTreasure", "remoraDraws", "rhysticDraws", "tappedLands", "powderKeeps"];
+    pub const KEYS: [&'static str; 38] = ["maxTurn", "keepTurn", "floor", "t3at", "keepRisk", "gambleMin", "gambleMinPlay", "noMull", "K", "vT3", "oppHand",
+        "pFirst", "ragavanHits", "necro", "oracle", "divergentStrict", "usePowder", "preferBackup", "wheel", "wheelKeep", "wheelCF", "intentLED", "cantrips", "maxNodes", "waitBackup", "keepProt", "offerTreasure", "remoraDraws", "rhysticDraws", "tappedLands", "powderKeeps",
+        "breachWin", "breachFuel", "consultSafe", "powderLondon", "redirectStops", "divergentOdds", "upkeepLands"];
     /// `--key value` on the command line: booleans are "true" or not, numbers as JS `+value`.
     pub fn set(&mut self, key: &str, val: &str) -> bool {
         let num = || -> f64 { let v = val.trim(); if v.is_empty() { 0.0 } else { v.parse::<f64>().unwrap_or(f64::NAN) } };
@@ -659,6 +709,8 @@ impl Cfg {
             "ragavanHits" => self.ragavan_hits = b, "necro" => self.necro = b, "oracle" => self.oracle = b, "divergentStrict" => self.divergent_strict = b,
             "usePowder" => self.use_powder = b, "preferBackup" => self.prefer_backup = b, "wheel" => self.wheel = int(), "wheelKeep" => self.wheel_keep = int(),
             "wheelCF" => self.wheel_cf = b, "intentLED" => self.intent_led = b, "cantrips" => self.cantrips = b, "maxNodes" => self.max_nodes = num() as i64, "waitBackup" => self.wait_backup = int(), "keepProt" => self.keep_prot = int(), "offerTreasure" => self.offer_treasure = b, "remoraDraws" => self.remora_draws = int(), "rhysticDraws" => self.rhystic_draws = int(), "tappedLands" => self.tapped_lands = int(), "powderKeeps" => self.powder_keeps = int(),
+            "breachWin" => self.breach_win = b, "breachFuel" => self.breach_fuel = int(), "consultSafe" => self.consult_safe = b,
+            "powderLondon" => self.powder_london = b, "redirectStops" => self.redirect_stops = b, "divergentOdds" => self.divergent_odds = b, "upkeepLands" => self.upkeep_lands = b,
             _ => return false,
         }
         true
@@ -676,6 +728,15 @@ pub struct Ctx {
     pub wt_any: Vec<u8>,
     pub wt_is: Vec<u8>,
     pub wt_so: Vec<u8>,
+    /// what the card Demonic Consultation names can be under --consultSafe (W_CS): Necropotence, the Breach pieces
+    pub wt_cs: Vec<u8>,
+    /// the natural Breach win is on and the list has its pieces (Breach, Lion's Eye Diamond, Brain Freeze, a finisher)
+    pub breach: bool,
+    pub breach_fuel: i32,
+    /// most cards `St::gyn` counts
+    pub gyn_cap: i32,
+    /// see Cfg::consult_safe
+    pub consult_safe: bool,
     pub poly_deck: bool,
     pub has: [u8; NK],
     pub opp_hand: i32,
@@ -684,6 +745,11 @@ pub struct Ctx {
     pub last_turn: i32,
     pub max_nodes: i64,
     pub not_first: bool,
+    /// the first of our turns on which an opponent has a creature (Divergent Transformations' second target; see
+    /// Cfg::divergent_odds); set once a game by Game::new
+    pub opp_cre_turn: i32,
+    /// see Cfg::upkeep_lands
+    pub upkeep_lands: bool,
     pub risk: i32,
     pub max_risk: i32,
     pub fut: Option<Vec<u8>>,
@@ -716,13 +782,14 @@ pub struct Ctx {
 }
 impl Ctx {
     pub fn wt(&self, w: u8) -> &[u8] {
-        if w == W_ANY { &self.wt_any } else if w == W_IS { &self.wt_is } else { &self.wt_so }
+        if w == W_ANY { &self.wt_any } else if w == W_IS { &self.wt_is } else if w == W_CS { &self.wt_cs } else { &self.wt_so }
     }
-    /// Creatures of ours the win card `k` needs. Divergent Transformations exiles two target creatures: the second is
-    /// assumed to be an opponent's, except on turn 1 as the starting player, when no opponent can have one yet.
+    /// Creatures of ours the win card `k` needs. Divergent Transformations exiles two target creatures: the second is an
+    /// opponent's from turn `opp_cre_turn` on (never on turn 1 as the starting player, when no opponent can have one yet);
+    /// before that both must be ours.
     pub fn cre_needed(&self, k: u8, s: &St) -> i32 {
         let n = self.need_cre[k as usize] as i32;
-        if k == DIVERGENT && n == 1 && !self.not_first && s.t <= 1 { 2 } else { n }
+        if k == DIVERGENT && n == 1 && (s.t < self.opp_cre_turn || (!self.not_first && s.t <= 1)) { 2 } else { n }
     }
     /// Silas (1UB) is only worth a branch when a second body / legendary / artifact does something
     pub fn silas_useful(&self, s: &St) -> bool {
@@ -764,18 +831,26 @@ pub fn make_ctx(deck: &Deck, cfg: &Cfg) -> Ctx {
     let slow_poly: Vec<u8> = [SHADOW, PSTAFF].into_iter().filter(|&k| h(k)).collect();
     for &k in &slow_poly { need_cre[k as usize] = 1; }
     let polyish = win_kinds.iter().any(|&k| need_cre[k as usize] != 0) || !slow_poly.is_empty();
+    // the natural Breach win: its three pieces, and Mnemonic Betrayal or Praetor's Grasp to finish with an opposing Oracle
+    let breach = cfg.breach_win && h(BREACH) && h(BFREEZE) && h(LED) && (h(BETRAYAL) || h(GRASP));
     let mut wt_any = win_kinds.clone();
     if oracle { wt_any.push(ORACLE); }
     wt_any.extend(slow_poly.iter().copied());
+    if breach { wt_any.extend([BREACH, BFREEZE]); } // Lion's Eye Diamond is in WANY_ORDER already
     wt_any.extend(WANY_ORDER.iter().copied().filter(|&k| h(k)));
     let mut wt_is: Vec<u8> = win_kinds.iter().copied().filter(|&k| kt(k) & (T_INST | T_SORC) != 0).collect();
+    if breach { wt_is.push(BFREEZE); }
     wt_is.extend(WIS_ORDER.iter().copied().filter(|&k| h(k)));
     let wt_so: Vec<u8> = wt_is.iter().copied().filter(|&k| kt(k) & T_SORC != 0).collect();
-    let has_other_goal = oracle || !slow_poly.is_empty() || win_kinds.iter().any(|&k| k != NECRO);
+    let mut wt_cs: Vec<u8> = Vec::new();
+    if is_win[NECRO as usize] != 0 { wt_cs.push(NECRO); }
+    if breach { wt_cs.extend([BREACH, LED, BFREEZE]); }
+    let has_other_goal = oracle || breach || !slow_poly.is_empty() || win_kinds.iter().any(|&k| k != NECRO);
     Ctx {
-        lib: [0; NK], is_win, need_cre, win_kinds, wt_any, wt_is, wt_so, poly_deck, has,
+        lib: [0; NK], is_win, need_cre, win_kinds, wt_any, wt_is, wt_so, wt_cs, breach, breach_fuel: cfg.breach_fuel, gyn_cap: (cfg.breach_fuel + 2).clamp(0, 63),
+        consult_safe: cfg.consult_safe, poly_deck, has,
         opp_hand: cfg.opp_hand, ragavan_hits: cfg.ragavan_hits, gamble_min: cfg.gamble_min_play, last_turn: cfg.max_turn, max_nodes: cfg.max_nodes,
-        not_first: true, risk: 2, max_risk: 2, fut: None, budget_hit: false, nodes: 0, no_necro: false, oracle, need_backup: 0, want_backup: false, wait_backup: cfg.wait_backup, offer_on: cfg.offer_treasure && h(OFFER), tapped_lands: cfg.tapped_lands,
+        not_first: true, opp_cre_turn: 1, upkeep_lands: cfg.upkeep_lands, risk: 2, max_risk: 2, fut: None, budget_hit: false, nodes: 0, no_necro: false, oracle, need_backup: 0, want_backup: false, wait_backup: cfg.wait_backup, offer_on: cfg.offer_treasure && h(OFFER), tapped_lands: cfg.tapped_lands,
         has_necro_goal: is_win[NECRO as usize] != 0, has_other_goal,
         // Griselbrand is the only way the list wins (polymorphs, no Ad Nauseam, no Oracle combo): once he is exiled only Necropotence is left
         gris_only: h(GRISEL) && (polyish || rean) && is_win[ADN as usize] == 0 && !oracle, rean,
@@ -816,7 +891,7 @@ pub fn normalize(s: &mut St, ctx: &Ctx) {
                 OPAL => { if count_arts(s) >= 3 { add = 7; } }
                 SPIRE => { if count_arts(s) >= 1 { add = 7; } } // without an artifact it only makes colourless: an explicit play, see expand
                 AMBER => { let m = legend_mask(s); if m != 0 { add = m; } }
-                DRUM | MOONSNARE => {
+                DRUM | MOONSNARE | ENCAMP => { // Holdout Settlement: a land that does the same (without a creature: colourless, an explicit play)
                     if s.pend == 0 { // Moonsnare Prototype: the same, for colourless
                         let mut j: i32 = -1;
                         for q in 0..s.bf.len() {
@@ -824,7 +899,7 @@ pub fn normalize(s: &mut St, ctx: &Ctx) {
                             if kt((cc & 255) as u8) & T_CRE == 0 || cc & TAP != 0 { continue; }
                             if (cc >> 10) & 1 != 0 && cc & SICK == 0 { if j < 0 { j = q as i32; } } else { j = q as i32; break; }
                         }
-                        if j >= 0 { s.bf[j as usize] |= TAP; add = if k == DRUM { 7 } else { 0 }; }
+                        if j >= 0 { s.bf[j as usize] |= TAP; add = if k == MOONSNARE { 0 } else { 7 }; }
                     }
                 }
                 _ => {

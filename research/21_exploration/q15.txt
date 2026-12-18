@@ -1,0 +1,11 @@
+# round 7: the weakest slots of N9h's cut screen (Blackcleave Cliffs, Goryo's, Dispel, Diabolic Intent) with the adds that were positive before
+N11a | N9h | Blackcleave Cliffs=>Blightstep Pathway
+N11b | N9h | Blackcleave Cliffs=>Swan Song
+N11c | N9h | Blackcleave Cliffs=>Proteus Staff
+N11d | N9h | Blackcleave Cliffs=>Ad Nauseam
+N11e | N9h | Goryo's Vengeance=>Swan Song
+N11f | N9h | Goryo's Vengeance=>Proteus Staff
+N11g | N9h | Dispel=>Proteus Staff
+N11h | N9h | Diabolic Intent=>Proteus Staff
+N11i | N9h | Diabolic Intent=>Ad Nauseam
+N11j | N9h | Goryo's Vengeance=>Blightstep Pathway

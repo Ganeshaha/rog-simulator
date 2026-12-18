@@ -6,10 +6,10 @@ three Blue Farm, counterspells only
   WIN RATE  36.9%
 
 three Blue Farm, removal on Rograkh counted
-  attempt by turn 3  91.5%   resolves  34.5% (Griselbrand  25.1%, Necropotence   9.4%)
-  won early  27.8% (Griselbrand  20.7%, Necropotence   7.1%)   won later   5.2%
-  WIN RATE  33.0%
-  range  23.3% to  43.6%   (judgment values alone:  27.6% to  38.0%; how often opponents have mana open alone:  28.6% to  38.5%)
+  attempt by turn 3  91.5%   resolves  32.4% (Griselbrand  23.0%, Necropotence   9.4%)
+  won early  26.0% (Griselbrand  19.0%, Necropotence   7.1%)   won later   5.4%
+  WIN RATE  31.4%
+  range  22.2% to  41.5%   (judgment values alone:  26.0% to  36.3%; how often opponents have mana open alone:  27.3% to  36.5%)
 
 two Blue Farm and one deck that never interacts, counterspells only
   attempt by turn 3  91.5%   resolves  52.8% (Griselbrand  40.7%, Necropotence  12.1%)
@@ -17,12 +17,12 @@ two Blue Farm and one deck that never interacts, counterspells only
   WIN RATE  46.5%
 
 two Blue Farm and one deck that never interacts, removal counted
-  attempt by turn 3  91.5%   resolves  48.1% (Griselbrand  35.9%, Necropotence  12.1%)
-  won early  38.8% (Griselbrand  29.7%, Necropotence   9.1%)   won later   4.2%
-  WIN RATE  42.9%
-  range  32.8% to  53.2%   (judgment values alone:  36.9% to  48.2%; how often opponents have mana open alone:  38.6% to  47.8%)
+  attempt by turn 3  91.5%   resolves  46.0% (Griselbrand  33.9%, Necropotence  12.1%)
+  won early  37.1% (Griselbrand  28.0%, Necropotence   9.1%)   won later   4.3%
+  WIN RATE  41.4%
+  range  31.6% to  51.4%   (judgment values alone:  35.5% to  46.6%; how often opponents have mana open alone:  37.3% to  46.1%)
 
 one Blue Farm and two decks that never interact, removal counted
-  attempt by turn 3  91.5%   resolves  66.8% (Griselbrand  51.2%, Necropotence  15.6%)
-  won early  54.0% (Griselbrand  42.3%, Necropotence  11.7%)   won later   2.7%
-  WIN RATE  56.7%
+  attempt by turn 3  91.5%   resolves  65.4% (Griselbrand  49.8%, Necropotence  15.6%)
+  won early  52.9% (Griselbrand  41.2%, Necropotence  11.7%)   won later   2.8%
+  WIN RATE  55.6%

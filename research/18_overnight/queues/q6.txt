@@ -1,0 +1,11 @@
+N2 research/18_overnight/lists/N2.txt
+P2 research/18_overnight/lists/P2.txt
+N2_flus_needle research/18_overnight/lists/N2_flus_needle.txt
+N2_river_needle research/18_overnight/lists/N2_river_needle.txt
+N2_foot_needle research/18_overnight/lists/N2_foot_needle.txt
+N2_intent_needle research/18_overnight/lists/N2_intent_needle.txt
+N2_dispel_needle research/18_overnight/lists/N2_dispel_needle.txt
+N2_shoal research/18_overnight/lists/N2_shoal.txt
+N2_river_glim research/18_overnight/lists/N2_river_glim.txt
+P2_adn research/18_overnight/lists/P2_adn.txt
+P2_staff research/18_overnight/lists/P2_staff.txt

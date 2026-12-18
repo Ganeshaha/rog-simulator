@@ -1,0 +1,74 @@
+62 cards measured, 36 kept without measuring
+research/18_overnight/lists/N3.txt  (98 cards, 40,000 games)
+  T1   7.5   by T2  85.9   by T3  91.5   score  28.9   (win   5.1/ 69.0/ 73.2, Necro   2.4/ 17.0/ 18.3; not found  0.1, free backup by T2  21.9, any backup T1   1.5 by T2  29.7 by T3  30.8; resolves T1   3.9 by T2  28.8 by T3  29.8)   (natural Breach T1   0.0 by T2   0.5 by T3   0.5, % of games)
+
+What each card adds (the list as it is, minus the list with that card replaced by a blank), percentage points:
+  card                              score    +/-      T1    by T2   by T3    games
+  Vampiric Tutor                    +1.30   0.12   -0.48   +3.55   +2.85    6,000
+  Pact of Negation                  +1.28   0.10   +0.00   +0.03   -0.03    4,000
+  Scheming Symmetry                 +1.23   0.11   -0.57   +3.15   +2.55    6,000
+  Fierce Guardianship               +1.21   0.10   +0.03   +0.05   +0.03    4,000
+  Deflecting Swat                   +1.18   0.10   +0.03   +0.05   +0.03    4,000
+  Phyrexian Tower                   +1.05   0.10   +0.32   +1.95   +1.42    6,000
+  Imperial Seal                     +1.03   0.10   -0.43   +2.96   +2.21    8,000
+  Reanimate                         +0.96   0.09   +0.30   +1.63   +1.07    8,000
+  Entomb                            +0.94   0.09   +0.29   +1.43   +0.92    8,000
+  Underground Sea                   +0.90   0.08   -0.03   +1.66   +1.51    8,000
+  Demonic Tutor                     +0.67   0.06   +0.14   +2.05   +1.70   16,000
+  Defense Grid                      +0.65   0.06   -0.02   +0.01   +0.02   10,000
+  Mystical Tutor                    +0.63   0.06   -0.40   +2.34   +1.70   16,000
+  Daze                              +0.59   0.05   +0.00   +0.02   +0.00    6,000
+  Serum Powder                      +0.57   0.05   +0.31   +1.44   +0.94   32,000
+  Misdirection                      +0.53   0.05   -0.01   +0.03   +0.01    8,000
+  Mental Misstep                    +0.53   0.05   +0.03   +0.10   +0.07    4,000
+  Force of Will                     +0.52   0.05   +0.00   -0.01   -0.03    8,000
+  Jeska's Will                      +0.52   0.05   +0.27   +0.71   +0.31   18,000
+  Springleaf Drum                   +0.48   0.05   +0.03   +1.23   +0.85   22,000
+  Diabolic Intent                   +0.46   0.04   -0.04   +1.16   +1.02   18,000
+  Redirect Lightning                +0.41   0.04   +0.00   +0.01   +0.00    8,000
+  Personal Tutor                    +0.41   0.04   -0.26   +1.47   +1.03   28,000
+  Arid Mesa                         +0.40   0.04   +0.02   +0.89   +0.71   22,000
+  Pyroblast                         +0.39   0.04   +0.00   -0.01   +0.01    8,000
+  Ricochet Trap                     +0.39   0.04   -0.01   +0.00   +0.00    8,000
+  Volcanic Island                   +0.38   0.04   -0.02   +0.85   +0.61   24,000
+  Bloodstained Mire                 +0.37   0.04   +0.08   +0.97   +0.67   20,000
+  Flooded Strand                    +0.36   0.04   -0.01   +0.76   +0.57   20,000
+  Seething Song                     +0.36   0.04   +0.24   +0.80   +0.45   20,000
+  Marsh Flats                       +0.36   0.04   +0.07   +0.74   +0.60   20,000
+  Misty Rainforest                  +0.36   0.04   -0.03   +0.92   +0.79   18,000
+  Scalding Tarn                     +0.36   0.04   +0.06   +0.73   +0.59   22,000
+  Badlands                          +0.36   0.04   -0.01   +0.80   +0.65   20,000
+  Thran Quarry                      +0.36   0.04   +0.04   +0.80   +0.58   18,000
+  Polluted Delta                    +0.35   0.04   -0.03   +0.81   +0.67   22,000
+  Beseech the Mirror                +0.35   0.04   +0.22   +0.93   +0.57   24,000
+  Ebon Stronghold                   +0.34   0.04   -0.07   +0.75   +0.69   20,000
+  Wooded Foothills                  +0.34   0.04   -0.03   +0.80   +0.60   20,000
+  Verdant Catacombs                 +0.33   0.04   +0.01   +0.76   +0.57   20,000
+  Crystal Vein                      +0.32   0.04   +0.20   +1.01   +0.71   22,000
+  Wishclaw Talisman                 +0.32   0.04   +0.01   +1.01   +0.92   20,000
+  Blackcleave Cliffs                +0.32   0.04   +0.06   +0.73   +0.51   16,000
+  Tarnished Citadel                 +0.31   0.04   -0.01   +0.84   +0.63   20,000
+  Blood Crypt                       +0.31   0.04   -0.01   +0.66   +0.61   18,000
+  Peat Bog                          +0.31   0.04   -0.18   +0.74   +0.72   18,000
+  An Offer You Can't Refuse         +0.30   0.04   +0.13   +0.35   +0.22   12,000
+  Luxury Suite                      +0.29   0.04   +0.01   +0.65   +0.53   16,000
+  Dispel                            +0.27   0.03   +0.03   +0.01   +0.03    8,000
+  Red Elemental Blast               +0.27   0.04   +0.00   +0.03   +0.02    6,000
+  Sandstone Needle                  +0.26   0.04   -0.06   +0.80   +0.59   16,000
+  Flusterstorm                      +0.26   0.04   -0.02   +0.05   +0.03    6,000
+  Rain of Filth                     +0.26   0.04   -0.01   +0.73   +0.48   18,000
+  Paradise Mantle                   +0.24   0.04   -0.08   +0.77   +0.59   18,000
+  Gamble                            +0.21   0.05   -0.26   +0.46   +0.72   40,000
+  Sulfurous Springs                 +0.21   0.04   +0.01   +0.63   +0.47   18,000
+  Rite of Flame                     +0.21   0.04   +0.36   +0.72   +0.50   20,000
+  Mox Opal                          +0.20   0.04   +0.30   +0.37   +0.23   12,000
+  Desperate Ritual                  +0.19   0.04   +0.26   +0.56   +0.35   16,000
+  Grim Monolith                     +0.16   0.04   +0.15   +0.65   +0.49   18,000
+  Pyretic Ritual                    +0.13   0.04   +0.27   +0.59   +0.43   12,000
+  Burnt Offering                    +0.01   0.02   +0.00   +0.05   +0.07    6,000
+
+(132 s, 978,000 games simulated on 24 threads)
+
+real	2m12.198s
+user	0m0.000s
+sys	0m0.015s

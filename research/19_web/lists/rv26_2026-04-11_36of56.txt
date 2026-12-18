@@ -1,0 +1,100 @@
+# source: https://edhtop16.com/tournament/april-up-in-smoke-cedh-tournament/decklist/ounoAmCxNDToGa0lMfLAAkzGehn2
+# event: April UP IN SMOKE Cedh Tournament; date 2026-04-11; standing 36 of 56; commanders: Rograkh + Tevesh Szat
+1 Ad Nauseam
+1 Aetherflux Reservoir
+1 Ancient Tomb
+1 Arcane Signet
+1 Badlands
+1 Beseech the Mirror
+1 Birgi, God of Storytelling // Harnfel, Horn of Bounty
+1 Blackcleave Cliffs
+1 Blood Crypt
+1 Bloodstained Mire
+1 Burning Inquiry
+1 Cabal Ritual
+1 Chrome Mox
+1 City of Traitors
+1 Command Tower
+1 Culling the Weak
+1 Dark Ritual
+1 Defense Grid
+1 Deflecting Swat
+1 Demonic Counsel
+1 Demonic Tutor
+1 Desperate Ritual
+1 Diabolic Intent
+1 Dragon's Rage Channeler
+1 Emergence Zone
+1 End the Festivities
+1 Entomb
+1 Fatal Push
+1 Feed the Swarm
+1 Fellwar Stone
+1 Final Fortune
+1 Flare of Duplication
+1 Gamble
+1 Gemstone Caverns
+1 Glasses of Urza
+1 Grim Monolith
+1 Grinding Station
+1 Hexing Squelcher
+1 Imp's Mischief
+1 Imperial Seal
+1 Infernal Plunge
+1 Jeska's Will
+1 Lake of the Dead
+1 Last Chance
+1 Lion's Eye Diamond
+1 Lotus Petal
+1 Luxury Suite
+1 Mana Vault
+1 Marsh Flats
+1 Mishra's Bauble
+1 Mount Doom
+1 Mox Amber
+1 Mox Diamond
+1 Mox Opal
+1 Orcish Bowmasters
+1 Overmaster
+1 Paradise Mantle
+1 Past in Flames
+1 Peer into the Abyss
+1 Phyrexian Tower
+1 Polluted Delta
+1 Praetor's Grasp
+1 Pyretic Ritual
+1 Pyroblast
+1 Ragavan, Nimble Pilferer
+1 Rain of Filth
+1 Raucous Theater
+1 Reanimate
+1 Red Elemental Blast
+1 Redirect Lightning
+1 Rite of Flame
+1 Scalding Tarn
+1 Shattering Spree
+1 Skullclamp
+1 Slaughter Pact
+1 Snow-Covered Swamp
+1 Sol Ring
+1 Springleaf Drum
+1 Strike It Rich
+1 Swamp
+1 Tainted Pact
+1 Talisman of Indulgence
+1 The One Ring
+1 Thoughtseize
+1 Tibalt's Trickery
+1 Underworld Breach
+1 Untimely Malfunction
+1 Urborg, Tomb of Yawgmoth
+1 Urza's Bauble
+1 Urza's Saga
+1 Vampiric Tutor
+1 Vault of Whispers
+1 Verdant Catacombs
+1 Warrior's Oath
+1 Wheel of Fortune
+1 Wishclaw Talisman
+1 Wooded Foothills
+1 Yawgmoth's Will

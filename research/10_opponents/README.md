@@ -14,6 +14,8 @@ cards, and we count what they can stop a win with on our turn 1, 2 and 3.
   They also hold four corrections from the review of 2026-12-17 that `resist.json` does not (Commandeer and
   Misdirection as free stops, Silence only in response to an earlier spell, the red blasts against blue polymorphs);
   the searches ran on `resist.json` and were not repeated. See the top of `scenarios.py`.
+  `pods_unc` in each file is the same table for an attempt that cannot be countered (Boseiju, Mistrise Village): only
+  removal on Rograkh, Mindbreak Trap, Silence and the like still stop it (`../14_card_scan`).
 - `cards_extra.json`: Scryfall data for the cards of those lists that `data/cards.json` does not have.
 - `our_logs.txt`: how many spells our own list casts in the turn of the attempt (for Mindbreak Trap).
 

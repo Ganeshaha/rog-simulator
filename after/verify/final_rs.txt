@@ -1,0 +1,19 @@
+list                       T1   byT2   byT3 |   res2   res3  necro |  spot stuck  Nmod | 3farm_removal   2farm_removal   3farm          
+A2_gamble                7.88  85.24  91.20 |  30.73  31.87  10.20 |  82.8  15.2  66.9 |  31.28 +/- 0.03  41.41 +/- 0.03  36.85 +/- 0.03
+range (main) 20.6 to 40.0  | necro x 0.8 / x 0.6: 29.91 / 28.55
+central (necro = necro_model.py as written)             31.28
+necro x 0.8 (some interference in the turn cycle)       29.91
+necro x 0.6 (same survival as a stuck Griselbrand)      28.55
+necro = 0.75 (old judgment value)                       32.10
+stuck 0.40                                              30.78
+stuck 0.70                                              31.78
+short 0.25                                              31.24
+short 0.45                                              31.32
+late 0.04                                               28.55
+late 0.12                                               34.00
+after 0.90                                              30.38
+turn discount 1 / 0.95 / 0.85                           30.07
+turn discount 1 / 0.9 / 0.7                             28.85
+turn discount 1 / 0.9 / 0.7 and necro x 0.8             27.62
+low: stuck .4 short .25 late .04 after .9 necro x.6     24.39
+high: stuck .7 short .45 late .12 after .97 necro x1    34.91

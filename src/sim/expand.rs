@@ -34,13 +34,17 @@ pub struct Act {
     pub pre: bool,
     /// the free counterspell of ours that An Offer You Can't Refuse countered in response to this spell (0: none)
     pub offer: i32,
+    /// the natural Breach win: the wildcard its Lion's Eye Diamond was taken through (0: the card itself), and the cards
+    /// the graveyard holds for escape once the Diamond is cracked (besides the Diamond and Brain Freeze)
+    pub via3: i32,
+    pub fuel: i32,
     pub score: i32,
     pub s: St,
 }
 impl Act {
     #[inline]
     pub fn new(t: AT, cls: Cls, k: i32, s: St) -> Act {
-        Act { t, cls, k, via: 0, x: NONE, k2: NONE, via2: 0, mk: 0, lib: false, win: false, bk: 0, rk: 0, up: false, led: 0, flare: false, led_gy: false, pre: false, offer: 0, score: 0, s }
+        Act { t, cls, k, via: 0, x: NONE, k2: NONE, via2: 0, mk: 0, lib: false, win: false, bk: 0, rk: 0, up: false, led: 0, flare: false, led_gy: false, pre: false, offer: 0, via3: 0, fuel: 0, score: 0, s }
     }
     pub fn win(k: i32, via: i32, bk: u16) -> Act {
         let mut a = Act::new(AT::Win, Cls::None, k, St::default());
@@ -79,7 +83,7 @@ fn upkeep_source_mask(s: &St, c: u16) -> i32 {
     match (c & 255) as u8 {
         ORCHARD | FELLWAR => 7,
         RAINBOW | DIAMOND | SIGNET | PETAL | TREASURE => 7,
-        DUAL_BR => 6, DUAL_UB => 3, DUAL_UR => 5, LAND_U => 1,
+        DUAL_BR => 6, DUAL_UB => 3, DUAL_UR => 5, LAND_U | VILLAGE => 1,
         CAVERNS => if x != 0 { 7 } else { 0 },
         CHROME => x,
         OPAL => if count_arts(s) >= 3 { 7 } else { 0 },
@@ -104,16 +108,42 @@ fn expand_upkeep(s: &St, ctx: &mut Ctx) -> Vec<Act> {
             for i in 0..s.bf.len() {
                 let c = s.bf[i];
                 if c & TAP != 0 || seen.contains(&c) { continue; }
-                if upkeep_source_mask(s, c) & col == 0 { continue; }
-                seen.push(c);
-                let mut ns = *s;
-                rm_hand(&mut ns, k);
                 let pk = (c & 255) as u8;
-                if pk == PETAL || pk == TREASURE { ns.bf.remove(i); } else if pk == AMULET { ns.bf[i] = AMULET as u16 | TAP; } else { ns.bf[i] |= TAP; }
-                ns.top = if k == VAMP { W_ANY } else { W_IS } as i32;
-                let mut a = Act::new(AT::Tutor, Cls::Tut, k as i32, ns);
-                a.mk = ns.top; a.up = true; a.lib = true;
-                out.push(a);
+                let mut pays: Vec<St> = Vec::new();
+                if upkeep_source_mask(s, c) & col != 0 {
+                    let mut ns = *s;
+                    if pk == PETAL || pk == TREASURE { ns.bf.remove(i); } else if pk == AMULET { ns.bf[i] = AMULET as u16 | TAP; } else { ns.bf[i] |= TAP; }
+                    pays.push(ns);
+                } else if ctx.upkeep_lands {
+                    // --upkeepLands: Peat Bog (a depletion counter for two, one is lost), Ebon Stronghold (tapped for one) and
+                    // Phyrexian Tower (a creature sacrificed for two; Rograkh then has to be recast) pay in the upkeep too
+                    let x = (c >> 10) as i32;
+                    if DEPL_COL[pk as usize] as i32 & col != 0 && x > 0 {
+                        let mut ns = *s;
+                        if x == 1 { ns.bf.remove(i); gy_add(&mut ns, ctx, 1); } else { ns.bf[i] = pk as u16 | TAP | (((x - 1) as u16) << 10); }
+                        pays.push(ns);
+                    } else if SACL_COL[pk as usize] as i32 & col != 0 {
+                        let mut ns = *s; ns.bf[i] |= TAP; pays.push(ns);
+                    } else if pk == TOWER && col == B as i32 {
+                        let mut seen_k: Vec<u8> = Vec::new();
+                        for j in 0..s.bf.len() {
+                            let kk = (s.bf[j] & 255) as u8;
+                            if kt(kk) & T_CRE == 0 || seen_k.contains(&kk) { continue; }
+                            seen_k.push(kk);
+                            let mut n2 = *s; n2.bf[i] |= TAP; remove_perm(&mut n2, j);
+                            pays.push(n2);
+                        }
+                    }
+                }
+                if pays.is_empty() { continue; }
+                seen.push(c);
+                for mut ns in pays {
+                    rm_hand(&mut ns, k);
+                    ns.top = if k == VAMP { W_ANY } else { W_IS } as i32;
+                    let mut a = Act::new(AT::Tutor, Cls::Tut, k as i32, ns);
+                    a.mk = ns.top; a.up = true; a.lib = true;
+                    out.push(a);
+                }
             }
         }
     }
@@ -145,6 +175,7 @@ fn rit_out(a: &mut St, k: u8, mult: i32, ctx: &Ctx) {
             let mut i = a.bf.len();
             while i > 0 { i -= 1; if kt((a.bf[i] & 255) as u8) & T_LAND != 0 { a.bf.remove(i); n += 1; } }
             a.pool[2] += n;
+            gy_add(a, ctx, n);
         }
         _ => {}
     }
@@ -169,6 +200,7 @@ struct Gen<'a> {
     has_city: bool,
     has_led: bool,
     has_opal: bool,
+    rog_on: bool,
     cmd_on: bool,
     /// Vexing Bauble is in play: nothing can be cast for free
     bauble_on: bool,
@@ -199,6 +231,7 @@ impl<'a> Gen<'a> {
             let mut ns = *self.s;
             ns.pool = *p;
             self.take(&mut ns, k, via);
+            if kt(k) & (T_INST | T_SORC) != 0 { gy_add(&mut ns, ctx, 1); } // a spent instant or sorcery
             if self.has_birgi { ns.pool[4] += 1; }
             res.push(ns);
         }
@@ -219,6 +252,7 @@ impl<'a> Gen<'a> {
             let mut a = *ns;
             a.pool = *p;
             rm_hand(&mut a, OFFER); rm_hand(&mut a, f);
+            gy_add(&mut a, ctx, 2);
             a.bf.push(TREASURE as u16); a.bf.push(TREASURE as u16);
             if self.has_birgi { a.pool[4] += 2; }
             a.rider = f;
@@ -234,6 +268,7 @@ impl<'a> Gen<'a> {
             let mut a = *s;
             a.pool = *p;
             rm_hand(&mut a, OFFER); rm_hand(&mut a, k);
+            gy_add(&mut a, ctx, 2);
             a.bf.push(TREASURE as u16); a.bf.push(TREASURE as u16);
             if self.has_birgi { a.pool[4] += 2; }
             normalize(&mut a, ctx);
@@ -255,7 +290,8 @@ impl<'a> Gen<'a> {
                 let mut ns = *s;
                 self.take(&mut ns, k, via);
                 ns.taken.ins_sorted(d);
-                if self.has_city { let i = find_perm(&ns, CITY); remove_perm(&mut ns, i as usize); }
+                gy_add(&mut ns, ctx, 1); // the fetch land
+                if self.has_city { let i = find_perm(&ns, CITY); remove_perm(&mut ns, i as usize); gy_add(&mut ns, ctx, 1); }
                 ns.bf.push(d as u16); ns.land = 1; normalize(&mut ns, ctx);
                 self.a_land.push(Act::new(AT::Land, Cls::Land, k as i32, ns).via(via).x(d as i32).lib(true));
             }
@@ -263,9 +299,11 @@ impl<'a> Gen<'a> {
         }
         let mut ns = *s;
         self.take(&mut ns, k, via);
-        if self.has_city { let i = find_perm(&ns, CITY); remove_perm(&mut ns, i as usize); }
+        if self.has_city { let i = find_perm(&ns, CITY); remove_perm(&mut ns, i as usize); gy_add(&mut ns, ctx, 1); }
         let code = if DEPL_COL[k as usize] != 0 { k as u16 | (2 << 10) | if ctx.tapped_lands & 1 != 0 { TAP } else { 0 } }
-            else if ENTERS_TAPPED[k as usize] != 0 && (SACL_COL[k as usize] == 0 || ctx.tapped_lands & 2 != 0) { k as u16 | TAP } else { k as u16 };
+            else if ENTERS_TAPPED[k as usize] != 0 && (SACL_COL[k as usize] == 0 || ctx.tapped_lands & 2 != 0) { k as u16 | TAP }
+            // Mistrise Village enters tapped unless we control a Mountain
+            else if k == VILLAGE && !s.bf.iter().any(|&c| { let x = (c & 255) as u8; x == DUAL_BR || x == DUAL_UR || x == ISLT_UR }) { k as u16 | TAP } else { k as u16 };
         ns.bf.push(code); ns.land = 1; normalize(&mut ns, ctx);
         self.a_land.push(Act::new(AT::Land, Cls::Land, k as i32, ns).via(via).lib(via != 0));
     }
@@ -282,6 +320,7 @@ impl<'a> Gen<'a> {
                 let mut ns = *s;
                 self.take(&mut ns, k, via);
                 rm_hand(&mut ns, x); ns.bf.push(DIAMOND as u16);
+                gy_add(&mut ns, ctx, 1); // the land discarded
                 if self.has_birgi { ns.pool[4] += 1; }
                 normalize(&mut ns, ctx);
                 self.a_free.push(Act::new(AT::Cast, if n_lands >= 2 { Cls::Free } else { Cls::FreeX }, k as i32, ns).via(via).x(x as i32).lib(via != 0));
@@ -328,6 +367,7 @@ impl<'a> Gen<'a> {
                 seen.push(kk);
                 let mut b2 = *base;
                 rm_hand(&mut b2, FLARE); remove_perm(&mut b2, i);
+                gy_add(&mut b2, ctx, 1);
                 if self.has_birgi && kk != BIRGI { b2.pool[4] += 1; }
                 rit_out(&mut b2, k, 2, ctx); normalize(&mut b2, ctx);
                 let mut act = Act::new(AT::Cast, Cls::Rit, k as i32, b2).via(via).lib(via != 0);
@@ -339,12 +379,14 @@ impl<'a> Gen<'a> {
     fn push_tutor(&mut self, ctx: &Ctx, base: &mut St, k: u8, via: i32, hellbent: bool) {
         if k == PACT || k == CONSULT { base.dug = 1; }
         let rk = if k == PACT && ctx.pact_risk { 1 } else { 0 };
+        // --consultSafe: the card Demonic Consultation names can only be Necropotence or a piece of the natural Breach line
+        let w = if k == CONSULT && ctx.consult_safe { W_CS } else { W_ANY };
         if !hellbent || (base.hand.is_empty() && base.unk == 0) {
             let mut a = *base;
-            a.hand.ins_sorted(W_ANY);
+            a.hand.ins_sorted(w);
             normalize(&mut a, ctx);
             let mut act = Act::new(AT::Tutor, Cls::Tut, k as i32, a).via(via).lib(true);
-            act.mk = W_ANY as i32; act.rk = rk;
+            act.mk = w as i32; act.rk = rk;
             self.a_tut.push(act);
         }
         if self.has_led && k != GAMBLE && (k != INTENT || ctx.intent_led) { // hold priority, crack LED in response, tutor resolves into an empty hand
@@ -354,10 +396,11 @@ impl<'a> Gen<'a> {
                     let mut a2 = *base;
                     a2.bf.remove(li as usize);
                     if ctx.rean && a2.hand.contains(&GRISEL) { a2.gy = 1; }
-                    a2.hand = Hand::from_slice(&[W_ANY]); a2.unk = 0; a2.pool[c as usize] += 3;
+                    let n = 1 + a2.hand.len() as i32 + a2.unk; gy_add(&mut a2, ctx, n); // the Diamond and the hand it discards
+                    a2.hand = Hand::from_slice(&[w]); a2.unk = 0; a2.pool[c as usize] += 3;
                     normalize(&mut a2, ctx);
                     let mut act = Act::new(AT::Tutor, Cls::Tut, k as i32, a2).via(via).lib(true);
-                    act.mk = W_ANY as i32; act.led = c as i32; act.rk = rk;
+                    act.mk = w as i32; act.led = c as i32; act.rk = rk;
                     self.a_tut.push(act);
                 }
             }
@@ -373,6 +416,114 @@ impl<'a> Gen<'a> {
             normalize(&mut ns, ctx);
             self.a_rock.push(Act::new(AT::Cast, if k == VART2 || k == GRID || k == BAUBLE || k == FLAIL { Cls::FreeX } else { Cls::Rock }, k as i32, ns).via(via).lib(via != 0));
         }
+    }
+    /// The natural Underworld Breach win, which needs no Griselbrand. From this position (main phase): cast Underworld
+    /// Breach ({1}{R}; or Beseech the Mirror, bargained, casts it for free), cast Lion's Eye Diamond if it is not on the
+    /// battlefield yet, and once Breach has resolved crack the Diamond: the hand is discarded and UUU floats. Brain Freeze,
+    /// in hand until then, is cast from the graveyard with that mana, and from there the Diamond and Brain Freeze are cast
+    /// again and again by escape (each time with three other graveyard cards exiled): the loop nets mana and mills the
+    /// library, and Mnemonic Betrayal or Praetor's Grasp casts an opposing Thassa's Oracle. The attempt is the Breach spell.
+    /// Needs, once the Diamond is cracked: `breach_fuel` (6) graveyard cards besides the Diamond and Brain Freeze (St::gyn
+    /// plus the discarded hand), and a finisher still in the library or in hand (a finisher in hand is discarded with the
+    /// rest but kept for the end, so it is not counted as fuel when none is left in the library).
+    fn breach_win(&self, ctx: &mut Ctx) -> Option<Act> {
+        let s = self.s;
+        let hand = &s.hand;
+        let cnt = |k: u8| hand.iter().filter(|&&x| x == k).count() as i32;
+        let (n_any, n_is, n_cs) = (cnt(W_ANY), cnt(W_IS), cnt(W_CS));
+        let fin_lib = lib_avail(s, ctx, BETRAYAL) || lib_avail(s, ctx, GRASP);
+        if !fin_lib && cnt(BETRAYAL) + cnt(GRASP) == 0 { return None; }
+        let (av_breach, av_led, av_bf, av_bes) = (lib_avail(s, ctx, BREACH), lib_avail(s, ctx, LED), lib_avail(s, ctx, BFREEZE), lib_avail(s, ctx, BESEECH));
+        // Breach: (the card itself (0) or the wildcard it was taken through, cast by Beseech the Mirror?)
+        let mut b_src: Vec<(i32, bool)> = Vec::new();
+        if hand.contains(&BREACH) { b_src.push((0, false)); }
+        if av_breach && n_any > 0 { b_src.push((W_ANY as i32, false)); }
+        if av_breach && n_cs > 0 { b_src.push((W_CS as i32, false)); }
+        if av_breach && s.dug == 0 { // Beseech the Mirror bargained finds Breach (mana value 2) and casts it for free
+            if hand.contains(&BESEECH) { b_src.push((0, true)); }
+            if av_bes && n_is > 0 { b_src.push((W_IS as i32, true)); }
+            if av_bes && n_any > 0 { b_src.push((W_ANY as i32, true)); }
+        }
+        // Lion's Eye Diamond: on the battlefield (-1), in hand (0), or a wildcard
+        let mut l_src: Vec<i32> = Vec::new();
+        if find_perm(s, LED) >= 0 { l_src.push(-1); }
+        if hand.contains(&LED) { l_src.push(0); }
+        if av_led && n_any > 0 { l_src.push(W_ANY as i32); }
+        if av_led && n_cs > 0 { l_src.push(W_CS as i32); }
+        // Brain Freeze: in hand (0), or a wildcard
+        let mut f_src: Vec<i32> = Vec::new();
+        if hand.contains(&BFREEZE) { f_src.push(0); }
+        if av_bf && n_is > 0 { f_src.push(W_IS as i32); }
+        if av_bf && n_any > 0 { f_src.push(W_ANY as i32); }
+        if av_bf && n_cs > 0 { f_src.push(W_CS as i32); }
+        if b_src.is_empty() || l_src.is_empty() || f_src.is_empty() { return None; }
+        let rog_on = self.rog_on;
+        for &(bv, bes) in &b_src {
+            for &lv in &l_src {
+                for &fv in &f_src {
+                    let used = |w: u8| [bv, lv, fv].iter().filter(|&&v| v == w as i32).count() as i32; // one card per wildcard
+                    if used(W_ANY) > n_any || used(W_IS) > n_is || used(W_CS) > n_cs { continue; }
+                    // every card left in hand is discarded by the Diamond; the ones that leave it for the line are Breach (or
+                    // Beseech), Brain Freeze, and the Diamond unless it is on the battlefield. Beseech itself goes to the graveyard.
+                    let mut fuel = s.gyn + hand.len() as i32 + s.unk - 2 - if lv >= 0 { 1 } else { 0 } + if bes { 1 } else { 0 };
+                    if !fin_lib { fuel -= 1; }
+                    if fuel < ctx.breach_fuel { continue; }
+                    let rm1 = if bv != 0 { bv } else if bes { BESEECH as i32 } else { BREACH as i32 };
+                    let rm2 = if fv != 0 { fv } else { BFREEZE as i32 };
+                    let mut unc: u16 = 0;
+                    let mut bk: u16;
+                    if bes {
+                        // something to bargain other than the Diamond: Vexing Bauble when it is in play (else it counters the
+                        // free Breach), then a permanent we lose nothing by, then a Petal / Treasure (one mana less for a paid
+                        // counter), Defense Grid, and last Silas (a commander less for Fierce Guardianship)
+                        let wp = ctx.memo.pay(&s.pool, self.red(BESEECH), 0, 3, 0);
+                        if wp.is_empty() { continue; }
+                        let (mut keep, mut shot, mut grid, mut cre) = (false, false, false, false);
+                        for &c in s.bf.iter() {
+                            let kk = (c & 255) as u8;
+                            let t = kt(kk);
+                            if t & (T_ART | T_ENCH | T_TOK) == 0 || kk == LED { continue; }
+                            if t & T_CRE != 0 { cre = true; } else if kk == PETAL || kk == TREASURE { shot = true; } else if kk == GRID { grid = true; } else { keep = true; }
+                        }
+                        if self.bauble_on {
+                            let mut b2 = s.bf;
+                            b2.remove(find_perm(s, BAUBLE) as usize);
+                            bk = backup_mask(&mut ctx.memo, hand, &b2, rm1, rm2, &wp, self.cmd_on, false);
+                        } else if keep || shot || grid {
+                            bk = backup_mask(&mut ctx.memo, hand, &s.bf, rm1, rm2, &wp, self.cmd_on, !keep && shot);
+                            if !keep && !shot { bk &= !P_GRID; }
+                        } else if cre {
+                            bk = backup_mask(&mut ctx.memo, hand, &s.bf, rm1, rm2, &wp, rog_on, false);
+                        } else { continue; }
+                    } else {
+                        // with Vexing Bauble in play a mana is kept to sacrifice it once Breach has resolved: the Diamond is
+                        // cast for no mana, and so is its escape
+                        let gen = self.red(BREACH) + if self.bauble_on { 1 } else { 0 };
+                        let mut wp = ctx.memo.pay(&s.pool, gen, 0, 0, 1);
+                        if wp.is_empty() { continue; }
+                        // Mistrise Village ({U}, T: the next spell cannot be countered); Boseiju only covers instants and sorceries
+                        if ctx.has[VILLAGE as usize] != 0 && s.bf.iter().any(|&p| (p & 255) as u8 == VILLAGE && p & TAP == 0) {
+                            let p = ctx.memo.pay(&s.pool, gen, 1, 0, 1);
+                            if !p.is_empty() { wp = p; unc = P_UNC; }
+                        }
+                        bk = backup_mask(&mut ctx.memo, hand, &s.bf, rm1, rm2, &wp, self.cmd_on, false);
+                    }
+                    bk = spell_only(bk, hand, BREACH); // Overmaster only covers instants and sorceries
+                    // Force of Will, Misdirection and Disrupting Shoal exile a blue card to be cast, Commandeer two: cards that
+                    // would have been fuel. They only count as backup when the line still has enough without them.
+                    if fuel < ctx.breach_fuel + 1 { bk &= !(P_FOW | P_MISDIR | P_SHOAL); }
+                    if fuel < ctx.breach_fuel + 2 { bk &= !P_CMDR; }
+                    bk |= unc;
+                    if (bk_level(bk) as i32 >= ctx.need_backup && ctx.need_backup < 3) || (ctx.need_backup == 3 && unc != 0) {
+                        let mut a = Act::win(if bes { BESEECH } else { BREACH } as i32, bv, bk);
+                        if bes { a.x = BREACH as i32; }
+                        a.k2 = BFREEZE as i32; a.via2 = fv; a.via3 = lv; a.fuel = fuel;
+                        return Some(a);
+                    }
+                }
+            }
+        }
+        None
     }
 }
 
@@ -415,7 +566,7 @@ fn expand_main(s: &St, ctx: &mut Ctx, target: i32) -> Vec<Act> {
     }
     let mut out: Vec<Act> = vtake(ctx);
     let mut g = Gen {
-        s, has_geist, has_birgi, has_city, has_led, has_opal, cmd_on: rog_on || sil_on, bauble_on, shop_idx, shop_left, flare_in_hand: hand.contains(&FLARE) && !bauble_on,
+        s, has_geist, has_birgi, has_city, has_led, has_opal, rog_on, cmd_on: rog_on || sil_on, bauble_on, shop_idx, shop_left, flare_in_hand: hand.contains(&FLARE) && !bauble_on,
         a_land: vtake(ctx), a_free: vtake(ctx), a_rock: vtake(ctx), a_rit: vtake(ctx), a_mana: vtake(ctx), a_tut: vtake(ctx), a_charge: vtake(ctx),
     };
 
@@ -459,10 +610,16 @@ fn expand_main(s: &St, ctx: &mut Ctx, target: i32) -> Vec<Act> {
         if k as i32 == last { continue; }
         last = k as i32;
         if k == W_ANY || k == W_IS || k == W_SO { for &x in ctx.wt(k) { if lib_avail(s, ctx, x) { cands.push((x, k as i32)); } } }
+        // the card Demonic Consultation named under --consultSafe: only Necropotence as the attempt itself here (the Breach
+        // pieces are taken in breach_win); it is never anything else, so the line cannot use it for a polymorph
+        else if k == W_CS { if ctx.is_win[NECRO as usize] != 0 && lib_avail(s, ctx, NECRO) { cands.push((NECRO, k as i32)); } }
         else { cands.push((k, 0)); }
     }
     let cmd_on = rog_on || sil_on;
-    // ---- win checks first
+    // ---- win checks first: the natural Breach win (it needs no Griselbrand, so it is taken first), then the others
+    if ctx.breach {
+        if let Some(a) = g.breach_win(ctx) { return vec![a]; }
+    }
     for &(k, via) in &cands {
         if ctx.is_win[k as usize] != 0 {
             if k == NECRO && ctx.no_necro { continue; }
@@ -475,10 +632,26 @@ fn expand_main(s: &St, ctx: &mut Ctx, target: i32) -> Vec<Act> {
             // with Vexing Bauble in play a mana has to be left to sacrifice it once Griselbrand is there, or the free spells
             // that win from him are countered (Necropotence does not need them this turn)
             let sac = if bauble_on && k != NECRO { 1 } else { 0 };
-            let wp = ctx.memo.pay(&s.pool, g.red(k) + sac, c[1] as i32, c[2] as i32, c[3] as i32);
+            let gen = g.red(k) + sac;
+            let mut wp = ctx.memo.pay(&s.pool, gen, c[1] as i32, c[2] as i32, c[3] as i32);
+            // The attempt cannot be countered when Boseiju's own mana pays part of an instant or sorcery (it is still untapped:
+            // one generic less from the pool), or when Mistrise Village is untapped with {U} to spare for its ability.
+            let mut unc: u16 = 0;
+            if ctx.has[BOSEIJU as usize] != 0 || ctx.has[VILLAGE as usize] != 0 {
+                let open = |x: u8| bf.iter().any(|&p| (p & 255) as u8 == x && p & TAP == 0);
+                if kt(k) & (T_INST | T_SORC) != 0 && gen >= 1 && open(BOSEIJU) {
+                    let p = ctx.memo.pay(&s.pool, gen - 1, c[1] as i32, c[2] as i32, c[3] as i32);
+                    if !p.is_empty() { wp = p; unc = P_UNC; }
+                }
+                if unc == 0 && open(VILLAGE) {
+                    let p = ctx.memo.pay(&s.pool, gen, c[1] as i32 + 1, c[2] as i32, c[3] as i32);
+                    if !p.is_empty() { wp = p; unc = P_UNC; }
+                }
+            }
             if !wp.is_empty() {
-                let bk = if led_gy { 0 } else { backup_mask(&mut ctx.memo, &s.hand, &s.bf, if via != 0 { via } else { k as i32 }, -1, &wp, cmd_on, false) };
-                if bk_level(bk) as i32 >= ctx.need_backup { let mut a = Act::win(k as i32, via, bk); a.led_gy = led_gy; return vec![a]; }
+                let bk = unc | if led_gy { 0 } else { spell_only(backup_mask(&mut ctx.memo, &s.hand, &s.bf, if via != 0 { via } else { k as i32 }, -1, &wp, cmd_on, false), &s.hand, k) };
+                // need_backup 3: only a line whose attempt cannot be countered will do (see find_best)
+                if (bk_level(bk) as i32 >= ctx.need_backup && ctx.need_backup < 3) || (ctx.need_backup == 3 && unc != 0) { let mut a = Act::win(k as i32, via, bk); a.led_gy = led_gy; return vec![a]; }
             }
         } else if ctx.wheel_goal && IS_WHEEL[k as usize] != 0 && via == 0 { // only while asking "can this hand cast a wheel?" (mulligan option)
             let c = KC[k as usize];
@@ -509,6 +682,7 @@ fn expand_main(s: &St, ctx: &mut Ctx, target: i32) -> Vec<Act> {
                     b2.remove(find_perm(s, BAUBLE) as usize);
                     bk = backup_mask(&mut ctx.memo, &s.hand, &b2, if via != 0 { via } else { BESEECH as i32 }, -1, &wp, cmd_on, false);
                 }
+                bk = spell_only(bk, &s.hand, NECRO); // Overmaster would cover Beseech the Mirror, not the spell it casts
                 if (bk_level(bk) as i32) < ctx.need_backup { break; }
                 let mut a = Act::win(BESEECH as i32, via, bk);
                 a.x = x as i32;
@@ -543,6 +717,7 @@ fn expand_main(s: &St, ctx: &mut Ctx, target: i32) -> Vec<Act> {
 
     let mut real_land_playable = false;
     for &(k, via) in &cands {
+        if via == W_CS as i32 { continue; } // Consultation's card is only ever the attempt
         let red = g.red(k);
         if kt(k) & T_LAND != 0 {
             let before = g.a_land.len();
@@ -643,14 +818,14 @@ fn expand_main(s: &St, ctx: &mut Ctx, target: i32) -> Vec<Act> {
             ENTOMB | BURIED => { // Griselbrand from the library to the graveyard; the library is shuffled
                 if !ctx.rean || s.gy != 0 || s.top != -1 || s.dug != 0 || !lib_avail(s, ctx, GRISEL) { continue; }
                 for mut ns in g.cast_k(ctx, k, via) {
-                    ns.taken.ins_sorted(GRISEL); ns.gy = 1; normalize(&mut ns, ctx);
+                    ns.taken.ins_sorted(GRISEL); ns.gy = 1; gy_add(&mut ns, ctx, 1); normalize(&mut ns, ctx);
                     g.a_rit.push(Act::new(AT::Entomb, Cls::Rit, k as i32, ns).via(via).lib(true));
                 }
             }
             LOOTING | STUDY => { // with Griselbrand in hand: draw two, discard him and one more card (to the planner, one of the two it drew)
                 if !ctx.rean || via != 0 || !hand.contains(&GRISEL) { continue; }
                 for mut ns in g.cast_k(ctx, k, via) {
-                    rm_hand(&mut ns, GRISEL); ns.gy = 1; ns.unk += 1; normalize(&mut ns, ctx);
+                    rm_hand(&mut ns, GRISEL); ns.gy = 1; ns.unk += 1; gy_add(&mut ns, ctx, 2); normalize(&mut ns, ctx);
                     g.a_rit.push(Act::new(AT::Loot, Cls::Rit, k as i32, ns).lib(true));
                 }
             }
@@ -678,6 +853,8 @@ fn expand_main(s: &St, ctx: &mut Ctx, target: i32) -> Vec<Act> {
             }
             CONSULT | DT | PACT | GRIMTUT => {
                 if k == CONSULT && ctx.risk < 1 { continue; }
+                // --consultSafe: only for a card whose line does not need Griselbrand afterwards, and one is still in the library
+                if k == CONSULT && ctx.consult_safe && !ctx.wt_cs.iter().any(|&x| lib_avail(s, ctx, x)) { continue; }
                 if s.top != -1 || s.dug != 0 { continue; }
                 if k == PACT && ctx.pact_risk && ctx.risk < 1 { continue; } // it may exile Griselbrand on the way down, which loses the game
                 for mut base in g.cast_k(ctx, k, via) { g.push_tutor(ctx, &mut base, k, via, false); }
@@ -723,6 +900,7 @@ fn expand_main(s: &St, ctx: &mut Ctx, target: i32) -> Vec<Act> {
             g.a_rock.push(Act::new(AT::Cast, Cls::FreeX, SILAS as i32, ns));
         }
     }
+    let mut a_late: Vec<Act> = Vec::new();
     // ---- permanents with explicit (one-shot or modal) abilities
     for i in 0..bf.len() {
         let c = bf[i];
@@ -732,7 +910,7 @@ fn expand_main(s: &St, ctx: &mut Ctx, target: i32) -> Vec<Act> {
         let x = (c >> 10) as i32;
         match k {
             PETAL | TREASURE => {
-                let mut ns = *s; ns.bf.remove(i); ns.pool[7] += 1; normalize(&mut ns, ctx);
+                let mut ns = *s; ns.bf.remove(i); ns.pool[7] += 1; if k == PETAL { gy_add(&mut ns, ctx, 1); } normalize(&mut ns, ctx);
                 g.a_mana.push(Act::new(AT::Mana, Cls::Mana, k as i32, ns));
             }
             VAULT | MONOLITH | BASALT => {
@@ -752,14 +930,18 @@ fn expand_main(s: &St, ctx: &mut Ctx, target: i32) -> Vec<Act> {
                     }
                 }
             }
-            SPIRE => { // still untapped: we control no artifact, so it makes colourless only
+            SPIRE | ENCAMP => { // still untapped: we control no artifact (Holdout Settlement: no untapped creature), so it makes colourless only
                 if !tapped { let mut ns = *s; ns.bf[i] |= TAP; ns.pool[0] += 1; g.a_mana.push(Act::new(AT::Mana, Cls::Mana, k as i32, ns)); }
+            }
+            // Tapped for plain mana only as a last resort: left untapped they make the attempt uncounterable (see the win checks)
+            BOSEIJU | VILLAGE => {
+                if !tapped { let mut ns = *s; ns.bf[i] |= TAP; ns.pool[if k == VILLAGE { 1 } else { 0 }] += 1; a_late.push(Act::new(AT::Mana, Cls::Mana, k as i32, ns)); }
             }
             VEIN => {
                 if !tapped {
                     let mut ns = *s; ns.bf[i] |= TAP; ns.pool[0] += 1;
                     g.a_mana.push(Act::new(AT::Mana, Cls::Mana, k as i32, ns));
-                    let mut n2 = *s; n2.bf.remove(i); n2.pool[0] += 2;
+                    let mut n2 = *s; n2.bf.remove(i); n2.pool[0] += 2; gy_add(&mut n2, ctx, 1);
                     g.a_mana.push(Act::new(AT::Mana, Cls::Mana, k as i32, n2).x(1));
                 }
             }
@@ -768,7 +950,7 @@ fn expand_main(s: &St, ctx: &mut Ctx, target: i32) -> Vec<Act> {
                     let col = SACL_COL[k as usize] as usize;
                     let mut ns = *s; ns.bf[i] |= TAP; ns.pool[col] += 1;
                     g.a_mana.push(Act::new(AT::Mana, Cls::Mana, k as i32, ns));
-                    let mut n2 = *s; n2.bf.remove(i); n2.pool[col] += 2;
+                    let mut n2 = *s; n2.bf.remove(i); n2.pool[col] += 2; gy_add(&mut n2, ctx, 1);
                     g.a_mana.push(Act::new(AT::Mana, Cls::Mana, k as i32, n2).x(1));
                 }
             }
@@ -784,7 +966,7 @@ fn expand_main(s: &St, ctx: &mut Ctx, target: i32) -> Vec<Act> {
             NEEDLE | DEPL_B | DEPL_U => {
                 if !tapped && x > 0 {
                     let mut ns = *s; ns.pool[DEPL_COL[k as usize] as usize] += 2;
-                    if x == 1 { ns.bf.remove(i); } else { ns.bf[i] = k as u16 | TAP | (((x - 1) as u16) << 10); }
+                    if x == 1 { ns.bf.remove(i); gy_add(&mut ns, ctx, 1); } else { ns.bf[i] = k as u16 | TAP | (((x - 1) as u16) << 10); }
                     g.a_mana.push(Act::new(AT::Mana, Cls::Mana, k as i32, ns));
                 }
             }
@@ -814,6 +996,7 @@ fn expand_main(s: &St, ctx: &mut Ctx, target: i32) -> Vec<Act> {
                 for col in [B, U, R] {
                     let mut ns = *s; ns.bf.remove(i);
                     if ctx.rean && hand.contains(&GRISEL) { ns.gy = 1; }
+                    gy_add(&mut ns, ctx, 1 + hand.len() as i32 + s.unk); // the Diamond and the hand it discards
                     ns.hand.clear(); ns.unk = 0; ns.pool[col as usize] += 3; normalize(&mut ns, ctx);
                     g.a_mana.push(Act::new(AT::Led, Cls::Mana, k as i32, ns).x(col as i32));
                 }
@@ -877,7 +1060,7 @@ fn expand_main(s: &St, ctx: &mut Ctx, target: i32) -> Vec<Act> {
             STAR => { // {1},{T}, sacrifice: one mana of any colour (the card it draws is not modelled)
                 let pools = ctx.memo.pay(&s.pool, 1, 0, 0, 0);
                 for p in pools.iter() {
-                    let mut ns = *s; ns.pool = *p; ns.bf.remove(i); ns.pool[7] += 1;
+                    let mut ns = *s; ns.pool = *p; ns.bf.remove(i); ns.pool[7] += 1; gy_add(&mut ns, ctx, 1);
                     g.a_mana.push(Act::new(AT::Filter, Cls::Mana, k as i32, ns));
                 }
             }
@@ -920,6 +1103,7 @@ fn expand_main(s: &St, ctx: &mut Ctx, target: i32) -> Vec<Act> {
     out.append(&mut g.a_rit);
     out.append(&mut g.a_mana);
     for a in &g.a_tut { if n_gam == 0 || a.k != GAMBLE as i32 || a.via != 0 { out.push(*a); } }
+    out.append(&mut a_late);
     for v in [g.a_land, g.a_free, g.a_rock, g.a_rit, g.a_mana, g.a_tut, g.a_charge] { vgive(ctx, v); }
     if ctx.offer_on { for a in out.iter_mut() { if a.s.rider != 0 { a.offer = a.s.rider as i32; a.s.rider = 0; } } }
     out

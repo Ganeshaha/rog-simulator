@@ -22,7 +22,8 @@ in the games where the changed cards mattered. That is why differences of a tent
 | `10_opponents` | How often do three Blue Farm decks have a free counterspell? | 47% of the time on turn 1, 46% on turn 2. A score built on that replaces "an unprotected attempt counts half". |
 | `11_resolve_search` | Best list by attempts that *resolve* against those three decks | Four swaps from the 32-land start; ahead of the earlier lists by 0.2 to 0.3 points on this score, behind them when backup counts for less. |
 | `12_variants` | What if a whole package goes (the Necropotence line, reanimation, the risky tutors, all protection)? And is Serum Powder worth its slot? | Necropotence -4.6 points, protection -9.8, reanimation -0.3, risky tutors -0.2. Serum Powder stays: +0.2 to +0.3 over the best other card. |
-| `13_win_rate` | How many games does the list win against a pod? | About 33% against three Blue Farm decks in this model (23% to 44%), about 43% with one of them replaced by a deck that never interacts. The three searched lists tie. |
+| `13_win_rate` | How many games does the list win against a pod? | About 31% against three Blue Farm decks in this model (22% to 42%), about 41% with one of them replaced by a deck that never interacts. The three searched lists tie. |
+| `14_card_scan` | Did the searches miss a card? Every legal card read, the promising ones measured. | Nothing makes the attempt faster or safer (Boseiju, Mistrise Village, Overmaster and the tap-a-creature lands were added to the engine and do not make it). Burnt Offering and Mox Opal make a resolved Griselbrand win on the spot in 79% of games instead of 72%: about +0.5 points of win rate. |
 | `summary` | Every stage's list on the same games, for the deck lab's first page | `lists/*.json`, read by `tools/build_findings.js`. |
 
 ## Reading the result files

@@ -1,0 +1,100 @@
+# source: https://edhtop16.com/tournament/seaedh-22/decklist/rkpZ7dkguROsX5XlHWDC3RpXDyx1
+# event: SeaEDH 22 "Judgement Day"; date 2026-05-30; standing 4 of 51; commanders: Rograkh + Tevesh Szat
+1 Aetherflux Reservoir
+1 Agadeem's Awakening // Agadeem, the Undercrypt
+1 Ancient Tomb
+1 Apple of Eden, Isu Relic
+1 Arcane Signet
+1 Arid Mesa
+1 Badlands
+1 Beseech the Mirror
+1 Blackcleave Cliffs
+1 Blood Crypt
+1 Bloodstained Mire
+1 Bolas's Citadel
+1 Burnt Offering
+1 Cabal Ritual
+1 Chrome Mox
+1 City of Traitors
+1 Command Tower
+1 Corpse Dance
+1 Culling the Weak
+1 Curse of Opulence
+1 Cynical Loner
+1 Daretti, Scrap Savant
+1 Dark Ritual
+1 Defense Grid
+1 Deflecting Swat
+1 Demonic Tutor
+1 Diabolic Intent
+1 Dragon's Rage Channeler
+1 Dualcaster Mage
+1 Entomb
+1 Faithless Looting
+1 Fell the Profane // Fell Mire
+1 Fellwar Stone
+1 Final Fortune
+1 Flare of Duplication
+1 Flashback
+1 Gamble
+1 Gemstone Caverns
+1 Goblin Engineer
+1 Goblin Welder
+1 Great Furnace
+1 Grim Monolith
+1 Grinding Station
+1 Guild Artisan
+1 Gwenom, Remorseless
+1 Hexing Squelcher
+1 Hoarding Broodlord
+1 Hope of Ghirapur
+1 Imperial Seal
+1 Jeska's Will
+1 Kuldotha Forgemaster
+1 Lion's Eye Diamond
+1 Lively Dirge
+1 Lotus Petal
+1 Luxury Suite
+1 Mana Confluence
+1 Mana Vault
+1 Marsh Flats
+1 Mount Doom
+1 Mox Amber
+1 Mox Diamond
+1 Mox Opal
+1 Necropotence
+1 Orcish Bowmasters
+1 Ornithopter
+1 Phyrexian Tower
+1 Phyrexian Walker
+1 Pinnacle Monk // Mystic Peak
+1 Polluted Delta
+1 Praetor's Grasp
+1 Pyroblast
+1 Ragavan, Nimble Pilferer
+1 Raucous Theater
+1 Red Elemental Blast
+1 Redirect Lightning
+1 Rite of Flame
+1 Saw in Half
+1 Scalding Tarn
+1 Scheming Symmetry
+1 Sensei's Divining Top
+1 Shallow Grave
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Simian Spirit Guide
+1 Sneak Attack
+1 Sol Ring
+1 Springleaf Drum
+1 Sulfurous Springs
+1 Tainted Pact
+1 The One Ring
+1 Torch the Tower
+1 Underworld Breach
+1 Vampiric Tutor
+1 Vault of Whispers
+1 Verdant Catacombs
+1 Vexing Bauble
+1 Wandering Archaic // Explore the Vastlands
+1 Wishclaw Talisman
+1 Wooded Foothills

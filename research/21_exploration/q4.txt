@@ -1,0 +1,9 @@
+# round 2: around N5a / N5b (less Necropotence mana, more protection and reanimation)
+N6b | N4a | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm;Sulfurous Springs=>Blazemire Verge
+N6c | N4a | Luxury Suite=>Flusterstorm;Rain of Filth=>Swan Song
+N6f | N4a | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm;Thran Quarry=>Swan Song
+N6g | N4a | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm;Gamble=>Swan Song
+N6h | N4a | Luxury Suite=>Animate Dead;Rain of Filth=>Pyroblast
+N6i | N4a | Rain of Filth=>Flusterstorm;Exotic Orchard=>Animate Dead
+N6j | N4a | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm;Goryo's Vengeance=>Swan Song
+N6k | N4a | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm;Dispel=>Proteus Staff

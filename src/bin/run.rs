@@ -171,7 +171,7 @@ fn main() {
     if deck_keys.is_empty() { eprintln!("No such deck (A or B)."); std::process::exit(1); }
     let root = sim::repo_root();
     let db = sim::load_cards();
-    let decks: Vec<Deck> = deck_keys.iter().map(|d| sim::load_deck(&if file_deck.is_some() { std::path::PathBuf::from(d.1) } else { root.join("decks").join(d.1) }, &db).unwrap_or_else(|e| { eprintln!("{e}"); std::process::exit(1) })).collect();
+    let decks: Vec<Deck> = deck_keys.iter().map(|d| sim::load_deck(&if file_deck.is_some() { std::path::PathBuf::from(d.1) } else { root.join("decks").join(d.1) }, &db).unwrap_or_else(|e| { eprintln!("{e}"); std::process::exit(1) }).for_cfg(&cfg)).collect();
     if let Some(t) = pool::opt(&opts, "trace") {
         let t: usize = t.parse().unwrap_or(0);
         for (d, deck) in deck_keys.iter().zip(decks) {

@@ -1,0 +1,6 @@
+# round 6 around N9h: Diabolic Intent's slot (weakest spell in the cut screen), Pathway, one counter for a land
+N10a | N9h | Diabolic Intent=>Swan Song
+N10b | N9h | Diabolic Intent=>Blightstep Pathway
+N10c | N9h | Diabolic Intent=>Luxury Suite
+N10d | N9h | Exotic Orchard=>Blightstep Pathway
+N10f | N9h | Flusterstorm=>Luxury Suite

@@ -1,0 +1,21 @@
+[package]
+name = "rogsim-after"
+version = "0.1.0"
+edition = "2021"
+description = "Rust port of the after-Griselbrand / Necropotence / win-rate analysis scripts"
+
+[lib]
+name = "rogsim_after"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rogsim-after"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+rayon = "1"
+
+[profile.release]
+opt-level = 3
+debug = false

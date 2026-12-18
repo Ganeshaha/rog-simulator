@@ -1,0 +1,9 @@
+# round 5: around N8i (N6b: Ebon Stronghold->Swan Song, Blood Crypt->Rain of Filth)
+N9b | N8i | Exotic Orchard=>Shallow Grave
+N9c | N8i | Dispel=>Shallow Grave
+N9d | N8i | Blackcleave Cliffs=>Shallow Grave
+N9e | N8i | Thran Quarry=>Shallow Grave
+N9h | N6b | Ebon Stronghold=>Shallow Grave;Blood Crypt=>Rain of Filth
+N9j | N8i | Dispel=>Blightstep Pathway
+N9k | N8i | Thran Quarry=>Blightstep Pathway
+N9l | N8i | Goryo's Vengeance=>Shallow Grave

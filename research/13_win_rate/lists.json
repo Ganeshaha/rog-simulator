@@ -7,25 +7,25 @@
   },
   "3farm_removal": {
    "attempt_by_t3": 0.9148,
-   "resolves_by_t3": 0.345415612592097,
-   "griselbrand_resolves": 0.2509886682634367,
+   "resolves_by_t3": 0.3241854037530759,
+   "griselbrand_resolves": 0.22975845942441558,
    "necropotence_resolves": 0.09442694432866032,
-   "won_by_griselbrand": 0.20678721648682305,
+   "won_by_griselbrand": 0.18926280086834857,
    "won_by_necropotence": 0.07082020824649524,
-   "won_early": 0.2776074247333183,
-   "won_later": 0.05236675099263224,
-   "win_rate": 0.3299741757259505
+   "won_early": 0.26008300911484383,
+   "won_later": 0.054065167699753926,
+   "win_rate": 0.3141481768145978
   },
   "2farm_removal": {
    "attempt_by_t3": 0.9148,
-   "resolves_by_t3": 0.4806879816841794,
-   "griselbrand_resolves": 0.35936524567226735,
+   "resolves_by_t3": 0.46043372954328066,
+   "griselbrand_resolves": 0.33911099353136853,
    "necropotence_resolves": 0.1213227360119121,
-   "won_by_griselbrand": 0.2963620496909562,
+   "won_by_griselbrand": 0.27963409765616865,
    "won_by_necropotence": 0.09099205200893408,
-   "won_early": 0.38735410169989026,
-   "won_later": 0.04154496146526565,
-   "win_rate": 0.4288990631651559
+   "won_early": 0.3706261496651027,
+   "won_later": 0.04316530163653755,
+   "win_rate": 0.41379145130164025
   }
  },
  "previous_best": {
@@ -36,25 +36,25 @@
   },
   "3farm_removal": {
    "attempt_by_t3": 0.93353,
-   "resolves_by_t3": 0.3419023155651894,
-   "griselbrand_resolves": 0.2542870903791751,
+   "resolves_by_t3": 0.3202736938432825,
+   "griselbrand_resolves": 0.2326584686572682,
    "necropotence_resolves": 0.08761522518601432,
-   "won_by_griselbrand": 0.20955918278399122,
+   "won_by_griselbrand": 0.191717450754532,
    "won_by_necropotence": 0.06571141888951074,
-   "won_early": 0.2752706016735019,
-   "won_later": 0.05264781475478485,
-   "win_rate": 0.3279184164282868
+   "won_early": 0.25742886964404277,
+   "won_later": 0.054378104492537396,
+   "win_rate": 0.31180697413658015
   },
   "2farm_removal": {
    "attempt_by_t3": 0.93353,
-   "resolves_by_t3": 0.47892383249977977,
-   "griselbrand_resolves": 0.36602151079750145,
+   "resolves_by_t3": 0.45802718704847756,
+   "griselbrand_resolves": 0.34512486534619924,
    "necropotence_resolves": 0.11290232170227832,
-   "won_by_griselbrand": 0.3018010882833948,
+   "won_by_griselbrand": 0.28456160113412154,
    "won_by_necropotence": 0.08467674127670874,
-   "won_early": 0.38647782956010357,
-   "won_later": 0.04168609340001762,
-   "win_rate": 0.4281639229601212
+   "won_early": 0.3692383424108303,
+   "won_later": 0.043357825036121796,
+   "win_rate": 0.4125961674469521
   }
  },
  "fast": {
@@ -65,25 +65,25 @@
   },
   "3farm_removal": {
    "attempt_by_t3": 0.93247,
-   "resolves_by_t3": 0.3423824897902731,
-   "griselbrand_resolves": 0.25441222264914254,
+   "resolves_by_t3": 0.32074513466922033,
+   "griselbrand_resolves": 0.2327748675280898,
    "necropotence_resolves": 0.08797026714113053,
-   "won_by_griselbrand": 0.20964617631090043,
+   "won_by_griselbrand": 0.1918063739881906,
    "won_by_necropotence": 0.06597770035584789,
-   "won_early": 0.2756238766667483,
-   "won_later": 0.05260940081677815,
-   "win_rate": 0.3282332774835265
+   "won_early": 0.2577840743440385,
+   "won_later": 0.05434038922646238,
+   "win_rate": 0.3121244635705009
   },
   "2farm_removal": {
    "attempt_by_t3": 0.93247,
-   "resolves_by_t3": 0.4794799886775523,
-   "griselbrand_resolves": 0.3662550757391939,
+   "resolves_by_t3": 0.45859247519936774,
+   "griselbrand_resolves": 0.34536756226100934,
    "necropotence_resolves": 0.11322491293835842,
-   "won_by_griselbrand": 0.30189819765302106,
+   "won_by_griselbrand": 0.2846769326661625,
    "won_by_necropotence": 0.08491868470376882,
-   "won_early": 0.3868168823567899,
-   "won_later": 0.04164160090579582,
-   "win_rate": 0.42845848326258573
+   "won_early": 0.3695956173699313,
+   "won_later": 0.04331260198405058,
+   "win_rate": 0.41290821935398186
   }
  },
  "no_necro": {
@@ -94,25 +94,25 @@
   },
   "3farm_removal": {
    "attempt_by_t3": 0.8792,
-   "resolves_by_t3": 0.29038975188872485,
-   "griselbrand_resolves": 0.29038975188872485,
+   "resolves_by_t3": 0.26501274545337955,
+   "griselbrand_resolves": 0.26501274545337955,
    "necropotence_resolves": 0,
-   "won_by_griselbrand": 0.23808731816257683,
+   "won_by_griselbrand": 0.2172496143326155,
    "won_by_necropotence": 0.0,
-   "won_early": 0.23808731816257683,
-   "won_later": 0.056768819848902016,
-   "win_rate": 0.29485613801147886
+   "won_early": 0.2172496143326155,
+   "won_later": 0.058798980363729644,
+   "win_rate": 0.27604859469634513
   },
   "2farm_removal": {
    "attempt_by_t3": 0.8792,
-   "resolves_by_t3": 0.42077034052826295,
-   "griselbrand_resolves": 0.42077034052826295,
+   "resolves_by_t3": 0.3959356258809835,
+   "griselbrand_resolves": 0.3959356258809835,
    "necropotence_resolves": 0,
-   "won_by_griselbrand": 0.3452587550124532,
+   "won_by_griselbrand": 0.32486257959024484,
    "won_by_necropotence": 0.0,
-   "won_early": 0.3452587550124532,
-   "won_later": 0.04633837275773896,
-   "win_rate": 0.3915971277701921
+   "won_early": 0.32486257959024484,
+   "won_later": 0.04832514992952132,
+   "win_rate": 0.37318772951976614
   }
  },
  "no_reanimation": {
@@ -123,25 +123,25 @@
   },
   "3farm_removal": {
    "attempt_by_t3": 0.91214,
-   "resolves_by_t3": 0.3467928918741267,
-   "griselbrand_resolves": 0.23713548681433055,
+   "resolves_by_t3": 0.32667427658366743,
+   "griselbrand_resolves": 0.21701687152387128,
    "necropotence_resolves": 0.10965740505979617,
-   "won_by_griselbrand": 0.19939167590607512,
+   "won_by_griselbrand": 0.18246686136395984,
    "won_by_necropotence": 0.08224305379484712,
-   "won_early": 0.28163472970092224,
-   "won_later": 0.05225656865006986,
-   "win_rate": 0.33389129835099207
+   "won_early": 0.26470991515880693,
+   "won_later": 0.05386605787330661,
+   "win_rate": 0.31857597303211355
   },
   "2farm_removal": {
    "attempt_by_t3": 0.91214,
-   "resolves_by_t3": 0.48133948485843286,
-   "griselbrand_resolves": 0.3399987707214045,
+   "resolves_by_t3": 0.46212080110212855,
+   "griselbrand_resolves": 0.3207800869651002,
    "necropotence_resolves": 0.14134071413702837,
-   "won_by_griselbrand": 0.2859579147638749,
+   "won_by_griselbrand": 0.26979071196323295,
    "won_by_necropotence": 0.10600553560277126,
-   "won_early": 0.39196345036664615,
-   "won_later": 0.04149284121132537,
-   "win_rate": 0.4334562915779715
+   "won_early": 0.3757962475660042,
+   "won_later": 0.04303033591182972,
+   "win_rate": 0.4188265834778339
   }
  },
  "no_risky_tutors": {
@@ -152,25 +152,25 @@
   },
   "3farm_removal": {
    "attempt_by_t3": 0.92286,
-   "resolves_by_t3": 0.34179179970085743,
-   "griselbrand_resolves": 0.25679349843345395,
+   "resolves_by_t3": 0.3198790945785706,
+   "griselbrand_resolves": 0.23488079331116712,
    "necropotence_resolves": 0.08499830126740347,
-   "won_by_griselbrand": 0.20537793103583424,
+   "won_by_griselbrand": 0.1878350756176126,
    "won_by_necropotence": 0.0637487259505526,
-   "won_early": 0.2691266569863868,
-   "won_later": 0.0526566560239314,
-   "win_rate": 0.3217833130103182
+   "won_early": 0.2515838015681652,
+   "won_later": 0.054409672433714355,
+   "win_rate": 0.30599347400187954
   },
   "2farm_removal": {
    "attempt_by_t3": 0.92286,
-   "resolves_by_t3": 0.4782786254607942,
-   "griselbrand_resolves": 0.36884542432444545,
+   "resolves_by_t3": 0.45725618784911537,
+   "griselbrand_resolves": 0.3478229867127666,
    "necropotence_resolves": 0.10943320113634876,
-   "won_by_griselbrand": 0.2951493015324159,
+   "won_by_griselbrand": 0.27831625792664905,
    "won_by_necropotence": 0.08207490085226157,
-   "won_early": 0.37722420238467747,
-   "won_later": 0.041737709963136464,
-   "win_rate": 0.41896191234781394
+   "won_early": 0.3603911587789106,
+   "won_later": 0.04341950497207077,
+   "win_rate": 0.40381066375098135
   }
  },
  "all_in": {
@@ -181,25 +181,25 @@
   },
   "3farm_removal": {
    "attempt_by_t3": 0.96027,
-   "resolves_by_t3": 0.24289047121696666,
-   "griselbrand_resolves": 0.1867526446045379,
+   "resolves_by_t3": 0.2223653311852655,
+   "griselbrand_resolves": 0.1662275045728367,
    "necropotence_resolves": 0.05613782661242879,
-   "won_by_griselbrand": 0.15089125918562427,
+   "won_by_griselbrand": 0.13431095456678932,
    "won_by_necropotence": 0.04210336995932159,
-   "won_early": 0.19299462914494586,
-   "won_later": 0.06056876230264267,
-   "win_rate": 0.25356339144758855
+   "won_early": 0.17641432452611092,
+   "won_later": 0.062210773505178764,
+   "win_rate": 0.23862509803128967
   },
   "2farm_removal": {
    "attempt_by_t3": 0.96027,
-   "resolves_by_t3": 0.37732755505957,
-   "griselbrand_resolves": 0.2992133940018534,
+   "resolves_by_t3": 0.35455778973254864,
+   "griselbrand_resolves": 0.2764436286748321,
    "necropotence_resolves": 0.07811416105771658,
-   "won_by_griselbrand": 0.24172623534969928,
+   "won_by_griselbrand": 0.22332845800345494,
    "won_by_necropotence": 0.05858562079328744,
-   "won_early": 0.3003118561429867,
-   "won_later": 0.0498137955952344,
-   "win_rate": 0.35012565173822113
+   "won_early": 0.28191407879674235,
+   "won_later": 0.05163537682139611,
+   "win_rate": 0.3335494556181385
   }
  }
 }

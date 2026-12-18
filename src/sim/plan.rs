@@ -14,7 +14,8 @@ impl Line {
 }
 
 pub fn possible(s: &St, ctx: &Ctx, nn: bool) -> bool {
-    let ok = |k: u8| IS_TUTOR[k as usize] != 0 || (ctx.is_win[k as usize] != 0 && !(nn && k == NECRO)) || (k == ORACLE && ctx.oracle) || k == SHADOW || k == PSTAFF;
+    let ok = |k: u8| IS_TUTOR[k as usize] != 0 || (ctx.is_win[k as usize] != 0 && !(nn && k == NECRO)) || (k == ORACLE && ctx.oracle) || k == SHADOW || k == PSTAFF
+        || (k == BREACH && ctx.breach);
     for &k in s.hand.iter() { if ok(k) { return true; } }
     if s.top != -1 && ok(s.top as u8) { return true; }
     for &c in s.bf.iter() { let k = (c & 255) as u8; if k == WISHCLAW || k == SHADOW || k == PSTAFF { return true; } }
@@ -121,7 +122,7 @@ pub fn find_best(s: &St, ctx: &mut Ctx, max_turn: i32, safe_by: i32) -> Option<L
         for &k in s.hand.iter() { have |= PB[k as usize]; }
         if let Some(f) = &ctx.fut { for &k in f.iter().skip(s.fi as usize) { have |= PB[k as usize]; } }
         // protection that works from the battlefield: Conqueror's Flail may still need equipping
-        for &c in s.bf.iter() { have |= PB[(c & 255) as usize] & (P_GRID | P_BAUBLE | P_FLAIL); }
+        for &c in s.bf.iter() { have |= PB[(c & 255) as usize] & (P_GRID | P_BAUBLE | P_FLAIL | P_UNC); }
         let cur = bk_level(rr.last().bk) as i32;
         let (r_risk, r_necro, r_turn) = (rr.risk, rr.necro, rr.turn);
         let multi = tiers.len() > 1;
@@ -131,6 +132,17 @@ pub fn find_best(s: &St, ctx: &mut Ctx, max_turn: i32, safe_by: i32) -> Option<L
             ctx.need_backup = 0;
             q
         };
+        // Boseiju or Mistrise Village is there (or in hand, or about to be drawn) and the line found does not use it: a line of
+        // the same kind and turn whose attempt cannot be countered comes first, whatever else the first line holds.
+        let mut unc_found = false;
+        if have & P_UNC != 0 && rr.last().bk & P_UNC == 0 {
+            let hit = ctx.budget_hit;
+            if let Some(q) = want(ctx, 3) {
+                if plan_risk(&q) == r_risk && plan_necro(&q) == r_necro { r = Some(mk(q, r_turn)); unc_found = true; }
+            }
+            ctx.budget_hit = hit;
+        }
+        let cur = if unc_found { 2 } else { cur };
         // Both levels would be tried (free backup, then any backup). A line with free backup is also a line with backup,
         // so if the search for any backup finds nothing (within budget) the search for free backup cannot either.
         let mut any: Option<Option<Vec<Act>>> = None; // None: not searched (undefined)
@@ -187,6 +199,7 @@ pub fn resolve_binding(steps: &[Act], i: usize) -> i32 {
         if !in_hand { continue; }
         if a.via == w { return a.k; }
         if a.via2 == w { return a.k2; }
+        if a.via3 == w { return LED as i32; } // the natural Breach win: the Lion's Eye Diamond it casts
         if a.t == AT::Led || a.led != 0 { return -1; }
     }
     -1

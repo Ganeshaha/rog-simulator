@@ -1,0 +1,9 @@
+# P side round 9: the weakest slots of P8d (Diabolic Intent 0.22, Proteus Staff 0.23, Luxury Suite 0.26)
+P9a | P8d | Diabolic Intent=>Blightstep Pathway
+P9b | P8d | Diabolic Intent=>Flusterstorm
+P9c | P8d | Diabolic Intent=>Talisman of Indulgence
+P9d | P8d | Diabolic Intent=>Night's Whisper
+P9e | P8d | Proteus Staff=>Blightstep Pathway
+P9f | P8d | Proteus Staff=>Flusterstorm
+P9g | P8d | Luxury Suite=>Flusterstorm
+P9h | P8d | Diabolic Intent=>Tarnished Citadel

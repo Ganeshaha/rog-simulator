@@ -1,0 +1,6 @@
+N2 research/18_overnight/lists/N2.txt
+N0 research/18_overnight/lists/N0.txt
+P0 research/18_overnight/lists/P0.txt
+P2 research/18_overnight/lists/P2.txt
+N2_nodep_a research/18_overnight/lists/N2_nodep_a.txt
+N2_river_needle research/18_overnight/lists/N2_river_needle.txt

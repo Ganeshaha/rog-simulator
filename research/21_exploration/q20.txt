@@ -1,0 +1,5 @@
+# rerun of the Ad Nauseam lists with convert --adn-fix (Ad Nauseam costs five, no stuck value)
+P8d | P7a | Ebon Stronghold=>Ad Nauseam
+A_Ad_Nauseam | N6b | Ebon Stronghold=>Ad Nauseam
+N11d | N9h | Blackcleave Cliffs=>Ad Nauseam
+N11i | N9h | Diabolic Intent=>Ad Nauseam

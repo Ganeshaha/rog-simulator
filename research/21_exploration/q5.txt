@@ -1,0 +1,8 @@
+# round 2, no-Necropotence side: around P4a + Animate Dead
+P5a | P4a | Jeweled Amulet=>Animate Dead;Dispel=>Necromancy
+P5b | P4a | Jeweled Amulet=>Animate Dead;Dispel=>Diabolic Intent
+P5c | P4a | Jeweled Amulet=>Animate Dead;Sulfurous Springs=>Blazemire Verge
+P5d | P4a | Jeweled Amulet=>Animate Dead;Dwarven Ruins=>Phyrexian Tower
+P5e | P4a | Jeweled Amulet=>Animate Dead;Dispel=>Diabolic Intent;Dwarven Ruins=>Phyrexian Tower;Sulfurous Springs=>Blazemire Verge
+P5f | P4a | Jeweled Amulet=>Animate Dead;Luxury Suite=>Diabolic Intent
+P5g | P4a | Dispel=>Animate Dead;Jeweled Amulet=>Diabolic Intent

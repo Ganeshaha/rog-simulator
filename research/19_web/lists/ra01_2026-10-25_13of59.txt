@@ -1,0 +1,100 @@
+# source: https://edhtop16.com/tournament/battle-by-the-bay-28-cedh-green-bay-wi-usa/decklist/F7xh3p1kpOOGb7PxCkDJNfGqcmj1
+# event: BATTLE BY THE BAY 28 - CEDH - Green Bay, WI USA; date 2026-10-25; standing 13 of 59; commanders: Rograkh + Ardenn
+1 Adaptive Omnitool
+1 Aettir and Priwen
+1 Aggravated Assault
+1 Akiri, Fearless Voyager
+1 Ancient Den
+1 Ancient Tomb
+1 Angel's Grace
+1 Arcane Signet
+1 Archivist of Oghma
+1 Arid Mesa
+1 Armored Skyhunter
+1 Battlefield Forge
+1 Bloodforged Battle-Axe
+1 Bloodstained Mire
+1 Buster Sword
+1 Chrome Mox
+1 City of Brass
+1 City of Traitors
+1 Cloud, Midgar Mercenary
+1 Colossus Hammer
+1 Command Tower
+1 Commander's Plate
+1 Conqueror's Flail
+1 Deflecting Swat
+1 Doc Ock's Tentacles
+1 Eiganjo, Seat of the Empire
+1 Enlightened Tutor
+1 Esper Sentinel
+1 Fighter Class
+1 Final Fortune
+1 Flooded Strand
+1 Forge Anew
+1 Freya Crescent
+1 Gemstone Caverns
+1 Genji Glove
+1 Gleaming Splendor
+1 Grand Abolisher
+1 Great Furnace
+1 Greataxe
+1 Hexing Squelcher
+1 Hulkbuster Armor
+1 Inventory Management
+1 Jeska's Will
+1 Kediss, Emberclaw Familiar
+1 Kellan, the Fae-Blooded // Birthright Boon
+1 Leyline Axe
+1 Lizard Blades
+1 Lotus Petal
+1 Mana Confluence
+1 Mana Vault
+1 Marsh Flats
+1 Masterwork of Ingenuity
+1 Mountain
+1 Mox Amber
+1 Mox Diamond
+1 Mox Opal
+1 Ogre's Cleaver
+1 Open the Armory
+1 Plains
+1 Plateau
+1 Plaza of Heroes
+1 Puresteel Paladin
+1 Pyroblast
+1 Ragavan, Nimble Pilferer
+1 Raiyuu, Storm's Edge
+1 Ranger-Captain of Eos
+1 Red Elemental Blast
+1 Redirect Lightning
+1 Sacred Foundry
+1 Scalding Tarn
+1 Sevinne's Reclamation
+1 Sigarda's Aid
+1 Silence
+1 Simian Spirit Guide
+1 Smothering Tithe
+1 Sol Ring
+1 Spectator Seating
+1 Spire of Industry
+1 Steelshaper's Gift
+1 Stoneforge Mystic
+1 Strength-Testing Hammer
+1 Sunbaked Canyon
+1 Sunforger
+1 Super-Soldier Serum
+1 Sword of Feast and Famine
+1 Swords to Plowshares
+1 Tataru Taru
+1 The Last Agni Kai
+1 The Mycosynth Gardens
+1 The One Ring
+1 The Reaver Cleaver
+1 Tibalt's Trickery
+1 Two-Handed Axe // Sweeping Cleave
+1 Urza's Saga
+1 Voice of Victory
+1 Wheel of Fortune
+1 Wooded Foothills
+1 Wrecking Ball Arm

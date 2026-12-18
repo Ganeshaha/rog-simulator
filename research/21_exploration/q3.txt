@@ -1,0 +1,16 @@
+# rebuild check (new lands in the tables): must equal N4a exactly
+N4a_rb | N4a |
+# the three new lands (research/19 candidates) in N4a's weaker land slots
+N_verge_quarry | N4a | Thran Quarry=>Blazemire Verge
+N_verge_orchard | N4a | Exotic Orchard=>Blazemire Verge
+N_verge_springs | N4a | Sulfurous Springs=>Blazemire Verge
+N_verge_vein | N4a | Crystal Vein=>Blazemire Verge
+N_theater_quarry | N4a | Thran Quarry=>Raucous Theater
+N_verge_path_qo | N4a | Thran Quarry=>Blazemire Verge;Exotic Orchard=>Blightstep Pathway
+N_land_dispel | N4a | Dispel=>Blazemire Verge
+# combinations of the round-1 near-zero swaps
+N5a | N4a | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm
+N5b | N4a | Luxury Suite=>Flusterstorm;Rain of Filth=>Animate Dead
+N5c | N4a | Luxury Suite=>Animate Dead;Gamble=>Flusterstorm
+N5d | N4a | Luxury Suite=>Animate Dead;Thran Quarry=>Flusterstorm
+N5f | N4a | Rain of Filth=>Flusterstorm;Gamble=>Animate Dead

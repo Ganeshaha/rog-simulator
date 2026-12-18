@@ -1,0 +1,3292 @@
+{
+ "Ad Nauseam": {
+  "name": "Ad Nauseam",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Reveal the top card of your library and put that card into your hand. You lose life equal to its mana value. You may repeat this process any number of times."
+ },
+ "Aetherflux Reservoir": {
+  "name": "Aetherflux Reservoir",
+  "mana_cost": "{4}",
+  "cmc": 4,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.\nPay 50 life: This artifact deals 50 damage to any target.",
+  "color_identity": []
+ },
+ "An Offer You Can't Refuse": {
+  "name": "An Offer You Can't Refuse",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Counter target noncreature spell. Its controller creates two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+ },
+ "Ancient Tomb": {
+  "name": "Ancient Tomb",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}{C}. This land deals 2 damage to you."
+ },
+ "Animate Dead": {
+  "name": "Animate Dead",
+  "mana_cost": "{1}{B}",
+  "cmc": 2,
+  "type_line": "Enchantment — Aura",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Enchant creature card in a graveyard\nWhen this Aura enters, if it's on the battlefield, it loses \"enchant creature card in a graveyard\" and gains \"enchant creature put onto the battlefield with this Aura.\" Return enchanted creature card to the battlefield under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it.\nEnchanted creature gets -1/-0.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Apple of Eden, Isu Relic": {
+  "name": "Apple of Eden, Isu Relic",
+  "mana_cost": "{4}",
+  "cmc": 4,
+  "type_line": "Legendary Artifact",
+  "colors": [],
+  "oracle_text": "{T}, Pay 4 life, Sacrifice Apple of Eden: Look at target opponent's hand and exile those cards face down. You may play those cards this turn, and mana of any type can be spent to cast them. Until end of turn, whenever you play a land or cast a spell this way, its owner draws a card. At the beginning of the next end step, return the exiled cards to their owner's hand. Activate only as a sorcery.",
+  "color_identity": []
+ },
+ "Arcane Signet": {
+  "name": "Arcane Signet",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}: Add one mana of any color in your commander's color identity."
+ },
+ "Arid Mesa": {
+  "name": "Arid Mesa",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle."
+ },
+ "Badlands": {
+  "name": "Badlands",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land — Swamp Mountain",
+  "colors": [],
+  "oracle_text": "({T}: Add {B} or {R}.)"
+ },
+ "Basalt Monolith": {
+  "name": "Basalt Monolith",
+  "mana_cost": "{3}",
+  "cmc": 3,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "This artifact doesn't untap during your untap step.\n{T}: Add {C}{C}{C}.\n{3}: Untap this artifact.",
+  "produced_mana": [
+   "C"
+  ],
+  "color_identity": []
+ },
+ "Battle Hymn": {
+  "name": "Battle Hymn",
+  "mana_cost": "{1}{R}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Add {R} for each creature you control.",
+  "produced_mana": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ]
+ },
+ "Beseech the Mirror": {
+  "name": "Beseech the Mirror",
+  "mana_cost": "{1}{B}{B}{B}",
+  "cmc": 4,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)\nSearch your library for a card, exile it face down, then shuffle. If this spell was bargained, you may cast the exiled card without paying its mana cost if that spell's mana value is 4 or less. Put the exiled card into your hand if it wasn't cast this way."
+ },
+ "Birgi, God of Storytelling": {
+  "name": "Birgi, God of Storytelling // Harnfel, Horn of Bounty",
+  "mana_cost": "{2}{R}",
+  "cmc": 3,
+  "type_line": "Legendary Creature — God",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end.\nCreatures you control can boast twice during each of your turns rather than once."
+ },
+ "Blackcleave Cliffs": {
+  "name": "Blackcleave Cliffs",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {B} or {R}.",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ]
+ },
+ "Blood Crypt": {
+  "name": "Blood Crypt",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land — Swamp Mountain",
+  "colors": [],
+  "oracle_text": "({T}: Add {B} or {R}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped."
+ },
+ "Bloodstained Mire": {
+  "name": "Bloodstained Mire",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle."
+ },
+ "Bolas's Citadel": {
+  "name": "Bolas's Citadel",
+  "mana_cost": "{3}{B}{B}{B}",
+  "cmc": 6,
+  "type_line": "Legendary Artifact",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "You may look at the top card of your library any time.\nYou may play lands and cast spells from the top of your library. If you cast a spell this way, pay life equal to its mana value rather than pay its mana cost.\n{T}, Sacrifice ten nonland permanents: Each opponent loses 10 life.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Borne Upon a Wind": {
+  "name": "Borne Upon a Wind",
+  "mana_cost": "{1}{U}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "You may cast spells this turn as though they had flash.\nDraw a card."
+ },
+ "Boseiju, Who Shelters All": {
+  "name": "Boseiju, Who Shelters All",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Legendary Land",
+  "colors": [],
+  "oracle_text": "Boseiju enters tapped.\n{T}, Pay 2 life: Add {C}. If that mana is spent on an instant or sorcery spell, that spell can't be countered.",
+  "produced_mana": [
+   "C"
+  ],
+  "color_identity": []
+ },
+ "Brain Freeze": {
+  "name": "Brain Freeze",
+  "mana_cost": "{1}{U}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Target player mills three cards.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)"
+ },
+ "Brainstorm": {
+  "name": "Brainstorm",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Draw three cards, then put two cards from your hand on top of your library in any order.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Buried Alive": {
+  "name": "Buried Alive",
+  "mana_cost": "{2}{B}",
+  "cmc": 3,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Search your library for up to three creature cards, put them into your graveyard, then shuffle.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Burnt Offering": {
+  "name": "Burnt Offering",
+  "mana_cost": "{B}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nAdd X mana in any combination of {B} and/or {R}, where X is the sacrificed creature's mana value.",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ]
+ },
+ "Cabal Ritual": {
+  "name": "Cabal Ritual",
+  "mana_cost": "{1}{B}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Add {B}{B}{B}.\nThreshold — Add {B}{B}{B}{B}{B} instead if there are seven or more cards in your graveyard."
+ },
+ "Careful Study": {
+  "name": "Careful Study",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Draw two cards, then discard two cards.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Cathartic Reunion": {
+  "name": "Cathartic Reunion",
+  "mana_cost": "{1}{R}",
+  "cmc": 2,
+  "type_line": "Sorcery",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "As an additional cost to cast this spell, discard two cards.\nDraw three cards.",
+  "color_identity": [
+   "R"
+  ]
+ },
+ "Chain of Vapor": {
+  "name": "Chain of Vapor",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land of their choice. If the player does, they may copy this spell and may choose a new target for that copy."
+ },
+ "Chaos Mutation": {
+  "name": "Chaos Mutation",
+  "mana_cost": "{3}{U}{R}",
+  "cmc": 5,
+  "type_line": "Instant",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "oracle_text": "Exile any number of target creatures controlled by different players. For each creature exiled this way, its controller reveals cards from the top of their library until they reveal a creature card, puts that card onto the battlefield, then puts the rest on the bottom of their library in a random order."
+ },
+ "Chromatic Star": {
+  "name": "Chromatic Star",
+  "mana_cost": "{1}",
+  "cmc": 1,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{1}, {T}, Sacrifice this artifact: Add one mana of any color.\nWhen this artifact is put into a graveyard from the battlefield, draw a card.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Chrome Mox": {
+  "name": "Chrome Mox",
+  "mana_cost": "{0}",
+  "cmc": 0,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "Imprint — When this artifact enters, you may exile a nonartifact, nonland card from your hand.\n{T}: Add one mana of any of the exiled card's colors."
+ },
+ "City of Brass": {
+  "name": "City of Brass",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "Whenever this land becomes tapped, it deals 1 damage to you.\n{T}: Add one mana of any color."
+ },
+ "City of Traitors": {
+  "name": "City of Traitors",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "When you play another land, sacrifice this land.\n{T}: Add {C}{C}."
+ },
+ "Coldsteel Heart": {
+  "name": "Coldsteel Heart",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Snow Artifact",
+  "colors": [],
+  "oracle_text": "This artifact enters tapped.\nAs this artifact enters, choose a color.\n{T}: Add one mana of the chosen color.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Command Tower": {
+  "name": "Command Tower",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add one mana of any color in your commander's color identity."
+ },
+ "Commandeer": {
+  "name": "Commandeer",
+  "mana_cost": "{5}{U}{U}",
+  "cmc": 7,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "You may exile two blue cards from your hand rather than pay this spell's mana cost.\nGain control of target noncreature spell. You may choose new targets for it. (If that spell is an artifact, enchantment, or planeswalker, the permanent enters under your control.)"
+ },
+ "Conqueror's Flail": {
+  "name": "Conqueror's Flail",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact — Equipment",
+  "colors": [],
+  "oracle_text": "Equipped creature gets +1/+1 for each color among permanents you control.\nAs long as Conqueror's Flail is attached to a creature, your opponents can't cast spells during your turn.\nEquip {2}"
+ },
+ "Consider": {
+  "name": "Consider",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\nDraw a card.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Copy Artifact": {
+  "name": "Copy Artifact",
+  "mana_cost": "{1}{U}",
+  "cmc": 2,
+  "type_line": "Enchantment",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "You may have this enchantment enter as a copy of any artifact on the battlefield, except it's an enchantment in addition to its other types.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Copy Enchantment": {
+  "name": "Copy Enchantment",
+  "mana_cost": "{2}{U}",
+  "cmc": 3,
+  "type_line": "Enchantment",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "You may have this enchantment enter as a copy of any enchantment on the battlefield.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Crosis's Catacombs": {
+  "name": "Crosis's Catacombs",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land — Lair",
+  "colors": [],
+  "oracle_text": "When this land enters, sacrifice it unless you return a non-Lair land you control to its owner's hand.\n{T}: Add {U}, {B}, or {R}.",
+  "produced_mana": [
+   "B",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ]
+ },
+ "Cruel Tutor": {
+  "name": "Cruel Tutor",
+  "mana_cost": "{2}{B}",
+  "cmc": 3,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Search your library for a card, then shuffle and put that card on top. You lose 2 life.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Crystal Vein": {
+  "name": "Crystal Vein",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{T}, Sacrifice this land: Add {C}{C}."
+ },
+ "Culling the Weak": {
+  "name": "Culling the Weak",
+  "mana_cost": "{B}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nAdd {B}{B}{B}{B}."
+ },
+ "Curse of Opulence": {
+  "name": "Curse of Opulence",
+  "mana_cost": "{R}",
+  "cmc": 1,
+  "type_line": "Enchantment — Aura Curse",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Enchant player\nWhenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same. (A Gold token is an artifact with \"Sacrifice this token: Add one mana of any color.\")"
+ },
+ "Dance of the Dead": {
+  "name": "Dance of the Dead",
+  "mana_cost": "{1}{B}",
+  "cmc": 2,
+  "type_line": "Enchantment — Aura",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Enchant creature card in a graveyard\nWhen this Aura enters, if it's on the battlefield, it loses \"enchant creature card in a graveyard\" and gains \"enchant creature put onto the battlefield with this Aura.\" Put enchanted creature card onto the battlefield tapped under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it.\nEnchanted creature gets +1/+1 and doesn't untap during its controller's untap step.\nAt the beginning of the upkeep of enchanted creature's controller, that player may pay {1}{B}. If the player does, untap that creature.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Dark Petition": {
+  "name": "Dark Petition",
+  "mana_cost": "{3}{B}{B}",
+  "cmc": 5,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Search your library for a card, put that card into your hand, then shuffle.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, add {B}{B}{B}.",
+  "produced_mana": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Dark Ritual": {
+  "name": "Dark Ritual",
+  "mana_cost": "{B}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Add {B}{B}{B}.",
+  "produced_mana": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Darkslick Shores": {
+  "name": "Darkslick Shores",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {U} or {B}.",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ]
+ },
+ "Darkwater Catacombs": {
+  "name": "Darkwater Catacombs",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{1}, {T}: Add {U}{B}.",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ]
+ },
+ "Daze": {
+  "name": "Daze",
+  "mana_cost": "{1}{U}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "You may return an Island you control to its owner's hand rather than pay this spell's mana cost.\nCounter target spell unless its controller pays {1}."
+ },
+ "Deadly Rollick": {
+  "name": "Deadly Rollick",
+  "mana_cost": "{3}{B}",
+  "cmc": 4,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "If you control a commander, you may cast this spell without paying its mana cost.\nExile target creature."
+ },
+ "Defense Grid": {
+  "name": "Defense Grid",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "Each spell costs {3} more to cast except during its controller's turn."
+ },
+ "Deflecting Swat": {
+  "name": "Deflecting Swat",
+  "mana_cost": "{2}{R}",
+  "cmc": 3,
+  "type_line": "Instant",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "If you control a commander, you may cast this spell without paying its mana cost.\nYou may choose new targets for target spell or ability."
+ },
+ "Demonic Consultation": {
+  "name": "Demonic Consultation",
+  "mana_cost": "{B}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library until you reveal a card with the chosen name. Put that card into your hand and exile all other cards revealed this way."
+ },
+ "Demonic Counsel": {
+  "name": "Demonic Counsel",
+  "mana_cost": "{1}{B}",
+  "cmc": 2,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Search your library for a Demon card, reveal it, put it into your hand, then shuffle.\nDelirium — If there are four or more card types among cards in your graveyard, instead search your library for any card, put it into your hand, then shuffle.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Demonic Tutor": {
+  "name": "Demonic Tutor",
+  "mana_cost": "{1}{B}",
+  "cmc": 2,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Search your library for a card, put that card into your hand, then shuffle."
+ },
+ "Desperate Ritual": {
+  "name": "Desperate Ritual",
+  "mana_cost": "{1}{R}",
+  "cmc": 2,
+  "type_line": "Instant — Arcane",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Add {R}{R}{R}.\nSplice onto Arcane {1}{R} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)"
+ },
+ "Diabolic Intent": {
+  "name": "Diabolic Intent",
+  "mana_cost": "{1}{B}",
+  "cmc": 2,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nSearch your library for a card, put that card into your hand, then shuffle."
+ },
+ "Dimir Signet": {
+  "name": "Dimir Signet",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{1}, {T}: Add {U}{B}.",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ]
+ },
+ "Dispel": {
+  "name": "Dispel",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Counter target instant spell.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Disrupting Shoal": {
+  "name": "Disrupting Shoal",
+  "mana_cost": "{X}{U}{U}",
+  "cmc": 2,
+  "type_line": "Instant — Arcane",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "You may exile a blue card with mana value X from your hand rather than pay this spell's mana cost.\nCounter target spell if its mana value is X."
+ },
+ "Divergent Transformations": {
+  "name": "Divergent Transformations",
+  "mana_cost": "{6}{R}",
+  "cmc": 7,
+  "type_line": "Instant",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Undaunted (This spell costs {1} less to cast for each opponent.)\nExile two target creatures. For each of those creatures, its controller reveals cards from the top of their library until they reveal a creature card, puts that card onto the battlefield, then shuffles the rest into their library."
+ },
+ "Dramatic Reversal": {
+  "name": "Dramatic Reversal",
+  "mana_cost": "{1}{U}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Untap all nonland permanents you control.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Dream's Grip": {
+  "name": "Dream's Grip",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Choose one —\n• Tap target permanent.\n• Untap target permanent.\nEntwine {1} (Choose both if you pay the entwine cost.)",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Dwarven Ruins": {
+  "name": "Dwarven Ruins",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters tapped.\n{T}: Add {R}.\n{T}, Sacrifice this land: Add {R}{R}.",
+  "produced_mana": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ]
+ },
+ "Ebon Stronghold": {
+  "name": "Ebon Stronghold",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters tapped.\n{T}: Add {B}.\n{T}, Sacrifice this land: Add {B}{B}.",
+  "produced_mana": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Emergence Zone": {
+  "name": "Emergence Zone",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}, Sacrifice this land: You may cast spells this turn as though they had flash.",
+  "produced_mana": [
+   "C"
+  ],
+  "color_identity": []
+ },
+ "Energy Tap": {
+  "name": "Energy Tap",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Tap target untapped creature you control. If you do, add an amount of {C} equal to that creature's mana value.",
+  "produced_mana": [
+   "C"
+  ],
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Entomb": {
+  "name": "Entomb",
+  "mana_cost": "{B}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Search your library for a card, put that card into your graveyard, then shuffle.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Everflowing Chalice": {
+  "name": "Everflowing Chalice",
+  "mana_cost": "{0}",
+  "cmc": 0,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "Multikicker {2} (You may pay an additional {2} any number of times as you cast this spell.)\nThis artifact enters with a charge counter on it for each time it was kicked.\n{T}: Add {C} for each charge counter on this artifact.",
+  "produced_mana": [
+   "C"
+  ],
+  "color_identity": []
+ },
+ "Exhibition Tidecaller": {
+  "name": "Exhibition Tidecaller",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Creature — Djinn Wizard",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Opus — Whenever you cast an instant or sorcery spell, target player mills three cards. If five or more mana was spent to cast that spell, that player mills ten cards instead.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Exhume": {
+  "name": "Exhume",
+  "mana_cost": "{1}{B}",
+  "cmc": 2,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Each player puts a creature card from their graveyard onto the battlefield.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Exotic Orchard": {
+  "name": "Exotic Orchard",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add one mana of any color that a land an opponent controls could produce."
+ },
+ "Faithless Looting": {
+  "name": "Faithless Looting",
+  "mana_cost": "{R}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Draw two cards, then discard two cards.\nFlashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "color_identity": [
+   "R"
+  ]
+ },
+ "Fellwar Stone": {
+  "name": "Fellwar Stone",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}: Add one mana of any color that a land an opponent controls could produce."
+ },
+ "Fierce Guardianship": {
+  "name": "Fierce Guardianship",
+  "mana_cost": "{2}{U}",
+  "cmc": 3,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "If you control a commander, you may cast this spell without paying its mana cost.\nCounter target noncreature spell."
+ },
+ "Final Fortune": {
+  "name": "Final Fortune",
+  "mana_cost": "{R}{R}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Take an extra turn after this one. At the beginning of that turn's end step, you lose the game."
+ },
+ "Flare of Duplication": {
+  "name": "Flare of Duplication",
+  "mana_cost": "{1}{R}{R}",
+  "cmc": 3,
+  "type_line": "Instant",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "You may sacrifice a nontoken red creature rather than pay this spell's mana cost.\nCopy target instant or sorcery spell. You may choose new targets for the copy."
+ },
+ "Flash Photography": {
+  "name": "Flash Photography",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "You may cast this spell as though it had flash if it targets a permanent you control.\nCreate a token that's a copy of target permanent.\nFlashback {4}{U}{U}"
+ },
+ "Flashback": {
+  "name": "Flashback",
+  "mana_cost": "{R}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)",
+  "color_identity": [
+   "R"
+  ]
+ },
+ "Flooded Strand": {
+  "name": "Flooded Strand",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle."
+ },
+ "Flusterstorm": {
+  "name": "Flusterstorm",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Counter target instant or sorcery spell unless its controller pays {1}.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)"
+ },
+ "Forbidden Orchard": {
+  "name": "Forbidden Orchard",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add one mana of any color.\nWhenever you tap this land for mana, target opponent creates a 1/1 colorless Spirit creature token."
+ },
+ "Force of Negation": {
+  "name": "Force of Negation",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "If it's not your turn, you may exile a blue card from your hand rather than pay this spell's mana cost.\nCounter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard."
+ },
+ "Force of Will": {
+  "name": "Force of Will",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "You may pay 1 life and exile a blue card from your hand rather than pay this spell's mana cost.\nCounter target spell."
+ },
+ "Fractured Powerstone": {
+  "name": "Fractured Powerstone",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{T}: Roll the planar die. Activate only as a sorcery.",
+  "produced_mana": [
+   "C"
+  ],
+  "color_identity": []
+ },
+ "Frantic Search": {
+  "name": "Frantic Search",
+  "mana_cost": "{2}{U}",
+  "cmc": 3,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Draw two cards, then discard two cards. Untap up to three lands.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Gamble": {
+  "name": "Gamble",
+  "mana_cost": "{R}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Search your library for a card, put that card into your hand, discard a card at random, then shuffle."
+ },
+ "Geist of Saint Thalia": {
+  "name": "Geist of Saint Thalia",
+  "mana_cost": "{1}{U}",
+  "cmc": 2,
+  "type_line": "Legendary Creature — Spirit Cleric",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Flying\nNoncreature spells you cast cost {1} less to cast."
+ },
+ "Gemstone Caverns": {
+  "name": "Gemstone Caverns",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Legendary Land",
+  "colors": [],
+  "oracle_text": "If this card is in your opening hand and you're not the starting player, you may begin the game with Gemstone Caverns on the battlefield with a luck counter on it. If you do, exile a card from your hand.\n{T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color."
+ },
+ "Gemstone Mine": {
+  "name": "Gemstone Mine",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters with three mining counters on it.\n{T}, Remove a mining counter from this land: Add one mana of any color. If there are no mining counters on this land, sacrifice it.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Gilded Lotus": {
+  "name": "Gilded Lotus",
+  "mana_cost": "{5}",
+  "cmc": 5,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}: Add three mana of any one color.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Gitaxian Probe": {
+  "name": "Gitaxian Probe",
+  "mana_cost": "{U/P}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "({U/P} can be paid with either {U} or 2 life.)\nLook at target player's hand.\nDraw a card.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Glimmervoid": {
+  "name": "Glimmervoid",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "At the beginning of the end step, if you control no artifacts, sacrifice this land.\n{T}: Add one mana of any color.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Goryo's Vengeance": {
+  "name": "Goryo's Vengeance",
+  "mana_cost": "{1}{B}",
+  "cmc": 2,
+  "type_line": "Instant — Arcane",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Return target legendary creature card from your graveyard to the battlefield. That creature gains haste. Exile it at the beginning of the next end step.\nSplice onto Arcane {2}{B} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Great Hall of the Biblioplex": {
+  "name": "Great Hall of the Biblioplex",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{T}, Pay 1 life: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.\n{5}: If this land isn't a creature, it becomes a 2/4 Wizard creature with \"Whenever you cast an instant or sorcery spell, this creature gets +1/+0 until end of turn.\" It's still a land.",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Grim Monolith": {
+  "name": "Grim Monolith",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "This artifact doesn't untap during your untap step.\n{T}: Add {C}{C}{C}.\n{4}: Untap this artifact."
+ },
+ "Grim Tutor": {
+  "name": "Grim Tutor",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Search your library for a card, put that card into your hand, then shuffle. You lose 3 life.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Grinding Station": {
+  "name": "Grinding Station",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}, Sacrifice an artifact: Target player mills three cards.\nWhenever an artifact enters, you may untap this artifact."
+ },
+ "Griselbrand": {
+  "name": "Griselbrand",
+  "mana_cost": "{4}{B}{B}{B}{B}",
+  "cmc": 8,
+  "type_line": "Legendary Creature — Demon",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Flying, lifelink\nPay 7 life: Draw seven cards."
+ },
+ "Guild Artisan": {
+  "name": "Guild Artisan",
+  "mana_cost": "{1}{R}",
+  "cmc": 2,
+  "type_line": "Legendary Enchantment — Background",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Commander creatures you own have \"Whenever this creature attacks a player, if no opponent has more life than that player, you create two Treasure tokens.\" (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+ },
+ "Hexing Squelcher": {
+  "name": "Hexing Squelcher",
+  "mana_cost": "{1}{R}",
+  "cmc": 2,
+  "type_line": "Creature — Goblin Sorcerer",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "This spell can't be countered.\nWard—Pay 2 life.\nSpells you control can't be countered.\nOther creatures you control have \"Ward—Pay 2 life.\""
+ },
+ "Hidden Strings": {
+  "name": "Hidden Strings",
+  "mana_cost": "{1}{U}",
+  "cmc": 2,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "You may tap or untap target permanent, then you may tap or untap another target permanent.\nCipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Holdout Settlement": {
+  "name": "Holdout Settlement",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}. ({C} represents colorless mana.)\n{T}, Tap an untapped creature you control: Add one mana of any color.",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Imperial Seal": {
+  "name": "Imperial Seal",
+  "mana_cost": "{B}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Search your library for a card, then shuffle and put that card on top. You lose 2 life."
+ },
+ "Imposter Mech": {
+  "name": "Imposter Mech",
+  "mana_cost": "{1}{U}",
+  "cmc": 2,
+  "type_line": "Artifact — Vehicle",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "You may have this Vehicle enter as a copy of a creature an opponent controls, except it's a Vehicle artifact with crew 3 and it loses all other card types.\nCrew 3",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Infernal Plunge": {
+  "name": "Infernal Plunge",
+  "mana_cost": "{R}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nAdd {R}{R}{R}."
+ },
+ "Infernal Tutor": {
+  "name": "Infernal Tutor",
+  "mana_cost": "{1}{B}",
+  "cmc": 2,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Reveal a card from your hand. Search your library for a card with the same name as that card, reveal it, put it into your hand, then shuffle.\nHellbent — If you have no cards in hand, instead search your library for a card, put it into your hand, then shuffle.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Inner Fire": {
+  "name": "Inner Fire",
+  "mana_cost": "{3}{R}",
+  "cmc": 4,
+  "type_line": "Sorcery",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Add {R} for each card in your hand.",
+  "produced_mana": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ]
+ },
+ "Into the Flood Maw": {
+  "name": "Into the Flood Maw",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Gift a tapped Fish (You may promise an opponent a gift as you cast this spell. If you do, they create a tapped 1/1 blue Fish creature token before its other effects.)\nReturn target creature an opponent controls to its owner's hand. If the gift was promised, instead return target nonland permanent an opponent controls to its owner's hand.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Intuition": {
+  "name": "Intuition",
+  "mana_cost": "{2}{U}",
+  "cmc": 3,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Search your library for three cards and reveal them. Target opponent chooses one. Put that card into your hand and the rest into your graveyard. Then shuffle.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Izzet Signet": {
+  "name": "Izzet Signet",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{1}, {T}: Add {U}{R}.",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ]
+ },
+ "Jeska's Will": {
+  "name": "Jeska's Will",
+  "mana_cost": "{2}{R}",
+  "cmc": 3,
+  "type_line": "Sorcery",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Choose one. If you control a commander as you cast this spell, you may choose both instead.\n• Add {R} for each card in target opponent's hand.\n• Exile the top three cards of your library. You may play them this turn."
+ },
+ "Jet Medallion": {
+  "name": "Jet Medallion",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "Black spells you cast cost {1} less to cast.",
+  "color_identity": []
+ },
+ "Jeweled Amulet": {
+  "name": "Jeweled Amulet",
+  "mana_cost": "{0}",
+  "cmc": 0,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{1}, {T}: Put a charge counter on this artifact. Note the type of mana spent to pay this activation cost. Activate only if there are no charge counters on this artifact.\n{T}, Remove a charge counter from this artifact: Add one mana of this artifact's last noted type."
+ },
+ "Last Chance": {
+  "name": "Last Chance",
+  "mana_cost": "{R}{R}",
+  "cmc": 2,
+  "type_line": "Sorcery",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.",
+  "color_identity": [
+   "R"
+  ]
+ },
+ "Leyline of Anticipation": {
+  "name": "Leyline of Anticipation",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4,
+  "type_line": "Enchantment",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "If this card is in your opening hand, you may begin the game with it on the battlefield.\nYou may cast spells as though they had flash.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Lim-Dûl's Vault": {
+  "name": "Lim-Dûl's Vault",
+  "mana_cost": "{U}{B}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "oracle_text": "Look at the top five cards of your library. As many times as you choose, you may pay 1 life, put those cards on the bottom of your library in any order, then look at the top five cards of your library. Then shuffle and put the last cards you looked at this way on top in any order.",
+  "color_identity": [
+   "B",
+   "U"
+  ]
+ },
+ "Lion's Eye Diamond": {
+  "name": "Lion's Eye Diamond",
+  "mana_cost": "{0}",
+  "cmc": 0,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "Discard your hand, Sacrifice this artifact: Add three mana of any one color. Activate only as an instant."
+ },
+ "Liquimetal Torque": {
+  "name": "Liquimetal Torque",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{T}: Target nonland permanent becomes an artifact in addition to its other types until end of turn.",
+  "produced_mana": [
+   "C"
+  ],
+  "color_identity": []
+ },
+ "Lotus Bloom": {
+  "name": "Lotus Bloom",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "Suspend 3—{0} (Rather than cast this card from your hand, pay {0} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\n{T}, Sacrifice this artifact: Add three mana of any one color.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Lotus Petal": {
+  "name": "Lotus Petal",
+  "mana_cost": "{0}",
+  "cmc": 0,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}, Sacrifice this artifact: Add one mana of any color."
+ },
+ "Lukka, Coppercoat Outcast": {
+  "name": "Lukka, Coppercoat Outcast",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5,
+  "type_line": "Legendary Planeswalker — Lukka",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "+1: Exile the top three cards of your library. Creature cards exiled this way gain \"You may cast this card from exile as long as you control a Lukka planeswalker.\"\n−2: Exile target creature you control, then reveal cards from the top of your library until you reveal a creature card with greater mana value. Put that card onto the battlefield and the rest on the bottom of your library in a random order.\n−7: Each creature you control deals damage equal to its power to each opponent."
+ },
+ "Luxury Suite": {
+  "name": "Luxury Suite",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters tapped unless you have two or more opponents.\n{T}: Add {B} or {R}.",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ]
+ },
+ "Mana Confluence": {
+  "name": "Mana Confluence",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}, Pay 1 life: Add one mana of any color."
+ },
+ "Mana Geyser": {
+  "name": "Mana Geyser",
+  "mana_cost": "{3}{R}{R}",
+  "cmc": 5,
+  "type_line": "Sorcery",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Add {R} for each tapped land your opponents control.",
+  "produced_mana": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ]
+ },
+ "Mana Vault": {
+  "name": "Mana Vault",
+  "mana_cost": "{1}",
+  "cmc": 1,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "This artifact doesn't untap during your untap step.\nAt the beginning of your upkeep, you may pay {4}. If you do, untap this artifact.\nAt the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you.\n{T}: Add {C}{C}{C}."
+ },
+ "Manamorphose": {
+  "name": "Manamorphose",
+  "mana_cost": "{1}{R/G}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "G",
+   "R"
+  ],
+  "oracle_text": "Add two mana in any combination of colors.\nDraw a card.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "R"
+  ]
+ },
+ "Manifold Key": {
+  "name": "Manifold Key",
+  "mana_cost": "{1}",
+  "cmc": 1,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{1}, {T}: Untap another target artifact.\n{3}, {T}: Target creature can't be blocked this turn.",
+  "color_identity": []
+ },
+ "Marsh Flats": {
+  "name": "Marsh Flats",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle."
+ },
+ "Mental Misstep": {
+  "name": "Mental Misstep",
+  "mana_cost": "{U/P}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "({U/P} can be paid with either {U} or 2 life.)\nCounter target spell with mana value 1."
+ },
+ "Mind Stone": {
+  "name": "Mind Stone",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}, Sacrifice this artifact: Draw a card.",
+  "produced_mana": [
+   "C"
+  ],
+  "color_identity": []
+ },
+ "Mindbreak Trap": {
+  "name": "Mindbreak Trap",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4,
+  "type_line": "Instant — Trap",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "If an opponent cast three or more spells this turn, you may pay {0} rather than pay this spell's mana cost.\nExile any number of target spells."
+ },
+ "Miscast": {
+  "name": "Miscast",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Counter target instant or sorcery spell unless its controller pays {3}.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Misdirection": {
+  "name": "Misdirection",
+  "mana_cost": "{3}{U}{U}",
+  "cmc": 5,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "You may exile a blue card from your hand rather than pay this spell's mana cost.\nChange the target of target spell with a single target."
+ },
+ "Mishra's Bauble": {
+  "name": "Mishra's Bauble",
+  "mana_cost": "{0}",
+  "cmc": 0,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}, Sacrifice this artifact: Look at the top card of target player's library. Draw a card at the beginning of the next turn's upkeep.",
+  "color_identity": []
+ },
+ "Mishra's Workshop": {
+  "name": "Mishra's Workshop",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}{C}{C}. Spend this mana only to cast artifact spells.",
+  "produced_mana": [
+   "C"
+  ],
+  "color_identity": []
+ },
+ "Mistrise Village": {
+  "name": "Mistrise Village",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters tapped unless you control a Mountain or a Forest.\n{T}: Add {U}.\n{U}, {T}: The next spell you cast this turn can't be countered.",
+  "produced_mana": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Misty Rainforest": {
+  "name": "Misty Rainforest",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Forest or Island card, put it onto the battlefield, then shuffle."
+ },
+ "Mnemonic Betrayal": {
+  "name": "Mnemonic Betrayal",
+  "mana_cost": "{1}{U}{B}",
+  "cmc": 3,
+  "type_line": "Sorcery",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "oracle_text": "Exile all opponents' graveyards. You may cast spells from among those cards this turn, and mana of any type can be spent to cast them. At the beginning of the next end step, if any of those cards remain exiled, return them to their owners' graveyards.\nExile Mnemonic Betrayal."
+ },
+ "Moonsnare Prototype": {
+  "name": "Moonsnare Prototype",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Artifact",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "{T}, Tap an untapped artifact or creature you control: Add {C}.\nChannel — {4}{U}, Discard this card: The owner of target nonland permanent puts it on their choice of the top or bottom of their library.",
+  "produced_mana": [
+   "C"
+  ],
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Morphic Pool": {
+  "name": "Morphic Pool",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters tapped unless you have two or more opponents.\n{T}: Add {U} or {B}.",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ]
+ },
+ "Mox Amber": {
+  "name": "Mox Amber",
+  "mana_cost": "{0}",
+  "cmc": 0,
+  "type_line": "Legendary Artifact",
+  "colors": [],
+  "oracle_text": "{T}: Add one mana of any color among legendary creatures and planeswalkers you control."
+ },
+ "Mox Diamond": {
+  "name": "Mox Diamond",
+  "mana_cost": "{0}",
+  "cmc": 0,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "If this artifact would enter, you may discard a land card instead. If you do, put this artifact onto the battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add one mana of any color."
+ },
+ "Mox Opal": {
+  "name": "Mox Opal",
+  "mana_cost": "{0}",
+  "cmc": 0,
+  "type_line": "Legendary Artifact",
+  "colors": [],
+  "oracle_text": "Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts."
+ },
+ "Mox Tantalite": {
+  "name": "Mox Tantalite",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "Suspend 3—{0} (Rather than cast this card from your hand, pay {0} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\n{T}: Add one mana of any color.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Mystic Remora": {
+  "name": "Mystic Remora",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Enchantment",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\nWhenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}."
+ },
+ "Mystical Dispute": {
+  "name": "Mystical Dispute",
+  "mana_cost": "{2}{U}",
+  "cmc": 3,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "This spell costs {2} less to cast if it targets a blue spell.\nCounter target spell unless its controller pays {3}."
+ },
+ "Mystical Tutor": {
+  "name": "Mystical Tutor",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Search your library for an instant or sorcery card, reveal it, then shuffle and put that card on top."
+ },
+ "Necrodominance": {
+  "name": "Necrodominance",
+  "mana_cost": "{B}{B}{B}",
+  "cmc": 3,
+  "type_line": "Legendary Enchantment",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Skip your draw step.\nAt the beginning of your end step, you may pay any amount of life. If you do, draw that many cards.\nYour maximum hand size is five.\nIf a card or token would be put into your graveyard from anywhere, exile it instead.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Necromancy": {
+  "name": "Necromancy",
+  "mana_cost": "{2}{B}",
+  "cmc": 3,
+  "type_line": "Enchantment",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "You may cast this spell as though it had flash. If you cast it any time a sorcery couldn't have been cast, the controller of the permanent it becomes sacrifices it at the beginning of the next cleanup step.\nWhen this enchantment enters, if it's on the battlefield, it becomes an Aura with \"enchant creature put onto the battlefield with Necromancy.\" Put target creature card from a graveyard onto the battlefield under your control and attach this enchantment to it. When this enchantment leaves the battlefield, that creature's controller sacrifices it.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Necropotence": {
+  "name": "Necropotence",
+  "mana_cost": "{B}{B}{B}",
+  "cmc": 3,
+  "type_line": "Enchantment",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Skip your draw step.\nWhenever you discard a card, exile that card from your graveyard.\nPay 1 life: Exile the top card of your library face down. Put that card into your hand at the beginning of your next end step."
+ },
+ "Night's Whisper": {
+  "name": "Night's Whisper",
+  "mana_cost": "{1}{B}",
+  "cmc": 2,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "You draw two cards and lose 2 life.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Opposition Agent": {
+  "name": "Opposition Agent",
+  "mana_cost": "{2}{B}",
+  "cmc": 3,
+  "type_line": "Creature — Human Rogue",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Flash\nYou control your opponents while they're searching their libraries.\nWhile an opponent is searching their library, they exile each card they find. You may play those cards for as long as they remain exiled, and you may spend mana as though it were mana of any color to cast them."
+ },
+ "Opt": {
+  "name": "Opt",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Scry 1. (Look at the top card of your library. You may put that card on the bottom.)\nDraw a card.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Orcish Bowmasters": {
+  "name": "Orcish Bowmasters",
+  "mana_cost": "{1}{B}",
+  "cmc": 2,
+  "type_line": "Creature — Orc Archer",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Flash\nWhen this creature enters and whenever an opponent draws a card except the first one they draw in each of their draw steps, this creature deals 1 damage to any target. Then amass Orcs 1.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Otawara, Soaring City": {
+  "name": "Otawara, Soaring City",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Legendary Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {U}.\nChannel — {3}{U}, Discard this card: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control."
+ },
+ "Overmaster": {
+  "name": "Overmaster",
+  "mana_cost": "{R}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "The next instant or sorcery spell you cast this turn can't be countered.\nDraw a card.",
+  "color_identity": [
+   "R"
+  ]
+ },
+ "Pact of Negation": {
+  "name": "Pact of Negation",
+  "mana_cost": "{0}",
+  "cmc": 0,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Counter target spell.\nAt the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game."
+ },
+ "Paradise Mantle": {
+  "name": "Paradise Mantle",
+  "mana_cost": "{0}",
+  "cmc": 0,
+  "type_line": "Artifact — Equipment",
+  "colors": [],
+  "oracle_text": "Equipped creature has \"{T}: Add one mana of any color.\"\nEquip {1}"
+ },
+ "Peat Bog": {
+  "name": "Peat Bog",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters tapped with two depletion counters on it.\n{T}, Remove a depletion counter from this land: Add {B}{B}. If there are no depletion counters on this land, sacrifice it.",
+  "produced_mana": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Peer into the Abyss": {
+  "name": "Peer into the Abyss",
+  "mana_cost": "{4}{B}{B}{B}",
+  "cmc": 7,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Target player draws cards equal to half the number of cards in their library and loses half their life. Round up each time.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Personal Tutor": {
+  "name": "Personal Tutor",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Search your library for a sorcery card, reveal it, then shuffle and put that card on top.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Phyrexian Tower": {
+  "name": "Phyrexian Tower",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Legendary Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{T}, Sacrifice a creature: Add {B}{B}."
+ },
+ "Plunge into Darkness": {
+  "name": "Plunge into Darkness",
+  "mana_cost": "{1}{B}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Choose one —\n• Sacrifice any number of creatures. You gain 3 life for each creature sacrificed this way.\n• Pay any amount of life, then look at that many cards from the top of your library. Put one of those cards into your hand and exile the rest.\nEntwine {B} (Choose both if you pay the entwine cost.)",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Polluted Delta": {
+  "name": "Polluted Delta",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for an Island or Swamp card, put it onto the battlefield, then shuffle."
+ },
+ "Polymorph": {
+  "name": "Polymorph",
+  "mana_cost": "{3}{U}",
+  "cmc": 4,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Destroy target creature. It can't be regenerated. Its controller reveals cards from the top of their library until they reveal a creature card. The player puts that card onto the battlefield, then shuffles all other cards revealed this way into their library."
+ },
+ "Ponder": {
+  "name": "Ponder",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Look at the top three cards of your library, then put them back in any order. You may shuffle.\nDraw a card.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Praetor's Grasp": {
+  "name": "Praetor's Grasp",
+  "mana_cost": "{1}{B}{B}",
+  "cmc": 3,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Search target opponent's library for a card and exile it face down. Then that player shuffles. You may play that card for as long as it remains exiled."
+ },
+ "Preordain": {
+  "name": "Preordain",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Scry 2, then draw a card. (To scry 2, look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Prismatic Lens": {
+  "name": "Prismatic Lens",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Profane Tutor": {
+  "name": "Profane Tutor",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Suspend 2—{1}{B} (Rather than cast this card from your hand, pay {1}{B} and exile it with two time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\nSearch your library for a card, put that card into your hand, then shuffle.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Proteus Staff": {
+  "name": "Proteus Staff",
+  "mana_cost": "{3}",
+  "cmc": 3,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{2}{U}, {T}: Put target creature on the bottom of its owner's library. That creature's controller reveals cards from the top of their library until they reveal a creature card. The player puts that card onto the battlefield and the rest on the bottom of their library in any order. Activate only as a sorcery.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Pyretic Ritual": {
+  "name": "Pyretic Ritual",
+  "mana_cost": "{1}{R}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Add {R}{R}{R}."
+ },
+ "Pyroblast": {
+  "name": "Pyroblast",
+  "mana_cost": "{R}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Choose one —\n• Counter target spell if it's blue.\n• Destroy target permanent if it's blue."
+ },
+ "Ragavan, Nimble Pilferer": {
+  "name": "Ragavan, Nimble Pilferer",
+  "mana_cost": "{R}",
+  "cmc": 1,
+  "type_line": "Legendary Creature — Monkey Pirate",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Whenever Ragavan deals combat damage to a player, create a Treasure token and exile the top card of that player's library. Until end of turn, you may cast that card.\nDash {1}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)"
+ },
+ "Rain of Filth": {
+  "name": "Rain of Filth",
+  "mana_cost": "{B}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Until end of turn, lands you control gain \"Sacrifice this land: Add {B}.\""
+ },
+ "Rakdos Signet": {
+  "name": "Rakdos Signet",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{1}, {T}: Add {B}{R}.",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ]
+ },
+ "Reality Scramble": {
+  "name": "Reality Scramble",
+  "mana_cost": "{2}{R}{R}",
+  "cmc": 4,
+  "type_line": "Sorcery",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Put target permanent you own on the bottom of your library. Reveal cards from the top of your library until you reveal a card that shares a card type with that permanent. Put that card onto the battlefield and the rest on the bottom of your library in a random order.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)"
+ },
+ "Reanimate": {
+  "name": "Reanimate",
+  "mana_cost": "{B}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to that card's mana value.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Red Elemental Blast": {
+  "name": "Red Elemental Blast",
+  "mana_cost": "{R}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Choose one —\n• Counter target blue spell.\n• Destroy target blue permanent."
+ },
+ "Redirect Lightning": {
+  "name": "Redirect Lightning",
+  "mana_cost": "{R}",
+  "cmc": 1,
+  "type_line": "Instant — Lesson",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "As an additional cost to cast this spell, pay 5 life or pay {2}.\nChange the target of target spell or ability with a single target.",
+  "color_identity": [
+   "R"
+  ]
+ },
+ "Relic of Legends": {
+  "name": "Relic of Legends",
+  "mana_cost": "{3}",
+  "cmc": 3,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}: Add one mana of any color.\nTap an untapped legendary creature you control: Add one mana of any color.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Relic of Sauron": {
+  "name": "Relic of Sauron",
+  "mana_cost": "{4}",
+  "cmc": 4,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}: Add two mana in any combination of {U}, {B}, and/or {R}.\n{3}, {T}: Draw two cards, then discard a card.",
+  "produced_mana": [
+   "B",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ]
+ },
+ "Rhystic Study": {
+  "name": "Rhystic Study",
+  "mana_cost": "{2}{U}",
+  "cmc": 3,
+  "type_line": "Enchantment",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}."
+ },
+ "Ricochet Trap": {
+  "name": "Ricochet Trap",
+  "mana_cost": "{3}{R}",
+  "cmc": 4,
+  "type_line": "Instant — Trap",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "If an opponent cast a blue spell this turn, you may pay {R} rather than pay this spell's mana cost.\nChange the target of target spell with a single target."
+ },
+ "Rite of Flame": {
+  "name": "Rite of Flame",
+  "mana_cost": "{R}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Add {R}{R}, then add {R} for each card named Rite of Flame in each graveyard."
+ },
+ "Rograkh, Son of Rohgahh": {
+  "name": "Rograkh, Son of Rohgahh",
+  "mana_cost": "{0}",
+  "cmc": 0,
+  "type_line": "Legendary Creature — Kobold Warrior",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "First strike, menace, trample\nPartner (You can have two commanders if both have partner.)"
+ },
+ "Ruby Medallion": {
+  "name": "Ruby Medallion",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "Red spells you cast cost {1} less to cast.",
+  "color_identity": []
+ },
+ "Sacrifice": {
+  "name": "Sacrifice",
+  "mana_cost": "{B}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nAdd an amount of {B} equal to the sacrificed creature's mana value.",
+  "produced_mana": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Samut, Tyrant of Naktamun": {
+  "name": "Samut, Tyrant of Naktamun",
+  "mana_cost": "{1}{U}",
+  "cmc": 2,
+  "type_line": "Legendary Creature — Human Wizard",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Instant and sorcery spells you control have split second. (As long as a spell with split second is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Sandstone Needle": {
+  "name": "Sandstone Needle",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters tapped with two depletion counters on it.\n{T}, Remove a depletion counter from this land: Add {R}{R}. If there are no depletion counters on this land, sacrifice it."
+ },
+ "Sapphire Medallion": {
+  "name": "Sapphire Medallion",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "Blue spells you cast cost {1} less to cast.",
+  "color_identity": []
+ },
+ "Saprazzan Skerry": {
+  "name": "Saprazzan Skerry",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters tapped with two depletion counters on it.\n{T}, Remove a depletion counter from this land: Add {U}{U}. If there are no depletion counters on this land, sacrifice it.",
+  "produced_mana": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Scalding Tarn": {
+  "name": "Scalding Tarn",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for an Island or Mountain card, put it onto the battlefield, then shuffle."
+ },
+ "Scheming Symmetry": {
+  "name": "Scheming Symmetry",
+  "mana_cost": "{B}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Choose two target players. Each of them searches their library for a card, then shuffles and puts that card on top."
+ },
+ "Scotty, Miracle Worker": {
+  "name": "Scotty, Miracle Worker",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3,
+  "type_line": "Legendary Creature — Human Artificer",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "During your main phase, each card in your graveyard has beam me up. The beam me up cost is equal to that spell's mana cost. Scotty can't be beamed up to cast a spell this way. (Only instant and sorcery spells can be cast this way. You may cast a card from your graveyard for its beam me up cost if you also return another creature you control to its owner's hand. Then exile that spell.)",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Scroll Rack": {
+  "name": "Scroll Rack",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{1}, {T}: Exile any number of cards from your hand face down. Put that many cards from the top of your library into your hand. Then look at the exiled cards and put them on top of your library in any order.",
+  "color_identity": []
+ },
+ "Seething Song": {
+  "name": "Seething Song",
+  "mana_cost": "{2}{R}",
+  "cmc": 3,
+  "type_line": "Instant",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Add {R}{R}{R}{R}{R}.",
+  "produced_mana": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ]
+ },
+ "Sensei's Divining Top": {
+  "name": "Sensei's Divining Top",
+  "mana_cost": "{1}",
+  "cmc": 1,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{1}: Look at the top three cards of your library, then put them back in any order.\n{T}: Draw a card, then put this artifact on top of its owner's library.",
+  "color_identity": []
+ },
+ "Serum Powder": {
+  "name": "Serum Powder",
+  "mana_cost": "{3}",
+  "cmc": 3,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\nAny time you could mulligan and this card is in your hand, you may exile all the cards from your hand, then draw that many cards. (You can do this in addition to taking mulligans.)"
+ },
+ "Serum Visions": {
+  "name": "Serum Visions",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Draw a card. Scry 2.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Shallow Grave": {
+  "name": "Shallow Grave",
+  "mana_cost": "{1}{B}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Return the top creature card of your graveyard to the battlefield. That creature gains haste until end of turn. Exile it at the beginning of the next end step.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Shifting Shadow": {
+  "name": "Shifting Shadow",
+  "mana_cost": "{2}{R}",
+  "cmc": 3,
+  "type_line": "Enchantment — Aura",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Enchant creature\nEnchanted creature has haste and \"At the beginning of your upkeep, destroy this creature. Reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield and attach Shifting Shadow to it, then put all other cards revealed this way on the bottom of your library in a random order.\"",
+  "color_identity": [
+   "R"
+  ]
+ },
+ "Shivan Reef": {
+  "name": "Shivan Reef",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {U} or {R}. This land deals 1 damage to you.",
+  "produced_mana": [
+   "C",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ]
+ },
+ "Show and Tell": {
+  "name": "Show and Tell",
+  "mana_cost": "{2}{U}",
+  "cmc": 3,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Each player may put an artifact, creature, enchantment, or land card from their hand onto the battlefield.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Sign in Blood": {
+  "name": "Sign in Blood",
+  "mana_cost": "{B}{B}",
+  "cmc": 2,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Target player draws two cards and loses 2 life.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Silas Renn, Seeker Adept": {
+  "name": "Silas Renn, Seeker Adept",
+  "mana_cost": "{1}{U}{B}",
+  "cmc": 3,
+  "type_line": "Legendary Artifact Creature — Human",
+  "colors": [
+   "B",
+   "U"
+  ],
+  "oracle_text": "Deathtouch\nWhenever Silas Renn deals combat damage to a player, choose target artifact card in your graveyard. You may cast that card this turn.\nPartner (You can have two commanders if both have partner.)"
+ },
+ "Simian Spirit Guide": {
+  "name": "Simian Spirit Guide",
+  "mana_cost": "{2}{R}",
+  "cmc": 3,
+  "type_line": "Creature — Ape Spirit",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Exile this card from your hand: Add {R}."
+ },
+ "Sink into Stupor": {
+  "name": "Sink into Stupor",
+  "mana_cost": "{1}{U}{U}",
+  "cmc": 3,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Return target spell or nonland permanent an opponent controls to its owner's hand.",
+  "produced_mana": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "full_name": "Sink into Stupor // Soporific Springs"
+ },
+ "Slaughter Pact": {
+  "name": "Slaughter Pact",
+  "mana_cost": "{0}",
+  "cmc": 0,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Destroy target nonblack creature.\nAt the beginning of your next upkeep, pay {2}{B}. If you don't, you lose the game.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Sleight of Hand": {
+  "name": "Sleight of Hand",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Snap": {
+  "name": "Snap",
+  "mana_cost": "{1}{U}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Return target creature to its owner's hand. Untap up to two lands.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Snapback": {
+  "name": "Snapback",
+  "mana_cost": "{1}{U}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "You may exile a blue card from your hand rather than pay this spell's mana cost.\nReturn target creature to its owner's hand."
+ },
+ "Sol Ring": {
+  "name": "Sol Ring",
+  "mana_cost": "{1}",
+  "cmc": 1,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}{C}."
+ },
+ "Sol Talisman": {
+  "name": "Sol Talisman",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "Suspend 3—{1} (Rather than cast this card from your hand, pay {1} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\n{T}: Add {C}{C}.",
+  "produced_mana": [
+   "C"
+  ],
+  "color_identity": []
+ },
+ "Songs of the Damned": {
+  "name": "Songs of the Damned",
+  "mana_cost": "{B}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Add {B} for each creature card in your graveyard.",
+  "produced_mana": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Soul Exchange": {
+  "name": "Soul Exchange",
+  "mana_cost": "{B}{B}",
+  "cmc": 2,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "As an additional cost to cast this spell, exile a creature you control.\nReturn target creature card from your graveyard to the battlefield. Put a +2/+2 counter on that creature if the exiled creature was a Thrull.",
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Spell Pierce": {
+  "name": "Spell Pierce",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Counter target noncreature spell unless its controller pays {2}.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Spire of Industry": {
+  "name": "Spire of Industry",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact.",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Spirebluff Canal": {
+  "name": "Spirebluff Canal",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {U} or {R}.",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ]
+ },
+ "Springleaf Drum": {
+  "name": "Springleaf Drum",
+  "mana_cost": "{1}",
+  "cmc": 1,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}, Tap an untapped creature you control: Add one mana of any color."
+ },
+ "Star Compass": {
+  "name": "Star Compass",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "This artifact enters tapped.\n{T}: Add one mana of any color that a basic land you control could produce.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Starting Town": {
+  "name": "Starting Town",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land — Town",
+  "colors": [],
+  "oracle_text": "This land enters tapped unless it's your first, second, or third turn of the game.\n{T}: Add {C}.\n{T}, Pay 1 life: Add one mana of any color."
+ },
+ "Steam Vents": {
+  "name": "Steam Vents",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land — Island Mountain",
+  "colors": [],
+  "oracle_text": "({T}: Add {U} or {R}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped."
+ },
+ "Stock Up": {
+  "name": "Stock Up",
+  "mana_cost": "{2}{U}",
+  "cmc": 3,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Look at the top five cards of your library. Put two of them into your hand and the rest on the bottom of your library in any order.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Storm-Kiln Artist": {
+  "name": "Storm-Kiln Artist",
+  "mana_cost": "{3}{R}",
+  "cmc": 4,
+  "type_line": "Creature — Dwarf Shaman",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "This creature gets +1/+0 for each artifact you control.\nMagecraft — Whenever you cast or copy an instant or sorcery spell, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+ },
+ "Strike It Rich": {
+  "name": "Strike It Rich",
+  "mana_cost": "{R}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nFlashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+ },
+ "Sulfur Vent": {
+  "name": "Sulfur Vent",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters tapped.\n{T}: Add {B}.\n{T}, Sacrifice this land: Add {U}{R}.",
+  "produced_mana": [
+   "B",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "R",
+   "U"
+  ]
+ },
+ "Sulfurous Springs": {
+  "name": "Sulfurous Springs",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {B} or {R}. This land deals 1 damage to you.",
+  "produced_mana": [
+   "B",
+   "C",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ]
+ },
+ "Survivors' Encampment": {
+  "name": "Survivors' Encampment",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land — Desert",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{T}, Tap an untapped creature you control: Add one mana of any color.",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Svyelunite Temple": {
+  "name": "Svyelunite Temple",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters tapped.\n{T}: Add {U}.\n{T}, Sacrifice this land: Add {U}{U}.",
+  "produced_mana": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Swan Song": {
+  "name": "Swan Song",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying."
+ },
+ "Tainted Pact": {
+  "name": "Tainted Pact",
+  "mana_cost": "{1}{B}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Exile the top card of your library. You may put that card into your hand unless it has the same name as another card exiled this way. Repeat this process until you put a card into your hand or you exile two cards with the same name, whichever comes first."
+ },
+ "Talisman of Creativity": {
+  "name": "Talisman of Creativity",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {U} or {R}. This artifact deals 1 damage to you.",
+  "produced_mana": [
+   "C",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ]
+ },
+ "Talisman of Dominance": {
+  "name": "Talisman of Dominance",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {U} or {B}. This artifact deals 1 damage to you.",
+  "produced_mana": [
+   "B",
+   "C",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ]
+ },
+ "Talisman of Indulgence": {
+  "name": "Talisman of Indulgence",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {B} or {R}. This artifact deals 1 damage to you.",
+  "produced_mana": [
+   "B",
+   "C",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ]
+ },
+ "Talon Gates of Madara": {
+  "name": "Talon Gates of Madara",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land — Gate",
+  "colors": [],
+  "oracle_text": "When this land enters, up to one target creature phases out.\n{T}: Add {C}.\n{1}, {T}: Add one mana of any color.\n{4}: Put this card from your hand onto the battlefield.",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Tarnished Citadel": {
+  "name": "Tarnished Citadel",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{T}: Add one mana of any color. This land deals 3 damage to you.",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Tendo Ice Bridge": {
+  "name": "Tendo Ice Bridge",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters with a charge counter on it.\n{T}: Add {C}.\n{T}, Remove a charge counter from this land: Add one mana of any color.",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Tezzeret, Cruel Captain": {
+  "name": "Tezzeret, Cruel Captain",
+  "mana_cost": "{3}",
+  "cmc": 3,
+  "type_line": "Legendary Planeswalker — Tezzeret",
+  "colors": [],
+  "oracle_text": "Whenever an artifact you control enters, put a loyalty counter on Tezzeret.\n0: Untap target artifact or creature. If it's an artifact creature, put a +1/+1 counter on it.\n−3: Search your library for an artifact card with mana value 1 or less, reveal it, put it into your hand, then shuffle.\n−7: You get an emblem with \"At the beginning of combat on your turn, put three +1/+1 counters on target artifact you control. If it's not a creature, it becomes a 0/0 Robot artifact creature.\"",
+  "color_identity": []
+ },
+ "Thassa's Oracle": {
+  "name": "Thassa's Oracle",
+  "mana_cost": "{U}{U}",
+  "cmc": 2,
+  "type_line": "Creature — Merfolk Wizard",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "When this creature enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game. (Each {U} in the mana costs of permanents you control counts toward your devotion to blue.)"
+ },
+ "The One Ring": {
+  "name": "The One Ring",
+  "mana_cost": "{4}",
+  "cmc": 4,
+  "type_line": "Legendary Artifact",
+  "colors": [],
+  "oracle_text": "Indestructible\nWhen The One Ring enters, if you cast it, you gain protection from everything until your next turn.\nAt the beginning of your upkeep, you lose 1 life for each burden counter on The One Ring.\n{T}: Put a burden counter on The One Ring, then draw a card for each burden counter on The One Ring.",
+  "color_identity": []
+ },
+ "The Reality Chip": {
+  "name": "The Reality Chip",
+  "mana_cost": "{1}{U}",
+  "cmc": 2,
+  "type_line": "Legendary Artifact Creature — Equipment Jellyfish",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "You may look at the top card of your library any time.\nAs long as The Reality Chip is attached to a creature, you may play lands and cast spells from the top of your library.\nReconfigure {2}{U} ({2}{U}: Attach to target creature you control; or unattach from a creature. Reconfigure only as a sorcery. While attached, this isn't a creature.)",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "The Theorist, Jace Beleren": {
+  "name": "The Theorist, Jace Beleren",
+  "mana_cost": "{2}{U}{U}",
+  "cmc": 4,
+  "type_line": "Legendary Planeswalker — Jace",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "At the beginning of each opponent's draw step, you draw a card.\n+1: Create a 1/1 blue Illusion creature token.\n−2: For each opponent, return up to one target artifact or creature that player controls to its owner's hand.\n−6: Draw three cards. Then put X +1/+1 counters on each creature you control, where X is the number of cards in your hand.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Thought Vessel": {
+  "name": "Thought Vessel",
+  "mana_cost": "{2}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "You have no maximum hand size.\n{T}: Add {C}.",
+  "produced_mana": [
+   "C"
+  ],
+  "color_identity": []
+ },
+ "Thran Dynamo": {
+  "name": "Thran Dynamo",
+  "mana_cost": "{4}",
+  "cmc": 4,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}{C}{C}.",
+  "produced_mana": [
+   "C"
+  ],
+  "color_identity": []
+ },
+ "Thran Quarry": {
+  "name": "Thran Quarry",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "At the beginning of the end step, if you control no creatures, sacrifice this land.\n{T}: Add one mana of any color.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Thrill of Possibility": {
+  "name": "Thrill of Possibility",
+  "mana_cost": "{1}{R}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "As an additional cost to cast this spell, discard a card.\nDraw two cards.",
+  "color_identity": [
+   "R"
+  ]
+ },
+ "Thundering Falls": {
+  "name": "Thundering Falls",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land — Island Mountain",
+  "colors": [],
+  "oracle_text": "({T}: Add {U} or {R}.)\nThis land enters tapped.\nWhen this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ]
+ },
+ "Timetwister": {
+  "name": "Timetwister",
+  "mana_cost": "{2}{U}",
+  "cmc": 3,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Each player shuffles their hand and graveyard into their library, then draws seven cards. (Then put Timetwister into its owner's graveyard.)",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Tolarian Winds": {
+  "name": "Tolarian Winds",
+  "mana_cost": "{1}{U}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Discard all the cards in your hand, then draw that many cards.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Training Center": {
+  "name": "Training Center",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters tapped unless you have two or more opponents.\n{T}: Add {U} or {R}.",
+  "produced_mana": [
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "R",
+   "U"
+  ]
+ },
+ "Transmogrify": {
+  "name": "Transmogrify",
+  "mana_cost": "{3}{R}",
+  "cmc": 4,
+  "type_line": "Sorcery",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Exile target creature. That creature's controller reveals cards from the top of their library until they reveal a creature card. That player puts that card onto the battlefield, then shuffles the rest into their library."
+ },
+ "Transmute Artifact": {
+  "name": "Transmute Artifact",
+  "mana_cost": "{U}{U}",
+  "cmc": 2,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Sacrifice an artifact. If you do, search your library for an artifact card. If that card's mana value is less than or equal to the sacrificed artifact's mana value, put it onto the battlefield. If it's greater, you may pay {X}, where X is the difference. If you do, put it onto the battlefield. If you don't, put it into its owner's graveyard. Then shuffle.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Twiddle": {
+  "name": "Twiddle",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "You may tap or untap target artifact, creature, or land.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Undercity Sewers": {
+  "name": "Undercity Sewers",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land — Island Swamp",
+  "colors": [],
+  "oracle_text": "({T}: Add {U} or {B}.)\nThis land enters tapped.\nWhen this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "produced_mana": [
+   "B",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ]
+ },
+ "Underground River": {
+  "name": "Underground River",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {U} or {B}. This land deals 1 damage to you.",
+  "produced_mana": [
+   "B",
+   "C",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "U"
+  ]
+ },
+ "Underground Sea": {
+  "name": "Underground Sea",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land — Island Swamp",
+  "colors": [],
+  "oracle_text": "({T}: Add {U} or {B}.)"
+ },
+ "Underworld Breach": {
+  "name": "Underworld Breach",
+  "mana_cost": "{1}{R}",
+  "cmc": 2,
+  "type_line": "Enchantment",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Each nonland card in your graveyard has escape. The escape cost is equal to the card's mana cost plus exile three other cards from your graveyard. (You may cast cards from your graveyard for their escape cost.)\nAt the beginning of the end step, sacrifice this enchantment."
+ },
+ "Undiscovered Paradise": {
+  "name": "Undiscovered Paradise",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add one mana of any color. During your next untap step, as you untap your permanents, return this land to its owner's hand.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Urborg, Tomb of Yawgmoth": {
+  "name": "Urborg, Tomb of Yawgmoth",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Legendary Land",
+  "colors": [],
+  "oracle_text": "Each land is a Swamp in addition to its other land types.",
+  "produced_mana": [
+   "B"
+  ],
+  "color_identity": []
+ },
+ "Urza's Bauble": {
+  "name": "Urza's Bauble",
+  "mana_cost": "{0}",
+  "cmc": 0,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{T}, Sacrifice this artifact: Look at a card at random in target player's hand. You draw a card at the beginning of the next turn's upkeep.",
+  "color_identity": []
+ },
+ "Urza's Saga": {
+  "name": "Urza's Saga",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Enchantment Land — Urza's Saga",
+  "colors": [],
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — This Saga gains \"{T}: Add {C}.\"\nII — This Saga gains \"{2}, {T}: Create a 0/0 colorless Construct artifact creature token with 'This token gets +1/+1 for each artifact you control.'\"\nIII — Search your library for an artifact card with mana cost {0} or {1}, put it onto the battlefield, then shuffle.",
+  "produced_mana": [
+   "C"
+  ],
+  "color_identity": []
+ },
+ "Valley Floodcaller": {
+  "name": "Valley Floodcaller",
+  "mana_cost": "{2}{U}",
+  "cmc": 3,
+  "type_line": "Creature — Otter Wizard",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Flash\nYou may cast noncreature spells as though they had flash.\nWhenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them."
+ },
+ "Vampiric Tutor": {
+  "name": "Vampiric Tutor",
+  "mana_cost": "{B}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Search your library for a card, then shuffle and put that card on top. You lose 2 life."
+ },
+ "Vault of Whispers": {
+  "name": "Vault of Whispers",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Artifact Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {B}.",
+  "produced_mana": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Verdant Catacombs": {
+  "name": "Verdant Catacombs",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Swamp or Forest card, put it onto the battlefield, then shuffle."
+ },
+ "Vexing Bauble": {
+  "name": "Vexing Bauble",
+  "mana_cost": "{1}",
+  "cmc": 1,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "Whenever a player casts a spell, if no mana was spent to cast it, counter that spell.\n{1}, {T}, Sacrifice this artifact: Draw a card."
+ },
+ "Volcanic Island": {
+  "name": "Volcanic Island",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land — Island Mountain",
+  "colors": [],
+  "oracle_text": "({T}: Add {U} or {R}.)"
+ },
+ "Voltaic Key": {
+  "name": "Voltaic Key",
+  "mana_cost": "{1}",
+  "cmc": 1,
+  "type_line": "Artifact",
+  "colors": [],
+  "oracle_text": "{1}, {T}: Untap target artifact.",
+  "color_identity": []
+ },
+ "Warrior's Oath": {
+  "name": "Warrior's Oath",
+  "mana_cost": "{R}{R}",
+  "cmc": 2,
+  "type_line": "Sorcery",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.",
+  "color_identity": [
+   "R"
+  ]
+ },
+ "Watery Grave": {
+  "name": "Watery Grave",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land — Island Swamp",
+  "colors": [],
+  "oracle_text": "({T}: Add {U} or {B}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped."
+ },
+ "Wheel of Fortune": {
+  "name": "Wheel of Fortune",
+  "mana_cost": "{2}{R}",
+  "cmc": 3,
+  "type_line": "Sorcery",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "Each player discards their hand, then draws seven cards.",
+  "color_identity": [
+   "R"
+  ]
+ },
+ "Windfall": {
+  "name": "Windfall",
+  "mana_cost": "{2}{U}",
+  "cmc": 3,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Each player discards their hand, then draws cards equal to the greatest number of cards a player discarded this way.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Wishclaw Talisman": {
+  "name": "Wishclaw Talisman",
+  "mana_cost": "{1}{B}",
+  "cmc": 2,
+  "type_line": "Artifact",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "This artifact enters with three wish counters on it.\n{1}, {T}, Remove a wish counter from this artifact: Search your library for a card, put it into your hand, then shuffle. An opponent gains control of this artifact. Activate only during your turn."
+ },
+ "Wooded Foothills": {
+  "name": "Wooded Foothills",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle."
+ },
+ "Yawgmoth's Will": {
+  "name": "Yawgmoth's Will",
+  "mana_cost": "{2}{B}",
+  "cmc": 3,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Until end of turn, you may play lands and cast spells from your graveyard.\nIf a card would be put into your graveyard from anywhere this turn, exile that card instead."
+ }
+}

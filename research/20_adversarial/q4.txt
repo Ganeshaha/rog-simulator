@@ -1,0 +1,5 @@
+N4a research/20_adversarial/lists/N4a.txt
+N4b research/20_adversarial/lists/N4b.txt
+N4c research/20_adversarial/lists/N4c.txt
+N4d research/20_adversarial/lists/N4d.txt
+P4a research/20_adversarial/lists/P4a.txt

@@ -10,6 +10,9 @@ const KEPT_POOL: [Pool; 1] = [[0, 0, 0, 0, 0, 0, 0, 3]];
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub enum Fail { #[default] None, Consult, PactGris }
 
+/// The chance that an opponent has a creature on our turn 1, 2, 3 (research/10_opponents/scenarios.py, CREATURE; a guess)
+pub const OPP_CREATURE: [f64; 4] = [0.0, 0.30, 0.70, 0.90];
+
 /// What happened in a game (the `rec` object of the JavaScript version).
 #[derive(Clone, Debug)]
 pub struct Rec {
@@ -34,11 +37,16 @@ pub struct Rec {
     pub wheels: i32,
     pub cantrips: i32,
     pub pact_necro: bool,
+    /// the attempt is the natural Underworld Breach win (it needs no Griselbrand)
+    pub breach: bool,
+    /// the attempt is Proteus Staff's ability and the Staff was cast this turn (its artifact spell could be countered);
+    /// false for a Staff that was already on the battlefield (the ability cannot be countered)
+    pub staff_new: bool,
 }
 impl Default for Rec {
     fn default() -> Self {
         Rec { turn: 0, kept: 7, mulls: 0, kept_plan: 0, win: -1, beseech: false, necro: false, gris_stuck: false, bk: 0, kept_bk: 0, fail: Fail::None,
-            gamble_miss: false, fallbacks: 0, powder: 0, kept_wheel: 0, cf: None, wheel_turn: 0, wheels: 0, cantrips: 0, pact_necro: false }
+            gamble_miss: false, fallbacks: 0, powder: 0, kept_wheel: 0, cf: None, wheel_turn: 0, wheels: 0, cantrips: 0, pact_necro: false, breach: false, staff_new: false }
     }
 }
 
@@ -63,10 +71,11 @@ impl PactAlso {
     }
     pub fn check(&mut self, ctx: &mut Ctx, y: u8, after: bool) -> bool {
         let rr = self.r;
-        if after { // Griselbrand is gone: Necropotence castable by next turn (or by the turn a Necropotence plan was for) still counts
+        if after { // Griselbrand is gone: Necropotence (or a piece of the natural Breach win) that makes a line by next turn
+                   // (or by the turn the plan was for) still counts
             ctx.gris_gone = true;
-            let ok = self.test(ctx, NECRO, self.next, rr.map_or(0, |r| r.1), false)
-                || rr.is_some_and(|r| r.0 > self.next && self.test(ctx, NECRO, r.0, r.1, false));
+            let ok = self.test(ctx, y, self.next, rr.map_or(0, |r| r.1), false)
+                || rr.is_some_and(|r| r.0 > self.next && self.test(ctx, y, r.0, r.1, false));
             ctx.gris_gone = false;
             return ok;
         }
@@ -96,6 +105,8 @@ pub struct Game<'a> {
     /// how game logs name a card kind
     pub namer: Namer,
     pub no_wheel: bool,
+    /// the turn Proteus Staff was cast (0: not yet)
+    pub staff_turn: i32,
 }
 
 impl<'a> Game<'a> {
@@ -104,11 +115,16 @@ impl<'a> Game<'a> {
         ctx.lib = [0; NK];
         for &k in &lib { ctx.lib[k as usize] += 1; }
         ctx.not_first = rng.next() >= cfg.p_first;
+        // the first of our turns with an opposing creature (Divergent Transformations' second target), drawn on a stream of its own
+        ctx.opp_cre_turn = if !cfg.divergent_odds { if ctx.not_first { 1 } else { 2 } } else {
+            let u = rng.fork(0x0D1F_E2E7).next();
+            (1..=3).find(|&t| !(t == 1 && !ctx.not_first) && u < OPP_CREATURE[t as usize]).unwrap_or(99)
+        };
         ctx.fut = None;
         ctx.gris_gone = false;
         ctx.has_cantrip = cfg.cantrips && (CANTRIPS.iter().any(|&k| ctx.has[k as usize] != 0)
             || (cfg.remora_draws > 0 && ctx.has[REMORA as usize] != 0) || (cfg.rhystic_draws > 0 && ctx.has[RHYSTIC as usize] != 0));
-        Game { deck, cfg, ctx, rng, lib, bottom: Vec::new(), stack: Vec::new(), log: None, namer: Namer::raw(), no_wheel: false }
+        Game { deck, cfg, ctx, rng, lib, bottom: Vec::new(), stack: Vec::new(), log: None, namer: Namer::raw(), no_wheel: false, staff_turn: 0 }
     }
     fn n(&self, k: i32) -> String { self.namer.name(k) }
     fn logp(&mut self, line: String) { if let Some(l) = &mut self.log { l.push(line); } }
@@ -188,7 +204,7 @@ impl<'a> Game<'a> {
                 let y = order[i];
                 if y == GRISEL && self.ctx.gris_only { gone = true; continue; }
                 let hit = if gone {
-                    y == NECRO && match also.as_deref_mut() { Some(a) => a.check(self.ctx, NECRO, true), None => false }
+                    (y == NECRO || (self.ctx.breach && breach_piece(y))) && match also.as_deref_mut() { Some(a) => a.check(self.ctx, y, true), None => false }
                 } else {
                     y == x || match also.as_deref_mut() { Some(a) => a.check(self.ctx, y, false), None => false }
                 };
@@ -347,11 +363,29 @@ impl<'a> Game<'a> {
         self.ctx.risk = risk; self.ctx.last_turn = last; self.ctx.wheel_goal = false;
         best
     }
-    fn mulligan(&mut self, rec: &mut Rec) -> Vec<u8> {
+    /// powderKeeps: Underworld Breach and Brain Freeze are never exiled by Serum Powder either. Whether a blank of the
+    /// seven is the real card is drawn here (with --breachWin off they are blanks of their colour): every copy still in the
+    /// deck is equally likely to be it (it is never exiled, so it is always one of them). The draw uses a copy of the
+    /// generator, so the shuffles of the game do not move. Returns the places in `seven` of the cards that must stay.
+    fn powder_precious(&self, seven: &[u8]) -> Vec<usize> {
+        let mut precious: Vec<usize> = Vec::new();
+        if self.cfg.powder_keeps != 0 {
+            let mut r = self.rng.clone();
+            for name in ["Underworld Breach", "Brain Freeze"] {
+                let Some(di) = self.deck.names.iter().position(|n| n == name) else { continue };
+                let k = self.deck.cards[di];
+                let at: Vec<usize> = (0..seven.len()).filter(|&i| seven[i] == k && !precious.contains(&i)).collect();
+                let alive = self.ctx.lib[k as usize] as usize + at.len();
+                if !at.is_empty() && r.next() * (alive as f64) < at.len() as f64 { precious.push(at[0]); }
+            }
+        }
+        precious
+    }
+    pub fn mulligan(&mut self, rec: &mut Rec) -> Vec<u8> {
         let cfg = self.cfg;
         let mut mulls = 0;
         loop {
-            let seven: Vec<u8> = (0..7).map(|_| self.draw_random()).collect();
+            let mut seven: Vec<u8> = (0..7).map(|_| self.draw_random()).collect();
             let keep_n = (7 - 0.max(mulls - 1)) as usize;
             let tmax = if keep_n as i32 <= cfg.t3at { cfg.max_turn } else { cfg.keep_turn };
             if cfg.no_mull {
@@ -359,33 +393,35 @@ impl<'a> Game<'a> {
                 rec.kept_plan = r.map_or(0, |r| r.turn); rec.kept = 7; rec.mulls = 0;
                 return seven;
             }
-            if let Some(r) = self.best_keep(&seven, keep_n, tmax) {
-                self.to_bottom(&r.rest); rec.kept = keep_n as i32; rec.mulls = mulls; rec.kept_plan = r.turn;
-                return r.keep;
-            }
-            if cfg.wheel != 0 && cfg.wheel_keep != 0 && self.ctx.has_wheel {
-                if let Some(w) = self.wheel_keep(&seven, keep_n) {
-                    self.to_bottom(&w.rest); rec.kept = keep_n as i32; rec.mulls = mulls; rec.kept_plan = 0; rec.kept_wheel = w.turn;
-                    return w.keep;
+            loop { // the same mulligan again with a fresh seven after Serum Powder (--powderLondon)
+                if let Some(r) = self.best_keep(&seven, keep_n, tmax) {
+                    self.to_bottom(&r.rest); rec.kept = keep_n as i32; rec.mulls = mulls; rec.kept_plan = r.turn;
+                    return r.keep;
                 }
-            }
-            // Serum Powder: exile the hand and draw that many (bottoming for this mulligan has already happened)
-            if cfg.use_powder && seven.contains(&POWDER) {
-                // powderKeeps: Underworld Breach and Brain Freeze are never exiled either. To the engine they are blanks of
-                // their colour, so whether a blank of this hand is the real card is drawn here: every copy still in the deck
-                // is equally likely to be it (it is never exiled, so it is always one of them). The draw uses a copy of the
-                // generator, so the shuffles of the game do not move.
-                let mut precious: Vec<usize> = Vec::new();
-                if cfg.powder_keeps != 0 {
-                    let mut r = self.rng.clone();
-                    for name in ["Underworld Breach", "Brain Freeze"] {
-                        let Some(di) = self.deck.names.iter().position(|n| n == name) else { continue };
-                        let k = self.deck.cards[di];
-                        let at: Vec<usize> = (0..7).filter(|&i| seven[i] == k && !precious.contains(&i)).collect();
-                        let alive = self.ctx.lib[k as usize] as usize + at.len();
-                        if !at.is_empty() && r.next() * (alive as f64) < at.len() as f64 { precious.push(at[0]); }
+                if cfg.wheel != 0 && cfg.wheel_keep != 0 && self.ctx.has_wheel {
+                    if let Some(w) = self.wheel_keep(&seven, keep_n) {
+                        self.to_bottom(&w.rest); rec.kept = keep_n as i32; rec.mulls = mulls; rec.kept_plan = 0; rec.kept_wheel = w.turn;
+                        return w.keep;
                     }
                 }
+                // --powderLondon true (a what-if; not the Comprehensive Rules, see Cfg::powder_london): Powder exiles all seven
+                // and seven are drawn, the bottoming comes only when a hand is kept. Never with Griselbrand in the seven (a
+                // polymorph needs him in the library); with --powderKeeps, never with Breach or Brain Freeze either.
+                if cfg.use_powder && cfg.powder_london && seven.contains(&POWDER) && !seven.contains(&GRISEL) && self.powder_precious(&seven).is_empty() {
+                    rec.powder += 1;
+                    if self.log.is_some() {
+                        let t = format!("mulligan {}: Serum Powder exiles {} and seven new cards are drawn", mulls, seven.iter().map(|&k| self.n(k as i32)).collect::<Vec<_>>().join(", "));
+                        self.logp(t);
+                    }
+                    seven = (0..7).map(|_| self.draw_random()).collect(); // the exiled seven never return to the library
+                    continue;
+                }
+                break;
+            }
+            // Serum Powder by CR 103.5 / 103.5b (the default): the cards for this mulligan go to the bottom first (the ones we
+            // least want exiled), then Powder exiles the hand left and draws that many
+            if cfg.use_powder && !cfg.powder_london && seven.contains(&POWDER) {
+                let precious = self.powder_precious(&seven);
                 let mut hand = seven.clone();
                 let mut rest: Vec<u8> = Vec::new();
                 let mut bot: Vec<usize> = Vec::new();
@@ -401,6 +437,12 @@ impl<'a> Game<'a> {
                 if !hand.contains(&GRISEL) && precious.iter().all(|i| bot.contains(i)) {
                     self.to_bottom(&rest);
                     rec.powder += 1;
+                    if self.log.is_some() {
+                        let nm = |v: &[u8]| v.iter().map(|&k| self.n(k as i32)).collect::<Vec<_>>().join(", ");
+                        let t = format!("mulligan {}: {}Serum Powder exiles {} and {} new cards are drawn", mulls,
+                            if rest.is_empty() { String::new() } else { format!("{} to the bottom, ", nm(&rest)) }, nm(&hand), keep_n);
+                        self.logp(t);
+                    }
                     let hand: Vec<u8> = (0..keep_n).map(|_| self.draw_random()).collect();
                     if let Some(r) = self.best_keep(&hand, keep_n, tmax) {
                         rec.kept = keep_n as i32; rec.mulls = mulls; rec.kept_plan = r.turn;
@@ -434,6 +476,10 @@ impl<'a> Game<'a> {
     fn default_target(&self, w: u8, s: &St) -> u8 {
         let wt = self.ctx.wt(w);
         for &k in wt { if self.ctx.lib[k as usize] > 0 && !s.hand.contains(&k) { return k; } }
+        if w == W_CS { // the card Demonic Consultation names: one still in the library even if a copy is in hand
+            for &k in wt { if self.ctx.lib[k as usize] > 0 { return k; } }
+        }
+        if wt.is_empty() { return self.default_target(W_ANY, s); }
         wt[0]
     }
     /// Turn a planner step that touches the library into concrete cards. Returns (s, removed, x).
@@ -550,6 +596,9 @@ impl<'a> Game<'a> {
         let old: Vec<u8> = ns.hand.to_vec();
         let mut hand: Vec<u8> = Vec::new();
         let n = if a.k == WINDFALL as i32 { (old.len() as i32).max(self.cfg.opp_hand) as usize } else { 7 };
+        if self.ctx.breach { // the graveyard: Timetwister shuffles it away and is all that is left; else the old hand, the wheel and a cracked Diamond join it
+            if a.k == TWISTER as i32 { ns.gyn = 1; } else { gy_add(&mut ns, self.ctx, old.len() as i32 + 1 + if a.led != 0 { 1 } else { 0 }); }
+        }
         if a.k == TWISTER as i32 {
             self.shuffle(); self.put_back(&old);
             if ns.top != -1 { self.put_back(&[ns.top as u8]); }
@@ -674,7 +723,7 @@ impl<'a> Game<'a> {
                 out = self.pick_two(s);
                 rm_hand(s, out[0]); rm_hand(s, out[1]);
             }
-            if k == BRAINSTORM { self.to_stack(&out); } // the less useful card underneath; a search or a fetch land shuffles both away
+            if k == BRAINSTORM { self.to_stack(&out); } else { gy_add(s, self.ctx, 2); } // Brainstorm: the less useful card underneath (a search or a fetch land shuffles both away); else both are discarded
             if self.log.is_some() {
                 let t = format!("   drew {}{}{}", got.iter().map(|&x| self.n(x)).collect::<Vec<_>>().join(", "),
                     if k == BRAINSTORM { "; put back " } else { "; discarded " }, out.iter().map(|&x| self.n(x as i32)).collect::<Vec<_>>().join(", "));
@@ -740,7 +789,7 @@ impl<'a> Game<'a> {
             ns.pool = pools[0];
             rm_hand(&mut ns, k);
             if self.log.is_some() { let t = format!("T{}: cast {} with mana that was going unused", cur.t, self.n(k as i32)); self.logp(t); }
-            if engine { ns.bf.push(k as u16); } else { self.resolve_cantrip(&mut ns, k); }
+            if engine { ns.bf.push(k as u16); } else { gy_add(&mut ns, self.ctx, 1); self.resolve_cantrip(&mut ns, k); }
             normalize(&mut ns, self.ctx);
             rec.cantrips += 1;
             return Some(ns);
@@ -808,11 +857,23 @@ impl<'a> Game<'a> {
                     if let Some(c) = self.try_cantrip(&cur, &steps[i..], line, rec) { s = c; advanced = true; break; }
                 }
                 if self.log.is_some() { let t = describe(&a, &cur, &self.namer); self.logp(t); }
+                if a.t == AT::Cast && a.k == PSTAFF as i32 { self.staff_turn = cur.t; }
                 if a.win {
                     rec.turn = cur.t;
                     rec.win = if a.k == BESEECH as i32 { a.x } else { a.k };
                     rec.beseech = a.k == BESEECH as i32;
                     rec.necro = rec.win == NECRO as i32;
+                    rec.breach = rec.win == BREACH as i32;
+                    rec.staff_new = rec.win == PSTAFF as i32 && self.staff_turn == cur.t;
+                    if rec.win == PSTAFF as i32 && self.log.is_some() {
+                        let t = format!("   Proteus Staff {}", if rec.staff_new { "was cast this turn: its spell could be countered, the ability cannot" } else { "was already on the battlefield: the ability cannot be countered" });
+                        self.logp(t);
+                    }
+                    if rec.win == DIVERGENT as i32 && self.log.is_some() {
+                        let opp = !(cur.t < self.ctx.opp_cre_turn || (!self.ctx.not_first && cur.t <= 1));
+                        self.logp(if opp { "   Divergent Transformations: the second target is an opponent's creature".into() }
+                            else { "   Divergent Transformations: no opponent has a creature yet, the second target is a creature of ours".into() });
+                    }
                     // a polymorph finds Griselbrand whenever he is in the library (he is the only creature card in these lists)
                     if self.ctx.need_cre[rec.win as usize] != 0 && self.ctx.lib[GRISEL as usize] <= 0 {
                         rec.gris_stuck = true;
@@ -825,8 +886,11 @@ impl<'a> Game<'a> {
                         // the position the attempt is made from, in kind keys (for research/13_win_rate): hand, battlefield, library
                         let ks = |v: &mut dyn Iterator<Item = u8>| v.map(|k| KN[k as usize]).collect::<Vec<_>>().join(",");
                         let bf = cur.bf.iter().map(|&c| format!("{}{}", KN[(c & 255) as usize], if c & TAP == 0 { "*" } else { "" })).collect::<Vec<_>>().join(",");
-                        let t = format!("   state: land={} mana={} hand={} | bf={} | lib={}", cur.land, cur.pool.iter().sum::<i32>(), ks(&mut cur.hand.iter().copied()),
-                            bf, ks(&mut self.lib.iter().copied()));
+                        // appended after the library: ",| pool=<colour mask>:<n> ... gy=<n>" (floating mana by colour mask, 0 = colourless,
+                        // 7 = any colour; the counted graveyard). An old reader splitting the library on commas sees one extra token.
+                        let pool = (0..8).filter(|&m| cur.pool[m] > 0).map(|m| format!("{m}:{}", cur.pool[m])).collect::<Vec<_>>().join(" ");
+                        let t = format!("   state: land={} mana={} hand={} | bf={} | lib={},| pool={} gy={}", cur.land, cur.pool.iter().sum::<i32>(), ks(&mut cur.hand.iter().copied()),
+                            bf, ks(&mut self.lib.iter().copied()), pool, cur.gyn);
                         self.logp(t);
                     }
                     return;
@@ -848,6 +912,7 @@ impl<'a> Game<'a> {
                             let i = find_perm(&s, ART0);
                             if i < 0 { break; }
                             s.bf.remove(i as usize);
+                            gy_add(&mut s, self.ctx, 1);
                             let x = self.draw_to(&mut s);
                             if self.log.is_some() && x >= 0 { let t = format!("   {} drew {}", self.n(ART0 as i32), self.n(x)); self.logp(t); }
                         }
@@ -867,6 +932,7 @@ impl<'a> Game<'a> {
                 if a.t == AT::Loot { // the two cards are really drawn; Griselbrand and the least useful card are discarded
                     let mut ns = a.s;
                     ns.unk = cur.unk; ns.gy = 0; ns.hand.ins_sorted(GRISEL);
+                    if self.ctx.breach { ns.gyn = (cur.gyn + 1).min(self.ctx.gyn_cap); } // the spell; its two discards follow
                     self.resolve_cantrip(&mut ns, a.k as u8);
                     normalize(&mut ns, self.ctx);
                     s = ns; advanced = true;
@@ -905,6 +971,7 @@ impl<'a> Game<'a> {
                         if self.log.is_some() { let t = format!("   Gamble discarded {}", self.n(d as i32)); self.logp(t); }
                         if d as i32 == cx { rec.gamble_miss = true; }
                         if d == GRISEL && self.ctx.rean { s.gy = 1; }
+                        gy_add(&mut s, self.ctx, 1);
                     }
                     advanced = true;
                     break;

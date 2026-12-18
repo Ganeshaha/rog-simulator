@@ -146,6 +146,38 @@
    "R"
   ]
  },
+ "Blazemire Verge": {
+  "name": "Blazemire Verge",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {B}.\n{T}: Add {R}. Activate only if you control a Swamp or a Mountain.",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ]
+ },
+ "Blightstep Pathway": {
+  "name": "Blightstep Pathway",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land // Land",
+  "colors": [],
+  "oracle_text": "Blightstep Pathway: {T}: Add {B}. // Searstep Pathway: {T}: Add {R}.",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ]
+ },
  "Blood Crypt": {
   "name": "Blood Crypt",
   "mana_cost": "",
@@ -184,6 +216,18 @@
    "U"
   ],
   "oracle_text": "You may cast spells this turn as though they had flash.\nDraw a card."
+ },
+ "Boseiju, Who Shelters All": {
+  "name": "Boseiju, Who Shelters All",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Legendary Land",
+  "colors": [],
+  "oracle_text": "Boseiju enters tapped.\n{T}, Pay 2 life: Add {C}. If that mana is spent on an instant or sorcery spell, that spell can't be countered.",
+  "produced_mana": [
+   "C"
+  ],
+  "color_identity": []
  },
  "Brain Freeze": {
   "name": "Brain Freeze",
@@ -414,6 +458,24 @@
   ],
   "oracle_text": "You may have this enchantment enter as a copy of any enchantment on the battlefield.",
   "color_identity": [
+   "U"
+  ]
+ },
+ "Crosis's Catacombs": {
+  "name": "Crosis's Catacombs",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land — Lair",
+  "colors": [],
+  "oracle_text": "When this land enters, sacrifice it unless you return a non-Lair land you control to its owner's hand.\n{T}: Add {U}, {B}, or {R}.",
+  "produced_mana": [
+   "B",
+   "R",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "R",
    "U"
   ]
  },
@@ -741,6 +803,22 @@
   ],
   "color_identity": []
  },
+ "Energy Tap": {
+  "name": "Energy Tap",
+  "mana_cost": "{U}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Tap target untapped creature you control. If you do, add an amount of {C} equal to that creature's mana value.",
+  "produced_mana": [
+   "C"
+  ],
+  "color_identity": [
+   "U"
+  ]
+ },
  "Entomb": {
   "name": "Entomb",
   "mana_cost": "{B}",
@@ -1047,6 +1125,23 @@
    "B"
   ]
  },
+ "Great Hall of the Biblioplex": {
+  "name": "Great Hall of the Biblioplex",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{T}, Pay 1 life: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.\n{5}: If this land isn't a creature, it becomes a 2/4 Wizard creature with \"Whenever you cast an instant or sorcery spell, this creature gets +1/+0 until end of turn.\" It's still a land.",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
  "Grim Monolith": {
   "name": "Grim Monolith",
   "mana_cost": "{2}",
@@ -1119,6 +1214,23 @@
    "U"
   ]
  },
+ "Holdout Settlement": {
+  "name": "Holdout Settlement",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}. ({C} represents colorless mana.)\n{T}, Tap an untapped creature you control: Add one mana of any color.",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
  "Imperial Seal": {
   "name": "Imperial Seal",
   "mana_cost": "{B}",
@@ -1190,6 +1302,19 @@
    "U"
   ],
   "oracle_text": "Gift a tapped Fish (You may promise an opponent a gift as you cast this spell. If you do, they create a tapped 1/1 blue Fish creature token before its other effects.)\nReturn target creature an opponent controls to its owner's hand. If the gift was promised, instead return target nonland permanent an opponent controls to its owner's hand.",
+  "color_identity": [
+   "U"
+  ]
+ },
+ "Intuition": {
+  "name": "Intuition",
+  "mana_cost": "{2}{U}",
+  "cmc": 3,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Search your library for three cards and reveal them. Target opponent chooses one. Put that card into your hand and the rest into your graveyard. Then shuffle.",
   "color_identity": [
    "U"
   ]
@@ -1495,6 +1620,20 @@
   ],
   "color_identity": []
  },
+ "Mistrise Village": {
+  "name": "Mistrise Village",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters tapped unless you control a Mountain or a Forest.\n{T}: Add {U}.\n{U}, {T}: The next spell you cast this turn can't be countered.",
+  "produced_mana": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ]
+ },
  "Misty Rainforest": {
   "name": "Misty Rainforest",
   "mana_cost": "",
@@ -1709,6 +1848,19 @@
   "colors": [],
   "oracle_text": "{T}: Add {U}.\nChannel — {3}{U}, Discard this card: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control."
  },
+ "Overmaster": {
+  "name": "Overmaster",
+  "mana_cost": "{R}",
+  "cmc": 1,
+  "type_line": "Sorcery",
+  "colors": [
+   "R"
+  ],
+  "oracle_text": "The next instant or sorcery spell you cast this turn can't be countered.\nDraw a card.",
+  "color_identity": [
+   "R"
+  ]
+ },
  "Pact of Negation": {
   "name": "Pact of Negation",
   "mana_cost": "{0}",
@@ -1774,6 +1926,19 @@
   "type_line": "Legendary Land",
   "colors": [],
   "oracle_text": "{T}: Add {C}.\n{T}, Sacrifice a creature: Add {B}{B}."
+ },
+ "Plunge into Darkness": {
+  "name": "Plunge into Darkness",
+  "mana_cost": "{1}{B}",
+  "cmc": 2,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "Choose one —\n• Sacrifice any number of creatures. You gain 3 life for each creature sacrificed this way.\n• Pay any amount of life, then look at that many cards from the top of your library. Put one of those cards into your hand and exile the rest.\nEntwine {B} (Choose both if you pay the entwine cost.)",
+  "color_identity": [
+   "B"
+  ]
  },
  "Polluted Delta": {
   "name": "Polluted Delta",
@@ -1926,6 +2091,22 @@
    "R"
   ]
  },
+ "Raucous Theater": {
+  "name": "Raucous Theater",
+  "mana_cost": "",
+  "cmc": 0.0,
+  "type_line": "Land — Swamp Mountain",
+  "colors": [],
+  "oracle_text": "({T}: Add {B} or {R}.)\nThis land enters tapped.\nWhen this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "produced_mana": [
+   "B",
+   "R"
+  ],
+  "color_identity": [
+   "B",
+   "R"
+  ]
+ },
  "Reality Scramble": {
   "name": "Reality Scramble",
   "mana_cost": "{2}{R}{R}",
@@ -2054,6 +2235,22 @@
   "colors": [],
   "oracle_text": "Red spells you cast cost {1} less to cast.",
   "color_identity": []
+ },
+ "Sacrifice": {
+  "name": "Sacrifice",
+  "mana_cost": "{B}",
+  "cmc": 1,
+  "type_line": "Instant",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nAdd an amount of {B} equal to the sacrificed creature's mana value.",
+  "produced_mana": [
+   "B"
+  ],
+  "color_identity": [
+   "B"
+  ]
  },
  "Samut, Tyrant of Naktamun": {
   "name": "Samut, Tyrant of Naktamun",
@@ -2228,6 +2425,19 @@
    "U"
   ]
  },
+ "Show and Tell": {
+  "name": "Show and Tell",
+  "mana_cost": "{2}{U}",
+  "cmc": 3,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "oracle_text": "Each player may put an artifact, creature, enchantment, or land card from their hand onto the battlefield.",
+  "color_identity": [
+   "U"
+  ]
+ },
  "Sign in Blood": {
   "name": "Sign in Blood",
   "mana_cost": "{B}{B}",
@@ -2360,6 +2570,19 @@
   "produced_mana": [
    "B"
   ],
+  "color_identity": [
+   "B"
+  ]
+ },
+ "Soul Exchange": {
+  "name": "Soul Exchange",
+  "mana_cost": "{B}{B}",
+  "cmc": 2,
+  "type_line": "Sorcery",
+  "colors": [
+   "B"
+  ],
+  "oracle_text": "As an additional cost to cast this spell, exile a creature you control.\nReturn target creature card from your graveyard to the battlefield. Put a +2/+2 counter on that creature if the exiled creature was a Thrull.",
   "color_identity": [
    "B"
   ]
@@ -2518,6 +2741,23 @@
    "R"
   ]
  },
+ "Survivors' Encampment": {
+  "name": "Survivors' Encampment",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land — Desert",
+  "colors": [],
+  "oracle_text": "{T}: Add {C}.\n{T}, Tap an untapped creature you control: Add one mana of any color.",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
  "Svyelunite Temple": {
   "name": "Svyelunite Temple",
   "mana_cost": "",
@@ -2627,6 +2867,23 @@
   "type_line": "Land",
   "colors": [],
   "oracle_text": "{T}: Add {C}.\n{T}: Add one mana of any color. This land deals 3 damage to you.",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
+ },
+ "Tendo Ice Bridge": {
+  "name": "Tendo Ice Bridge",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "This land enters with a charge counter on it.\n{T}: Add {C}.\n{T}, Remove a charge counter from this land: Add one mana of any color.",
   "produced_mana": [
    "B",
    "C",
@@ -2888,6 +3145,22 @@
    "R"
   ],
   "oracle_text": "Each nonland card in your graveyard has escape. The escape cost is equal to the card's mana cost plus exile three other cards from your graveyard. (You may cast cards from your graveyard for their escape cost.)\nAt the beginning of the end step, sacrifice this enchantment."
+ },
+ "Undiscovered Paradise": {
+  "name": "Undiscovered Paradise",
+  "mana_cost": "",
+  "cmc": 0,
+  "type_line": "Land",
+  "colors": [],
+  "oracle_text": "{T}: Add one mana of any color. During your next untap step, as you untap your permanents, return this land to its owner's hand.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "color_identity": []
  },
  "Urborg, Tomb of Yawgmoth": {
   "name": "Urborg, Tomb of Yawgmoth",

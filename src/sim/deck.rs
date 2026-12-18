@@ -6,12 +6,36 @@ use std::sync::LazyLock;
 
 pub type CardDb = Map<String, Value>;
 
+/// The four cards that change the target of a spell (see `Deck::for_cfg`, --redirectStops)
+pub const REDIRECTS: [&str; 4] = ["Deflecting Swat", "Misdirection", "Redirect Lightning", "Ricochet Trap"];
+
 #[derive(Clone, Debug, Default)]
 pub struct Deck {
     pub file: Option<PathBuf>,
     pub cards: Vec<u8>,
     pub names: Vec<String>,
     pub commanders: Vec<String>,
+}
+impl Deck {
+    /// The deck as a game with these settings plays it. With --breachWin off, the natural Underworld Breach win is not
+    /// modelled, and Underworld Breach, Brain Freeze, Mnemonic Betrayal and Praetor's Grasp are blanks of their colour,
+    /// exactly as before they were named.
+    ///
+    /// With --redirectStops false, Deflecting Swat, Misdirection, Redirect Lightning and Ricochet Trap are blanks of their
+    /// colour (still blue cards to pitch, still cards for Chrome Mox): none of them is counted as an answer to anything.
+    pub fn for_cfg(mut self, cfg: &Cfg) -> Deck {
+        if !cfg.breach_win {
+            for k in self.cards.iter_mut() {
+                if *k == BREACH || *k == BFREEZE || *k == BETRAYAL || *k == GRASP { *k = BLANK0 + KM[*k as usize]; }
+            }
+        }
+        if !cfg.redirect_stops {
+            for (i, k) in self.cards.iter_mut().enumerate() {
+                if self.names.get(i).is_some_and(|n| REDIRECTS.contains(&n.as_str())) { *k = BLANK0 + KM[*k as usize]; }
+            }
+        }
+        self
+    }
 }
 
 /// The repository folder (the one holding data/ and decks/): found from the current directory or the program's own
@@ -60,9 +84,12 @@ pub fn load_deck(file: &Path, db: &CardDb) -> Result<Deck, String> {
         let Some((n, name)) = list_line(line) else { continue };
         let name = name.split(" // ").next().unwrap().to_string();
         if section_cmd { deck.commanders.push(name); continue; }
-        let info = db.get(&name).ok_or_else(|| format!("Unknown card: {name}"))?;
-        let key = classify(&name, info).key;
-        let id = kid(&key).ok_or_else(|| format!("no kind {key}"))?;
+        // "#KIND" (for example #BLANK_0, a card that does nothing) is a card of that simulator kind, as in optimize
+        let id = if let Some(k) = name.strip_prefix('#') { kid(k).ok_or_else(|| format!("Unknown kind: {name}"))? } else {
+            let info = db.get(&name).ok_or_else(|| format!("Unknown card: {name}"))?;
+            let key = classify(&name, info).key;
+            kid(&key).ok_or_else(|| format!("no kind {key}"))?
+        };
         for _ in 0..n { deck.cards.push(id); deck.names.push(name.clone()); }
     }
     Ok(deck)
@@ -124,6 +151,11 @@ pub struct Class { pub key: String, pub how: &'static str, pub note: String }
 pub fn classify(name: &str, info: &Value) -> Class {
     if let Some(&(_, named)) = NAME2KEY.iter().find(|(n, _)| *n == name) {
         return Class { key: named.to_string(), how: if named == "BLANK_ART" || named == "REMORA" || named == "RHYSTIC" { "blank" } else { "named" }, note: String::new() };
+    }
+    // lands whose coloured mana is limited (charge counters, a counter on Crosis's Catacombs' return, Undiscovered
+    // Paradise returning to hand) are taken as colourless lands
+    if name == "Tendo Ice Bridge" || name == "Crosis's Catacombs" || name == "Undiscovered Paradise" {
+        return Class { key: "LAND_C".into(), how: "auto", note: "taken as a land that taps for one colourless mana (its coloured mana is limited or has a cost, not modelled)".into() };
     }
     let tl = s_field(info, "type_line");
     let text = s_field(info, "oracle_text");
@@ -206,6 +238,14 @@ pub fn describe(a: &Act, s: &St, nm: &Namer) -> String {
     // An Offer You Can't Refuse countering the free counterspell we pointed at this spell
     let off = if a.offer != 0 { format!(" (in response: {} on it, An Offer You Can't Refuse counters that for two Treasures)", n(a.offer)) } else { String::new() };
     match a.t {
+        AT::Win if a.k == BREACH as i32 || (a.k == BESEECH as i32 && a.x == BREACH as i32) => {
+            let src = |v: i32, what: &str| if v == 0 { what.to_string() } else { format!("tutored ({})", n(v)) };
+            format!("{pre}NATURAL BREACH: {} -> {}; Lion's Eye Diamond {}; Brain Freeze {}; {} graveyard cards besides the Diamond and Brain Freeze once it is cracked; Brain Freeze and the Diamond loop by escape, then Mnemonic Betrayal or Praetor's Grasp for Thassa's Oracle",
+                if a.k == BESEECH as i32 { "Beseech the Mirror (bargained)".to_string() } else { "cast Underworld Breach".to_string() },
+                if a.k == BESEECH as i32 { format!("Underworld Breach{}", if a.via != 0 { format!(" [Beseech {}]", src(a.via, "")) } else { String::new() }) } else { format!("Underworld Breach {}", src(a.via, "from hand")) },
+                if a.via3 < 0 { "already on the battlefield".to_string() } else { src(a.via3, "from hand") },
+                src(a.via2, "from hand"), a.fuel)
+        }
         AT::Win => format!("{pre}{}{}{via}{}", if a.k == NECRO as i32 || a.x == NECRO as i32 { "CAST NECRO: " } else { "WIN: " },
             if a.k == BESEECH as i32 { format!("Beseech the Mirror (bargained) -> {}", n(a.x)) } else if a.k == ORACLE as i32 { format!("Thassa's Oracle + {}", n(a.k2)) } else { n(a.k) },
             if a.led_gy { " (Lion's Eye Diamond in response discards Griselbrand)" } else { "" }),

@@ -1,0 +1,165 @@
+N_anim_dispel                vs N4a    cycle -0.01 +0.03 -0.11  (se 0.04) | flat +0.08 +0.10 -0.01  (se 0.04) | Dispel=>Animate Dead
+N_anim_daze                  vs N4a    cycle -0.20 -0.17 -0.32  (se 0.02) | flat -0.14 -0.13 -0.25  (se 0.02) | Daze=>Animate Dead
+N_necromancy_dispel          vs N4a    cycle -0.19 -0.17 -0.26  (se 0.02) | flat -0.08 -0.09 -0.15  (se 0.03) | Dispel=>Necromancy
+N_buried_dispel              vs N4a    cycle -0.20 -0.18 -0.29  (se 0.04) | flat -0.08 -0.09 -0.17  (se 0.05) | Dispel=>Buried Alive
+N_anim_lux                   vs N4a    cycle +0.08 +0.03 -0.06  (se 0.03) | flat +0.03 -0.01 -0.10  (se 0.04) | Luxury Suite=>Animate Dead
+N_anim_rain                  vs N4a    cycle +0.04 -0.05 -0.14  (se 0.05) | flat +0.01 -0.06 -0.16  (se 0.07) | Rain of Filth=>Animate Dead
+N_anim_gamble                vs N4a    cycle +0.04 -0.06 -0.12  (se 0.05) | flat -0.01 -0.10 -0.17  (se 0.07) | Gamble=>Animate Dead
+N_anim_grid                  vs N4a    cycle -0.24 -0.13 -0.28  (se 0.04) | flat -0.27 -0.16 -0.31  (se 0.05) | Defense Grid=>Animate Dead
+N_goryo_fluster              vs N4a    cycle +0.00 -0.02 +0.11  (se 0.03) | flat -0.06 -0.05 +0.06  (se 0.04) | Goryo's Vengeance=>Flusterstorm
+N_exhume_citadel             vs N4a    cycle -0.15 -0.13 -0.02  (se 0.02) | flat -0.11 -0.10 +0.02  (se 0.03) | Exhume=>Tarnished Citadel
+N_entomb_swan                vs N4a    cycle -1.66 -2.05 -1.09  (se 0.05) | flat -1.60 -1.99 -1.04  (se 0.06) | Entomb=>Swan Song
+N_fluster_dispel             vs N4a    cycle -0.00 -0.00 -0.00  (se 0.00) | flat +0.00 +0.00 +0.00  (se 0.00) | Dispel=>Flusterstorm
+N_swan_dispel                vs N4a    cycle -0.01 -0.00 -0.01  (se 0.00) | flat +0.00 +0.00 +0.00  (se 0.00) | Dispel=>Swan Song
+N_swan_daze                  vs N4a    cycle -0.15 -0.14 -0.16  (se 0.03) | flat -0.16 -0.16 -0.18  (se 0.03) | Daze=>Swan Song
+N_pierce_dispel              vs N4a    cycle -0.01 -0.00 -0.01  (se 0.00) | flat +0.00 +0.00 +0.00  (se 0.00) | Dispel=>Spell Pierce
+N_fluster_misstep            vs N4a    cycle -0.11 -0.09 -0.07  (se 0.03) | flat -0.10 -0.10 -0.07  (se 0.03) | Mental Misstep=>Flusterstorm
+N_fluster_grid               vs N4a    cycle -0.24 -0.16 -0.18  (se 0.03) | flat -0.34 -0.23 -0.27  (se 0.03) | Defense Grid=>Flusterstorm
+N_fluster_gamble             vs N4a    cycle -0.01 -0.14 -0.07  (se 0.06) | flat -0.12 -0.22 -0.18  (se 0.07) | Gamble=>Flusterstorm
+N_fluster_pyro               vs N4a    cycle -0.09 -0.11 -0.10  (se 0.02) | flat -0.09 -0.11 -0.10  (se 0.02) | Pyroblast=>Flusterstorm
+N_swan_reb                   vs N4a    cycle -0.06 -0.08 -0.07  (se 0.01) | flat -0.06 -0.07 -0.06  (se 0.02) | Red Elemental Blast=>Swan Song
+N_swan_redirect              vs N4a    cycle -0.09 -0.12 -0.10  (se 0.01) | flat -0.09 -0.12 -0.11  (se 0.01) | Redirect Lightning=>Swan Song
+N_swan_ricochet              vs N4a    cycle -0.05 -0.06 -0.06  (se 0.03) | flat -0.04 -0.06 -0.05  (se 0.03) | Ricochet Trap=>Swan Song
+N_fluster_rain               vs N4a    cycle +0.07 -0.04 -0.02  (se 0.04) | flat -0.03 -0.11 -0.11  (se 0.05) | Rain of Filth=>Flusterstorm
+N_fluster_personal           vs N4a    cycle -0.12 -0.32 -0.28  (se 0.04) | flat -0.18 -0.36 -0.34  (se 0.06) | Personal Tutor=>Flusterstorm
+N_fluster_scheming           vs N4a    cycle -0.59 -0.95 -0.74  (se 0.04) | flat -0.69 -1.02 -0.84  (se 0.06) | Scheming Symmetry=>Flusterstorm
+N_fluster_wishclaw           vs N4a    cycle -0.21 -0.44 -0.28  (se 0.05) | flat -0.34 -0.54 -0.42  (se 0.06) | Wishclaw Talisman=>Flusterstorm
+N_fluster_beseech            vs N4a    cycle -0.40 -0.65 -0.60  (se 0.04) | flat -0.54 -0.76 -0.74  (se 0.05) | Beseech the Mirror=>Flusterstorm
+N_fluster_lux                vs N4a    cycle +0.06 -0.02 +0.04  (se 0.04) | flat -0.05 -0.10 -0.08  (se 0.05) | Luxury Suite=>Flusterstorm
+N_staff_dispel               vs N4a    cycle -0.08 +0.03 +0.09  (se 0.04) | flat -0.04 +0.06 +0.14  (se 0.05) | Dispel=>Proteus Staff
+N_fluster_offer              vs N4a    cycle -0.10 -0.14 -0.13  (se 0.01) | flat -0.09 -0.13 -0.13  (se 0.01) | An Offer You Can't Refuse=>Flusterstorm
+N_fluster_opal               vs N4a    cycle -0.28 -0.49 -0.38  (se 0.03) | flat -0.39 -0.57 -0.49  (se 0.03) | Mox Opal=>Flusterstorm
+N4a_rb                       vs N4a    cycle +0.00 +0.00 +0.00  (se 0.00) | flat +0.00 +0.00 +0.00  (se 0.00) | 
+N_verge_quarry               vs N4a    cycle -0.02 -0.02 -0.03  (se 0.04) | flat -0.00 -0.01 -0.02  (se 0.05) | Thran Quarry=>Blazemire Verge
+N_verge_orchard              vs N4a    cycle +0.00 -0.00 -0.00  (se 0.02) | flat +0.00 -0.00 -0.00  (se 0.02) | Exotic Orchard=>Blazemire Verge
+N_verge_springs              vs N4a    cycle +0.01 +0.02 +0.01  (se 0.00) | flat +0.01 +0.02 +0.01  (se 0.00) | Sulfurous Springs=>Blazemire Verge
+N_verge_vein                 vs N4a    cycle -0.13 -0.17 -0.23  (se 0.03) | flat -0.08 -0.14 -0.18  (se 0.03) | Crystal Vein=>Blazemire Verge
+N_theater_quarry             vs N4a    cycle -0.23 -0.31 -0.27  (se 0.04) | flat -0.23 -0.30 -0.27  (se 0.05) | Thran Quarry=>Raucous Theater
+N_verge_path_qo              vs N4a    cycle -0.04 -0.06 -0.06  (se 0.03) | flat -0.03 -0.06 -0.05  (se 0.03) | Thran Quarry=>Blazemire Verge;Exotic Orchard=>Blightstep Pathway
+N_land_dispel                vs N4a    cycle -0.08 +0.02 -0.05  (se 0.04) | flat +0.06 +0.12 +0.09  (se 0.04) | Dispel=>Blazemire Verge
+N5a                          vs N4a    cycle +0.12 -0.04 -0.09  (se 0.03) | flat -0.01 -0.13 -0.21  (se 0.05) | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm
+N5b                          vs N4a    cycle +0.14 -0.01 -0.06  (se 0.05) | flat +0.01 -0.11 -0.19  (se 0.06) | Luxury Suite=>Flusterstorm;Rain of Filth=>Animate Dead
+N5c                          vs N4a    cycle +0.04 -0.15 -0.15  (se 0.04) | flat -0.11 -0.27 -0.31  (se 0.05) | Luxury Suite=>Animate Dead;Gamble=>Flusterstorm
+N5d                          vs N4a    cycle +0.07 -0.08 -0.10  (se 0.05) | flat -0.07 -0.18 -0.24  (se 0.05) | Luxury Suite=>Animate Dead;Thran Quarry=>Flusterstorm
+N5f                          vs N4a    cycle +0.04 -0.18 -0.20  (se 0.06) | flat -0.10 -0.29 -0.34  (se 0.07) | Rain of Filth=>Flusterstorm;Gamble=>Animate Dead
+P_anim_dispel                vs P4a    cycle +0.13 +0.12 -0.00  (se 0.02) | flat +0.13 +0.12 -0.00  (se 0.02) | Dispel=>Animate Dead
+P_anim_amulet                vs P4a    cycle +0.16 +0.14 -0.00  (se 0.02) | flat +0.16 +0.14 -0.00  (se 0.02) | Jeweled Amulet=>Animate Dead
+P_anim_staff                 vs P4a    cycle -0.02 -0.16 -0.32  (se 0.03) | flat -0.02 -0.16 -0.32  (se 0.03) | Proteus Staff=>Animate Dead
+P_anim_rain                  vs P4a    cycle -0.05 -0.17 -0.26  (se 0.02) | flat -0.05 -0.17 -0.26  (se 0.02) | Rain of Filth=>Animate Dead
+P_anim_ruins                 vs P4a    cycle +0.06 -0.03 -0.16  (se 0.03) | flat +0.06 -0.03 -0.16  (se 0.03) | Dwarven Ruins=>Animate Dead
+P_necromancy_amulet          vs P4a    cycle -0.01 -0.06 -0.14  (se 0.03) | flat -0.01 -0.06 -0.14  (se 0.03) | Jeweled Amulet=>Necromancy
+P_buried_amulet              vs P4a    cycle -0.03 -0.09 -0.19  (se 0.02) | flat -0.03 -0.09 -0.19  (se 0.02) | Jeweled Amulet=>Buried Alive
+P_goryo_fluster              vs P4a    cycle -0.11 -0.09 +0.03  (se 0.02) | flat -0.11 -0.09 +0.03  (se 0.02) | Goryo's Vengeance=>Flusterstorm
+P_exhume_citadel             vs P4a    cycle -0.15 -0.11 +0.02  (se 0.03) | flat -0.15 -0.11 +0.02  (se 0.03) | Exhume=>Tarnished Citadel
+P_fluster_staff              vs P4a    cycle -0.17 -0.31 -0.33  (se 0.03) | flat -0.17 -0.31 -0.33  (se 0.03) | Proteus Staff=>Flusterstorm
+P_fluster_amulet             vs P4a    cycle +0.03 -0.01 -0.03  (se 0.02) | flat +0.03 -0.01 -0.03  (se 0.02) | Jeweled Amulet=>Flusterstorm
+P_fluster_dispel             vs P4a    cycle +0.00 +0.00 +0.00  (se 0.00) | flat +0.00 +0.00 +0.00  (se 0.00) | Dispel=>Flusterstorm
+P_fluster_gamble             vs P4a    cycle -0.22 -0.37 -0.33  (se 0.03) | flat -0.22 -0.37 -0.33  (se 0.03) | Gamble=>Flusterstorm
+P_fluster_rain               vs P4a    cycle -0.15 -0.27 -0.24  (se 0.03) | flat -0.15 -0.27 -0.24  (se 0.03) | Rain of Filth=>Flusterstorm
+P_fluster_vents              vs P4a    cycle -0.02 -0.06 -0.06  (se 0.03) | flat -0.02 -0.06 -0.06  (se 0.03) | Steam Vents=>Flusterstorm
+P_fluster_pyro               vs P4a    cycle -0.07 -0.09 -0.08  (se 0.02) | flat -0.07 -0.09 -0.08  (se 0.02) | Pyroblast=>Flusterstorm
+P_fluster_reb                vs P4a    cycle -0.08 -0.09 -0.08  (se 0.01) | flat -0.08 -0.09 -0.08  (se 0.01) | Red Elemental Blast=>Flusterstorm
+P_pierce_amulet              vs P4a    cycle +0.03 -0.01 -0.03  (se 0.02) | flat +0.03 -0.01 -0.03  (se 0.02) | Jeweled Amulet=>Spell Pierce
+P_intent_amulet              vs P4a    cycle +0.05 +0.07 -0.04  (se 0.02) | flat +0.05 +0.07 -0.04  (se 0.02) | Jeweled Amulet=>Diabolic Intent
+P_tower_ruins                vs P4a    cycle +0.03 -0.00 -0.07  (se 0.03) | flat +0.03 -0.00 -0.07  (se 0.03) | Dwarven Ruins=>Phyrexian Tower
+P_fluster_grid               vs P4a    cycle -0.29 -0.17 -0.21  (se 0.02) | flat -0.29 -0.17 -0.21  (se 0.02) | Defense Grid=>Flusterstorm
+P_fluster_daze               vs P4a    cycle -0.18 -0.18 -0.19  (se 0.01) | flat -0.18 -0.18 -0.19  (se 0.01) | Daze=>Flusterstorm
+N6b                          vs N4a    cycle +0.13 -0.02 -0.07  (se 0.03) | flat +0.01 -0.11 -0.20  (se 0.05) | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm;Sulfurous Springs=>Blazemire Verge
+N6c                          vs N4a    cycle +0.10 -0.08 -0.01  (se 0.04) | flat -0.08 -0.21 -0.19  (se 0.05) | Luxury Suite=>Flusterstorm;Rain of Filth=>Swan Song
+N6f                          vs N4a    cycle +0.08 -0.18 -0.17  (se 0.03) | flat -0.13 -0.32 -0.38  (se 0.03) | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm;Thran Quarry=>Swan Song
+N6g                          vs N4a    cycle +0.02 -0.28 -0.24  (se 0.04) | flat -0.20 -0.44 -0.46  (se 0.04) | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm;Gamble=>Swan Song
+N6h                          RULES research/21_exploration/lists/N6h.txt ['duplicate Pyroblast']
+N6i                          vs N4a    cycle +0.12 -0.05 -0.10  (se 0.04) | flat -0.01 -0.15 -0.23  (se 0.05) | Rain of Filth=>Flusterstorm;Exotic Orchard=>Animate Dead
+N6j                          vs N4a    cycle +0.13 -0.05 +0.03  (se 0.06) | flat -0.05 -0.17 -0.15  (se 0.07) | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm;Goryo's Vengeance=>Swan Song
+N6k                          vs N4a    cycle +0.03 -0.01 +0.00  (se 0.04) | flat -0.05 -0.08 -0.08  (se 0.05) | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm;Dispel=>Proteus Staff
+P5a                          vs P4a    cycle +0.11 +0.05 -0.15  (se 0.03) | flat +0.11 +0.05 -0.15  (se 0.03) | Jeweled Amulet=>Animate Dead;Dispel=>Necromancy
+P5b                          vs P4a    cycle +0.20 +0.22 -0.00  (se 0.03) | flat +0.20 +0.22 -0.00  (se 0.03) | Jeweled Amulet=>Animate Dead;Dispel=>Diabolic Intent
+P5c                          vs P4a    cycle +0.17 +0.15 +0.01  (se 0.02) | flat +0.17 +0.15 +0.01  (se 0.02) | Jeweled Amulet=>Animate Dead;Sulfurous Springs=>Blazemire Verge
+P5d                          vs P4a    cycle +0.22 +0.17 -0.06  (se 0.04) | flat +0.22 +0.17 -0.06  (se 0.04) | Jeweled Amulet=>Animate Dead;Dwarven Ruins=>Phyrexian Tower
+P5e                          vs P4a    cycle +0.26 +0.26 -0.05  (se 0.04) | flat +0.26 +0.26 -0.05  (se 0.04) | Jeweled Amulet=>Animate Dead;Dispel=>Diabolic Intent;Dwarven Ruins=>Phyrexian Tower;Sulfurous Springs=>Blazemire Verge
+P5f                          vs P4a    cycle +0.10 +0.06 -0.15  (se 0.04) | flat +0.10 +0.06 -0.15  (se 0.04) | Jeweled Amulet=>Animate Dead;Luxury Suite=>Diabolic Intent
+P5g                          vs P4a    cycle +0.18 +0.18 -0.05  (se 0.03) | flat +0.18 +0.18 -0.05  (se 0.03) | Dispel=>Animate Dead;Jeweled Amulet=>Diabolic Intent
+N7b                          vs N6b    cycle +0.01 -0.01 +0.11  (se 0.05) | flat -0.04 -0.04 +0.06  (se 0.06) | Goryo's Vengeance=>Swan Song
+N7c                          vs N6b    cycle -0.12 -0.10 -0.08  (se 0.02) | flat -0.11 -0.11 -0.07  (se 0.02) | Mental Misstep=>Swan Song
+N7e                          vs N6b    cycle -0.21 -0.43 -0.38  (se 0.05) | flat -0.26 -0.47 -0.43  (se 0.06) | Personal Tutor=>Swan Song
+N7h                          vs N6b    cycle -0.06 -0.10 -0.08  (se 0.02) | flat -0.09 -0.13 -0.11  (se 0.02) | Peat Bog=>Blightstep Pathway
+N7i                          vs N6b    cycle -0.01 -0.04 -0.08  (se 0.03) | flat +0.02 -0.00 -0.05  (se 0.03) | Sandstone Needle=>Blightstep Pathway
+N7j                          vs N6b    cycle +0.05 +0.06 +0.04  (se 0.04) | flat +0.04 +0.05 +0.04  (se 0.05) | Ebon Stronghold=>Blightstep Pathway
+N7k                          vs N6b    cycle -0.09 -0.15 +0.01  (se 0.03) | flat -0.15 -0.18 -0.05  (se 0.03) | Exhume=>Swan Song
+N7l                          vs N6b    cycle -0.04 -0.14 -0.08  (se 0.02) | flat -0.12 -0.19 -0.16  (se 0.02) | Thran Quarry=>Swan Song
+P6e                          vs P5e    cycle -0.16 -0.27 -0.29  (se 0.02) | flat -0.16 -0.27 -0.29  (se 0.02) | Exotic Orchard=>Necromancy
+P6f                          vs P5e    cycle -0.18 -0.30 -0.33  (se 0.02) | flat -0.18 -0.30 -0.33  (se 0.02) | Thran Quarry=>Necromancy
+P6g                          vs P5e    cycle -0.09 -0.12 -0.18  (se 0.02) | flat -0.09 -0.12 -0.18  (se 0.02) | Swan Song=>Necromancy
+P6h                          vs P5e    cycle -0.16 -0.30 -0.33  (se 0.02) | flat -0.16 -0.30 -0.33  (se 0.02) | Proteus Staff=>Flusterstorm
+P6i                          vs P5e    cycle -0.05 -0.11 -0.10  (se 0.02) | flat -0.05 -0.11 -0.10  (se 0.02) | Steam Vents=>Flusterstorm
+P6j                          vs P5e    cycle +0.00 -0.02 -0.00  (se 0.02) | flat +0.00 -0.02 -0.00  (se 0.02) | Watery Grave=>Flusterstorm
+P6k                          vs P5e    cycle -0.26 -0.39 -0.38  (se 0.03) | flat -0.26 -0.39 -0.38  (se 0.03) | Crystal Vein=>Flusterstorm
+A_Shallow_Grave              vs N6b    cycle +0.12 +0.08 -0.01  (se 0.04) | flat +0.07 +0.03 -0.07  (se 0.04) | Ebon Stronghold=>Shallow Grave
+N8b                          vs N6b    cycle +0.12 +0.08 -0.01  (se 0.04) | flat +0.07 +0.03 -0.07  (se 0.04) | Ebon Stronghold=>Shallow Grave
+N8a                          vs N6b    cycle +0.09 +0.01 +0.04  (se 0.03) | flat +0.01 -0.04 -0.04  (se 0.04) | Ebon Stronghold=>Swan Song
+N8c                          vs N6b    cycle +0.06 +0.10 +0.09  (se 0.02) | flat +0.06 +0.10 +0.10  (se 0.02) | Ebon Stronghold=>Rain of Filth
+N8d                          vs N6b    cycle +0.08 -0.07 +0.03  (se 0.03) | flat -0.10 -0.21 -0.15  (se 0.03) | Ebon Stronghold=>Shallow Grave;Diabolic Intent=>Swan Song
+N8e                          vs N6b    cycle +0.09 +0.03 -0.05  (se 0.02) | flat +0.05 +0.00 -0.09  (se 0.03) | Ebon Stronghold=>Swan Song;Dispel=>Shallow Grave
+N8g                          vs N6b    cycle +0.10 +0.06 +0.11  (se 0.03) | flat -0.02 -0.05 -0.01  (se 0.03) | Ebon Stronghold=>Shallow Grave;Diabolic Intent=>Rain of Filth
+N8h                          vs N6b    cycle +0.04 -0.13 -0.02  (se 0.02) | flat -0.14 -0.27 -0.20  (se 0.04) | Ebon Stronghold=>Swan Song;Diabolic Intent=>Shallow Grave
+N8i                          vs N6b    cycle +0.13 +0.09 +0.13  (se 0.04) | flat +0.03 +0.02 +0.03  (se 0.05) | Ebon Stronghold=>Swan Song;Blood Crypt=>Rain of Filth
+N8j                          vs N6b    cycle +0.15 +0.01 -0.03  (se 0.03) | flat +0.02 -0.08 -0.16  (se 0.03) | Ebon Stronghold=>Shallow Grave;Blood Crypt=>Swan Song
+N9b                          vs N8i    cycle -0.07 -0.17 -0.23  (se 0.05) | flat -0.11 -0.20 -0.27  (se 0.07) | Exotic Orchard=>Shallow Grave
+N9c                          vs N8i    cycle +0.00 +0.03 -0.10  (se 0.04) | flat +0.06 +0.07 -0.04  (se 0.04) | Dispel=>Shallow Grave
+N9d                          vs N8i    cycle -0.02 -0.10 -0.17  (se 0.02) | flat -0.06 -0.13 -0.21  (se 0.03) | Blackcleave Cliffs=>Shallow Grave
+N9e                          vs N8i    cycle -0.11 -0.22 -0.27  (se 0.03) | flat -0.13 -0.23 -0.29  (se 0.04) | Thran Quarry=>Shallow Grave
+N9h                          vs N6b    cycle +0.16 +0.14 +0.06  (se 0.03) | flat +0.10 +0.09 -0.00  (se 0.04) | Ebon Stronghold=>Shallow Grave;Blood Crypt=>Rain of Filth
+N9j                          vs N8i    cycle -0.01 +0.08 +0.02  (se 0.03) | flat +0.08 +0.14 +0.12  (se 0.04) | Dispel=>Blightstep Pathway
+N9k                          vs N8i    cycle -0.09 -0.13 -0.11  (se 0.02) | flat -0.08 -0.12 -0.11  (se 0.03) | Thran Quarry=>Blightstep Pathway
+N9l                          vs N8i    cycle +0.02 +0.02 +0.01  (se 0.02) | flat +0.01 +0.01 +0.00  (se 0.02) | Goryo's Vengeance=>Shallow Grave
+P7a                          vs P5e    cycle +0.13 +0.11 -0.01  (se 0.02) | flat +0.13 +0.11 -0.01  (se 0.02) | Watery Grave=>Shallow Grave
+P7b                          vs P5e    cycle +0.03 -0.05 -0.16  (se 0.02) | flat +0.03 -0.05 -0.16  (se 0.02) | Luxury Suite=>Shallow Grave
+P7c                          vs P5e    cycle +0.05 -0.01 -0.15  (se 0.03) | flat +0.05 -0.01 -0.15  (se 0.03) | Steam Vents=>Shallow Grave
+P7e                          vs P5e    cycle -0.11 -0.24 -0.38  (se 0.03) | flat -0.11 -0.24 -0.38  (se 0.03) | Crystal Vein=>Shallow Grave
+P7f                          vs P5e    cycle +0.08 +0.06 -0.08  (se 0.02) | flat +0.08 +0.06 -0.08  (se 0.02) | Swan Song=>Shallow Grave
+N10a                         vs N9h    cycle +0.02 -0.06 +0.11  (se 0.06) | flat -0.11 -0.16 -0.02  (se 0.08) | Diabolic Intent=>Swan Song
+N10b                         vs N9h    cycle +0.03 +0.04 +0.16  (se 0.06) | flat -0.03 -0.02 +0.11  (se 0.07) | Diabolic Intent=>Blightstep Pathway
+N10c                         vs N9h    cycle +0.03 +0.04 +0.16  (se 0.06) | flat -0.03 -0.02 +0.11  (se 0.07) | Diabolic Intent=>Luxury Suite
+N10d                         vs N9h    cycle -0.02 -0.03 -0.03  (se 0.04) | flat -0.02 -0.03 -0.02  (se 0.04) | Exotic Orchard=>Blightstep Pathway
+N10f                         vs N9h    cycle -0.02 +0.06 +0.01  (se 0.04) | flat +0.07 +0.13 +0.10  (se 0.04) | Flusterstorm=>Luxury Suite
+P8a                          vs P7a    cycle +0.00 -0.05 -0.05  (se 0.02) | flat +0.00 -0.05 -0.05  (se 0.02) | Ebon Stronghold=>Flusterstorm
+P8b                          vs P7a    cycle -0.00 -0.04 -0.04  (se 0.02) | flat -0.00 -0.04 -0.04  (se 0.02) | Steam Vents=>Flusterstorm
+P8c                          vs P7a    cycle -0.04 -0.09 -0.08  (se 0.02) | flat -0.04 -0.09 -0.08  (se 0.02) | Blood Crypt=>Flusterstorm
+P8d                          vs P7a    cycle +0.19 +0.23 +0.29  (se 0.03) | flat +0.19 +0.23 +0.29  (se 0.03) | Ebon Stronghold=>Ad Nauseam
+P8e                          vs P7a    cycle -0.10 -0.20 -0.24  (se 0.02) | flat -0.10 -0.20 -0.24  (se 0.02) | Ebon Stronghold=>Necromancy
+N11a                         vs N9h    cycle +0.00 +0.00 +0.00  (se 0.00) | flat +0.00 +0.00 +0.00  (se 0.00) | Blackcleave Cliffs=>Blightstep Pathway
+N11b                         vs N9h    cycle +0.01 -0.09 -0.05  (se 0.03) | flat -0.05 -0.12 -0.11  (se 0.04) | Blackcleave Cliffs=>Swan Song
+N11c                         vs N9h    cycle -0.11 -0.11 +0.01  (se 0.03) | flat -0.16 -0.15 -0.04  (se 0.04) | Blackcleave Cliffs=>Proteus Staff
+N11d                         vs N9h    cycle -0.10 -0.10 +0.13  (se 0.04) | flat -0.24 -0.22 -0.01  (se 0.05) | Blackcleave Cliffs=>Ad Nauseam
+N11e                         vs N9h    cycle -0.07 -0.11 +0.02  (se 0.05) | flat -0.11 -0.14 -0.02  (se 0.05) | Goryo's Vengeance=>Swan Song
+N11f                         vs N9h    cycle -0.12 -0.04 +0.15  (se 0.04) | flat -0.14 -0.06 +0.13  (se 0.05) | Goryo's Vengeance=>Proteus Staff
+N11g                         vs N9h    cycle -0.10 +0.01 +0.08  (se 0.04) | flat -0.08 +0.01 +0.10  (se 0.05) | Dispel=>Proteus Staff
+N11h                         vs N9h    cycle -0.09 -0.07 +0.16  (se 0.03) | flat -0.19 -0.16 +0.06  (se 0.04) | Diabolic Intent=>Proteus Staff
+N11i                         vs N9h    cycle -0.06 -0.07 +0.27  (se 0.03) | flat -0.27 -0.26 +0.07  (se 0.03) | Diabolic Intent=>Ad Nauseam
+N11j                         vs N9h    cycle +0.04 +0.14 +0.18  (se 0.04) | flat +0.10 +0.18 +0.24  (se 0.04) | Goryo's Vengeance=>Blightstep Pathway
+N12a                         vs N9h    cycle -0.00 +0.06 +0.14  (se 0.05) | flat +0.01 +0.07 +0.15  (se 0.06) | Exhume=>Blightstep Pathway
+N12b                         vs N9h    cycle +0.01 +0.11 +0.04  (se 0.04) | flat +0.12 +0.19 +0.15  (se 0.06) | Dispel=>Blightstep Pathway
+N12c                         vs N9h    cycle -0.07 -0.00 +0.08  (se 0.05) | flat -0.02 +0.03 +0.12  (se 0.06) | Goryo's Vengeance=>Ebon Stronghold
+N12d                         vs N9h    cycle -0.09 -0.05 +0.04  (se 0.05) | flat -0.04 -0.01 +0.08  (se 0.06) | Goryo's Vengeance=>Blood Crypt
+N12e                         vs N9h    cycle -0.05 +0.02 +0.09  (se 0.04) | flat +0.01 +0.07 +0.15  (se 0.04) | Shallow Grave=>Blightstep Pathway
+P9a                          vs P8d    cycle -0.02 -0.04 +0.03  (se 0.02) | flat -0.02 -0.04 +0.03  (se 0.02) | Diabolic Intent=>Blightstep Pathway
+P9b                          vs P8d    cycle -0.01 -0.07 +0.01  (se 0.03) | flat -0.01 -0.07 +0.01  (se 0.03) | Diabolic Intent=>Flusterstorm
+P9c                          vs P8d    cycle -0.11 -0.15 -0.05  (se 0.02) | flat -0.11 -0.15 -0.05  (se 0.02) | Diabolic Intent=>Talisman of Indulgence
+P9d                          vs P8d    cycle -0.24 -0.33 -0.23  (se 0.02) | flat -0.24 -0.33 -0.23  (se 0.02) | Diabolic Intent=>Night's Whisper
+P9e                          vs P8d    cycle -0.00 -0.05 -0.11  (se 0.03) | flat -0.00 -0.05 -0.11  (se 0.03) | Proteus Staff=>Blightstep Pathway
+P9f                          vs P8d    cycle -0.01 -0.09 -0.14  (se 0.02) | flat -0.01 -0.09 -0.14  (se 0.02) | Proteus Staff=>Flusterstorm
+P9g                          vs P8d    cycle +0.00 -0.04 -0.03  (se 0.03) | flat +0.00 -0.04 -0.03  (se 0.03) | Luxury Suite=>Flusterstorm
+P9h                          vs P8d    cycle -0.05 -0.09 -0.02  (se 0.02) | flat -0.05 -0.09 -0.02  (se 0.02) | Diabolic Intent=>Tarnished Citadel
+N13a                         vs N11j   cycle -0.09 -0.02 -0.05  (se 0.02) | flat +0.01 +0.05 +0.04  (se 0.03) | Dispel=>Luxury Suite
+N13b                         vs N11j   cycle -0.07 -0.03 +0.07  (se 0.04) | flat -0.06 -0.01 +0.09  (se 0.04) | Exhume=>Luxury Suite
+N13c                         vs N11j   cycle -0.13 -0.08 -0.09  (se 0.02) | flat -0.06 -0.03 -0.02  (se 0.02) | Flusterstorm=>Luxury Suite
+N13d                         vs N11j   cycle -0.07 -0.18 -0.08  (se 0.03) | flat -0.19 -0.29 -0.20  (se 0.03) | Diabolic Intent=>Goryo's Vengeance
+N13e                         vs N11j   cycle -0.09 -0.20 -0.23  (se 0.05) | flat -0.13 -0.23 -0.28  (se 0.06) | Blackcleave Cliffs=>Goryo's Vengeance
+N13f                         vs N11j   cycle -0.04 -0.07 +0.09  (se 0.02) | flat -0.13 -0.14 +0.01  (se 0.02) | Diabolic Intent=>Luxury Suite
+P10a                         vs P7a    cycle -0.03 +0.03 +0.14  (se 0.03) | flat -0.03 +0.03 +0.14  (se 0.03) | Goryo's Vengeance=>Blightstep Pathway
+P10b                         vs P7a    cycle -0.05 -0.12 -0.18  (se 0.03) | flat -0.05 -0.12 -0.18  (se 0.03) | Proteus Staff=>Blightstep Pathway
+P10c                         vs P7a    cycle +0.01 +0.00 +0.08  (se 0.03) | flat +0.01 +0.00 +0.08  (se 0.03) | Diabolic Intent=>Blightstep Pathway
+P10d                         vs P7a    cycle +0.06 +0.06 +0.04  (se 0.03) | flat +0.06 +0.06 +0.04  (se 0.03) | Ebon Stronghold=>Blightstep Pathway
+P10e                         vs P7a    cycle +0.06 +0.08 +0.06  (se 0.01) | flat +0.06 +0.08 +0.06  (se 0.01) | Steam Vents=>Blightstep Pathway
+N14a                         vs N11j   cycle -0.07 -0.12 +0.03  (se 0.03) | flat -0.12 -0.14 -0.02  (se 0.03) | Shallow Grave=>Swan Song
+N14b                         vs N11j   cycle -0.02 -0.12 +0.08  (se 0.02) | flat -0.17 -0.24 -0.07  (se 0.02) | Diabolic Intent=>Swan Song

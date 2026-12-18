@@ -1,0 +1,31 @@
+decks/custom/poly_rog_win_rate.txt  (98 cards; 10,000 games to rank, 60,000 to check each swap)
+round 1: T1   8.6   by T2  87.1   by T3  91.1   score  31.3   (win   6.0/ 68.5/ 71.2, Necro   2.6/ 18.5/ 19.9; not found  0.1, free backup by T2  22.7, any backup T1   1.8 by T2  31.3 by T3  31.9; resolves T1   4.5 by T2  31.3 by T3  32.0)
+  swap Reanimate -> Vexing Bauble   expected +0.31 (+0.31 - -0.00), measured +0.10 +/- 0.03   by T2 -1.40
+  swap Pyretic Ritual -> Overmaster   expected +0.13 (+0.28 - +0.15), measured +0.05 +/- 0.02   by T2 -0.45
+      no Blackcleave Cliffs -> Spell Pierce   expected +0.06 (+0.27 - +0.20), measured -0.05 +/- 0.02   by T2 -0.60
+      no Blackcleave Cliffs -> Miscast   expected +0.06 (+0.27 - +0.20), measured -0.05 +/- 0.02   by T2 -0.60
+      no Blackcleave Cliffs -> Mystical Dispute   expected +0.06 (+0.27 - +0.20), measured -0.05 +/- 0.02   by T2 -0.60
+      no Blackcleave Cliffs -> Jeweled Amulet   expected +0.05 (+0.25 - +0.20), measured -0.07 +/- 0.02   by T2 -0.04
+round 2: T1   8.0   by T2  85.2   by T3  89.7   score  31.5   (win   5.0/ 62.4/ 65.2, Necro   3.0/ 22.8/ 24.5; not found  0.1, free backup by T2  23.2, any backup T1   1.8 by T2  31.6 by T3  32.3; resolves T1   4.3 by T2  31.4 by T3  32.2)
+  swap Entomb -> Crosis's Catacombs   expected +0.30 (+0.30 - -0.00), measured +0.31 +/- 0.02   by T2 +0.71
+  swap Desperate Ritual -> Undiscovered Paradise   expected +0.12 (+0.30 - +0.18), measured +0.12 +/- 0.03   by T2 +0.14
+      no Overmaster -> Tendo Ice Bridge   expected +0.09 (+0.30 - +0.21), measured +0.03 +/- 0.02   by T2 +0.51
+      no Overmaster -> Underground River   expected +0.06 (+0.27 - +0.21), measured -0.00 +/- 0.02   by T2 +0.46
+      no Overmaster -> Morphic Pool   expected +0.06 (+0.27 - +0.21), measured -0.00 +/- 0.02   by T2 +0.46
+      no Overmaster -> Darkslick Shores   expected +0.06 (+0.27 - +0.21), measured -0.00 +/- 0.02   by T2 +0.46
+round 3: T1   7.8   by T2  86.1   by T3  90.5   score  31.9   (win   4.7/ 62.5/ 65.2, Necro   3.0/ 23.6/ 25.3; not found  0.1, free backup by T2  23.6, any backup T1   1.7 by T2  32.2 by T3  32.8; resolves T1   4.2 by T2  31.8 by T3  32.7)
+      no Rite of Flame -> Tendo Ice Bridge   expected +0.12 (+0.32 - +0.20), measured +0.03 +/- 0.03   by T2 -0.11
+      no Rite of Flame -> Underground River   expected +0.10 (+0.30 - +0.20), measured +0.01 +/- 0.03   by T2 -0.16
+      no Rite of Flame -> Morphic Pool   expected +0.10 (+0.30 - +0.20), measured +0.01 +/- 0.03   by T2 -0.16
+      no Rite of Flame -> Darkslick Shores   expected +0.10 (+0.30 - +0.20), measured +0.01 +/- 0.03   by T2 -0.16
+
+before: T1   8.6   by T2  87.1   by T3  91.1   score  31.3   (win   6.0/ 68.5/ 71.2, Necro   2.6/ 18.5/ 19.9; not found  0.1, free backup by T2  22.7, any backup T1   1.8 by T2  31.3 by T3  31.9; resolves T1   4.5 by T2  31.3 by T3  32.0)
+after:  T1   7.8   by T2  86.1   by T3  90.5   score  31.9   (win   4.7/ 62.5/ 65.2, Necro   3.0/ 23.6/ 25.3; not found  0.1, free backup by T2  23.6, any backup T1   1.7 by T2  32.2 by T3  32.8; resolves T1   4.2 by T2  31.8 by T3  32.7)
+  after minus before: score +0.58 +/- 0.05   T1 -0.82   by T2 -1.01   by T3 -0.60
+
+out (4): Desperate Ritual, Entomb, Pyretic Ritual, Reanimate
+in  (4): Undiscovered Paradise, Crosis's Catacombs, Overmaster, Vexing Bauble
+
+written to research/14_card_scan/turn2/list.txt
+
+(911 s, 5,520,000 games simulated on 20 threads)

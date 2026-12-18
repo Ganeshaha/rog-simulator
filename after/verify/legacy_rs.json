@@ -1,0 +1,190 @@
+{
+  "positions": 4301,
+  "samples": 20,
+  "outcomes": {
+    "full": {
+      "T1": {
+        "wins": 0.6116,
+        "stuck": 0.3142,
+        "short": 0.0742
+      },
+      "T2": {
+        "wins": 0.7261,
+        "stuck": 0.2276,
+        "short": 0.0463
+      },
+      "T3": {
+        "wins": 0.7002,
+        "stuck": 0.2134,
+        "short": 0.0864
+      },
+      "all": {
+        "wins": 0.716,
+        "stuck": 0.2341,
+        "short": 0.05
+      },
+      "polymorph": {
+        "wins": 0.7452,
+        "stuck": 0.2169,
+        "short": 0.0379
+      },
+      "reanimate": {
+        "wins": 0.5286,
+        "stuck": 0.3439,
+        "short": 0.1276
+      },
+      "activations": {
+        "2": 0.0,
+        "3": 0.036,
+        "4": 0.2394,
+        "5": 0.7245
+      }
+    },
+    "no_oracle_line": {
+      "T1": {
+        "wins": 0.5705,
+        "stuck": 0.2986,
+        "short": 0.1309
+      },
+      "T2": {
+        "wins": 0.6802,
+        "stuck": 0.2299,
+        "short": 0.0899
+      },
+      "T3": {
+        "wins": 0.627,
+        "stuck": 0.2055,
+        "short": 0.1675
+      },
+      "all": {
+        "wins": 0.6695,
+        "stuck": 0.2345,
+        "short": 0.096
+      },
+      "polymorph": {
+        "wins": 0.6993,
+        "stuck": 0.2176,
+        "short": 0.0831
+      },
+      "reanimate": {
+        "wins": 0.4784,
+        "stuck": 0.3428,
+        "short": 0.1788
+      },
+      "activations": {
+        "2": 0.0,
+        "3": 0.036,
+        "4": 0.2394,
+        "5": 0.7245
+      }
+    },
+    "four_activations": {
+      "T1": {
+        "wins": 0.4355,
+        "stuck": 0.4739,
+        "short": 0.0906
+      },
+      "T2": {
+        "wins": 0.5799,
+        "stuck": 0.3579,
+        "short": 0.0622
+      },
+      "T3": {
+        "wins": 0.6223,
+        "stuck": 0.2806,
+        "short": 0.0971
+      },
+      "all": {
+        "wins": 0.5699,
+        "stuck": 0.3644,
+        "short": 0.0657
+      },
+      "polymorph": {
+        "wins": 0.5763,
+        "stuck": 0.3677,
+        "short": 0.056
+      },
+      "reanimate": {
+        "wins": 0.5286,
+        "stuck": 0.3439,
+        "short": 0.1276
+      },
+      "activations": {
+        "2": 0.0,
+        "3": 0.036,
+        "4": 0.9639
+      }
+    },
+    "three_activations": {
+      "T1": {
+        "wins": 0.2042,
+        "stuck": 0.6414,
+        "short": 0.1543
+      },
+      "T2": {
+        "wins": 0.3166,
+        "stuck": 0.5584,
+        "short": 0.125
+      },
+      "T3": {
+        "wins": 0.3666,
+        "stuck": 0.4561,
+        "short": 0.1773
+      },
+      "all": {
+        "wins": 0.3093,
+        "stuck": 0.5614,
+        "short": 0.1292
+      },
+      "polymorph": {
+        "wins": 0.3071,
+        "stuck": 0.5731,
+        "short": 0.1198
+      },
+      "reanimate": {
+        "wins": 0.3238,
+        "stuck": 0.4862,
+        "short": 0.19
+      },
+      "activations": {
+        "2": 0.0,
+        "3": 1.0
+      }
+    },
+    "two_activations": {
+      "T1": {
+        "wins": 0.0529,
+        "stuck": 0.6302,
+        "short": 0.317
+      },
+      "T2": {
+        "wins": 0.0918,
+        "stuck": 0.6197,
+        "short": 0.2885
+      },
+      "T3": {
+        "wins": 0.0962,
+        "stuck": 0.5282,
+        "short": 0.3756
+      },
+      "all": {
+        "wins": 0.0888,
+        "stuck": 0.6173,
+        "short": 0.2939
+      },
+      "polymorph": {
+        "wins": 0.0884,
+        "stuck": 0.6304,
+        "short": 0.2812
+      },
+      "reanimate": {
+        "wins": 0.0914,
+        "stuck": 0.533,
+        "short": 0.3756
+      },
+      "activations": {
+        "2": 1.0
+      }
+    }
+  }
+}

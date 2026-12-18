@@ -1,0 +1,6 @@
+# round 8: a land back into N9h (Goryo's Vengeance -> Blightstep Pathway was +0.04 / +0.14 / +0.18 quick)
+N12a | N9h | Exhume=>Blightstep Pathway
+N12b | N9h | Dispel=>Blightstep Pathway
+N12c | N9h | Goryo's Vengeance=>Ebon Stronghold
+N12d | N9h | Goryo's Vengeance=>Blood Crypt
+N12e | N9h | Shallow Grave=>Blightstep Pathway

@@ -1,0 +1,100 @@
+# source: https://edhtop16.com/tournament/tm-circuit-act-11-control-marionette/decklist/Dhqik81G9PSabs7NhvFc3s2riVy2
+# event: TM Circuit Act 11: Control Marionette; date 2026-02-28; standing 77 of 96; commanders: Rograkh + Tevesh Szat
+1 Ancient Tomb
+1 Arcane Signet
+1 Arid Mesa
+1 Badlands
+1 Beseech the Mirror
+1 Black Market Connections
+1 Blasphemous Act
+1 Blood Crypt
+1 Blood Moon
+1 Bloodstained Mire
+1 By Force
+1 Cabal Ritual
+1 Chain of Smog
+1 Chrome Mox
+1 City of Brass
+1 City of Traitors
+1 Command Tower
+1 Culling the Weak
+1 Curse of Opulence
+1 Cursed Totem
+1 Damping Sphere
+1 Dark Ritual
+1 Deadly Dispute
+1 Deadly Rollick
+1 Deflecting Swat
+1 Demonic Tutor
+1 Devastating Dreams
+1 Diabolic Intent
+1 Divergent Transformations
+1 Emergence Zone
+1 Exotic Orchard
+1 Feed the Swarm
+1 Fire Covenant
+1 Flare of Duplication
+1 Gamble
+1 Gemstone Caverns
+1 Ghostfire Slice
+1 Glimpse the Impossible
+1 Great Furnace
+1 Grim Monolith
+1 Grinding Station
+1 Imperial Seal
+1 Infernal Plunge
+1 Jeska's Will
+1 Jeska, Thrice Reborn
+1 Jokulhaups
+1 Karn, the Great Creator
+1 Lion's Eye Diamond
+1 Lotus Petal
+1 Lukka, Coppercoat Outcast
+1 Luxury Suite
+1 Mana Confluence
+1 Mana Vault
+1 Manifold Key
+1 Marsh Flats
+1 Mountain
+1 Mox Amber
+1 Mox Diamond
+1 Mox Opal
+1 Necropotence
+1 Obliterate
+1 Phyrexian Tower
+1 Polluted Delta
+1 Praetor's Grasp
+1 Prismatic Vista
+1 Professor Onyx
+1 Pyroblast
+1 Rain of Filth
+1 Reality Scramble
+1 Reanimate
+1 Red Elemental Blast
+1 Redirect Lightning
+1 Rite of Flame
+1 Seething Song
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Sire of Insanity
+1 Skullclamp
+1 Sol Ring
+1 Spire of Industry
+1 Springleaf Drum
+1 Strip Mine
+1 Swamp
+1 Tainted Pact
+1 Tangle Wire
+1 The One Ring
+1 Toxic Deluge
+1 Transmogrify
+1 Underworld Breach
+1 Urza's Saga
+1 Valgavoth, Terror Eater
+1 Vampiric Tutor
+1 Vault of Whispers
+1 Vexing Bauble
+1 Voltaic Key
+1 Waste Not
+1 Wheel of Fortune
+1 Wishclaw Talisman
+1 Yawgmoth's Will

@@ -22,4 +22,5 @@ text format Moxfield and Archidekt export.
 | `poly_rog_protected.txt` | Speed with backup. |
 | `poly_rog_protected_light.txt`, `..._no_necrodominance.txt` | Protected with three red answers; the second without Necrodominance. |
 | `poly_rog_best.txt` | Result of the first full search (`research/02_best_list_search`). |
-| `poly_rog_resolve_best.txt` | Result of the third search (`research/11_resolve_search`): the list whose attempt most often resolves against three Blue Farm decks. Checked: 98 + 2 cards, no duplicates, blue / black / red, Griselbrand the only creature, the never-cut core intact. |
+| `poly_rog_resolve_best.txt` | Result of the third search (`research/11_resolve_search`): the list whose attempt most often resolves against three Blue Farm decks. Checked: 98 + 2 cards, no duplicates, blue / black / red, Griselbrand the only creature, the never-cut core intact. One change by hand: Mystical Dispute -> Dispel (the same card to the simulator; no tournament list runs Mystical Dispute). |
+| `poly_rog_win_rate.txt` | The same list with Miscast -> Burnt Offering and Underground River -> Mox Opal (`research/14_card_scan`): the attempt is as fast and slightly less protected, and a resolved Griselbrand wins on the spot more often. Best estimated win rate. |

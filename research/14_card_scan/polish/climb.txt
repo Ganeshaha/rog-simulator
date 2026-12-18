@@ -1,0 +1,8 @@
+decks/custom/poly_rog_win_rate.txt  (98 cards; 20,000 games to rank, 100,000 to check each swap)
+round 1: T1   8.6   by T2  87.0   by T3  91.1   score  33.8   (win   5.9/ 68.6/ 71.3, Necro   2.7/ 18.5/ 19.9; not found  0.1, free backup by T2  22.9, any backup T1   1.8 by T2  31.6 by T3  32.2; resolves T1   4.5 by T2  31.4 by T3  32.2)
+      no Rain of Filth -> Overmaster   expected +0.13 (+0.29 - +0.15), measured +0.03 +/- 0.02   by T2 -0.57
+  swap Rain of Filth -> Spell Pierce   expected +0.13 (+0.28 - +0.15), measured +0.04 +/- 0.02   by T2 -0.57
+      no Pyretic Ritual -> Miscast   expected +0.10 (+0.28 - +0.18), measured +0.03 +/- 0.02   by T2 -0.44
+      no Pyretic Ritual -> Mystical Dispute   expected +0.10 (+0.28 - +0.18), measured +0.03 +/- 0.02   by T2 -0.44
+      no Pyretic Ritual -> Crosis's Catacombs   expected +0.09 (+0.27 - +0.18), measured +0.02 +/- 0.02   by T2 +0.19
+      no Pyretic Ritual -> Undiscovered Paradise   expected +0.09 (+0.27 - +0.18), measured +0.02 +/- 0.02   by T2 +0.19

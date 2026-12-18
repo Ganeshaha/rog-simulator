@@ -1,0 +1,33 @@
+# round 1, Necropotence side (base N4a): reanimation package
+N_anim_dispel | N4a | Dispel=>Animate Dead
+N_anim_daze | N4a | Daze=>Animate Dead
+N_necromancy_dispel | N4a | Dispel=>Necromancy
+N_buried_dispel | N4a | Dispel=>Buried Alive
+N_anim_lux | N4a | Luxury Suite=>Animate Dead
+N_anim_rain | N4a | Rain of Filth=>Animate Dead
+N_anim_gamble | N4a | Gamble=>Animate Dead
+N_anim_grid | N4a | Defense Grid=>Animate Dead
+N_goryo_fluster | N4a | Goryo's Vengeance=>Flusterstorm
+N_exhume_citadel | N4a | Exhume=>Tarnished Citadel
+N_entomb_swan | N4a | Entomb=>Swan Song
+# protection vs speed, blasts vs counters
+N_fluster_dispel | N4a | Dispel=>Flusterstorm
+N_swan_dispel | N4a | Dispel=>Swan Song
+N_swan_daze | N4a | Daze=>Swan Song
+N_pierce_dispel | N4a | Dispel=>Spell Pierce
+N_fluster_misstep | N4a | Mental Misstep=>Flusterstorm
+N_fluster_grid | N4a | Defense Grid=>Flusterstorm
+N_fluster_gamble | N4a | Gamble=>Flusterstorm
+N_fluster_pyro | N4a | Pyroblast=>Flusterstorm
+N_swan_reb | N4a | Red Elemental Blast=>Swan Song
+N_swan_redirect | N4a | Redirect Lightning=>Swan Song
+N_swan_ricochet | N4a | Ricochet Trap=>Swan Song
+N_fluster_rain | N4a | Rain of Filth=>Flusterstorm
+N_fluster_personal | N4a | Personal Tutor=>Flusterstorm
+N_fluster_scheming | N4a | Scheming Symmetry=>Flusterstorm
+N_fluster_wishclaw | N4a | Wishclaw Talisman=>Flusterstorm
+N_fluster_beseech | N4a | Beseech the Mirror=>Flusterstorm
+N_fluster_lux | N4a | Luxury Suite=>Flusterstorm
+N_staff_dispel | N4a | Dispel=>Proteus Staff
+N_fluster_offer | N4a | An Offer You Can't Refuse=>Flusterstorm
+N_fluster_opal | N4a | Mox Opal=>Flusterstorm

@@ -1,0 +1,130 @@
+research/18_overnight/lists/N0.txt  (98 cards, 40,000 games)
+  T1   7.3   by T2  85.3   by T3  91.3   score  61.3   (win   4.7/ 64.7/ 68.8, Necro   2.6/ 20.6/ 22.4; not found  0.1, free backup by T2  21.8)   (natural Breach T1   0.0 by T2   0.5 by T3   0.6, % of games)
+
+research/18_overnight/lists/N0_amulet.txt
+  T1   7.3   by T2  85.1   by T3  91.1   score  61.2   (win   4.7/ 64.5/ 68.5, Necro   2.7/ 20.7/ 22.5; not found  0.1, free backup by T2  21.7)   (natural Breach T1   0.0 by T2   0.5 by T3   0.6, % of games)
+
+  second minus first: score -0.11 +/- 0.02   T1 +0.01 +/- 0.01   by T2 -0.17 +/- 0.03   by T3 -0.17 +/- 0.02
+
+  Games by turn of the attempt: rows the first list, columns the second
+                turn 1    turn 2    turn 3      none
+  turn 1         2,912         5         0         0
+  turn 2            11    31,091        34        60
+  turn 3             0        16     2,350        22
+  none               0        11         3     3,485
+  earlier in the second: 41 (0.10%)   later: 121 (0.30%)   same turn: 99.59%
+
+=== game 482: turn 2 first list, no attempt second list
+--- first list
+  keep 7 after 0 mull(s): a five-colour land, Pact of Negation, Reality Scramble, Imperial Seal or Scheming Symmetry, Paradise Mantle, Blackcleave Cliffs or Luxury Suite or Sulfurous Springs, a red blast
+  pregame: -
+  T1 upkeep: draw
+     drew Arid Mesa or Wooded Foothills
+  T1: cast Rograkh
+  T1: cast Paradise Mantle
+  T1: land a five-colour land
+  T1: tutor with Imperial Seal or Scheming Symmetry
+     fetched Mana Vault
+  T1: pass
+  T2 upkeep: draw
+     drew Mana Vault
+  T2: land Arid Mesa or Wooded Foothills -> Badlands or Blood Crypt
+  T2: cast Mana Vault
+  T2: use Mana Vault
+  T2: equip Paradise Mantle
+  T2: WIN: Reality Scramble
+     backup in hand: Pact of Negation
+     state: land=1 mana=4 hand=SCRAMBLE,PACTNEG,BLAST_R,LANDG_BR | bf=ROG,MANTLE*,RAINBOW,DUAL_BR,VAULT | lib=OFFER,TOMB,DUAL_UB,TRANSMOG,BESEECH,LANDG_BR,DUAL_BR,FETCH_ALL,BLANK_1,BFREEZE,CABAL,CHAOS,CHROME,RAINBOW,CITY,FETCH_BRUR,VEIN,CULLING,DARKRIT,DAZE,GRID,SWAT,BLANK_2,DT,RIT3R,INTENT,DIVERGENT,SACL_B,LANDG_UB,ORCHARD,FIERCE,BLANK_4,FETCH_UBUR,CTR_U,RAINBOW,FOW,CAVERNS,RAINBOW,MONOLITH,GRISEL,DUAL_UR,JESKA,LED,PETAL,LUKKA,LANDG_BR,RAINBOW,OPAL,FETCH_BRUB,MISSTEP,BLANK_2,MISDIR,FETCH_UBUR,BETRAYAL,AMBER,DIAMOND,CTR_U,MYSTICAL,NECRO,WISHCLAW,FETCH_BRUB,DEPL_B,PERSONAL,TOWER,FETCH_ALL,POLY,GRASP,RIT3R,BLAST_R,RAIN,DUAL_UB,GAMBLE,BLAST_R,BREACH,BLAST_R,RITE,FETCH_ALL,SEAL,SEETHING,POWDER,SOLRING,DRUM,RAINBOW,VAMP,CTR_U,BLANK_2,RAINBOW,QUARRY,| pool=0:2 7:2 gy=2
+--- second list
+  mulligan 4: Serum Powder exiles Underground Sea or Watery Grave, Mox Opal, Peer into the Abyss or Burnt Offering or Yawgmoth's Will, a five-colour land, Blackcleave Cliffs or Luxury Suite or Sulfurous Springs, An Offer You Can't Refuse, Serum Powder and seven new cards are drawn
+  keep 3 after 5 mull(s): Mana Vault, Bloodstained Mire or Polluted Delta or Scalding Tarn, Lotus Petal
+  pregame: -
+  T1 upkeep: draw
+     drew Defense Grid
+  T1: cast Rograkh
+  T1: cast Lotus Petal
+  T1: land Bloodstained Mire or Polluted Delta or Scalding Tarn -> Badlands or Blood Crypt
+  T1: cast Mana Vault
+  T1: pass
+  T2 upkeep: draw
+     drew Peer into the Abyss or Burnt Offering or Yawgmoth's Will
+  T2: pass
+  T3 upkeep: draw
+     drew Jeska's Will
+
+=== game 1994: turn 2 first list, turn 3 second list
+--- first list
+  keep 6 after 2 mull(s): Paradise Mantle, Beseech the Mirror, a five-colour land, Ebon Stronghold, Daze, City of Traitors
+  pregame: -
+  T1 upkeep: draw
+     drew Necropotence
+  T1: cast Rograkh
+  T1: cast Paradise Mantle
+  T1: land Ebon Stronghold
+  T1: pass
+  T2 upkeep: draw
+     drew Mox Amber
+  T2: cast Mox Amber
+  T2: land a five-colour land
+  T2: equip Paradise Mantle
+  T2: use Ebon Stronghold (sac)
+  T2: WIN: Beseech the Mirror (bargained) -> Polymorph
+     backup in hand: none
+     state: land=1 mana=4 hand=CITY,BESEECH,NECRO,DAZE | bf=ROG,MANTLE*,AMBER,RAINBOW | lib=OFFER,BREACH,FETCH_BRUR,DUAL_BR,FETCH_UBUR,LANDG_BR,DUAL_BR,MISDIR,BLANK_1,BFREEZE,CABAL,CHAOS,CHROME,RAINBOW,CAVERNS,RAINBOW,VEIN,CULLING,DARKRIT,DUAL_UR,GRID,SWAT,BLANK_2,DT,RIT3R,INTENT,DIVERGENT,RIT3R,LANDG_UB,ORCHARD,FIERCE,BLANK_4,SEAL,CTR_U,RAINBOW,FOW,SOLRING,JESKA,MONOLITH,GRISEL,WISHCLAW,MISSTEP,LED,PETAL,FETCH_BRUR,LANDG_BR,LUKKA,VAULT,FETCH_BRUB,DUAL_UB,BLANK_2,FETCH_BRUB,FETCH_UBUR,BETRAYAL,OPAL,DIAMOND,CTR_U,MYSTICAL,DUAL_UB,PACTNEG,RAINBOW,DEPL_B,PERSONAL,TOWER,FETCH_ALL,POLY,GRASP,TOMB,BLAST_R,RAIN,SCRAMBLE,GAMBLE,BLAST_R,BLAST_R,BLAST_R,RITE,FETCH_ALL,SEAL,SEETHING,POWDER,VAMP,DRUM,FETCH_ALL,LANDG_BR,CTR_U,BLANK_2,RAINBOW,QUARRY,TRANSMOG,| pool=2:2 7:2 gy=1
+--- second list
+  mulligan 5: Serum Powder exiles Serum Powder, Underground River, Vampiric Tutor, Exotic Orchard, Underground Sea or Watery Grave, Brain Freeze, Peer into the Abyss or Burnt Offering or Yawgmoth's Will and seven new cards are drawn
+  keep 3 after 5 mull(s): a five-colour land, Marsh Flats or Verdant Catacombs, Necropotence
+  pregame: -
+  T1 upkeep: draw
+     drew Seething Song
+  T1: cast Rograkh
+  T1: land a five-colour land
+  T1: pass
+  T2 upkeep: draw
+     drew Pact of Negation
+  T2: land Marsh Flats or Verdant Catacombs -> Badlands or Blood Crypt
+  T2: pass
+  T3 upkeep: draw
+     drew Bloodstained Mire or Polluted Delta or Scalding Tarn
+  T3: land Bloodstained Mire or Polluted Delta or Scalding Tarn -> Underground Sea or Watery Grave
+  T3: CAST NECRO: Necropotence
+     backup in hand: Pact of Negation
+     state: land=1 mana=3 hand=NECRO,PACTNEG,SEETHING | bf=ROG*,RAINBOW,DUAL_BR,DUAL_UB | lib=OFFER,BREACH,FETCH_BRUR,RAINBOW,FETCH_UBUR,LANDG_BR,DRUM,BESEECH,SACL_B,RAINBOW,CABAL,CHAOS,CHROME,MISDIR,CAVERNS,RAINBOW,VEIN,CULLING,DARKRIT,DUAL_UR,RAINBOW,SWAT,BLANK_2,DT,RIT3R,CTR_U,DIVERGENT,RIT3R,DUAL_BR,INTENT,FIERCE,QUARRY,SEAL,CTR_U,BLANK_4,FOW,SOLRING,JESKA,MONOLITH,GRISEL,WISHCLAW,OPAL,LED,PETAL,FETCH_BRUR,LANDG_BR,LUKKA,VAULT,FETCH_BRUB,TOWER,BLANK_2,PERSONAL,FETCH_UBUR,BETRAYAL,AMBER,DIAMOND,RAINBOW,MYSTICAL,DAZE,CTR_U,RAINBOW,DEPL_B,CITY,GRID,FETCH_ALL,POLY,GRASP,TOMB,BLAST_R,RAIN,SCRAMBLE,GAMBLE,BLAST_R,BLAST_R,TRANSMOG,RITE,FETCH_ALL,SEAL,LANDG_BR,AMULET,BLANK_1,MISSTEP,BLAST_R,| pool=3:1 6:1 7:1 gy=2
+
+=== game 2057: turn 2 first list, no attempt second list
+--- first list
+  keep 6 after 2 mull(s): Grim Monolith, Paradise Mantle, Demonic Tutor, Thran Quarry, Sol Ring, Personal Tutor [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew Reality Scramble
+  T1: cast Rograkh
+  T1: cast Paradise Mantle
+  T1: land Thran Quarry
+  T1: cast Sol Ring
+  T1: cast Grim Monolith
+  T1: pass
+  T2 upkeep: draw
+     drew Mana Vault
+  T2: cast Mana Vault
+  T2: equip Paradise Mantle
+  T2: use Grim Monolith
+  T2: WIN: Reality Scramble
+     backup in hand: none
+     state: land=0 mana=5 hand=DT,SCRAMBLE,PERSONAL | bf=ROG,MANTLE*,QUARRY,SOLRING,MONOLITH,VAULT* | lib=OFFER,TOMB,FETCH_BRUR,DUAL_BR,BESEECH,LANDG_BR,DUAL_BR,FETCH_ALL,BLANK_1,BFREEZE,CABAL,CHAOS,CHROME,RAINBOW,CITY,RAINBOW,VAMP,CULLING,DARKRIT,VEIN,GRID,SWAT,BLANK_2,DUAL_UB,RIT3R,INTENT,DIVERGENT,SACL_B,WISHCLAW,BLANK_4,FIERCE,FETCH_BRUR,FETCH_UBUR,BREACH,RAINBOW,FOW,CAVERNS,RAINBOW,ORCHARD,GRISEL,SEAL,JESKA,LED,PETAL,LUKKA,DUAL_UR,RAINBOW,OPAL,FETCH_BRUB,MISSTEP,BLANK_2,MISDIR,FETCH_UBUR,BETRAYAL,AMBER,DIAMOND,CTR_U,MYSTICAL,NECRO,PACTNEG,LANDG_BR,DEPL_B,DAZE,TOWER,FETCH_BRUB,POLY,GRASP,FETCH_ALL,BLAST_R,RAIN,LANDG_UB,GAMBLE,BLAST_R,BLAST_R,BLAST_R,RITE,FETCH_ALL,SEAL,SEETHING,POWDER,CTR_U,DRUM,RAINBOW,LANDG_BR,CTR_U,BLANK_2,RAINBOW,DUAL_UB,TRANSMOG,| pool=0:3 7:2 gy=0
+--- second list
+  mulligan 3: Serum Powder exiles Rite of Flame, Misdirection, a five-colour land, Chrome Mox, Seething Song, Blackcleave Cliffs or Luxury Suite or Sulfurous Springs, Serum Powder and seven new cards are drawn
+  keep 3 after 5 mull(s): Ebon Stronghold, Badlands or Blood Crypt, Underground Sea or Watery Grave [starting player]
+  pregame: -
+  T1 upkeep: draw
+     drew City of Traitors
+  T1: cast Rograkh
+  T1: land Underground Sea or Watery Grave
+  T1: pass
+  T2 upkeep: draw
+     drew a red blast
+  T2: land Badlands or Blood Crypt
+  T2: pass
+  T3 upkeep: draw
+     drew a five-colour land
+
+(113 s, 80,000 games simulated on 3 threads)

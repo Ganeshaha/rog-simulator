@@ -1,0 +1,100 @@
+# source: https://edhtop16.com/tournament/battle-by-the-bay-26/decklist/F7xh3p1kpOOGb7PxCkDJNfGqcmj1
+# event: BATTLE BY THE BAY - 26 - Green Bay, WI USA; date 2026-08-30; standing 16 of 59; commanders: Rograkh + Tymna the Weaver
+1 Aettir and Priwen
+1 Aggravated Assault
+1 Ancient Tomb
+1 Angel's Grace
+1 Arcane Signet
+1 Archivist of Oghma
+1 Archon of Emeria
+1 Ardenn, Intrepid Archaeologist
+1 Arid Mesa
+1 Armored Skyhunter
+1 Aven Mindcensor
+1 Badlands
+1 Battlefield Forge
+1 Blood Crypt
+1 Bloodstained Mire
+1 Buster Sword
+1 Chrome Mox
+1 City of Brass
+1 Cloud, Midgar Mercenary
+1 Colossus Hammer
+1 Command Tower
+1 Commander's Plate
+1 Conqueror's Flail
+1 Dark Ritual
+1 Deadly Rollick
+1 Deflecting Swat
+1 Demonic Tutor
+1 Eiganjo, Seat of the Empire
+1 Enlightened Tutor
+1 Esper Sentinel
+1 Ethersworn Canonist
+1 Everybody Lives!
+1 Fighter Class
+1 Final Fortune
+1 Flooded Strand
+1 Gemstone Caverns
+1 Giver of Runes
+1 Gleaming Splendor
+1 Godless Shrine
+1 Grand Abolisher
+1 Hexing Squelcher
+1 High Noon
+1 Imperial Seal
+1 Inkmoth Nexus
+1 Inventory Management
+1 Jeska's Will
+1 Kediss, Emberclaw Familiar
+1 Kellan, the Fae-Blooded // Birthright Boon
+1 Leyline Axe
+1 Lizard Blades
+1 Lotho, Corrupt Shirriff
+1 Lotus Petal
+1 Luxury Suite
+1 Mana Confluence
+1 Mana Vault
+1 Marsh Flats
+1 Masterwork of Ingenuity
+1 Mox Amber
+1 Mox Diamond
+1 Mox Opal
+1 Open the Armory
+1 Opposition Agent
+1 Orcish Bowmasters
+1 Plateau
+1 Plaza of Heroes
+1 Puresteel Paladin
+1 Pyroblast
+1 Ragavan, Nimble Pilferer
+1 Ranger-Captain of Eos
+1 Red Elemental Blast
+1 Redirect Lightning
+1 Rule of Law
+1 Sacred Foundry
+1 Scalding Tarn
+1 Scrubland
+1 Sigarda's Aid
+1 Silence
+1 Simian Spirit Guide
+1 Sol Ring
+1 Spectator Seating
+1 Steelshaper's Gift
+1 Stoneforge Mystic
+1 Super-Soldier Serum
+1 Tataru Taru
+1 The Last Agni Kai
+1 The Mycosynth Gardens
+1 The One Ring
+1 The Reaver Cleaver
+1 Tibalt's Trickery
+1 Two-Handed Axe // Sweeping Cleave
+1 Urborg, Tomb of Yawgmoth
+1 Urza's Saga
+1 Vampiric Tutor
+1 Vault of Champions
+1 Wheel of Fortune
+1 Witch Enchanter // Witch-Blessed Meadow
+1 Wooded Foothills
+1 Wrecking Ball Arm

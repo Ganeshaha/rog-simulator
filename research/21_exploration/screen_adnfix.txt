@@ -1,0 +1,5 @@
+P8d                          vs P7a    cycle -0.02 -0.08 +0.03  (se 0.03) | flat -0.02 -0.08 +0.03  (se 0.03) | Ebon Stronghold=>Ad Nauseam
+A_Ad_Nauseam                 vs N6b    cycle -0.22 -0.31 -0.05  (se 0.03) | flat -0.40 -0.47 -0.23  (se 0.04) | Ebon Stronghold=>Ad Nauseam
+N11d                         vs N9h    cycle -0.30 -0.39 -0.12  (se 0.04) | flat -0.44 -0.51 -0.26  (se 0.05) | Blackcleave Cliffs=>Ad Nauseam
+N11i                         vs N9h    cycle -0.24 -0.33 +0.04  (se 0.03) | flat -0.45 -0.52 -0.16  (se 0.03) | Diabolic Intent=>Ad Nauseam
+P8d                          vs P5e    cycle +0.16 +0.09 +0.08  (se 0.02) | flat +0.16 +0.09 +0.08  (se 0.02) | Watery Grave=>Shallow Grave;Ebon Stronghold=>Ad Nauseam

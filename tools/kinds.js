@@ -118,6 +118,23 @@ const REMORA = def('REMORA', T_ENCH, U, [0, 1, 0, 0]), RHYSTIC = def('RHYSTIC', 
 // Mishra's Bauble, Urza's Bauble: a free artifact (metalcraft, something to bargain away, a spell for the Offer to counter);
 // unless it is being kept for one of those, it is cracked and draws a card by our next turn
 const ART0 = def('ART0', T_ART);
+// Lands that make the attempt uncounterable (P_UNC below). Neither is tapped automatically: see expand.
+// Boseiju, Who Shelters All: enters tapped; {T}, 2 life: {C}, and an instant or sorcery paid with it cannot be countered.
+// Mistrise Village: {U}; enters tapped unless we control a Mountain; {U},{T}: the next spell we cast this turn cannot be countered.
+// Holdout Settlement, Survivors' Encampment: {C}, or any colour by tapping an untapped creature of ours (as Springleaf Drum does).
+const BOSEIJU = def('BOSEIJU', T_LAND), VILLAGE = def('VILLAGE', T_LAND), ENCAMP = def('ENCAMP', T_LAND);
+// Overmaster ({R} sorcery): the next instant or sorcery we cast this turn cannot be countered, so an opponent has to spend a
+// counterspell on Overmaster itself. Counted as a red blast (one of theirs for one red mana of ours), for an attempt that
+// is an instant or sorcery only (see spell_only in src/sim/mod.rs). The card it draws is not modelled.
+const OVERMASTER = def('OVERMASTER', T_SORC, R);
+// The natural Underworld Breach win (no Griselbrand; see breach_win in src/sim/expand.rs): Underworld Breach, Brain Freeze,
+// and the two finishers that cast an opposing Thassa's Oracle once the loop has milled the library (Mnemonic Betrayal,
+// Praetor's Grasp; never cast by the simulator). With --breachWin false the deck loader turns all four back into the
+// blanks of their colour they were before (Deck::for_cfg in src/sim/deck.rs).
+const BREACH = def('BREACH', T_ENCH, R, [1, 0, 0, 1]), BFREEZE = def('BFREEZE', T_INST, U, [1, 1, 0, 0]),
+  BETRAYAL = def('BETRAYAL', T_SORC, U | B, [1, 1, 1, 0]), GRASP = def('GRASP', T_SORC, B, [1, 0, 2, 0]);
+// Tutor wildcard: the card Demonic Consultation names under --consultSafe (Necropotence or a piece of the Breach line only)
+const W_CS = def('W_CS', 0);
 const NK = KN.length;
 const NEED_GY = new Uint8Array(NK); for (const k of REANIMATORS) NEED_GY[k] = 1; NEED_GY[EXHUME] = NEED_GY[SHALLOW] = NEED_GY[NECROMANCY] = 2;
 const IS_WHEEL = new Uint8Array(NK); IS_WHEEL[WHEEL] = IS_WHEEL[WINDFALL] = IS_WHEEL[TWISTER] = 1;
@@ -155,6 +172,11 @@ const NAME2KEY = {
   'Glimmervoid': 'GLIMMER', 'Spire of Industry': 'SPIRE', 'Thran Quarry': 'QUARRY', 'Gemstone Mine': 'RAINBOW', 'Tarnished Citadel': 'RAINBOW',
   'Undercity Sewers': 'ISLT_UB', 'Thundering Falls': 'ISLT_UR', "Mishra's Workshop": 'WORKSHOP', 'Talon Gates of Madara': 'GATES',
   'Darkwater Catacombs': 'FLAND_UB', 'Shadowblood Ridge': 'FLAND_BR',
+  // research/21_exploration (Scryfall data in data/cards.json): Blazemire Verge {B}, or {R} with a Swamp or Mountain (taken as
+  // always: our duals and fetched duals are Swamps or Mountains); Blightstep Pathway is a modal double-faced land, {B} or {R}
+  // chosen when played (taken as either, an optimism on the turn after it is played); Raucous Theater enters tapped (surveil
+  // not modelled)
+  'Blazemire Verge': 'LANDG_BR', 'Blightstep Pathway': 'LANDG_BR', 'Raucous Theater': 'LANDT_6',
   'Talisman of Dominance': 'ROCK_2_3', 'Talisman of Indulgence': 'ROCK_2_6', 'Talisman of Creativity': 'ROCK_2_5',
   'Dimir Signet': 'SIG_UB', 'Izzet Signet': 'SIG_UR', 'Rakdos Signet': 'SIG_BR',
   'Relic of Legends': 'RELIC', 'Relic of Sauron': 'SAURON', 'Gilded Lotus': 'GILDED', 'Moonsnare Prototype': 'MOONSNARE',
@@ -168,15 +190,18 @@ const NAME2KEY = {
   'Entomb': 'ENTOMB', 'Buried Alive': 'BURIED', 'Reanimate': 'REANIMATE', 'Animate Dead': 'ANIMATE', 'Dance of the Dead': 'ANIMATE',
   "Goryo's Vengeance": 'GORYO', 'Exhume': 'EXHUME', 'Shallow Grave': 'SHALLOW', 'Necromancy': 'NECROMANCY', 'Careful Study': 'STUDY',
   'Brainstorm': 'BRAINSTORM', 'Ponder': 'PONDER', 'Preordain': 'PREORDAIN', 'Gitaxian Probe': 'PROBE', 'Faithless Looting': 'LOOTING', "Night's Whisper": 'DRAW2',
+  'Boseiju, Who Shelters All': 'BOSEIJU', 'Mistrise Village': 'VILLAGE', 'Holdout Settlement': 'ENCAMP', "Survivors' Encampment": 'ENCAMP', 'Overmaster': 'OVERMASTER',
+  // ---- the natural Breach win (blanks of their colour again with --breachWin false)
+  'Underworld Breach': 'BREACH', 'Brain Freeze': 'BFREEZE', 'Mnemonic Betrayal': 'BETRAYAL', "Praetor's Grasp": 'GRASP',
 };
 const FETCH_TARGETS = { [FETCH_ALL]: [DUAL_UB, DUAL_BR, DUAL_UR], [FETCH_BRUR]: [DUAL_BR, DUAL_UR], [FETCH_UBUR]: [DUAL_UB, DUAL_UR], [FETCH_BRUB]: [DUAL_UB, DUAL_BR] };
 // Sandstone Needle first: it enters tapped, so it should come down on the turn its mana is not needed
-const LAND_ORDER = [NEEDLE, DEPL_B, DEPL_U, TOMB, RAINBOW, GLIMMER, QUARRY, SPIRE, ORCHARD, DUAL_UB, DUAL_BR, DUAL_UR, FETCH_ALL, FETCH_BRUB, FETCH_UBUR, FETCH_BRUR, LAND_U, CAVERNS, TOWER, VEIN, CITY, SACL_B, SACL_U, SACL_R,
+const LAND_ORDER = [NEEDLE, DEPL_B, DEPL_U, BOSEIJU, TOMB, RAINBOW, ENCAMP, GLIMMER, QUARRY, SPIRE, ORCHARD, DUAL_UB, DUAL_BR, DUAL_UR, FETCH_ALL, FETCH_BRUB, FETCH_UBUR, FETCH_BRUR, LAND_U, VILLAGE, CAVERNS, TOWER, VEIN, CITY, SACL_B, SACL_U, SACL_R,
   WORKSHOP, LANDG_UB, LANDG_BR, LANDG_UR, LAND_B, LAND_R, GATES, FLAND_UB, FLAND_BR, LAND_C, ISLT_UB, ISLT_UR,
   LANDT0 + 7, LANDT0 + 3, LANDT0 + 6, LANDT0 + 5, LANDT0 + 2, LANDT0 + 1, LANDT0 + 4, LANDT0, LAND_NIL];
 const LAND_RANK = new Int8Array(NK).fill(99); LAND_ORDER.forEach((k, i) => { LAND_RANK[k] = i; });
 const FORCED_FREE = new Uint8Array(NK); for (const k of [PETAL, LED, OPAL, AMBER, AMULET, MANTLE, ART0]) FORCED_FREE[k] = 1;
-const IS_TUTOR = new Uint8Array(NK); for (const k of [VAMP, MYSTICAL, SEAL, DT, INTENT, PACT, CONSULT, GAMBLE, BESEECH, WISHCLAW, W_ANY, W_IS, GRIMTUT, INFERNAL, PERSONAL, LDVAULT, W_SO]) IS_TUTOR[k] = 1;
+const IS_TUTOR = new Uint8Array(NK); for (const k of [VAMP, MYSTICAL, SEAL, DT, INTENT, PACT, CONSULT, GAMBLE, BESEECH, WISHCLAW, W_ANY, W_IS, GRIMTUT, INFERNAL, PERSONAL, LDVAULT, W_SO, W_CS]) IS_TUTOR[k] = 1;
 const WANY_ORDER = [BESEECH, DARKRIT, CULLING, CABAL, PETAL, LED, VAULT, SOLRING, CHROME, DIAMOND, OPAL, AMBER, JESKA, SEETHING, RITE, RIT3R, PLUNGE, SSG, RAIN,
   MONOLITH, SIGNET, FELLWAR, DRUM, MANTLE, AMULET, STRIKE, REVERSAL, STRINGS, TWIDDLE, SNAP, TOMB, CITY, RAINBOW, TOWER, VEIN, NEEDLE, CURSE, ARTISAN, ENTOMB, BURIED];
 const WIS_ORDER = [CONSULT, DT, GRIMTUT, PACT, INTENT, GAMBLE, BESEECH, INFERNAL, DARKRIT, CULLING, CABAL, JESKA, SEETHING, RITE, RIT3R, PLUNGE, RAIN, STRIKE, REVERSAL, STRINGS, TWIDDLE, SNAP, ENTOMB, BURIED];
@@ -192,6 +217,7 @@ for (const k of CANTRIPS) KEEP_PRI[k] = 35;
 for (const k of REANIMATORS) KEEP_PRI[k] = 95;
 KEEP_PRI[ENTOMB] = KEEP_PRI[BURIED] = 80;
 KEEP_PRI[NECRO] = 100; KEEP_PRI[GRISEL] = 0; KEEP_PRI[POWDER] = 5; KEEP_PRI[ORACLE] = 75;
+KEEP_PRI[BREACH] = 60; KEEP_PRI[BFREEZE] = 50; // the finishers stay at 10, as the blanks they were
 // Tables for the added kinds. AUTO_MASK: mana that is simply there once the permanent is untapped (colours it can be), AUTO_N: how many.
 const AUTO_MASK = new Int8Array(NK).fill(-1), AUTO_N = new Uint8Array(NK).fill(1), ENTERS_TAPPED = new Uint8Array(NK), IS_ISLAND = new Uint8Array(NK), IS_ROCK = new Uint8Array(NK);
 AUTO_MASK[LAND_B] = 2; AUTO_MASK[LAND_R] = 4; AUTO_MASK[LAND_C] = 0; AUTO_MASK[LANDG_UB] = 3; AUTO_MASK[LANDG_UR] = 5; AUTO_MASK[LANDG_BR] = 6;
@@ -204,7 +230,7 @@ for (const k of [DUAL_UB, DUAL_UR, ISLT_UB, ISLT_UR]) IS_ISLAND[k] = 1;
 // depletion lands (two counters, two mana a tap) and the lands that can be sacrificed for two: the colour of their mana as a pool index
 const DEPL_COL = new Int8Array(NK); DEPL_COL[NEEDLE] = 4; DEPL_COL[DEPL_B] = 2; DEPL_COL[DEPL_U] = 1;
 const SACL_COL = new Int8Array(NK); SACL_COL[SACL_U] = 1; SACL_COL[SACL_B] = 2; SACL_COL[SACL_R] = 4;
-ENTERS_TAPPED[SACL_U] = ENTERS_TAPPED[SACL_B] = ENTERS_TAPPED[SACL_R] = 1; IS_ROCK[PSTAFF] = 1; IS_ROCK[BASALT] = 1; KEEP_PRI[BASALT] = 40;
+ENTERS_TAPPED[SACL_U] = ENTERS_TAPPED[SACL_B] = ENTERS_TAPPED[SACL_R] = ENTERS_TAPPED[BOSEIJU] = 1; IS_ROCK[PSTAFF] = 1; IS_ROCK[BASALT] = 1; KEEP_PRI[BASALT] = 40;
 for (const k of [SIG_UB, SIG_UR, SIG_BR, MOONSNARE]) KEEP_PRI[k] = 55;
 KEEP_PRI[RELIC] = 45; KEEP_PRI[KEY] = 30; KEEP_PRI[STAR] = 20; KEEP_PRI[SAURON] = 20; KEEP_PRI[GILDED] = 10; KEEP_PRI[LAND_NIL] = 5;
 // {1},T: add one mana of each of two colours (Dimir Signet, Darkwater Catacombs, ...)
@@ -217,20 +243,22 @@ const FILTER_OUT = { [FLAND_UB]: [1, 2], [FLAND_BR]: [2, 4], [SIG_UB]: [1, 2], [
 //   Mental Misstep (Phyrexian mana: 2 life; it only hits one-mana spells).
 // "Any" backup adds the one-mana counters when the mana is left over:
 //   Flusterstorm / Swan Song / An Offer You Can't Refuse (U), Pyroblast / Red Elemental Blast (R), hard-cast Force of Negation (1UU).
-const P_FOW = 1, P_PACT = 2, P_FIERCE = 4, P_SWAT = 8, P_DAZE = 16, P_MISDIR = 32, P_CMDR = 64, P_MISSTEP = 128, P_CTRU = 256, P_BLAST = 512, P_FON = 1024, P_GRID = 2048, P_BAUBLE = 4096, P_FLAIL = 8192, P_SHOAL = 16384;
+const P_FOW = 1, P_PACT = 2, P_FIERCE = 4, P_SWAT = 8, P_DAZE = 16, P_MISDIR = 32, P_CMDR = 64, P_MISSTEP = 128, P_CTRU = 256, P_BLAST = 512, P_FON = 1024, P_GRID = 2048, P_BAUBLE = 4096, P_FLAIL = 8192, P_SHOAL = 16384, P_UNC = 32768;
 // Defense Grid counts only from the battlefield (it has to be cast before the attempt); it then needs no mana, like the free ones.
 // Vexing Bauble and Conqueror's Flail: the same, see their kinds
-const PROT_FREE = P_FOW | P_PACT | P_FIERCE | P_SWAT | P_DAZE | P_MISDIR | P_CMDR | P_MISSTEP | P_GRID | P_BAUBLE | P_FLAIL | P_SHOAL;
+const PROT_FREE = P_FOW | P_PACT | P_FIERCE | P_SWAT | P_DAZE | P_MISDIR | P_CMDR | P_MISSTEP | P_GRID | P_BAUBLE | P_FLAIL | P_SHOAL | P_UNC;
 const PROT_NAMES = ['Force of Will', 'Pact of Negation', 'Fierce Guardianship', 'Deflecting Swat', 'Daze', 'Misdirection', 'Commandeer', 'Mental Misstep',
-  '1-mana blue counter', 'Pyroblast/REB', 'Force of Negation (hard cast)', 'Defense Grid (in play)', 'Vexing Bauble (in play, a mana spare)', "Conqueror's Flail (equipped)", 'Disrupting Shoal'];
-const PB = new Int16Array(NK), KEEP_BONUS = new Int16Array(NK), CANON = new Int16Array(NK);
+  '1-mana blue counter', 'Pyroblast/REB', 'Force of Negation (hard cast)', 'Defense Grid (in play)', 'Vexing Bauble (in play, a mana spare)', "Conqueror's Flail (equipped)", 'Disrupting Shoal', 'cannot be countered (Boseiju / Mistrise Village)'];
+const PB = new Uint16Array(NK), KEEP_BONUS = new Int16Array(NK), CANON = new Int16Array(NK);
 [[FOW, P_FOW, 60], [PACTNEG, P_PACT, 60], [FIERCE, P_FIERCE, 60], [SWAT, P_SWAT, 60], [DAZE, P_DAZE, 50], [MISDIR, P_MISDIR, 50], [COMMANDEER, P_CMDR, 25],
-  [MISSTEP, P_MISSTEP, 45], [CTR_U, P_CTRU, 30], [OFFER, P_CTRU, 30], [BLAST_R, P_BLAST, 30], [FON, P_FON, 15], [GRID, P_GRID, 20], [BAUBLE, P_BAUBLE, 20], [FLAIL, P_FLAIL, 20], [SHOAL, P_SHOAL, 45]].forEach(([k, bit, bonus]) => { PB[k] = bit; KEEP_BONUS[k] = bonus; });
+  [MISSTEP, P_MISSTEP, 45], [CTR_U, P_CTRU, 30], [OFFER, P_CTRU, 30], [BLAST_R, P_BLAST, 30], [OVERMASTER, P_BLAST, 30], [FON, P_FON, 15], [GRID, P_GRID, 20], [BAUBLE, P_BAUBLE, 20], [FLAIL, P_FLAIL, 20], [SHOAL, P_SHOAL, 45]].forEach(([k, bit, bonus]) => { PB[k] = bit; KEEP_BONUS[k] = bonus; });
 for (let k = 0; k < NK; k++) CANON[k] = PB[k] ? BLANK0 + KM[k] : k; // what the card is to the planner
-CANON[GRID] = CANON[FLAIL] = VART2; CANON[BAUBLE] = BAUBLE; // when a hand is judged for keeping, Defense Grid is still an artifact that can be cast
+CANON[GRID] = CANON[FLAIL] = VART2; CANON[BAUBLE] = BAUBLE;
+// P_UNC: the attempt cannot be countered. Only from the battlefield, and only when the attempt is paid for that way (see the win checks in expand).
+PB[BOSEIJU] = PB[VILLAGE] = P_UNC; CANON[BOSEIJU] = BOSEIJU; CANON[VILLAGE] = VILLAGE; // when a hand is judged for keeping, Defense Grid is still an artifact that can be cast
 
 // ---------------------------------------------------------------- how game logs name a kind that several cards share
-const GENERIC_NAME = { W_ANY: 'the tutored card', W_IS: 'the tutored instant or sorcery', W_SO: 'the tutored sorcery', DEPL_B: 'Peat Bog', DEPL_U: 'Saprazzan Skerry', ROG: 'Rograkh', SILAS: 'Silas Renn', TREASURE: 'a Treasure',
+const GENERIC_NAME = { W_ANY: 'the tutored card', W_IS: 'the tutored instant or sorcery', W_SO: 'the tutored sorcery', W_CS: 'the card Demonic Consultation named', DEPL_B: 'Peat Bog', DEPL_U: 'Saprazzan Skerry', ROG: 'Rograkh', SILAS: 'Silas Renn', TREASURE: 'a Treasure',
   RAINBOW: 'a five-colour land', FETCH_ALL: 'a fetch land', FETCH_BRUR: 'a fetch land', FETCH_UBUR: 'a fetch land', FETCH_BRUB: 'a fetch land',
   BLANK_ART: 'an artifact that is not simulated', ART0: "Mishra's Bauble or Urza's Bauble", GLIMMER: 'Glimmervoid', SPIRE: 'Spire of Industry', QUARRY: 'Thran Quarry', CTR_U: 'a one-mana blue counter', BLAST_R: 'a red blast' };
 const COLOUR_WORD = ['colourless', 'blue', 'black', 'blue-black', 'red', 'blue-red', 'black-red', 'three-colour'];

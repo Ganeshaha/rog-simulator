@@ -1,0 +1,100 @@
+# source: https://edhtop16.com/tournament/commander-wars-v-2/decklist/6YQuGbgzijYPBdIx3G5qlV35KBy1
+# event: Commander Wars VI; date 2026-09-05; standing 1 of 66; commanders: Tymna + Kraum
+1 Aetherflux Reservoir
+1 An Offer You Can't Refuse
+1 Animate Dead
+1 Arcane Signet
+1 Arid Mesa
+1 Beseech the Mirror
+1 Birgi, God of Storytelling // Harnfel, Horn of Bounty
+1 Black Market Connections
+1 Blood Crypt
+1 Bloodstained Mire
+1 Brain Freeze
+1 Burnt Offering
+1 Cabal Ritual
+1 Chain of Vapor
+1 Command Tower
+1 Culling the Weak
+1 Dark Ritual
+1 Deadly Rollick
+1 Deflecting Swat
+1 Delney, Streetwise Lookout
+1 Diabolic Intent
+1 Displacer Kitten
+1 Entomb
+1 Esper Sentinel
+1 Faerie Mastermind
+1 Fellwar Stone
+1 Final Parting
+1 Flooded Strand
+1 Flusterstorm
+1 Force of Negation
+1 Gemstone Caverns
+1 Gitaxian Probe
+1 Gleaming Splendor
+1 Godless Shrine
+1 Grand Abolisher
+1 Grim Tutor
+1 Hallowed Fountain
+1 Hoarding Broodlord
+1 Incarnation Technique
+1 Island
+1 Lion's Eye Diamond
+1 Lotho, Corrupt Shirriff
+1 Lotus Petal
+1 Luxury Suite
+1 Marsh Flats
+1 Misty Rainforest
+1 Morphic Pool
+1 Mountain
+1 Mox Amber
+1 Mystic Remora
+1 Pact of Negation
+1 Path to Exile
+1 Peer into the Abyss
+1 Plains
+1 Polluted Delta
+1 Ponder
+1 Praetor's Grasp
+1 Prismatic Vista
+1 Professional Face-Breaker
+1 Ragavan, Nimble Pilferer
+1 Rain of Filth
+1 Ranger-Captain of Eos
+1 Reanimate
+1 Rhystic Study
+1 Rite of Flame
+1 Sacred Foundry
+1 Sacrifice
+1 Saw in Half
+1 Scalding Tarn
+1 Serra Ascendant
+1 Sevinne's Reclamation
+1 Silence
+1 Simian Spirit Guide
+1 Sol Ring
+1 Spellseeker
+1 Springleaf Drum
+1 Steam Vents
+1 Swamp
+1 Swan Song
+1 Swords to Plowshares
+1 Tainted Pact
+1 Talisman of Creativity
+1 Tataru Taru
+1 The Queen of Dale
+1 Thundering Falls
+1 Time Sieve
+1 Tivit, Seller of Secrets
+1 Undercity Sewers
+1 Underworld Breach
+1 Urza's Saga
+1 Verdant Catacombs
+1 Voice of Victory
+1 Wan Shi Tong, Librarian
+1 Watery Grave
+1 Wheel of Fortune
+1 Windswept Heath
+1 Wishclaw Talisman
+1 Wooded Foothills

@@ -7,3 +7,20 @@ target/
 __pycache__/
 research/13_win_rate/positions.txt
 research/13_win_rate/lists/*_positions.txt
+data/all_cards.json
+data/all_cards.txt
+data/grixis_noncreature.json
+data/grixis_noncreature.txt
+data/grixis_noncreature_detail.json
+
+# Comprehensive Rules: Wizards of the Coast text, downloaded locally, not republished
+data/rules/
+
+# Simulation outputs: per-game dumps, conversions and run folders (large; re-created by each study's pipe.py)
+*.bin
+research/*/runs/
+research/*/runs_*/
+research/*/tmp/
+research/18_overnight/old_noLondon/
+# raw web pages fetched for research/19_web (other sites' HTML; the extracted lists are kept)
+research/19_web/raw/

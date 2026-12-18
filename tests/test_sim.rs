@@ -52,9 +52,9 @@ impl T {
     }
     fn deck(&self, key: &str) -> &Deck { if key == "A" { &self.a } else if key == "R" { &self.r } else if key == "L" { &self.l } else if key == "O" { &self.o } else { &self.b } }
     fn setup(&self, deck_key: &str, names: &[&str], opts: &Opts) -> (Ctx, Vec<u8>, Cfg) {
-        let deck = self.deck(deck_key);
         let mut cfg = Cfg::default();
         for (k, v) in &opts.cfg { assert!(cfg.set(k, v), "unknown setting {k}"); }
+        let deck = &self.deck(deck_key).clone().for_cfg(&cfg); // as the game plays it (--breachWin off: the Breach cards are blanks)
         let mut ctx = make_ctx(deck, &cfg);
         for &k in &deck.cards { ctx.lib[k as usize] += 1; }
         let hand: Vec<u8> = names.iter().map(|n| {

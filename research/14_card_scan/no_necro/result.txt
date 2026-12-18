@@ -1,0 +1,2 @@
+with Necropotence  T1 8.1 byT2 86.5 byT3 90.8 resolves byT2 31.6 byT3 32.5 (necro 11.0) | on spot 81.1 stuck 14.8 | win 32.26  42.44  37.63
+polymorph only     T1 6.3 byT2 78.5 byT3 85.7 resolves byT2 25.3 byT3 26.1 (necro 0.0) | on spot 78.0 stuck 16.7 | win 28.14  38.06  34.77

@@ -1,0 +1,12 @@
+3farm_removal low: race by our Necropotence turn 1/2/3 = 0.019 / 0.070 / 0.146; attempts 0.103, wins 0.028 per opponent turn
+3farm_removal central: race by our Necropotence turn 1/2/3 = 0.014 / 0.051 / 0.099; attempts 0.103, wins 0.019 per opponent turn
+3farm_removal high: race by our Necropotence turn 1/2/3 = 0.011 / 0.037 / 0.067; attempts 0.103, wins 0.013 per opponent turn
+3farm_removal harsh: race by our Necropotence turn 1/2/3 = 0.011 / 0.037 / 0.067; attempts 0.103, wins 0.013 per opponent turn
+2farm_removal low: race by our Necropotence turn 1/2/3 = 0.020 / 0.088 / 0.203; attempts 0.103, wins 0.054 per opponent turn
+2farm_removal central: race by our Necropotence turn 1/2/3 = 0.018 / 0.074 / 0.169; attempts 0.103, wins 0.045 per opponent turn
+2farm_removal high: race by our Necropotence turn 1/2/3 = 0.016 / 0.064 / 0.141; attempts 0.103, wins 0.038 per opponent turn
+2farm_removal harsh: race by our Necropotence turn 1/2/3 = 0.016 / 0.064 / 0.141; attempts 0.103, wins 0.038 per opponent turn
+3farm low: race by our Necropotence turn 1/2/3 = 0.019 / 0.070 / 0.146; attempts 0.103, wins 0.028 per opponent turn
+3farm central: race by our Necropotence turn 1/2/3 = 0.014 / 0.051 / 0.099; attempts 0.103, wins 0.019 per opponent turn
+3farm high: race by our Necropotence turn 1/2/3 = 0.011 / 0.037 / 0.067; attempts 0.103, wins 0.013 per opponent turn
+3farm harsh: race by our Necropotence turn 1/2/3 = 0.011 / 0.037 / 0.067; attempts 0.103, wins 0.013 per opponent turn

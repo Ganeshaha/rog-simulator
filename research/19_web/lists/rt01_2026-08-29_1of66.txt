@@ -1,0 +1,100 @@
+# source: https://edhtop16.com/tournament/level-02-hexdrinker-lost-levels-bff/decklist/frReLXG6lFWgI4xSGcUeTZuvh7k2
+# event: Level 02: Hexdrinker - Lost Levels - BFF; date 2026-08-29; standing 1 of 66; commanders: Rograkh + Tymna the Weaver
+1 Academy Rector
+1 Ancient Tomb
+1 Angel's Grace
+1 Arid Mesa
+1 Ashling, Flame Dancer
+1 Badlands
+1 Beseech the Mirror
+1 Black Widow, Agile Avenger
+1 Blood Crypt
+1 Bloodstained Mire
+1 Cabal Ritual
+1 Chance for Glory
+1 Chancellor of the Annex
+1 Chrome Mox
+1 City of Brass
+1 City of Traitors
+1 Command Tower
+1 Cool but Rude
+1 Culling the Weak
+1 Curse of Opulence
+1 Dark Ritual
+1 Deflecting Swat
+1 Delney, Streetwise Lookout
+1 Demonic Tutor
+1 Diabolic Intent
+1 Dualcaster Mage
+1 Emergence Zone
+1 Enlightened Tutor
+1 Entomb
+1 Esper Sentinel
+1 Final Fortune
+1 Firestorm
+1 Flamescroll Celebrant // Revel in Silence
+1 Flare of Duplication
+1 Flooded Strand
+1 Fury Storm
+1 Gamble
+1 Gemstone Caverns
+1 Gleaming Splendor
+1 Godless Shrine
+1 Grand Abolisher
+1 Grinding Station
+1 Guild Artisan
+1 Hexing Squelcher
+1 Imperial Seal
+1 Infernal Plunge
+1 Jeska's Will
+1 Knuckles the Echidna
+1 Lion's Eye Diamond
+1 Lively Dirge
+1 Lotho, Corrupt Shirriff
+1 Lotus Petal
+1 Mana Confluence
+1 Mana Vault
+1 Marsh Flats
+1 Mayhem Devil
+1 Mox Amber
+1 Mox Diamond
+1 Mox Opal
+1 Necrodominance
+1 Necromancy
+1 Necropotence
+1 Ominous Harvest
+1 Orcish Bowmasters
+1 Paradise Mantle
+1 Phyrexian Tower
+1 Plateau
+1 Polluted Delta
+1 Professional Face-Breaker
+1 Ragavan, Nimble Pilferer
+1 Ranger-Captain of Eos
+1 Reanimate
+1 Rite of Flame
+1 Sacred Foundry
+1 Saw in Half
+1 Scalding Tarn
+1 Scrubland
+1 Sevinne's Reclamation
+1 Silence
+1 Simian Spirit Guide
+1 Skullclamp
+1 Smothering Tithe
+1 Sneak Attack
+1 Sol Ring
+1 Springleaf Drum
+1 Static Prison
+1 Storm-Kiln Artist
+1 Tataru Taru
+1 Tax Collector
+1 The Queen of Dale
+1 Underworld Breach
+1 Vampiric Tutor
+1 Verdant Catacombs
+1 Voice of Victory
+1 Wheel of Fortune
+1 Windswept Heath
+1 Wishclaw Talisman
+1 Wooded Foothills

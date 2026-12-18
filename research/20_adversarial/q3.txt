@@ -1,0 +1,2 @@
+N3_exhume_citadel research/20_adversarial/lists/N3_exhume_citadel.txt
+N3_necromancy_citadel research/20_adversarial/lists/N3_necromancy_citadel.txt

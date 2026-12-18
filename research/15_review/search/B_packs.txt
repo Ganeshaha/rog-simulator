@@ -1,0 +1,7 @@
+add Tendo -> Saprazzan Skerry: Tendo Ice Bridge => Saprazzan Skerry
+add Tendo -> Gamble: Tendo Ice Bridge => Gamble
+add Tendo -> Skerry, River -> Consultation: Tendo Ice Bridge; Underground River => Saprazzan Skerry; Demonic Consultation
+add Tendo -> Skerry, River -> blank (Consultation held): Tendo Ice Bridge; Underground River => Saprazzan Skerry; Peer into the Abyss
+add Tendo -> Skerry, Rain of Filth -> Intent: Tendo Ice Bridge; Rain of Filth => Saprazzan Skerry; Diabolic Intent
+add Tendo -> Skerry, both: Tendo Ice Bridge; Underground River; Rain of Filth => Saprazzan Skerry; Demonic Consultation; Diabolic Intent
+add Tendo -> Skerry, both, Consultation held: Tendo Ice Bridge; Underground River; Rain of Filth => Saprazzan Skerry; Peer into the Abyss; Diabolic Intent

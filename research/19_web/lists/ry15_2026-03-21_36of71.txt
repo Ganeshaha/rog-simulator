@@ -1,0 +1,100 @@
+# source: https://edhtop16.com/tournament/commander-invitational-qualifier-final-fortune-gaming-4/decklist/HXohETU1Jmb1yXRX0KpBwhm0Orn1
+# event: Commander Invitational Qualifier - Final Fortune Gaming; date 2026-03-21; standing 36 of 71; commanders: Rograkh + Reyhan
+1 Agadeem's Awakening // Agadeem, the Undercrypt
+1 Agatha's Soul Cauldron
+1 Ancient Grudge
+1 Animate Dead
+1 Arcane Signet
+1 Autumn's Veil
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Balustrade Spy
+1 Beseech the Mirror
+1 Birds of Paradise
+1 Birthing Pod
+1 Bloodghast
+1 Bloodsoaked Insight // Sanguine Morass
+1 Bloom Tender
+1 Boggart Trawler // Boggart Bog
+1 Bridge from Below
+1 Bridgeworks Battle // Tanglespan Bridgeworks
+1 Cabal Ritual
+1 Cabal Therapy
+1 Chrome Mox
+1 Conqueror's Flail
+1 Culling Ritual
+1 Culling the Weak
+1 Dark Ritual
+1 Deathrite Shaman
+1 Deflecting Swat
+1 Demonic Tutor
+1 Destroy the Evidence
+1 Devoted Druid
+1 Diabolic Intent
+1 Diregraf Rebirth
+1 Disciple of Freyalise // Garden of Freyalise
+1 Dread Return
+1 Eldritch Evolution
+1 Elves of Deep Shadow
+1 Elvish Spirit Guide
+1 Entomb
+1 Fell the Profane // Fell Mire
+1 Fellwar Stone
+1 Final Fortune
+1 Flare of Duplication
+1 Gamble
+1 Gravecrawler
+1 Grim Monolith
+1 Guild Artisan
+1 Hagra Mauling // Hagra Broodpit
+1 Hermit Druid
+1 Hexing Squelcher
+1 Ignoble Hierarch
+1 Imperial Seal
+1 Jack-o'-Lantern
+1 Kazandu Mammoth // Kazandu Valley
+1 Lion's Eye Diamond
+1 Lively Dirge
+1 Lotus Petal
+1 Malakir Rebirth // Malakir Mire
+1 Mana Vault
+1 Master of Dark Rites
+1 Molten Gatekeeper
+1 Morselhoarder
+1 Mox Amber
+1 Mox Opal
+1 Necromancy
+1 Necrotic Ooze
+1 Paradise Mantle
+1 Pelakka Predation // Pelakka Caverns
+1 Phantasmagorian
+1 Pinnacle Monk // Mystic Peak
+1 Poxwalkers
+1 Ragavan, Nimble Pilferer
+1 Reanimate
+1 Revitalizing Repast // Old-Growth Grove
+1 Rite of Flame
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Shriekdiver
+1 Simian Spirit Guide
+1 Sol Ring
+1 Springleaf Drum
+1 Stump Stomp // Burnwillow Clearing
+1 Sundering Eruption // Volcanic Fissure
+1 Survival of the Fittest
+1 Talisman of Indulgence
+1 Talisman of Resilience
+1 Tangled Florahedron // Tangled Vale
+1 Tinder Wall
+1 Treasonous Ogre
+1 Turn the Earth
+1 Turntimber Symbiosis // Turntimber, Serpentine Wood
+1 Undercity Informer
+1 Underworld Breach
+1 Unmarked Grave
+1 Valakut Awakening // Valakut Stoneforge
+1 Vampiric Tutor
+1 Veil of Summer
+1 Warren Soultrader
+1 Wild Cantor
+1 Wishclaw Talisman
+1 Worldly Tutor

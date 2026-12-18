@@ -1,0 +1,42 @@
+research/14_card_scan/no_necro/start.txt  (98 cards; 10,000 games to rank, 60,000 to check each swap)
+round 1: T1   6.1   by T2  73.5   by T3  79.7   score  24.1   (win   6.1/ 73.5/ 79.7, Necro   0.0/  0.0/  0.0; not found  0.1, free backup by T2  19.8, any backup T1   1.2 by T2  28.1 by T3  28.6; resolves T1   3.1 by T2  24.1 by T3  24.7)
+  swap Diabolic Intent -> Proteus Staff   expected +0.49 (+0.57 - +0.08), measured +0.50 +/- 0.02   by T2 +1.62
+  swap Vexing Bauble -> Sandstone Needle   expected +0.40 (+0.50 - +0.10), measured +0.36 +/- 0.02   by T2 +1.19
+  swap Demonic Consultation -> Dwarven Ruins   expected +0.25 (+0.44 - +0.19), measured +0.23 +/- 0.03   by T2 +0.61
+  swap Phyrexian Tower -> Tendo Ice Bridge   expected +0.21 (+0.40 - +0.20), measured +0.11 +/- 0.01   by T2 +0.24
+  swap Spell Pierce -> Steam Vents   expected +0.18 (+0.39 - +0.21), measured +0.07 +/- 0.02   by T2 +0.73
+  swap Flusterstorm -> Saprazzan Skerry   expected +0.17 (+0.39 - +0.22), measured +0.06 +/- 0.02   by T2 +0.74
+  swap Wishclaw Talisman -> Holdout Settlement   expected +0.15 (+0.38 - +0.23), measured +0.09 +/- 0.02   by T2 +0.14
+      no Swan Song -> Survivors' Encampment   expected +0.14 (+0.38 - +0.23), measured -0.01 +/- 0.02   by T2 +0.64
+      no Swan Song -> Shivan Reef   expected +0.14 (+0.37 - +0.23), measured -0.04 +/- 0.02   by T2 +0.57
+      no Swan Song -> Training Center   expected +0.14 (+0.37 - +0.23), measured -0.04 +/- 0.02   by T2 +0.57
+      no Swan Song -> Spirebluff Canal   expected +0.14 (+0.37 - +0.23), measured -0.04 +/- 0.02   by T2 +0.57
+round 2: T1   6.3   by T2  78.8   by T3  86.1   score  25.6   (win   6.3/ 78.8/ 86.1, Necro   0.0/  0.0/  0.0; not found  0.1, free backup by T2  20.5, any backup T1   1.2 by T2  28.8 by T3  29.6; resolves T1   3.1 by T2  25.5 by T3  26.3)
+  swap Tainted Pact -> Gamble   expected +0.16 (+0.37 - +0.21), measured +0.08 +/- 0.03   by T2 +0.23
+      no Marsh Flats -> Overmaster   expected +0.10 (+0.35 - +0.24), measured -0.00 +/- 0.02   by T2 -0.73
+      no Marsh Flats -> Moonsnare Prototype   expected +0.09 (+0.33 - +0.24), measured -0.11 +/- 0.02   by T2 -0.32
+      no Marsh Flats -> Hidden Strings   expected +0.09 (+0.33 - +0.24), measured -0.08 +/- 0.02   by T2 -0.29
+      no Marsh Flats -> Glimmervoid   expected +0.06 (+0.30 - +0.24), measured -0.05 +/- 0.01   by T2 -0.07
+round 3: T1   6.2   by T2  79.0   by T3  86.7   score  25.6   (win   6.2/ 79.0/ 86.7, Necro   0.0/  0.0/  0.0; not found  0.1, free backup by T2  20.6, any backup T1   1.2 by T2  28.9 by T3  30.3; resolves T1   3.1 by T2  25.5 by T3  26.5)
+  swap Underground River -> Overmaster   expected +0.09 (+0.31 - +0.23), measured +0.06 +/- 0.02   by T2 -0.62
+      no Ebon Stronghold -> Miscast   expected +0.07 (+0.29 - +0.23), measured +0.01 +/- 0.02   by T2 -0.66
+      no Ebon Stronghold -> Mystical Dispute   expected +0.07 (+0.29 - +0.23), measured +0.01 +/- 0.02   by T2 -0.66
+      no Ebon Stronghold -> Spell Pierce   expected +0.07 (+0.29 - +0.23), measured +0.01 +/- 0.02   by T2 -0.66
+      no Ebon Stronghold -> Flusterstorm   expected +0.07 (+0.29 - +0.23), measured +0.01 +/- 0.02   by T2 -0.66
+round 4: T1   6.2   by T2  78.4   by T3  86.3   score  25.7   (win   6.2/ 78.4/ 86.3, Necro   0.0/  0.0/  0.0; not found  0.1, free backup by T2  20.3, any backup T1   1.2 by T2  29.6 by T3  31.1; resolves T1   3.1 by T2  25.6 by T3  26.6)
+  swap Ebon Stronghold -> Arcane Signet   expected +0.12 (+0.35 - +0.23), measured +0.04 +/- 0.02   by T2 -0.06
+      no Verdant Catacombs -> Fellwar Stone   expected +0.07 (+0.33 - +0.26), measured -0.08 +/- 0.02   by T2 -0.23
+      no Verdant Catacombs -> Infernal Plunge   expected +0.06 (+0.33 - +0.26), measured -0.06 +/- 0.02   by T2 -0.24
+      no Verdant Catacombs -> Survivors' Encampment   expected +0.03 (+0.30 - +0.26), measured -0.05 +/- 0.01   by T2 -0.06
+round 5: T1   6.3   by T2  78.3   by T3  86.1   score  25.7   (win   6.3/ 78.3/ 86.1, Necro   0.0/  0.0/  0.0; not found  0.1, free backup by T2  20.4, any backup T1   1.2 by T2  29.7 by T3  31.2; resolves T1   3.1 by T2  25.6 by T3  26.6)
+
+before: T1   6.1   by T2  73.5   by T3  79.7   score  24.1   (win   6.1/ 73.5/ 79.7, Necro   0.0/  0.0/  0.0; not found  0.1, free backup by T2  19.8, any backup T1   1.2 by T2  28.1 by T3  28.6; resolves T1   3.1 by T2  24.1 by T3  24.7)
+after:  T1   6.3   by T2  78.3   by T3  86.1   score  25.7   (win   6.3/ 78.3/ 86.1, Necro   0.0/  0.0/  0.0; not found  0.1, free backup by T2  20.4, any backup T1   1.2 by T2  29.7 by T3  31.2; resolves T1   3.1 by T2  25.6 by T3  26.6)
+  after minus before: score +1.60 +/- 0.07   T1 +0.15   by T2 +4.82   by T3 +6.35
+
+out (10): Demonic Consultation, Diabolic Intent, Ebon Stronghold, Underground River, Flusterstorm, Spell Pierce, Phyrexian Tower, Vexing Bauble, Tainted Pact, Wishclaw Talisman
+in  (10): Dwarven Ruins, Proteus Staff, Arcane Signet, Overmaster, Saprazzan Skerry, Steam Vents, Tendo Ice Bridge, Sandstone Needle, Gamble, Holdout Settlement
+
+written to research/14_card_scan/no_necro/list.txt
+
+(1857 s, 9,000,000 games simulated on 20 threads)

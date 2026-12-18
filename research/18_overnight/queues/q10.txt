@@ -1,0 +1,4 @@
+N3_citadel_signet research/18_overnight/lists/N3_citadel_signet.txt
+N3_flus_signet research/18_overnight/lists/N3_flus_signet.txt
+N3_dispel_glim research/18_overnight/lists/N3_dispel_glim.txt
+N3_citadel_vents research/18_overnight/lists/N3_citadel_vents.txt

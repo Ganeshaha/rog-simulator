@@ -1,0 +1,15 @@
+N3_check research/20_adversarial/lists/N3_check.txt
+N3_L2a research/20_adversarial/lists/N3_L2a.txt
+N3_L4 research/20_adversarial/lists/N3_L4.txt
+N3_L6 research/20_adversarial/lists/N3_L6.txt
+N3_animate_citadel research/20_adversarial/lists/N3_animate_citadel.txt
+N3_bauble_citadel research/20_adversarial/lists/N3_bauble_citadel.txt
+N3_goryo_citadel research/20_adversarial/lists/N3_goryo_citadel.txt
+N3_goryo_springs research/20_adversarial/lists/N3_goryo_springs.txt
+N3_plunge_citadel research/20_adversarial/lists/N3_plunge_citadel.txt
+N3_probe_citadel research/20_adversarial/lists/N3_probe_citadel.txt
+N3_rean_goryo research/20_adversarial/lists/N3_rean_goryo.txt
+N3_swan_citadel research/20_adversarial/lists/N3_swan_citadel.txt
+N3_verge_citadel research/20_adversarial/lists/N3_verge_citadel.txt
+P2_goryo_reef research/20_adversarial/lists/P2_goryo_reef.txt
+P3 research/20_adversarial/lists/P3.txt

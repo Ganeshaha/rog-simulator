@@ -1,0 +1,23 @@
+# round 1, no-Necropotence side (base P4a)
+P_anim_dispel | P4a | Dispel=>Animate Dead
+P_anim_amulet | P4a | Jeweled Amulet=>Animate Dead
+P_anim_staff | P4a | Proteus Staff=>Animate Dead
+P_anim_rain | P4a | Rain of Filth=>Animate Dead
+P_anim_ruins | P4a | Dwarven Ruins=>Animate Dead
+P_necromancy_amulet | P4a | Jeweled Amulet=>Necromancy
+P_buried_amulet | P4a | Jeweled Amulet=>Buried Alive
+P_goryo_fluster | P4a | Goryo's Vengeance=>Flusterstorm
+P_exhume_citadel | P4a | Exhume=>Tarnished Citadel
+P_fluster_staff | P4a | Proteus Staff=>Flusterstorm
+P_fluster_amulet | P4a | Jeweled Amulet=>Flusterstorm
+P_fluster_dispel | P4a | Dispel=>Flusterstorm
+P_fluster_gamble | P4a | Gamble=>Flusterstorm
+P_fluster_rain | P4a | Rain of Filth=>Flusterstorm
+P_fluster_vents | P4a | Steam Vents=>Flusterstorm
+P_fluster_pyro | P4a | Pyroblast=>Flusterstorm
+P_fluster_reb | P4a | Red Elemental Blast=>Flusterstorm
+P_pierce_amulet | P4a | Jeweled Amulet=>Spell Pierce
+P_intent_amulet | P4a | Jeweled Amulet=>Diabolic Intent
+P_tower_ruins | P4a | Dwarven Ruins=>Phyrexian Tower
+P_fluster_grid | P4a | Defense Grid=>Flusterstorm
+P_fluster_daze | P4a | Daze=>Flusterstorm

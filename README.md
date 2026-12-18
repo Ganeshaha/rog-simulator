@@ -6,8 +6,8 @@ does it still hold protection for that attempt?
 Two outcomes are tracked separately:
 
 - **Real win**: Ad Nauseam, any polymorph effect with a creature of ours in play (Polymorph, Transmogrify, Reality
-  Scramble, Chaos Mutation, Divergent Transformations, Lukka with an immediate −2), or Thassa's Oracle with Demonic
-  Consultation / Tainted Pact cast in response to its trigger.
+  Scramble, Chaos Mutation, Divergent Transformations, Lukka with an immediate −2), Thassa's Oracle with Demonic
+  Consultation / Tainted Pact cast in response to its trigger, or the natural Underworld Breach win (see below).
 - **Cast Necro**: Necropotence hits the stack. Good enough to keep a hand and stop mulliganing, but reported in its
   own column.
 
@@ -81,7 +81,11 @@ counterspells; the summary line then also gives the share of games with any back
 
 `--resist research/10_opponents/resist.json` replaces `--noBackup` with a measured value: each attempt counts for the
 chance that it resolves against three opponents, given the turn, the kind of win and the backup in hand. The table
-comes from 48 tournament Blue Farm lists (`research/10_opponents`); how a fight over the attempt is decided is
+comes from 48 tournament Blue Farm lists (`research/10_opponents`). A table made by `rogsim-after scenarios` since
+research/17 has one per kind of attempt (Necropotence, a blue or red polymorph, Divergent Transformations, Reality
+Scramble, Lukka, Reanimate, Beseech the Mirror casting a polymorph or Necropotence, Proteus Staff cast this turn or
+already in play: what can counter or answer each, see `after/README.md`); `--attemptClasses false` or an older file
+uses the two tables of before (polymorph, Necropotence); how a fight over the attempt is decided is
 written at `resist_table` in `src/bin/optimize.rs`. The summary line then also gives "resolves": the share of games
 with an attempt that gets through on turn 1, by turn 2 and by turn 3.
 
@@ -196,7 +200,9 @@ to Paradise Mantle but not to Springleaf Drum.
 
 **Tutors.** Vampiric / Mystical / Imperial Seal / Scheming Symmetry put the card on top, so it arrives with the
 next draw (and replaces that draw). Vampiric and Mystical can be cast in the upkeep. Mystical only finds instants and
-sorceries (so not Necropotence or Lukka). Demonic Tutor, Diabolic Intent (sacrifices a creature), Tainted Pact,
+sorceries (so not Necropotence or Lukka). Vampiric Tutor in the upkeep can also be paid with Peat Bog (a depletion
+counter), Ebon Stronghold (sacrificed) or Phyrexian Tower (sacrificing a creature); the second black mana is lost when the
+upkeep ends, and the land is spent for the turn (`--upkeepLands false`: as before, they cannot). Demonic Tutor, Diabolic Intent (sacrifices a creature), Tainted Pact,
 Wishclaw Talisman (cast 1B, activate {1} on your own turn) and Beseech the Mirror put the card in hand. Beseech
 bargained (sacrificing an artifact, enchantment or token) casts a card of mana value 4 or less for free. Fetchlands
 and tutors shuffle, so they are never used while a tutored card is waiting on top.
@@ -222,6 +228,33 @@ Necromancy) can be cast with him still in hand: the Diamond is cracked in respon
 hand that holds Griselbrand is a keep when it can cast Necropotence or discard and reanimate him. Not modelled: the
 life Reanimate costs, the creatures Exhume gives the opponents, discarding to hand size.
 
+**The natural Underworld Breach win** (`--breachWin`, on by default). In a list with Underworld Breach, Lion's Eye
+Diamond, Brain Freeze and Mnemonic Betrayal or Praetor's Grasp, the attempt can be Underworld Breach itself, with no
+Griselbrand: in the main phase, cast Breach ({1}{R}, or for free from a bargained Beseech the Mirror), cast the Diamond
+if it is not on the battlefield yet, crack it once Breach has resolved (the hand is discarded, three mana float), cast
+Brain Freeze from the graveyard and loop the Diamond and Brain Freeze by escape until the library is milled, then
+Mnemonic Betrayal or Praetor's Grasp casts an opposing Thassa's Oracle. The line needs, once the Diamond is cracked,
+3 graveyard cards besides the Diamond and Brain Freeze (`--breachFuel`; Breach is cast first, so the first Brain Freeze has
+storm 1 or more and mills six, more than the Diamond's escape exiles; it was 6 before research/17), and a finisher in the library or in hand (it is
+discarded with the rest and cast from the graveyard; a finisher exiled by Consultation, Tainted Pact or Chrome Mox is
+gone). Tutors find the pieces, also the ones that put a card on top (turn-1 Mystical Tutor for Brain Freeze). The
+graveyard is counted conservatively: spent instants and sorceries, fetch lands, Lotus Petal, sacrificed lands (City of
+Traitors, Crystal Vein, Rain of Filth, the "sacrifice for two" lands, an empty depletion land), Mox Diamond's discard,
+Gamble's discard, the cards Faithless Looting and Careful Study discard, a cracked Diamond with the hand it took,
+Mishra's / Urza's Bauble, Chromatic Star, a wheel and the hand it replaced (Timetwister: only itself), and An Offer
+You Can't Refuse with the spell it counters. Not counted: creatures sacrificed (Rograkh goes to the command zone
+anyway), bargained or sacrificed artifacts (Vexing Bauble, Petal under Beseech), Glimmervoid and Thran Quarry, Brain
+Freeze or the Diamond already in the graveyard. It is a real win, taken first when it is there, and a hand holding
+Griselbrand is a keep with it (no polymorph needs him). With Vexing Bauble in play one mana more is kept to sacrifice
+it before the free Diamond is cast. Force of Will, Misdirection and Disrupting Shoal (exile a blue card) only count as
+backup when the line has a card of fuel to spare, Commandeer when it has two. With `--breachWin false` the four cards
+are blanks of their colour again and every game plays exactly as before (checked: the same numbers and traces).
+
+**Demonic Consultation held for lines without Griselbrand** (`--consultSafe`, on by default). Before the attempt,
+Consultation is cast as a tutor only for a card whose line does not need Griselbrand afterwards: Necropotence, or a
+piece of the natural Breach win. It is never cast for a polymorph (it could exile him) and otherwise stays in hand for
+after Griselbrand. Tainted Pact is unchanged. `--consultSafe false` is the old behaviour.
+
 **Untap effects.** Dramatic Reversal untaps every nonland permanent; Hidden Strings two permanents, Twiddle and
 Dream's Grip one, Snap two lands (it returns Rograkh, who is recast for free). The planner tries the targets that give
 the most mana back. Cipher is ignored.
@@ -231,7 +264,9 @@ Stronghold and Dwarven Ruins enter tapped, tap for one, or are sacrificed for tw
 
 **Slow polymorphs.** Shifting Shadow is cast on a creature of ours and counts as a win in the next upkeep, when its
 trigger turns that creature into Griselbrand (it goes away if the creature is sacrificed first). Proteus Staff ({3})
-counts when it is activated ({2}{U}, sorcery speed), on the turn it is cast or later.
+counts when it is activated ({2}{U}, sorcery speed), on the turn it is cast or later. The trace says which: cast this
+turn, its spell could be countered (the ability cannot); already on the battlefield, nothing but removal on Rograkh stops
+it. `optimize --resist` scores the two cases with their own tables.
 
 **Card draw.** Brainstorm, Ponder, Preordain, Gitaxian Probe, Faithless Looting and Night's Whisper are no use to the
 planner, which only counts on cards it knows, and a hand is never kept because of them. In play they are cast with
@@ -269,6 +304,11 @@ ours can be cast for free either: no Rograkh, no Moxen, no free counterspells); 
 equipped (2) to a creature of ours. Disrupting Shoal only counters a spell with the mana value of the card exiled to it; like Mental Misstep it is
 counted in full all the same. Not counted: Mindbreak Trap, Hexing Squelcher.
 
+An attempt paid for with mana from Boseiju, Who Shelters All (instants and sorceries, one mana less from it) or
+Mistrise Village (one blue more) cannot be countered. It is scored with its own table (`pods_unc` in the pod files):
+only removal on Rograkh, Mindbreak Trap and the like still stop it. Overmaster counts as a one-mana red answer when
+the attempt is an instant or sorcery.
+
 An Offer You Can't Refuse can also be cast on one of our own spells for two Treasures (`--offerTreasure false`
 turns this off): on a zero-mana artifact or a Deadly Rollick that then never resolves, or on a free counterspell we
 pointed at a spell we are casting anyway (Pact of Negation at any spell, Fierce Guardianship at a noncreature spell
@@ -285,7 +325,9 @@ hands are kept.
 
 **Mana pieces.** Dark Ritual, Cabal Ritual (no threshold), Culling the Weak / Infernal Plunge (sacrifice Rograkh;
 recasting him costs 2), Rite of Flame, Desperate / Pyretic Ritual, Jeska's Will, Rain of Filth, Simian Spirit Guide,
-Strike It Rich, Flare of Duplication (sacrifice a red creature to copy a ritual), Lotus Petal, LED (including
+Strike It Rich, Flare of Duplication (for free by sacrificing a nontoken red creature, Rograkh in these lists, to copy
+a ritual; a creature can only be sacrificed once, so with Culling the Weak it needs a second red creature, and a
+polymorph afterwards needs Rograkh recast, {2} more each time; Necropotence and the Breach win do not), Lotus Petal, LED (including
 "crack it in response to a tutor"), Chrome Mox (imprint colour matters), Mox Diamond (needs a land), Mox Opal
 (metalcraft), Mox Amber (red only with Rograkh; blue/black with Silas), Sol Ring, Mana Vault, Grim Monolith, Arcane
 Signet, Fellwar Stone, Springleaf Drum, Paradise Mantle, Jeweled Amulet, Ancient Tomb, City of Traitors, Gemstone
@@ -294,7 +336,10 @@ of Saint Thalia, Curse of Opulence and Guild Artisan (Rograkh attacks from turn 
 
 **Mulligans.** First one free, then London mulligan (draw seven, bottom one more each time). For 6 cards and fewer
 every subset of the seven is tried. Serum Powder is used when the hand is not a keep (never if it would exile
-Griselbrand). Bottomed cards stay tutorable but cannot be drawn until the library is shuffled. In a list whose only
+Griselbrand). As the Comprehensive Rules have it (103.5: the cards for a mulligan go to the bottom as the seven are drawn;
+103.5b: Powder is used when you could mulligan, that is after that), Powder exiles the cards left in hand and draws as many.
+`--powderLondon true` is the what-if of research/16's audit: Powder exiles all seven and seven new cards are drawn, then
+the bottoming is chosen. Bottomed cards stay tutorable but cannot be drawn until the library is shuffled. In a list whose only
 creature card is Griselbrand, a hand that holds him is a mulligan unless it can cast Necropotence: while he is in hand
 the polymorph lines do not count, and a polymorph is not cast. When cards go to the bottom he goes first, as soon as
 the other six make a hand.
@@ -337,11 +382,19 @@ but LED, Smothering Tithe. Sphere of Resistance, Trinisphere, Void Mirror and Ve
 - Exotic Orchard and Fellwar Stone make any of U/B/R, except on turn 1 as the starting player, when no opponent has
   a land yet and they make nothing.
 - Jeska's Will adds 6 red (`--oppHand`). Its "exile three cards" half is ignored.
-- Divergent Transformations always costs 3R (four mana) and has an opponent's creature as its second target, except on
-  turn 1 as the starting player, when it needs two creatures of our own (`--divergentStrict true` requires that always).
+- Divergent Transformations always costs 3R (four mana). Its second target is an opponent's creature when one exists:
+  drawn once a game, there is one on our turn 1 / 2 / 3 with chance 30% / 70% / 90% (the guess of
+  `research/10_opponents/scenarios.py`), never on turn 1 as the starting player; otherwise it needs two creatures of our own
+  (`--divergentOdds false`: an opponent's creature always, except on turn 1 as the starting player, as before;
+  `--divergentStrict true` requires two of our own always).
+- Deflecting Swat, Misdirection, Redirect Lightning and Ricochet Trap answer a counterspell aimed at the attempt by changing
+  its target to themselves (`--redirectStops false` makes them blanks, a what-if).
 - Ragavan connects when he attacks (`--ragavanHits false`).
 - Not modelled, so slightly pessimistic: Mystic Remora / Rhystic Study draws, Borne Upon a Wind, Yawgmoth's Will,
-  Underworld Breach, Mnemonic Betrayal, Storm-Kiln Artist, Cabal Ritual threshold, Grim Monolith untap.
+  Underworld Breach and Mnemonic Betrayal other than in the natural Breach win, Storm-Kiln Artist, Cabal Ritual
+  threshold, Grim Monolith untap.
+- Tendo Ice Bridge, Crosis's Catacombs and Undiscovered Paradise are taken as lands that tap for one colourless mana
+  (their coloured mana has a limit or a cost that is not modelled).
 - Sandstone Needle, Peat Bog, Saprazzan Skerry and the "sacrifice for two" lands (Dwarven Ruins, Ebon Stronghold,
   Svyelunite Temple) enter tapped, as printed. `--tappedLands 0` lets them enter untapped, to measure what that costs
   (1: only the depletion lands tapped, 2: only the sacrifice lands).
@@ -350,7 +403,15 @@ but LED, Smothering Tithe. Sphere of Resistance, Trinisphere, Void Mirror and Ve
 - `--powderKeeps 1`: Serum Powder does not exile a hand that holds Underworld Breach or Brain Freeze (Griselbrand is
   always kept out of exile). 0 by default.
 - A traced game ends with a `state:` line: the mana available, hand, battlefield and library at the moment of the
-  attempt, in kind keys. `research/13_win_rate` reads it.
+  attempt, in kind keys. `research/13_win_rate` reads it. After the library comes `,| pool=<mask>:<n> ... gy=<n>`: the
+  floating mana by colour mask (1 U, 2 B, 4 R, sums for "either", 0 colourless, 7 any) and the graveyard count of the
+  natural Breach win (0 when that is off). A reader that splits the library on commas sees one extra token.
+- A natural Breach attempt is logged as `NATURAL BREACH: ...` (with where each piece came from and the graveyard
+  count), never as `WIN: `, so readers that look for a Griselbrand position skip it. `optimize stats` counts it in
+  `win` and also in `breach`, and with `--resist` gives `resolvesBreach`; it is scored against the opponents with the
+  Necropotence table (an enchantment cast with protection the same way). The per-game result word of `optimize` is
+  32 bits now (bit 16: natural Breach); `optimize stats --dump file` writes it for every game with its chance to
+  resolve. The deck lab's third byte has bit 2 for it, and its trace filter `breach` keeps those games.
 - `--remoraDraws N` / `--rhysticDraws N` are what-if settings: a Mystic Remora or Rhystic Study cast on turn 1 draws
   N cards before turn 2. They are 0 by default (the cards do nothing).
 - `--necro false` stops counting Necropotence at all; `--oracle false` drops the Oracle combo.

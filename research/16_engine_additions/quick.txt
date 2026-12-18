@@ -1,0 +1,103 @@
+Quick pass (research/16_engine_additions). Every list: optimize stats, 1 seed (101) x 100,000 games per pod table, the same
+shuffles for every list (paired); run.exe traces 5 seeds x 2,000 games (20261217 + 1000 i), the same seeds for every list.
+Traces converted with rogsim-after convert --with-necro (Rust port of research/15_review/conv.py, GRASP=1, the same
+stand-ins), 30 samples per position. Win rate from rate.py (research/15_review/rate.py plus the natural Breach term:
+a resolved natural Breach = 0.95, a win on the spot times `after`).
+
+Check of the Rust converter on this engine's traces (state line now ends ",| pool=... gy=..."; natural Breach games
+have a "NATURAL BREACH:" line and no "WIN:" line):
+  after/verify/dump.py + rogsim-after verify on a 2,000-game trace of recommended.txt: 0 mismatches in every function
+  (mana, ways, wins, sample, necro sample, position parsing 1,315, Necropotence game parsing 547). The extra pool token
+  is an unknown kind to both and is dropped by both; natural Breach games are not Griselbrand positions in either.
+  No change to after/src was needed. Same 5 traces, whole win rate (stats identical): Python conv.py 5 samples
+  31.00 / 40.83 / 36.32, Rust 5 samples 30.90 / 40.70 / 36.22, Rust 30 samples 30.91 / 40.71 / 36.22 (Rust 5 vs 30:
+  +0.01 / +0.01 / 0.00; Python vs Rust: about 0.1, its own sampling noise, the rules being identical). All lists below
+  were reconverted with Rust (the first Python conversions are kept as pyconv_*.json), so they share one converter.
+
+Lists
+  rec_off / rec          research/15_review/recommended.txt, engine flags off / on (real Consultation and Tainted Pact)
+  rec_held               rec with Demonic Consultation -> Peer into the Abyss (held: never cast before Griselbrand)
+  rec_flare / _bo        rec with Wishclaw Talisman / Burnt Offering -> Flare of Duplication
+  rec_sb_off / rec_sb    research/15_review/lists/A2_gamble.txt (the recommended list as the review measured it, with
+                         Peer into the Abyss and Yawgmoth's Will as stand-ins for Consultation and Tainted Pact), off / on
+  rec_sb_consult         rec_sb with Peer -> Demonic Consultation (cast under the new rule)
+  rec_sb_flare           rec_sb with Wishclaw Talisman -> Flare of Duplication
+  B1_off / B1            research/15_review/lists/B1.txt (polymorph only), off / on
+  B1_consult, B1_flare   B1 with Peer -> Demonic Consultation; Wishclaw Talisman -> Flare of Duplication
+Columns: T1 / byT2 / byT3 = % of games that resolve the attempt by that turn (stats, weighted); res3 = chance to resolve by
+turn 3 against the pod (3farm_removal); Nres = of it Necropotence; Bres = of it the natural Breach; Breach = % of games whose
+attempt is the natural Breach; spot / stuck = Griselbrand converts / is stuck (traces); Nmod = Necropotence model wins (%).
+Win rate in the three pods, +/- standard error (games and conversion combined).
+
+=== Necropotence model x 1 (central) ===
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm          
+rec_sb_off         7.9  85.3  91.1 | 31.91 10.23  0.00   0.00 |  82.8  15.2  66.2 |  31.23 +/- 0.05    41.33 +/- 0.06    36.79 +/- 0.06
+rec_sb             7.9  85.3  91.1 | 31.88 10.21  0.03   0.08 |  83.0  15.1  66.7 |  31.29 +/- 0.06    41.42 +/- 0.07    36.85 +/- 0.06
+rec_sb_consult     8.9  87.4  92.5 | 33.44 12.53  0.05   0.11 |  83.0  15.1  58.7 |  31.04 +/- 0.07    40.87 +/- 0.09    36.36 +/- 0.08
+rec_sb_flare       8.0  84.5  90.4 | 31.65 10.13  0.03   0.08 |  81.9  15.2  63.3 |  30.64 +/- 0.06    40.51 +/- 0.07    36.11 +/- 0.06
+rec_off            8.0  86.5  91.2 | 32.65 11.26  0.00   0.00 |  81.6  15.0  60.3 |  30.76 +/- 0.10    40.56 +/- 0.12    36.13 +/- 0.10
+rec                8.8  88.2  93.2 | 33.78 12.90  0.05   0.11 |  83.0  14.9  56.5 |  30.91 +/- 0.09    40.71 +/- 0.12    36.22 +/- 0.10
+rec_held           7.9  86.4  92.1 | 32.38 10.79  0.04   0.09 |  82.7  15.0  63.2 |  31.14 +/- 0.08    41.21 +/- 0.10    36.66 +/- 0.09
+rec_flare          9.1  87.6  92.6 | 33.67 12.93  0.05   0.11 |  81.8  15.0  53.5 |  30.28 +/- 0.11    39.83 +/- 0.14    35.51 +/- 0.12
+rec_flare_bo       8.9  88.4  93.3 | 33.86 12.91  0.05   0.11 |  79.4  18.7  56.5 |  30.66 +/- 0.10    40.33 +/- 0.13    35.89 +/- 0.11
+B1_off             6.2  78.1  85.9 | 25.92  0.00  0.00   0.00 |  81.8  15.3   0.0 |  28.51 +/- 0.05    38.72 +/- 0.07    35.35 +/- 0.06
+B1                 6.2  78.1  85.9 | 25.89  0.00  0.03   0.08 |  81.9  15.2   0.0 |  28.51 +/- 0.05    38.72 +/- 0.06    35.35 +/- 0.06
+B1_consult         6.2  78.1  85.7 | 25.84  0.00  0.05   0.12 |  82.0  15.2   0.0 |  28.48 +/- 0.05    38.67 +/- 0.06    35.29 +/- 0.06
+B1_flare           6.3  77.7  85.4 | 25.79  0.00  0.03   0.08 |  80.6  15.4   0.0 |  28.24 +/- 0.05    38.30 +/- 0.06    34.97 +/- 0.06
+
+difference (win rate, points)                3farm_removal       2farm_removal       3farm            
+rec_sb - rec_sb_off                           +0.06 +/- 0.03       +0.09 +/- 0.04       +0.07 +/- 0.03   
+rec - rec_off                                 +0.15 +/- 0.03       +0.15 +/- 0.04       +0.09 +/- 0.03   
+B1 - B1_off                                   +0.00 +/- 0.02       +0.01 +/- 0.03       -0.00 +/- 0.02   
+rec_sb_consult - rec_sb                       -0.25 +/- 0.05       -0.54 +/- 0.06       -0.49 +/- 0.05   
+rec_held - rec                                +0.23 +/- 0.04       +0.50 +/- 0.05       +0.44 +/- 0.04   
+B1_consult - B1                               -0.03 +/- 0.02       -0.05 +/- 0.04       -0.05 +/- 0.03   
+rec_sb_flare - rec_sb                         -0.65 +/- 0.01       -0.91 +/- 0.02       -0.74 +/- 0.02   
+rec_flare - rec                               -0.62 +/- 0.03       -0.88 +/- 0.04       -0.72 +/- 0.04   
+rec_flare_bo - rec                            -0.25 +/- 0.05       -0.38 +/- 0.06       -0.33 +/- 0.05   
+B1_flare - B1                                 -0.27 +/- 0.03       -0.42 +/- 0.04       -0.37 +/- 0.03   
+rec_sb - B1                                   +2.78 +/- 0.08       +2.69 +/- 0.10       +1.51 +/- 0.09   
+rec_sb_off - B1_off                           +2.72 +/- 0.07       +2.61 +/- 0.09       +1.44 +/- 0.09   
+rec - B1                                      +2.40 +/- 0.11       +1.98 +/- 0.14       +0.88 +/- 0.12   
+rec_off - B1_off                              +2.26 +/- 0.12       +1.84 +/- 0.16       +0.78 +/- 0.13   
+
+gap between the Necropotence list and polymorph only, new engine minus old engine:
+(rec_sb - B1) - (rec_sb_off - B1_off): 3farm_removal  +0.06 +/- 0.02   2farm_removal  +0.09 +/- 0.02   3farm  +0.07 +/- 0.01
+(rec - B1) - (rec_off - B1_off): 3farm_removal  +0.14 +/- 0.03   2farm_removal  +0.14 +/- 0.04   3farm  +0.09 +/- 0.03
+
+=== Necropotence model x 0.65 (the review's consistent discount) ===
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm          
+rec_sb_off         7.9  85.3  91.1 | 31.91 10.23  0.00   0.00 |  82.8  15.2  43.0 |  28.86 +/- 0.05    38.26 +/- 0.06    34.42 +/- 0.06
+rec_sb             7.9  85.3  91.1 | 31.88 10.21  0.03   0.08 |  83.0  15.1  43.4 |  28.91 +/- 0.05    38.33 +/- 0.06    34.47 +/- 0.06
+rec_sb_consult     8.9  87.4  92.5 | 33.44 12.53  0.05   0.11 |  83.0  15.1  38.1 |  28.47 +/- 0.06    37.57 +/- 0.07    33.79 +/- 0.07
+rec_sb_flare       8.0  84.5  90.4 | 31.65 10.13  0.03   0.08 |  81.9  15.2  41.1 |  28.40 +/- 0.05    37.61 +/- 0.07    33.87 +/- 0.06
+B1_off             6.2  78.1  85.9 | 25.92  0.00  0.00   0.00 |  81.8  15.3   0.0 |  28.51 +/- 0.05    38.72 +/- 0.07    35.35 +/- 0.06
+B1                 6.2  78.1  85.9 | 25.89  0.00  0.03   0.08 |  81.9  15.2   0.0 |  28.51 +/- 0.05    38.72 +/- 0.06    35.35 +/- 0.06
+difference (win rate, points)                3farm_removal       2farm_removal       3farm            
+rec_sb - B1                                   +0.40 +/- 0.07       -0.39 +/- 0.09       -0.88 +/- 0.09   
+rec_sb_off - B1_off                           +0.36 +/- 0.07       -0.46 +/- 0.09       -0.93 +/- 0.09   
+rec_sb_consult - rec_sb                       -0.44 +/- 0.04       -0.77 +/- 0.05       -0.68 +/- 0.04   
+rec_sb_flare - rec_sb                         -0.51 +/- 0.01       -0.72 +/- 0.02       -0.60 +/- 0.02   
+(rec_sb - B1) - (rec_sb_off - B1_off): 3farm_removal  +0.04 +/- 0.01   2farm_removal  +0.06 +/- 0.01   3farm  +0.05 +/- 0.01
+
+Answers (quick pass; no full-size run was needed: no comparison that could change the list is within 3 standard errors)
+1. Flare of Duplication: no. In every list and slot it loses, by far more than 3 standard errors:
+   recommended (as reviewed) Wishclaw -> Flare -0.65 / -0.91 / -0.74; recommended.txt Wishclaw -> Flare -0.62 / -0.88 / -0.72,
+   Burnt Offering -> Flare -0.25 / -0.38 / -0.33; B1 Wishclaw -> Flare -0.27 / -0.42 / -0.37 (points, the three pods).
+   As an engine card it adds little: in Burnt Offering's slot (a blank to the engine) it moves T1 8.8 -> 8.9 and by-T2
+   88.2 -> 88.4. Wishclaw is worth more both before Griselbrand (by-T2 88.2 -> 87.6 without it) and after; Burnt Offering
+   is worth its slot after Griselbrand (spot 83.0 -> 79.4 without it). Flare is a dead card in the after-Griselbrand model.
+2. Demonic Consultation under the new rule (cast only for Necropotence or a Breach piece): still worse than holding it.
+   Recommended as reviewed, Peer stand-in -> real Consultation: -0.25 / -0.54 / -0.49 (x 0.65 Necropotence: -0.44 / -0.77 /
+   -0.68). recommended.txt, real Consultation -> held: +0.23 / +0.50 / +0.44. It resolves more (res3 31.9 -> 33.4) but turns
+   Griselbrand games into Necropotence games with fewer cards behind them (Necropotence model 66.7 -> 58.7 %).
+   The new rule does help against the old one (old engine cast it for polymorphs too): recommended.txt +0.15 / +0.15 / +0.09
+   on vs off, of which about +0.07 is also seen in A2_gamble, which casts no Consultation (see 3), so about +0.08 / +0.06 /
+   +0.02 is the rule itself; whatif (20,000 games) puts it at +1.65 points by turn 2. In B1 a real
+   Consultation is neutral to slightly worse (-0.03 / -0.05 / -0.05, within 3 SE, not a list question).
+   So the review's assumption (Consultation and Tainted Pact held, measured as stand-ins) stays the right way to play them.
+3. Necropotence list vs polymorph only (A2_gamble vs B1): the gap moved by +0.06 / +0.09 / +0.07 (x 0.65: +0.04 / +0.06 /
+   +0.05). Before: +2.72 / +2.61 / +1.44, now +2.78 / +2.69 / +1.51 (x 0.65: +0.36 / -0.46 / -0.93 before, +0.40 / -0.39 /
+   -0.88 now). Same conclusion as the review. The natural Breach is the attempt in 0.08 to 0.12 % of games and resolves in
+   0.03 to 0.05 % (worth at most about +0.03 points); most of the small change is that the new traces name Underworld
+   Breach as its own card (the old engine lumped it into a blank kind with Final Fortune), which the Necropotence model reads.

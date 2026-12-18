@@ -1,0 +1,5 @@
+add one more red blast for Swan Song: Swan Song => #BLAST_R
+add one more red blast for Dispel: Dispel => #BLAST_R
+add one more red blast for Luxury Suite: Luxury Suite => #BLAST_R
+add two more red blasts for Swan Song and Dispel: Swan Song; Dispel => #BLAST_R; #BLAST_R
+add Overmaster for Swan Song: Swan Song => Overmaster

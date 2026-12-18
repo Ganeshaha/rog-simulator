@@ -1,0 +1,62 @@
+[
+ {
+  "file": "rd01_2026-08-09_5of63.txt",
+  "cards": 98,
+  "commanders": "Rograkh + Dargo",
+  "url": "/tournament/cedh-duel-for-a-dual/decklist/80b5jUYIJmczePXlCq6Lg9S7Yo83",
+  "event": "CEDH Duel for a Dual",
+  "date": "2026-08-09",
+  "standing": 5,
+  "players": 63
+ },
+ {
+  "file": "rd02_2026-04-25_15of172.txt",
+  "cards": 98,
+  "commanders": "Rograkh + Dargo",
+  "url": "/tournament/twisted-power-midwest-gaming-classic-timetwister/decklist/80b5jUYIJmczePXlCq6Lg9S7Yo83",
+  "event": "Twisted Power - Midwest Gaming Classic TimeTwister Tournament",
+  "date": "2026-04-25",
+  "standing": 15,
+  "players": 172
+ },
+ {
+  "file": "rd03_2026-06-13_19of308.txt",
+  "cards": 98,
+  "commanders": "Rograkh + Dargo",
+  "url": "/tournament/level-7s-siege-at-the-castle-10k/decklist/80b5jUYIJmczePXlCq6Lg9S7Yo83",
+  "event": "SIEGE cEDH 10K",
+  "date": "2026-06-13",
+  "standing": 19,
+  "players": 308
+ },
+ {
+  "file": "rd04_2026-07-25_25of56.txt",
+  "cards": 98,
+  "commanders": "Rograkh + Dargo",
+  "url": "/tournament/the-birdcage-vii-2fast2finch/decklist/80b5jUYIJmczePXlCq6Lg9S7Yo83",
+  "event": "THE BIRDCAGE VII: 2FAST2FINCH",
+  "date": "2026-07-25",
+  "standing": 25,
+  "players": 56
+ },
+ {
+  "file": "rd05_2026-09-26_28of54.txt",
+  "cards": 98,
+  "commanders": "Rograkh + Dargo",
+  "url": "/tournament/level-7s-first-of-the-season-1k/decklist/80b5jUYIJmczePXlCq6Lg9S7Yo83",
+  "event": "Level 7's First of the Season 1k",
+  "date": "2026-09-26",
+  "standing": 28,
+  "players": 54
+ },
+ {
+  "file": "rd06_2026-07-19_46of137.txt",
+  "cards": 98,
+  "commanders": "Rograkh + Dargo",
+  "url": "/tournament/njcedh-presents-sinkhole-2/decklist/acKBtQDpLmNh9pBmhf5nOYnI3Lw2",
+  "event": "NJcEDH Presents: SINKHOLE 2",
+  "date": "2026-07-19",
+  "standing": 46,
+  "players": 137
+ }
+]

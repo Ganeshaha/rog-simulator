@@ -1,0 +1,100 @@
+# source: https://edhtop16.com/tournament/mulligan-championship-series-july-w-guaranteed-plateau/decklist/mMSodsJ4NJdXquGxFMWtae7i84g1
+# event: Mulligan Championship Series - July w/ Guaranteed Bayou; date 2026-07-05; standing 29 of 59; commanders: Rograkh + Tevesh Szat
+1 Ad Nauseam
+1 Aetherflux Reservoir
+1 Agatha's Soul Cauldron
+1 Agent of Stromgald
+1 Ancient Tomb
+1 Arid Mesa
+1 Badlands
+1 Blood Crypt
+1 Bloodstained Mire
+1 Bolas's Citadel
+1 Burnt Offering
+1 Cabal Ritual
+1 Chrome Mox
+1 City of Brass
+1 City of Traitors
+1 Command Tower
+1 Conqueror's Flail
+1 Cool but Rude
+1 Corpse Dance
+1 Culling the Weak
+1 Cynical Loner
+1 Dark Ritual
+1 Dauthi Voidwalker
+1 Deflecting Swat
+1 Demonic Tutor
+1 Desperate Ritual
+1 Doom Whisperer
+1 Dualcaster Mage
+1 Emergence Zone
+1 Entomb
+1 Exhume
+1 Extirpate
+1 Faithless Looting
+1 Fire Covenant
+1 Flashback
+1 Gamble
+1 Gemstone Caverns
+1 Gemstone Mine
+1 Goblin Engineer
+1 Goblin Welder
+1 Grim Monolith
+1 Grinding Station
+1 Hexing Squelcher
+1 Hoarding Broodlord
+1 Imperial Seal
+1 Infernal Plunge
+1 Invoke Calamity
+1 Jeska's Will
+1 Lion's Eye Diamond
+1 Lotus Petal
+1 Luxury Suite
+1 Mana Confluence
+1 Mana Vault
+1 Marsh Flats
+1 Memnite
+1 Molten Duplication
+1 Mox Amber
+1 Mox Opal
+1 Necromancy
+1 Necropotence
+1 Opposition Agent
+1 Oppression
+1 Paradise Mantle
+1 Peat Bog
+1 Phyrexian Tower
+1 Polluted Delta
+1 Powerbalance
+1 Praetor's Grasp
+1 Putrid Imp
+1 Pyretic Ritual
+1 Pyroblast
+1 Ragavan, Nimble Pilferer
+1 Raucous Theater
+1 Reanimate
+1 Red Elemental Blast
+1 Redirect Lightning
+1 Rite of Flame
+1 Saw in Half
+1 Scheming Symmetry
+1 Sensei's Divining Top
+1 Shallow Grave
+1 Simian Spirit Guide
+1 Sol Ring
+1 Splinter's Technique
+1 Springleaf Drum
+1 Starting Town
+1 Sulfurous Springs
+1 Swamp
+1 Tainted Pact
+1 Treasonous Ogre
+1 Underworld Breach
+1 Unmarked Grave
+1 Urborg, Tomb of Yawgmoth
+1 Vampiric Tutor
+1 Vault of Whispers
+1 Vexing Bauble
+1 Voldaren Epicure
+1 Wishclaw Talisman

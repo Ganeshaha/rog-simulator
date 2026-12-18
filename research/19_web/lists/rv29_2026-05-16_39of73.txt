@@ -1,0 +1,100 @@
+# source: https://edhtop16.com/tournament/mulligans-5k-cedh-tournament-may-guaranteed-prizing/decklist/H6xeR7zhm0X6ayFwzgERSreTxpD3
+# event: Mulligan's 5K cEDH Tournament May - Guaranteed Prizing!!; date 2026-05-16; standing 39 of 73; commanders: Rograkh + Tevesh Szat
+1 Ancient Tomb
+1 Arid Mesa
+1 Badlands
+1 Basalt Monolith
+1 Beseech the Mirror
+1 Blasphemous Act
+1 Blood Crypt
+1 Blood Moon
+1 Bloodstained Mire
+1 Brotherhood's End
+1 Cabal Ritual
+1 Chalice of the Void
+1 Chrome Mox
+1 City of Brass
+1 City of Traitors
+1 Codex Shredder
+1 Command Tower
+1 Crystal Vein
+1 Culling the Weak
+1 Cursed Totem
+1 Damping Sphere
+1 Dark Ritual
+1 Deadly Rollick
+1 Deflecting Swat
+1 Demonic Tutor
+1 Desperate Ritual
+1 Diabolic Intent
+1 Divergent Transformations
+1 Fell the Profane // Fell Mire
+1 Fire Covenant
+1 Fire Magic
+1 Flare of Duplication
+1 Gamble
+1 Gemstone Caverns
+1 Ghostfire Slice
+1 God-Pharaoh's Statue
+1 Grim Monolith
+1 Imperial Seal
+1 Infernal Plunge
+1 Jeska's Will
+1 Karn, the Great Creator
+1 Lion's Eye Diamond
+1 Lotus Petal
+1 Lukka, Coppercoat Outcast
+1 Luxury Suite
+1 Mana Confluence
+1 Mana Vault
+1 Manifold Key
+1 Marsh Flats
+1 Meltdown
+1 Mount Doom
+1 Mountain
+1 Mox Amber
+1 Mox Diamond
+1 Mox Opal
+1 Nether Void
+1 Obliterate
+1 Phyrexian Tower
+1 Praetor's Grasp
+1 Prismatic Vista
+1 Pyretic Ritual
+1 Pyroblast
+1 Reality Scramble
+1 Red Elemental Blast
+1 Redirect Lightning
+1 Rings of Brighthearth
+1 Rite of Flame
+1 Ruination
+1 Scalding Tarn
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Sire of Insanity
+1 Skullclamp
+1 Snow-Covered Swamp
+1 Sol Ring
+1 Sphere of Resistance
+1 Spire of Industry
+1 Springleaf Drum
+1 Staff of Compleation
+1 Stranglehold
+1 Sulfurous Springs
+1 Swamp
+1 Tainted Pact
+1 Tangle Wire
+1 Tezzeret, Cruel Captain
+1 The Mycosynth Gardens
+1 The One Ring
+1 Thran Dynamo
+1 Toxic Deluge
+1 Transmogrify
+1 Trinisphere
+1 Urza's Saga
+1 Valgavoth, Terror Eater
+1 Vampiric Tutor
+1 Verdant Catacombs
+1 Vexing Bauble
+1 Voltaic Key
+1 Wishclaw Talisman
+1 Yawgmoth's Will

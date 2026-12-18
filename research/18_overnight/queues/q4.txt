@@ -1,0 +1,9 @@
+P0_nostaff research/18_overnight/lists/P0_nostaff.txt
+N_nodep_a research/18_overnight/lists/N_nodep_a.txt
+N_nodep_b research/18_overnight/lists/N_nodep_b.txt
+N_nodep_c research/18_overnight/lists/N_nodep_c.txt
+N_nodep_d research/18_overnight/lists/N_nodep_d.txt
+P_nodep_a research/18_overnight/lists/P_nodep_a.txt
+P_nodep_b research/18_overnight/lists/P_nodep_b.txt
+N_adn_rain research/18_overnight/lists/N_adn_rain.txt
+N_grimtut_rain research/18_overnight/lists/N_grimtut_rain.txt

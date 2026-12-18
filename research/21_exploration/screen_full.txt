@@ -1,0 +1,11 @@
+N5a                          vs N4a    cycle +0.11 -0.06 -0.10  (se 0.01) | flat -0.02 -0.15 -0.23  (se 0.02) | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm
+N6b                          vs N4a    cycle +0.12 -0.04 -0.08  (se 0.01) | flat -0.01 -0.14 -0.21  (se 0.02) | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm;Sulfurous Springs=>Blazemire Verge
+P5e                          vs P4a    cycle +0.21 +0.19 -0.12  (se 0.02) | flat +0.21 +0.19 -0.12  (se 0.02) | Jeweled Amulet=>Animate Dead;Dispel=>Diabolic Intent;Dwarven Ruins=>Phyrexian Tower;Sulfurous Springs=>Blazemire Verge
+N9h                          vs N4a    cycle +0.25 +0.07 -0.05  (se 0.02) | flat +0.05 -0.08 -0.25  (se 0.02) | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm;Sulfurous Springs=>Blazemire Verge;Ebon Stronghold=>Shallow Grave;Blood Crypt=>Rain of Filth
+N8i                          vs N4a    cycle +0.22 +0.01 +0.01  (se 0.02) | flat -0.02 -0.16 -0.22  (se 0.02) | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm;Sulfurous Springs=>Blazemire Verge;Ebon Stronghold=>Swan Song;Blood Crypt=>Rain of Filth
+N8c                          vs N4a    cycle +0.17 +0.04 +0.00  (se 0.02) | flat +0.03 -0.06 -0.14  (se 0.02) | Luxury Suite=>Animate Dead;Rain of Filth=>Flusterstorm;Sulfurous Springs=>Blazemire Verge;Ebon Stronghold=>Rain of Filth
+N11j                         vs N9h    cycle +0.03 +0.11 +0.17  (se 0.02) | flat +0.07 +0.15 +0.21  (se 0.02) | Goryo's Vengeance=>Blightstep Pathway
+P8d                          vs P5e    cycle +0.37 +0.40 +0.34  (se 0.02) | flat +0.37 +0.40 +0.34  (se 0.02) | Watery Grave=>Shallow Grave;Ebon Stronghold=>Ad Nauseam
+P7a                          vs P5e    cycle +0.16 +0.15 +0.03  (se 0.01) | flat +0.16 +0.15 +0.03  (se 0.01) | Watery Grave=>Shallow Grave
+# note 06:28: the P8d line above (+0.37) predates convert --adn-fix; with it P8d vs P5e is +0.16 +0.09 +0.08 (screen_adnfix.txt)
+NF                           vs N4a    cycle +0.24 +0.14 +0.07  (se 0.02) | flat +0.08 +0.01 -0.09  (se 0.03) | Goryo's Vengeance=>Animate Dead;Blood Crypt=>Flusterstorm;Ebon Stronghold=>Shallow Grave;Sulfurous Springs=>Blazemire Verge

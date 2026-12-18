@@ -73,26 +73,32 @@ const KEY_NOTE = {
   STAR: 'filters mana; the card it draws is not simulated', MOONSNARE: 'taps a creature for colourless', KEY: 'untaps Mana Vault, Grim Monolith or Sol Ring',
   RELIC: 'also taps each legendary creature for mana', WINDFALL: 'draws as many as the fullest opposing hand', TWISTER: 'the graveyard is not shuffled back in',
   JESKA: 'makes red equal to the "Jeska\'s Will" setting', GAMBLE: 'odds follow the hand size',
-  CONSULT: 'as a tutor it exiles the top six and every card above the named one; if the named card is in the top six the game is lost',
+  CONSULT: 'as a tutor it exiles the top six and every card above the named one; if the named card is in the top six the game is lost; with consultSafe (default) only cast for Necropotence or a Breach piece',
   PACT: 'as a tutor it exiles every card above the one it takes; if that includes Griselbrand, only Necropotence is left', GLIMMER: 'sacrificed at end of turn if you control no artifact', SPIRE: 'colourless; any colour only while you control an artifact', QUARRY: 'sacrificed at end of turn if you control no creature',
   OFFER: 'a one-mana counter; it can also counter one of our own free spells for two Treasures', ROLLICK: 'only something free for An Offer You Can\'t Refuse to counter', ART0: 'a free artifact (metalcraft, bargain, the Offer); otherwise cracked for a card by our next turn',
   BAUBLE: 'protects the attempt while in play, if a mana is left to sacrifice it afterwards; while in play nothing of ours is cast for free either',
   FLAIL: 'protects the attempt once equipped (2 to cast, 2 to equip)',
-  SHADOW: 'cast on Rograkh; counted as a win in the next upkeep, when it turns him into Griselbrand', PSTAFF: 'counted as a win when it is activated ({2}{U}, at sorcery speed)',
+  BOSEIJU: 'enters tapped; an instant or sorcery attempt paid with its mana cannot be countered', VILLAGE: 'enters tapped without a Mountain or Forest; one blue more and the attempt cannot be countered',
+  ENCAMP: 'colourless, or tap an untapped creature for any colour', OVERMASTER: 'counted like a red blast when the attempt is an instant or sorcery',
+  SHADOW: 'cast on Rograkh; counted as a win in the next upkeep, when it turns him into Griselbrand', PSTAFF: 'counted as a win when it is activated ({2}{U}, at sorcery speed); once on the battlefield its ability cannot be countered',
+  DIVERGENT: 'second target: an opponent\'s creature when there is one (30% / 70% / 90% of games on turns 1 / 2 / 3), else a second creature of ours',
   REVERSAL: 'untaps the mana rocks', STRINGS: 'untaps the two permanents that give the most mana (cipher is not simulated)', TWIDDLE: 'untaps the permanent that gives the most mana',
   SNAP: 'returns Rograkh (recast for free) and untaps two lands', INFERNAL: "only as a tutor with an empty hand (Lion's Eye Diamond in response)",
   PERSONAL: 'a sorcery to the top of the library', LDVAULT: 'treated as: any card to the top of the library, in your own main phase',
-  DEPL_B: 'enters tapped, two uses of BB', DEPL_U: 'enters tapped, two uses of UU', SACL_U: 'enters tapped; can be sacrificed for UU', SACL_B: 'enters tapped; can be sacrificed for BB', SACL_R: 'enters tapped; can be sacrificed for RR',
+  DEPL_B: 'enters tapped, two uses of BB; can pay for Vampiric Tutor in the upkeep (the second B is lost)', DEPL_U: 'enters tapped, two uses of UU', SACL_U: 'enters tapped; can be sacrificed for UU', SACL_B: 'enters tapped; can be sacrificed for BB, also for Vampiric Tutor in the upkeep (the second B is lost)', SACL_R: 'enters tapped; can be sacrificed for RR',
   BRAINSTORM: 'cast with spare mana; puts back the two least useful cards (Griselbrand first)', PONDER: 'cast with spare mana', PREORDAIN: 'cast with spare mana', PROBE: 'cast for free when the turn is about to be passed',
   LOOTING: 'cast with spare mana, or to discard Griselbrand for a reanimation spell; flashback is not simulated', DRAW2: 'cast with spare mana',
   STUDY: 'cast with spare mana, or to discard Griselbrand for a reanimation spell',
   ENTOMB: 'puts Griselbrand in the graveyard for a reanimation spell', BURIED: 'puts Griselbrand in the graveyard for a reanimation spell',
   REANIMATE: 'counted as a win when it returns Griselbrand', ANIMATE: 'counted as a win when it returns Griselbrand', GORYO: 'counted as a win when it returns Griselbrand',
   EXHUME: 'counted as a win when it returns Griselbrand', SHALLOW: 'counted as a win when it returns Griselbrand', NECROMANCY: 'counted as a win when it returns Griselbrand',
-  LAND_NIL: 'makes no mana here', FLARE: 'copies a ritual by sacrificing a red creature', POWDER: 'used in mulligans',
+  LAND_NIL: 'makes no mana here', FLARE: 'copies a ritual by sacrificing a red creature (Rograkh: recast for {2} more)', POWDER: 'used in mulligans: exiles the cards left after the bottoming and draws as many',
+  BREACH: 'the natural Breach win: Breach, Lion\'s Eye Diamond and Brain Freeze with 6 graveyard cards to spare; also used after Griselbrand',
+  BFREEZE: 'a piece of the natural Breach win', BETRAYAL: 'finishes the natural Breach win (casts an opposing Thassa\'s Oracle)',
+  GRASP: 'finishes the natural Breach win (casts an opposing Thassa\'s Oracle)',
 };
 const NAME_NOTE = { 'Necrodominance': 'counted the same as Necropotence', "Urza's Saga": 'colourless mana only; chapter III is not simulated',
-  'Emergence Zone': 'colourless mana only', 'Scheming Symmetry': 'treated like Imperial Seal', 'Redirect Lightning': 'counted as one-mana red backup' };
+  'Emergence Zone': 'colourless mana only', 'Scheming Symmetry': 'treated like Imperial Seal', 'Redirect Lightning': 'counted as one-mana red backup (it changes a counterspell\'s target to itself)' };
 // What the simulator makes of each card (kind, how it was recognised, a note, the group the page files it under), asked
 // of the simulator once per card name.
 const classes = new Map();

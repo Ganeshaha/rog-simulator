@@ -1,0 +1,10 @@
+N3 research/18_overnight/lists/N3.txt
+N3_burnt_blank research/18_overnight/lists/N3_burnt_blank.txt
+N3_burnt_swan research/18_overnight/lists/N3_burnt_swan.txt
+N3_burnt_glim research/18_overnight/lists/N3_burnt_glim.txt
+N3_burnt_vents research/18_overnight/lists/N3_burnt_vents.txt
+N3_burnt_signet research/18_overnight/lists/N3_burnt_signet.txt
+N3_burnt_dark research/18_overnight/lists/N3_burnt_dark.txt
+N3_pyretic_swan research/18_overnight/lists/N3_pyretic_swan.txt
+N3_monolith_swan research/18_overnight/lists/N3_monolith_swan.txt
+N3_springs_swan research/18_overnight/lists/N3_springs_swan.txt

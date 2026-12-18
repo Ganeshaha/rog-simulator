@@ -1,0 +1,6 @@
+# P side round 8: from P7a (P5e + Watery Grave->Shallow Grave)
+P8a | P7a | Ebon Stronghold=>Flusterstorm
+P8b | P7a | Steam Vents=>Flusterstorm
+P8c | P7a | Blood Crypt=>Flusterstorm
+P8d | P7a | Ebon Stronghold=>Ad Nauseam
+P8e | P7a | Ebon Stronghold=>Necromancy

@@ -1,0 +1,7 @@
+N3_springs_goryo research/18_overnight/lists/N3_springs_goryo.txt
+N3_burnt_goryo research/18_overnight/lists/N3_burnt_goryo.txt
+N3_springs_necromancy research/18_overnight/lists/N3_springs_necromancy.txt
+N3_springs_ldv research/18_overnight/lists/N3_springs_ldv.txt
+N3_springs_snap research/18_overnight/lists/N3_springs_snap.txt
+N3_springs_infernal research/18_overnight/lists/N3_springs_infernal.txt
+N3_entomb_goryo research/18_overnight/lists/N3_entomb_goryo.txt
