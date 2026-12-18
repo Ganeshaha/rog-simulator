@@ -1,9 +1,10 @@
 # Poly Rog - final list without depletion lands (research/22_no_depletion, 2026-12-18)
 # decks/custom/poly_rog_final.txt with Peat Bog -> Glimmervoid and Sandstone Needle -> Underground River.
 # Win rate (simulated, 400,000 games; Necropotence by the turn-cycle model, central), 3 Blue Farm + removal / 2 Blue Farm + removal / 3 Blue Farm:
-# 28.54 / 37.97 / 33.62, against 29.27 / 39.12 / 34.68 for the final list (-0.73 +/- 0.05 in the main pod).
-# It makes more early attempts (by turn 2: 86.7% against 84.1%), but Necropotence wins less often: the depletion lands give two mana on the big turn.
-# Hold Demonic Consultation and Tainted Pact for after Griselbrand / Necropotence.
+# 29.11 / 38.87 / 34.40, against 29.27 / 39.12 / 34.68 for the final list (-0.16 +/- 0.02 in the main pod; research/23_consult_pact).
+# (research/22's -0.73 was wrong: that run let the engine cast Consultation and Tainted Pact before the attempt.)
+# Hold Demonic Consultation for after Griselbrand / Necropotence (cast early it costs 0.5). Tainted Pact may be cast before
+# Griselbrand to find a polymorph: measured a tie with holding it (-0.06 +/- 0.03; research/23_consult_pact).
 ~~Commanders~~
 1 Silas Renn, Seeker Adept
 1 Rograkh, Son of Rohgahh

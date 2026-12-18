@@ -17,3 +17,7 @@ Sandstone Needle each give two mana on the turn after Necropotence. The no-deple
 
 Caveat: the after-attempt model does not know Arcane Signet (it gets no mana on the big turn there), which slightly
 understates ND_b.
+
+**Correction (08:10): the numbers above are wrong.** ND_a and ND_b were built from the deck file with the real card names,
+so the engine cast Demonic Consultation and Tainted Pact before the attempt. NF held both, using the stand-ins. The fair
+comparison is research/23_consult_pact's ND_held (both held): **−0.16 ± 0.02** in the main pod (29.11 against 29.27).

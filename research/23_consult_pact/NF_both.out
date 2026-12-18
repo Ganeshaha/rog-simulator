@@ -1,0 +1,13 @@
+convert: 0.69s
+convert: 0.73s
+convert: 0.70s
+convert: 0.77s
+convert: 0.83s
+convert: 0.78s
+convert: 0.79s
+convert: 0.84s
+convert: 0.81s
+convert: 0.83s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm          
+NF_both            9.0  86.8  91.6 | 32.61  9.95  0.20   0.45 |  83.0  14.4  43.2 |  29.54 +/- 0.04    38.95 +/- 0.05    34.74 +/- 0.04
+full NF_both done

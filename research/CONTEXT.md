@@ -321,18 +321,47 @@ Disrupting Shoal's model; the CTR_U lumping.
 
 ## 12. No-depletion version and an open caveat (2026-12-18 ~07:15)
 
-**No-depletion version:** `decks/custom/poly_rog_final_no_depletion.txt` (research/22_no_depletion). It is the final
-list with Peat Bog → Glimmervoid and Sandstone Needle → Underground River.
-- It scores −0.73 ± 0.05 in the main pod (28.54 against 29.27).
-- It makes more early attempts, but Necropotence is worth a fifth less: the depletion lands give two mana on the big
-  turn.
+**No-depletion version:** `decks/custom/poly_rog_final_no_depletion.txt`. It is the final list with Peat Bog →
+Glimmervoid and Sandstone Needle → Underground River, and scores **−0.16 ± 0.02** in the main pod (research/23).
+research/22's −0.73 was wrong: that run let the engine cast Consultation and Pact early.
 
-**Caveat on the Necropotence verdict:**
-- Since research/10, the opponents' attempt tables have not counted Fierce Guardianship or Deflecting Swat ("their
-  commanders are not out this early").
-- For Necropotence's big turn (usually our turn 3), Tymna is often out. research/21's "harsh" bound counts them always
-  from turn 2 and flips the verdict (no-Necropotence +0.19).
-- A partial count, with Tymna out some of the time, puts the two finalists within about ±0.2: effectively a tie.
-- Polymorph attempts on turn 3 are overrated by the same omission, which hurts P7a (the later list) a little more.
-- Next step: give the attempt tables and the cycle model a "commander out by turn k" chance, and count Fierce/Swat
-  with it.
+**Consultation and Pact (research/23):**
+- Tainted Pact cast before Griselbrand is a tie with holding it (−0.06 ± 0.03). Either play is fine.
+- Demonic Consultation is worth 0.35 to 0.5 held: after Griselbrand, Grasp for an opponent's Oracle plus Consultation
+  wins without Lion's Eye Diamond. Cast early it costs about 0.5 more. Keep it and hold it.
+- **Stand-ins:** simulated lists use Peer into the Abyss for a held Consultation and Yawgmoth's Will for a held Pact.
+  Deck files have the real names. Never simulate a deck file directly when you mean "held".
+
+**Fierce Guardianship / Deflecting Swat (owner's ruling, 2026-12-18):** Blue Farm's commanders are not out that early,
+so these are not counted against our turn 1–3 attempts or the Necropotence big turn, as in the tables since research/10.
+research/21's "harsh" variant is only a stress test.
+
+**Opponents racing us:** an opponent winning before our turn-2 or turn-3 attempt (research/21's race chances 1.4% and
+6.4%) would cost the hybrid about 0.26 and P7a about 0.31 (estimated from the stats). That doesn't change the ranking.
+
+## 13. Mulligans weighted by win rate (research/25_win_weights, 2026-12-18 ~08:50)
+
+**The change:** the mulligan now uses V(attempt) = P(resolve | class, turn, protection) x P(win | resolved) + (1 - P(resolve)) x
+late, the pipeline's own per-game worth, built from the pod table and the list's conversions (`optimize weights`; table
+`research/25_win_weights/ww_3farm_removal.json`). It bottoms by V and stops by an optimal-stopping rule: keep when V of the best
+keep is at least the simulated expected V of mulliganing once more (NF: first seven 0.303, free-mulligan seven 0.273, six 0.224,
+five 0.161, four 0.102). The owner's mulligan rules are kept (tested). In-game line choice is unchanged: the owner said "just
+picking the fastest line is fine".
+
+**It is the default** of run / optimize / lab now. `--winWeights false` gives the old mulligans byte for byte; earlier
+research numbers need that flag to reproduce.
+
+| Main pod, cycle central | old | new | difference |
+|---|---|---|---|
+| NF | 29.27 | 32.59 | **+3.33 +/- 0.04** (2farm +4.20, 3farm +3.84; bottoming alone +0.13) |
+| P7a | 28.98 | 33.00 | **+4.03 +/- 0.03** |
+| P7a - NF | -0.29 | **+0.41 +/- 0.04** | harsh +0.80, low +0.32, high +0.54, flat x1 -0.26 |
+
+- **What changes:** fewer bare sevens kept (19.5 % vs 34.0 %), more sixes and fives, fewer forced threes; attempts by turn 2
+  84 % -> 67 %, by turn 3 90 % -> 91 %; attempts with backup 30 % -> 45 %. A bare turn-2 polymorph resolves only ~16 % in the
+  removal pod, so a protected or fresh hand is worth more.
+- **V by turn and protection (Polymorph):** bare 0.41 / 0.21 / 0.13 on turns 1 / 2 / 3; one free counter 0.69 / 0.45 / 0.28.
+  Earlier is always better at equal protection; turn 2 with a free counter beats turn 1 bare.
+- **Necropotence verdict:** under the new mulligans the list without it (P7a) leads by 0.41. It leans on turn-3 attempts,
+  which the tables overrate (no Fierce / Swat): the two tie if turn-3 resolve chances are x0.66. Close; leaning towards P7a.
+  The policy gain itself holds down to x0.27.

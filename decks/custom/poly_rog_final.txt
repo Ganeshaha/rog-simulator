@@ -5,7 +5,8 @@
 # at the old flat factor x1 30.05 (reviewed 29.98), at x0.65 28.65 (reviewed 28.51). Ahead of the reviewed list in every
 # variant of the model (+0.20 to +0.32). Best list without Necropotence: research/21_exploration/lists/P7a.txt, 28.98 (0.29 behind).
 # Slightly less consistent: a win attempt or Necropotence by turn 2 in 83.9% of games (reviewed 85.4%).
-# Hold Demonic Consultation and Tainted Pact for after Griselbrand / Necropotence (they were simulated as held).
+# Hold Demonic Consultation for after Griselbrand / Necropotence (cast early it costs 0.5). Tainted Pact may be cast before
+# Griselbrand to find a polymorph: measured a tie with holding it (-0.06 +/- 0.03; research/23_consult_pact).
 ~~Commanders~~
 1 Silas Renn, Seeker Adept
 1 Rograkh, Son of Rohgahh
