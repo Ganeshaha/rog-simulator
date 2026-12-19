@@ -223,7 +223,10 @@
   #mullBox { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); padding: 12px 14px; margin: 12px 0 16px; }
   #mullBox .mhead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; } #mullBox h3 { margin: 0; font-size: 16px; }
   #mullBox .mhint { margin: 6px 0 10px; color: var(--ink2); }
-  #mullBox .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--gw, 146px), 1fr)); gap: 8px; }
+  #mullBox .mgrid { display: flex; flex-wrap: wrap; gap: 8px; }
+  #mullBox #mDraws:not(:empty) { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+  #mullBox #mBtns { margin: 0 0 10px; }
+  #mullBox .mgrid .gcard { flex: 0 0 var(--gw, 146px); width: var(--gw, 146px); }
   #mullBox .gcard { position: relative; border-radius: 4.5% / 3.3%; overflow: hidden; background: var(--wash); aspect-ratio: 488 / 680; cursor: zoom-in; }
   #mullBox .gcard img { width: 100%; height: 100%; display: block; position: relative; z-index: 1; }
   #mullBox .gcard .alt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; text-align: center; font-size: 12px; color: var(--ink2); }
@@ -516,8 +519,9 @@
     <div id="mullBox" hidden>
       <div class="mhead"><h3 id="mTitle">Opening hand</h3><span class="meta" id="mInfo"></span></div>
       <p class="mhint" id="mHint"></p>
-      <div class="mgrid" id="mHand"></div>
       <div class="runbar" id="mBtns"></div>
+      <div class="mgrid" id="mHand"></div>
+      <div class="mgrid" id="mDraws"></div>
       <div class="mlog" id="mLog"></div>
     </div>
     <div id="gSummary"></div>
@@ -1126,8 +1130,18 @@ const gImg = (n) => '/img?n=' + encodeURIComponent(n);
 const gCache = new Map(); let gA = null, gB = null, gView = 'img', gReady = false;
 const gName = (id) => ((decks.find(d => d.id === id) || {}).title) || id;
 /** Copies a list (from /api/gallery) in Moxfield's import format; msg shows the outcome for a few seconds. */
+// The owner's Moxfield tags (#Counters, #Ramp, ...), so a pasted list arrives tagged. A card not named here takes the tag of
+// its group in the gallery (gGroupOf); lands, the Breach pieces, reanimation and the rest go untagged, as in the owner's list.
+const MOX_TAGS = {"Demonic Consultation": "Tutors", "Burnt Offering": "Rituals", "Seething Song": "Rituals", "An Offer You Can't Refuse": "Counters", "Arcane Signet": "Ramp", "Beseech the Mirror": "Tutors", "Cabal Ritual": "Rituals", "Chaos Mutation": "Polymorph", "Chrome Mox": "Ramp", "Commandeer": "Counters", "Culling the Weak": "Rituals", "Curse of Opulence": "Ramp", "Dark Ritual": "Rituals", "Daze": "Counters", "Deflecting Swat": "Counters", "Demonic Tutor": "Tutors", "Desperate Ritual": "Rituals", "Diabolic Intent": "Tutors", "Disrupting Shoal": "Counters", "Divergent Transformations": "Polymorph", "Fellwar Stone": "Ramp", "Fierce Guardianship": "Counters", "Flusterstorm": "Counters", "Force of Negation": "Counters", "Force of Will": "Counters", "Gamble": "Tutors", "Grim Monolith": "Ramp", "Griselbrand": "BIG G", "Guild Artisan": "Ramp", "Imperial Seal": "Tutors", "Jeska's Will": "Rituals", "Jeweled Amulet": "Ramp", "Lion's Eye Diamond": "Ramp", "Lotus Petal": "Ramp", "Lukka, Coppercoat Outcast": "Polymorph", "Mana Vault": "Ramp", "Mental Misstep": "Counters", "Mindbreak Trap": "Counters", "Misdirection": "Counters", "Mnemonic Betrayal": "Tutors", "Mox Amber": "Ramp", "Mox Diamond": "Ramp", "Mox Opal": "Ramp", "Mystical Tutor": "Counters", "Pact of Negation": "Counters", "Paradise Mantle": "Ramp", "Polymorph": "Polymorph", "Praetor's Grasp": "Tutors", "Pyretic Ritual": "Rituals", "Pyroblast": "Counters", "Rain of Filth": "Rituals", "Reality Scramble": "Polymorph", "Red Elemental Blast": "Counters", "Rite of Flame": "Rituals", "Scheming Symmetry": "Tutors", "Serum Powder": "Ramp", "Sol Ring": "Ramp", "Springleaf Drum": "Ramp", "Strike It Rich": "Rituals", "Swan Song": "Counters", "Tainted Pact": "Tutors", "Transmogrify": "Polymorph", "Vampiric Tutor": "Tutors", "Wishclaw Talisman": "Tutors"};
+function moxTag(c) {
+  if (MOX_TAGS[c.name]) return MOX_TAGS[c.name];
+  const [sec, sub] = gGroupOf(c);
+  return sec === 'Polymorph' ? 'Polymorph' : sec === 'Tutors' ? 'Tutors' : sec === 'Counterspells' ? 'Counters' : sub === 'Griselbrand' ? 'BIG G'
+    : sec === 'Fast mana' ? (sub === 'Rituals' ? 'Rituals' : 'Ramp') : '';
+}
 async function copyList(g, msg) {
-  const text = '~~Commanders~~\n' + g.commanders.map(c => '1 ' + c.name).join('\n') + '\n\n~~Mainboard~~\n' + g.cards.map(c => c.count + ' ' + c.name).join('\n') + '\n';
+  const line = (c) => { const t = moxTag(c); return c.count + ' ' + c.name + (t ? ' #' + t : ''); };
+  const text = '~~Commanders~~\n' + g.commanders.map(c => '1 ' + c.name).join('\n') + '\n\n~~Mainboard~~\n' + g.cards.map(line).join('\n') + '\n';
   try { await navigator.clipboard.writeText(text); msg.textContent = 'Copied: paste it into Moxfield\'s bulk edit.'; } catch (e) { msg.textContent = 'Could not copy: ' + e.message; }
   setTimeout(() => { msg.textContent = ''; }, 3000);
 }
@@ -1168,14 +1182,15 @@ const shuffle = (a) => { const r = new Uint32Array(a.length); crypto.getRandomVa
 const mToBottom = () => Math.max(0, M.mulls - 1);
 function mInit() {
   $('mStart').onclick = () => mReset();
-  $('mHand').addEventListener('click', (e) => {
+  const onCard = (e) => {
     const node = e.target.closest('[data-i]'); if (!node) return;
     const i = +node.dataset.i, c = M.cards[node.dataset.k === 'd' ? M.draws[i] : M.hand[i]];
     if (M.phase === 'bottom' && node.dataset.k === 'h') {
       if (M.bot.has(i)) M.bot.delete(i); else if (M.bot.size < mToBottom()) M.bot.add(i);
       mRender();
     } else if (c) gShow(c);
-  });
+  };
+  $('mHand').addEventListener('click', onCard); $('mDraws').addEventListener('click', onCard);
 }
 /** A fresh game: the list shuffled, seven cards drawn, no mulligans taken. */
 function mReset() {
@@ -1187,12 +1202,13 @@ function mReset() {
   mRender();
 }
 function mMulligan() {
-  M.lib.push(...M.hand); M.hand = []; shuffle(M.lib); M.mulls++;
+  M.lib.push(...M.hand, ...M.draws); M.hand = []; M.draws = []; shuffle(M.lib); M.mulls++;
   M.log.push(M.mulls === 1 ? 'Mulligan 1 (free).' : `Mulligan ${M.mulls}.`);
   M.hand = M.lib.splice(0, 7); mRender();
 }
 function mPowder() {
   // Serum Powder: exile the whole hand (all seven, before any bottoming) and draw that many; not a mulligan.
+  M.lib.unshift(...M.draws); M.draws = [];
   M.exiled.push(...M.hand); M.log.push('Serum Powder: exiled ' + M.hand.map(i => M.cards[i].name).join(', ') + '.');
   const n = M.hand.length; M.hand = M.lib.splice(0, n); mRender();
 }
@@ -1212,7 +1228,8 @@ function mRender() {
     : M.phase === 'bottom' ? `Click ${n} card${n > 1 ? 's' : ''} to put on the bottom (${M.bot.size} of ${n} chosen).`
     : 'Draw to see the next cards. Click a card for its text.';
   const card = (i, k, j, extra) => { const c = M.cards[i]; return `<div class="gcard ${extra || ''}" data-k="${k}" data-i="${j}"${k === 'd' ? ` data-t="Draw ${j + 1}"` : ''} title="${gEsc(c.name)}"><span class="alt">${gEsc(c.name)}</span><img src="${gImg(c.name)}" alt="${gEsc(c.name)}" onerror="this.remove()"></div>`; };
-  $('mHand').innerHTML = M.hand.map((i, j) => card(i, 'h', j, M.bot.has(j) ? 'bot' : '')).join('') + M.draws.map((i, j) => card(i, 'd', j, 'drawn')).join('');
+  $('mHand').innerHTML = M.hand.map((i, j) => card(i, 'h', j, M.bot.has(j) ? 'bot' : '')).join('');
+  $('mDraws').innerHTML = M.draws.map((i, j) => card(i, 'd', j, 'drawn')).join('');
   const btns = $('mBtns'); btns.textContent = '';
   const b = (text, on, cls, dis) => { const x = el('button', { class: 'btn ' + (cls || ''), text }); x.onclick = on; if (dis) x.disabled = true; btns.append(x); };
   if (M.phase === 'decide') {
@@ -1223,8 +1240,8 @@ function mRender() {
     b('Put them on the bottom', mBottom, 'primary', M.bot.size !== n);
     b('Back', () => { M.phase = 'decide'; M.bot = new Set(); mRender(); });
   }
-  b('Draw a card', mDraw, M.phase === 'kept' ? 'primary' : '', M.phase !== 'kept' || !M.lib.length);
-  if (M.phase !== 'kept') btns.lastChild.title = 'Keep a hand first';
+  b('Draw a card', mDraw, M.phase === 'kept' ? 'primary' : '', !M.lib.length);
+  if (M.phase !== 'kept') btns.lastChild.title = 'Peek at the next card (it goes back if you mulligan)';
   b('Reset', mReset);
   b('Close', () => { box.hidden = true; $('mStart').textContent = 'Practise a mulligan'; });
   $('mLog').innerHTML = M.log.map(t => `<div>${gEsc(t)}</div>`).join('');

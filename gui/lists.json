@@ -3,9 +3,15 @@
   "ours": [
     {
       "file": "poly_rog_main.txt",
-      "name": "Main list",
-      "tag": "current best",
-      "about": "Polymorph or reanimate into Griselbrand, no Necropotence, Tainted Pact. Proteus Staff → Lim-Dûl's Vault, Swan Song → Flare of Duplication, Ricochet Trap → Steam Vents, Redirect Lightning → Saprazzan Skerry, Pyroblast → Svyelunite Temple (research/37-40). The one list in focus."
+      "name": "Main list (owner's)",
+      "tag": "current",
+      "about": "The main list with the owner's changes for real play: Personal Tutor → Pyroblast (too telegraphed), Blazemire Verge → Tarnished Citadel, Lim-Dûl's Vault → Deadly Rollick (the list does not play for turn 3), Blackcleave Cliffs → Mystic Remora, Luxury Suite → Rhystic Study. About 1.2 points below the list by the numbers in the simulator (turns 1-3 only; creature removal and long-game draw barely counted)."
+    },
+    {
+      "file": "poly_rog_math.txt",
+      "name": "Main list by the numbers",
+      "tag": "simulated best",
+      "about": "The main list before the owner's three changes: Personal Tutor, Blazemire Verge, Lim-Dûl's Vault. The simulator's best list (research/37-45)."
     },
     {
       "file": "poly_rog_final_v3_pact.txt",

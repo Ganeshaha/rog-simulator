@@ -1,0 +1,32 @@
+warning: research/37_focus/tmp/quick_R_rogsi_20261217.txt: 11 of 1161 attempts skipped (0.947%): 0 unreadable attempt lines, 0 without a state line, 0 with an unreadable state line, 11 with a winning spell in no kind list
+  e.g. game 9: unknown winning spell T3: WIN: Thassa's Oracle + Tainted Pact
+  e.g. game 182: unknown winning spell T3: WIN: Thassa's Oracle + Tainted Pact
+  e.g. game 465: unknown winning spell T3: WIN: Thassa's Oracle + Tainted Pact
+  e.g. game 618: unknown winning spell T3: WIN: Thassa's Oracle + Tainted Pact
+  e.g. game 807: unknown winning spell T2: WIN: Thassa's Oracle + Tainted Pact
+error: research/37_focus/tmp/quick_R_rogsi_20261217.txt: more than 0.5% of the attempts could not be read
+warning: research/37_focus/tmp/quick_R_rogsi_20262217.txt: 14 of 1219 attempts skipped (1.148%): 0 unreadable attempt lines, 0 without a state line, 0 with an unreadable state line, 14 with a winning spell in no kind list
+  e.g. game 93: unknown winning spell T3: WIN: Thassa's Oracle + Tainted Pact
+  e.g. game 199: unknown winning spell T3: WIN: Thassa's Oracle + Tainted Pact
+  e.g. game 454: unknown winning spell T3: WIN: Thassa's Oracle + Tainted Pact
+  e.g. game 517: unknown winning spell T2: WIN: Thassa's Oracle + Tainted Pact
+  e.g. game 758: unknown winning spell T2: WIN: Thassa's Oracle + Tainted Pact
+error: research/37_focus/tmp/quick_R_rogsi_20262217.txt: more than 0.5% of the attempts could not be read
+Traceback (most recent call last):
+  File "research\37_focus\pipe37.py", line 64, in <module>
+    with ThreadPoolExecutor(len(TRACE_SEEDS)) as ex: list(ex.map(trace, TRACE_SEEDS))
+  File "C:\Python310\lib\concurrent\futures\_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "C:\Python310\lib\concurrent\futures\_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "C:\Python310\lib\concurrent\futures\_base.py", line 458, in result
+    return self.__get_result()
+  File "C:\Python310\lib\concurrent\futures\_base.py", line 403, in __get_result
+    raise self._exception
+  File "C:\Python310\lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "research\37_focus\pipe37.py", line 61, in trace
+    subprocess.run([AFTER, 'convert', tr, '--samples', '30', '--with-necro', '--goryo-exile', '--adn-fix'] + CONV30 + ['--threads', TTHREADS, '--out', out], check=True, stdout=subprocess.DEVNULL)
+  File "C:\Python310\lib\subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['after\\target\\release\\rogsim-after.exe', 'convert', 'research/37_focus/tmp/quick_R_rogsi_20261217.txt', '--samples', '30', '--with-necro', '--goryo-exile', '--adn-fix', '--gris2', '--adn-own', '--necro-gris', '--led-loop', '--threads', '2', '--out', 'research/37_focus/runs/quick/R_rogsi/convg_20261217.json']' returned non-zero exit status 2.

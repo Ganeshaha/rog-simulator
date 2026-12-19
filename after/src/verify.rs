@@ -7,7 +7,7 @@ pub fn cfg_from(v: &Value) -> Config {
     Config {
         extra: v["extra"].as_array().unwrap().iter().map(|x| x.as_str().unwrap().to_string()).collect(),
         strict: v["strict"].as_bool().unwrap(), no_intent: v["no_intent"].as_bool().unwrap(), opal: v["opal"].as_bool().unwrap(),
-        grasp: v["grasp"].as_u64().unwrap() as u8, loop_test: v["loop"].as_bool().unwrap(), necro_cap: true, dominance: false, necro_early: 8, necro_main: false, goryo_exile: false, adn_fix: false, gris2: false, adn_own: false, necro_gris: false, adn_life: false, adn_margin: 1, led_loop: false, led_fuel: 3,
+        grasp: v["grasp"].as_u64().unwrap() as u8, loop_test: v["loop"].as_bool().unwrap(), necro_cap: true, dominance: false, necro_early: 8, necro_main: false, goryo_exile: false, adn_fix: false, gris2: false, adn_own: false, necro_gris: false, adn_life: false, adn_margin: 1, led_loop: false, led_breach: false, breach_escape: false, led_fuel: 3, consult_cost: 1, consult_no_oracle: false, more_tutors: false,
     }
 }
 

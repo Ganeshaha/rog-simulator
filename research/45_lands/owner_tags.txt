@@ -1,0 +1,61 @@
+An Offer You Can't Refuse|Counters
+Arcane Signet|Ramp
+Beseech the Mirror|Tutors
+Cabal Ritual|Rituals
+Chaos Mutation|Polymorph
+Chrome Mox|Ramp
+Commandeer|Counters
+Culling the Weak|Rituals
+Curse of Opulence|Ramp
+Dark Ritual|Rituals
+Daze|Counters
+Deflecting Swat|Counters
+Demonic Tutor|Tutors
+Desperate Ritual|Rituals
+Diabolic Intent|Tutors
+Disrupting Shoal|Counters
+Divergent Transformations|Polymorph
+Fellwar Stone|Ramp
+Fierce Guardianship|Counters
+Flusterstorm|Counters
+Force of Negation|Counters
+Force of Will|Counters
+Gamble|Tutors
+Grim Monolith|Ramp
+Griselbrand|BIG G
+Guild Artisan|Ramp
+Imperial Seal|Tutors
+Jeska's Will|Rituals
+Jeweled Amulet|Ramp
+Lion's Eye Diamond|Ramp
+Lotus Petal|Ramp
+Lukka, Coppercoat Outcast|Polymorph
+Mana Vault|Ramp
+Mental Misstep|Counters
+Mindbreak Trap|Counters
+Misdirection|Counters
+Mnemonic Betrayal|Tutors
+Mox Amber|Ramp
+Mox Diamond|Ramp
+Mox Opal|Ramp
+Mystical Tutor|Counters
+Pact of Negation|Counters
+Paradise Mantle|Ramp
+Polymorph|Polymorph
+Praetor's Grasp|Tutors
+Pyretic Ritual|Rituals
+Pyroblast|Counters
+Rain of Filth|Rituals
+Reality Scramble|Polymorph
+Red Elemental Blast|Counters
+Rite of Flame|Rituals
+Scheming Symmetry|Tutors
+Serum Powder|Ramp
+Sol Ring|Ramp
+Springleaf Drum|Ramp
+Strike It Rich|Rituals
+Swan Song|Counters
+Tainted Pact|Tutors
+Transmogrify|Polymorph
+Vampiric Tutor|Tutors
+Wishclaw Talisman|Tutors

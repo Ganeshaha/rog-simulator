@@ -85,12 +85,25 @@ pub struct Config {
     /// than one crack while there is graveyard fuel to spare; `led_fuel` cards (the engine's `breach_fuel`, 3) stay for
     /// the Brain Freeze loop. Off: one crack, as before.
     pub led_loop: bool,
+    /// research/44_loss_audit: Lion's Eye Diamond may pay for Underworld Breach (cracked while Breach is cast)
+    pub led_breach: bool,
+    /// research/44_loss_audit: a tutor that found Breach is escaped for Brain Freeze
+    pub breach_escape: bool,
     pub led_fuel: i32,
+    /// research/43_consult (`convert --consult-cost N`): Demonic Consultation as a tutor in `wins_xc` costs N (1, its real
+    /// cost); 2 models a plain two-mana instant tutor in its place.
+    pub consult_cost: i32,
+    /// research/43_consult (`convert --consult-no-oracle`): Consultation cannot finish the Grasp + opponent's Oracle line
+    /// (only Tainted Pact can), as a plain tutor in its place could not.
+    pub consult_no_oracle: bool,
+    /// research/43_consult (`convert --more-tutors`): Gamble ({R}, to hand) and Lim-Dûl's Vault ({U}{B}, any card to the
+    /// top) count as tutors in `wins_xc`; off, both were blanks there (as before)
+    pub more_tutors: bool,
 }
 impl Config {
     /// the switches of run_all.sh / conv.py: EXTRA="Burnt Offering;Sacrifice" STRICT=1 NO_INTENT=1 OPAL=1, Grasp rule on
     pub fn review() -> Config {
-        Config { extra: vec!["Burnt Offering".into(), "Sacrifice".into()], strict: true, no_intent: true, opal: true, grasp: 1, loop_test: false, necro_cap: true, dominance: false, necro_early: 8, necro_main: false, goryo_exile: false, adn_fix: false, gris2: false, adn_own: false, necro_gris: false, adn_life: false, adn_margin: 1, led_loop: false, led_fuel: 3 }
+        Config { extra: vec!["Burnt Offering".into(), "Sacrifice".into()], strict: true, no_intent: true, opal: true, grasp: 1, loop_test: false, necro_cap: true, dominance: false, necro_early: 8, necro_main: false, goryo_exile: false, adn_fix: false, gris2: false, adn_own: false, necro_gris: false, adn_life: false, adn_margin: 1, led_loop: false, led_breach: false, breach_escape: false, led_fuel: 3, consult_cost: 1, consult_no_oracle: false, more_tutors: false }
     }
     /// the switches necro_model.py runs with (EXTRA empty, OPAL on); the others as given
     pub fn for_necro(&self) -> Config { Config { extra: vec![], opal: true, ..self.clone() } }
@@ -101,7 +114,7 @@ pub struct K {
     pub sol: Id, pub vault: Id, pub monolith: Id, pub chrome: Id, pub diamond: Id, pub amber: Id, pub drum: Id, pub mantle: Id, pub grid: Id,
     pub wishclaw: Id, pub wishstar: Id, pub led: Id, pub petal: Id, pub powder: Id, pub opal: Id,
     pub dtutor: Id, pub intent: Id, pub pact: Id, pub consult: Id, pub beseech: Id,
-    pub vamp: Id, pub seal: Id, pub scheming: Id, pub mystical: Id, pub personal: Id,
+    pub vamp: Id, pub seal: Id, pub scheming: Id, pub mystical: Id, pub personal: Id, pub ldv: Id, pub gamble: Id,
     pub breach: Id, pub freeze: Id, pub grasp: Id, pub betrayal: Id, pub entomb: Id,
     pub culling: Id, pub cabal: Id, pub rain: Id, pub burnt: Id, pub sacrifice: Id, pub energy_tap: Id,
     pub tomb: Id, pub city_t: Id, pub vein: Id, pub borne: Id, pub fortune: Id,
@@ -110,8 +123,8 @@ pub struct K {
 
 pub const NET: [(&str, i32, i32); 11] = [("Sol Ring", 1, 2), ("Mana Vault", 1, 3), ("Grim Monolith", 2, 3), ("Dark Ritual", 1, 3), ("Cabal Ritual", 2, 3),
     ("Culling the Weak", 1, 4), ("Rite of Flame", 1, 2), ("Pyretic Ritual", 2, 3), ("Desperate Ritual", 2, 3), ("Seething Song", 3, 5), ("Jeska's Will", 3, 5)];
-pub const HAND_TUTOR: [(&str, i32); 6] = [("Demonic Tutor", 2), ("Diabolic Intent", 2), ("Wishclaw Talisman", 3), ("Tainted Pact", 2), ("Demonic Consultation", 1), ("Beseech the Mirror", 4)];
-pub const TOP_TUTOR: [&str; 5] = ["Vampiric Tutor", "Imperial Seal", "Scheming Symmetry", "Mystical Tutor", "Personal Tutor"];
+pub const HAND_TUTOR: [(&str, i32); 7] = [("Demonic Tutor", 2), ("Diabolic Intent", 2), ("Wishclaw Talisman", 3), ("Tainted Pact", 2), ("Demonic Consultation", 1), ("Beseech the Mirror", 4), ("Gamble", 1)];
+pub const TOP_TUTOR: [&str; 6] = ["Vampiric Tutor", "Imperial Seal", "Scheming Symmetry", "Mystical Tutor", "Personal Tutor", "Lim-Dûl's Vault"];
 pub const ARTS: [&str; 14] = ["Sol Ring", "Mana Vault", "Grim Monolith", "Chrome Mox", "Mox Diamond", "Mox Amber", "Springleaf Drum", "Paradise Mantle", "Defense Grid",
     "Wishclaw Talisman", "Lion's Eye Diamond", "Lotus Petal", "Serum Powder", "Mox Opal"];
 pub const PAIN: [(&str, i32); 7] = [("City of Brass", 1), ("Mana Confluence", 1), ("Tarnished Citadel", 3), ("Starting Town", 1), ("Sulfurous Springs", 1), ("Underground River", 1),
@@ -176,7 +189,7 @@ impl Rules {
             drum: id("Springleaf Drum"), mantle: id("Paradise Mantle"), grid: id("Defense Grid"), wishclaw: id("Wishclaw Talisman"), wishstar: id("Wishclaw*"),
             led: id("Lion's Eye Diamond"), petal: id("Lotus Petal"), powder: id("Serum Powder"), opal: id("Mox Opal"),
             dtutor: id("Demonic Tutor"), intent: id("Diabolic Intent"), pact: id("Tainted Pact"), consult: id("Demonic Consultation"), beseech: id("Beseech the Mirror"),
-            vamp: id("Vampiric Tutor"), seal: id("Imperial Seal"), scheming: id("Scheming Symmetry"), mystical: id("Mystical Tutor"), personal: id("Personal Tutor"),
+            vamp: id("Vampiric Tutor"), seal: id("Imperial Seal"), scheming: id("Scheming Symmetry"), mystical: id("Mystical Tutor"), personal: id("Personal Tutor"), ldv: id("Lim-Dûl's Vault"), gamble: id("Gamble"),
             breach: id("Underworld Breach"), freeze: id("Brain Freeze"), grasp: id("Praetor's Grasp"), betrayal: id("Mnemonic Betrayal"), entomb: id("Entomb"),
             culling: id("Culling the Weak"), cabal: id("Cabal Ritual"), rain: id("Rain of Filth"), burnt: id("Burnt Offering"), sacrifice: id("Sacrifice"), energy_tap: id("Energy Tap"),
             tomb: id("Ancient Tomb"), city_t: id("City of Traitors"), vein: id("Crystal Vein"), borne: id("Borne Upon a Wind"), fortune: id("Final Fortune"),
@@ -280,24 +293,38 @@ impl Rules {
         for &(t, c) in &self.hand_tutor {
             if !pool.has(t) || used.has(t) || t == piece { continue; }
             if self.cfg.no_intent && t == k.intent && self.extra.iter().any(|&x| pool.has(x)) { continue; }
+            if t == k.gamble && !self.cfg.more_tutors { continue; }
             if t == k.beseech { out.push(Way { cost: 4 + if piece == k.grasp { 2 } else { 0 }, used: Used::one(t), tops: 0, chance: 1.0 }); }
             else if t == k.consult {
                 let n = lib.len().max(6) as f64;
-                out.push(Way { cost: 1 + cp, used: Used::one(t), tops: 0, chance: (1.0 - 6.0 / n).max(0.0) });
+                out.push(Way { cost: self.cfg.consult_cost + cp, used: Used::one(t), tops: 0, chance: (1.0 - 6.0 / n).max(0.0) });
             } else { out.push(Way { cost: c + cp, used: Used::one(t), tops: 0, chance: 1.0 }); }
         }
         if tops != 0 {
             for &t in &self.top_tutor {
                 if !stage1.has(t) || used.has(t) { continue; }
+                if t == k.ldv && !self.cfg.more_tutors { continue; }
+                let tc = if t == k.ldv { 2 } else { 1 };
                 let by_mystical = piece == k.freeze || piece == k.grasp || piece == k.consult || piece == k.pact;
-                let direct = t == k.vamp || t == k.seal || t == k.scheming || (t == k.mystical && by_mystical) || (t == k.personal && piece == k.grasp);
-                if direct { out.push(Way { cost: 1 + cp, used: Used::one(t), tops: 1, chance: 1.0 }); }
-                else if lib.has(k.dtutor) && !used.has(k.dtutor) { out.push(Way { cost: 3 + cp, used: Used::two(t, k.dtutor), tops: 1, chance: 1.0 }); }
+                let direct = t == k.vamp || t == k.seal || t == k.scheming || t == k.ldv || (t == k.mystical && by_mystical) || (t == k.personal && piece == k.grasp);
+                if direct { out.push(Way { cost: tc + cp, used: Used::one(t), tops: 1, chance: 1.0 }); }
+                else if lib.has(k.dtutor) && !used.has(k.dtutor) { out.push(Way { cost: tc + 2 + cp, used: Used::two(t, k.dtutor), tops: 1, chance: 1.0 }); }
             }
         }
         if breach_out && piece == k.freeze {
             if pool.has(k.entomb) { out.push(Way { cost: 3, used: Used::one(k.entomb), tops: 0, chance: 1.0 }); }
             if used.has(k.dtutor) { out.push(Way { cost: 4, used: Used::none(), tops: 0, chance: 1.0 }); }
+            // research/44_loss_audit (--breach-escape): any tutor that found Breach is escaped for Brain Freeze (Diabolic Intent
+            // not: its creature is gone; Wishclaw Talisman not: an opponent has it)
+            if self.cfg.breach_escape && lib.has(piece) {
+                for &t in used.ids() {
+                    if t == k.dtutor || t == k.intent || t == k.wishclaw { continue; }
+                    let Some(&(_, c)) = self.hand_tutor.iter().find(|x| x.0 == t) else { continue };
+                    if t == k.beseech { out.push(Way { cost: 4, used: Used::none(), tops: 0, chance: 1.0 }); }
+                    else if t == k.consult { let n = lib.len().max(6) as f64; out.push(Way { cost: self.cfg.consult_cost + cp, used: Used::none(), tops: 0, chance: (1.0 - 6.0 / n).max(0.0) }); }
+                    else { out.push(Way { cost: c + cp, used: Used::none(), tops: 0, chance: 1.0 }); }
+                }
+            }
         }
         out
     }
@@ -364,7 +391,10 @@ impl Rules {
                     let Some((a0, a1)) = budget(&wb.used, &wf.used) else { continue };
                     let mut ok = if led_exiles { wb.cost + wf.cost + fin_hand <= a0 } else { wb.cost <= a0 && wb.cost + wf.cost + loop_c <= a1 };
                     // research/34 (--led-loop): more Diamond cracks by escape, paid with spare graveyard fuel (`led_cracks`)
-                    if !ok && self.cfg.led_loop && !led_exiles && pool.has(k.led) && wb.cost <= a0 {
+                    // research/44_loss_audit (--led-breach): the Diamond is cracked while Breach is cast (Breach already on the
+                    // stack, the rest of the hand discarded and escaped later), so only the way's other costs need mana before it
+                    let pay = if self.cfg.led_breach { wb.cost - self.cost(k.breach) <= a0 && wb.cost <= a0 + 3 } else { wb.cost <= a0 };
+                    if !ok && self.cfg.led_loop && !led_exiles && pool.has(k.led) && pay {
                         ok = wf.cost <= a0 - wb.cost + 3 * self.led_cracks(pool, gy, &wf.used);
                     }
                     if ok && wb.tops + wf.tops <= free1 { best = best.max(wb.chance * wf.chance); }
@@ -374,6 +404,7 @@ impl Rules {
         if oracle {
             for wg in self.ways(k.grasp, pool, lib, tops, stage1, &Used::none(), false, &Set::new()) {
                 for last in [k.consult, k.pact] {
+                    if last == k.consult && self.cfg.consult_no_oracle { continue; }
                     for wl in self.ways(last, pool, lib, tops - wg.tops, stage1, &wg.used, false, &Set::new()) {
                         if wg.tops + wl.tops > tops { continue; }
                         pieces = true;
@@ -457,6 +488,132 @@ impl Rules {
     /// the part of `sample()` after the random draw: the library (already shuffled), the hand and the battlefield cards are given.
     /// `out[i]` is None where the Python has '' (the kind had no card left).
     pub fn sample_core(&self, p: &PositionCore, lib: &[Id], hand_in: &[Id], out: &[Option<Id>], cap: i32, oracle: bool) -> (f64, bool, i32) {
+        let r = self.sample_core_impl(p, lib, hand_in, out, cap, oracle);
+        // research/44_loss_audit (env LOSS_DEBUG=1): print the positions that do not win on the spot after Griselbrand
+        if r.0 < 1.0 && std::env::var("LOSS_DEBUG").is_ok() {
+            let names = |v: &[Id]| v.iter().map(|&x| self.name(x).to_string()).collect::<Vec<_>>().join(", ");
+            let drawn = &lib[..(7 * r.2 as usize).min(lib.len())];
+            let bf: Vec<String> = out.iter().flatten().map(|&x| self.name(x).to_string()).collect();
+            let mut loss = 8 * p.reanimate as i32 + 2 * p.vamp + 2 * p.seal + p.fetches;
+            for (i, n) in out.iter().enumerate() { if p.bf_land[i] { loss += self.land_life(*n, p.bf_tomb[i], p.turn, p.first_played); } }
+            let mut hs: Vec<Id> = hand_in.to_vec(); if p.wishclaw { hs.push(self.k.wishstar); }
+            let pool = Set::from_ids(&hs).or(&Set::from_ids(drawn));
+            let art_bf = out.iter().filter(|n| n.map_or(false, |n| self.arts.has(n) && n != self.k.opal)).count() as i32;
+            let lands_out = p.bf_land.iter().filter(|&&b| b).count() as i32;
+            let mm = self.mana_c(&pool, p.land_drop, lands_out, pool.has(self.k.led), p.left, art_bf, if p.reanimate { 2 } else { 1 }, p.chain);
+            eprintln!("LOSS {:.2} pieces {} | T{} acts {} life_paid {} reanimate {} oracle {} land_drop {} left {} mana {}/{} | bf: {} | hand: {} | drawn: {}",
+                r.0, r.1, p.turn, r.2, loss, p.reanimate, oracle, p.land_drop, p.left, mm.0, mm.1, bf.join(", "), names(hand_in), names(drawn));
+        }
+        // research/43_consult (env CONSULT_DEBUG=1): print the positions whose result drops when Demonic Consultation is
+        // replaced by a card that does nothing here (Serum Powder), library order unchanged
+        if std::env::var("CONSULT_DEBUG").is_ok() {
+            if let Some(b) = self.id("Serum Powder") { let c = self.k.consult;
+                let sub = |v: &[Id]| -> Vec<Id> { v.iter().map(|&x| if x == c { b } else { x }).collect() };
+                let (l2, h2) = (sub(lib), sub(hand_in));
+                if l2 != lib || h2 != hand_in {
+                    let r2 = self.sample_core_impl(p, &l2, &h2, out, cap, oracle);
+                    if r2.0 < r.0 {
+                        let names = |v: &[Id]| v.iter().map(|&x| self.name(x).to_string()).collect::<Vec<_>>().join(", ");
+                        let drawn = &lib[..(7 * r.2 as usize).min(lib.len())];
+                        let bf: Vec<String> = out.iter().flatten().map(|&x| self.name(x).to_string()).collect();
+                        eprintln!("CONSULT {:.2} -> {:.2} | T{} acts {} oracle {} land_drop {} left {} | bf: {} | hand: {} | drawn: {}",
+                            r.0, r2.0, p.turn, r.2, oracle, p.land_drop, p.left, bf.join(", "), names(hand_in), names(drawn));
+                    }
+                }
+            }
+        }
+        r
+    }
+    /// life paid before Griselbrand's draws (as `sample_core_impl` counts it)
+    pub fn life_paid(&self, p: &PositionCore, out: &[Option<Id>]) -> i32 {
+        let mut loss = 8 * p.reanimate as i32 + 2 * p.vamp + 2 * p.seal + p.fetches;
+        for (i, n) in out.iter().enumerate() { if p.bf_land[i] { loss += self.land_life(*n, p.bf_tomb[i], p.turn, p.first_played); } }
+        loss
+    }
+    /// research/44_loss_audit: a Griselbrand position that does not win on the spot, played on to our next turn. This turn:
+    /// `acts` activations were taken (all of them, as `sample_core`); the free artifacts drawn (Chrome Mox, Mox Diamond,
+    /// Mox Amber, Mox Opal, Lotus Petal, Lion's Eye Diamond) are put into play; the cleanup keeps seven cards (`cap_hand`:
+    /// Breach, Brain Freeze, one finisher, the Diamond, then rituals and tutors, one land, free counterspells; the better of
+    /// its two orders). Next turn: the permanents untap (`perm`: lands 1, Ancient Tomb / City of Traitors / the depletion lands
+    /// 2, Sol Ring 2, the Moxen 1; Mana Vault and Grim Monolith stay tapped; Springleaf Drum or Paradise Mantle 1 with
+    /// Griselbrand), the land drop, the draw step, and with `draws` Griselbrand's activations from the life left (none if he
+    /// was removed). Up to two top tutors (Vampiric Tutor and the like, cast in the upkeep) are drawn by the draw step and the
+    /// activations. Returns (win chance, protection cell of the cards in hand for the cycle model's fight).
+    pub fn next_turn(&self, p: &PositionCore, lib: &[Id], hand_in: &[Id], out: &[Option<Id>], acts: i32, oracle: bool, draws: bool) -> (f64, u8) {
+        let k = &self.k;
+        let mut hand: Vec<Id> = hand_in.to_vec();
+        if p.wishclaw { hand.push(k.wishstar); }
+        let n_now = ((7 * acts) as usize).min(lib.len());
+        let now = Set::from_ids(&hand).or(&Set::from_ids(&lib[..n_now]));
+        let mut deployed = Set::new();
+        for c in [k.chrome, k.diamond, k.amber, k.opal, k.petal, k.led] { if now.has(c) { deployed.add(c); } }
+        let bfc: Vec<Id> = out.iter().flatten().copied().collect();
+        let mut perm: i32 = bfc.iter().map(|&c| self.perm[c as usize].unwrap_or(if self.land.has(c) { 1 } else { 0 })).sum();
+        if bfc.contains(&k.drum) || bfc.contains(&k.mantle) { perm += 1; }
+        let lands_out = bfc.iter().filter(|&&c| self.land.has(c)).count() as i32;
+        let art_bf = bfc.iter().filter(|&&c| self.arts.has(c) && c != k.opal).count() as i32;
+        let bodies = if p.reanimate { 2 } else { 1 };
+        let life = 40 - self.life_paid(p, out) - 7 * acts;
+        let acts2 = if draws { 0.max(5.min((life - 1).div_euclid(7))) } else { 0 };
+        let new = sl(lib, n_now as i64, n_now as i64 + 1 + 7 * acts2 as i64);
+        let mut best = 0.0f64; let mut cell = 255u8;
+        let rest0 = Set::from_ids(sl(lib, n_now as i64, lib.len() as i64));
+        // the searched hand alone: choosing among several with the draws known would look ahead
+        let hands = [self.pick_hand(&now, &deployed, &rest0, lands_out, oracle, perm, art_bf, bodies)];
+        for kept in hands {
+            // the draws before the last batch pay the top tutors (`free1` in `wins_xc`)
+            let pre = if acts2 > 0 { kept.or(&Set::from_ids(sl(new, 0, 1 + 7 * (acts2 as i64 - 1)))) } else { kept };
+            for tops in 0..=2i32.min(new.len() as i32) {
+                let drawn = sl(new, 0, new.len() as i64 - tops as i64);
+                let pool = kept.or(&Set::from_ids(drawn));
+                let rest = Set::from_ids(sl(lib, n_now as i64 + drawn.len() as i64, lib.len() as i64));
+                let w = self.wins_xc(&pool, &pre, &rest, true, lands_out, tops, oracle, perm, &Set::new(), art_bf, bodies, false, (0, 0)).0;
+                if w > best || cell == 255 { best = best.max(w); cell = self.prot_cell(&pool, &kept, false); }
+                if best >= 1.0 { break; }
+            }
+            if best >= 1.0 { break; }
+        }
+        if best < 1.0 && draws && std::env::var("NEXT_DEBUG").is_ok() {
+            let names = |v: &Set| v.iter().map(|x| self.name(x).to_string()).collect::<Vec<_>>().join(", ");
+            let kept = self.cap_hand(&now, &deployed, false);
+            let pool = kept.or(&Set::from_ids(new));
+            let m = self.mana_c(&pool, true, lands_out, pool.has(k.led), perm, art_bf, bodies, (0, 0));
+            eprintln!("NEXT {:.2} | T{} life {} acts2 {} perm {} mana {}/{} | bf: {} | in play: {} | kept: {} | new: {} | now: {}", best, p.turn, life, acts2, perm, m.0, m.1,
+                bfc.iter().map(|&x| self.name(x).to_string()).collect::<Vec<_>>().join(", "), names(&deployed), names(&{ let mut x = kept; for c in deployed.iter() { x.del(c); } x }), names(&Set::from_ids(new)), names(&now));
+        }
+        (best, cell)
+    }
+    /// research/44_loss_audit: the seven cards kept at the cleanup, chosen by playing the next turn without its draws: from the
+    /// cards that can matter (pieces, finishers, tutors, mana, the best land), drop one at a time the card whose loss leaves
+    /// the best (win chance with the hand alone or with one top tutor drawn by the draw step, then mana, then tutors and
+    /// pieces kept). The library order is not looked at. `deployed` (in play) is part of the result and not counted.
+    pub fn pick_hand(&self, now: &Set, deployed: &Set, rest: &Set, lands_out: i32, oracle: bool, perm: i32, art_bf: i32, bodies: i32) -> Set {
+        let k = &self.k;
+        let key = [k.breach, k.freeze, k.led, k.betrayal, k.grasp, k.burnt, k.petal, k.rain];
+        let mut hand: Vec<Id> = now.iter().filter(|&c| !deployed.has(c) && !self.land.has(c) && (key.contains(&c) || self.net[c as usize].is_some()
+            || self.extra.contains(&c) || c == k.culling || self.hand_tutor.iter().any(|x| x.0 == c) || self.top_tutor.contains(&c))).collect();
+        // the land: two mana first, then one that enters untapped
+        let land = now.iter().filter(|&c| self.land.has(c)).max_by_key(|&c| if c == k.tomb || c == k.city_t || c == k.vein { 2 } else if self.enters_tapped.has(c) { 0 } else { 1 });
+        if let Some(l) = land { hand.push(l); }
+        let tut = |h: &Set| h.iter().filter(|&c| key.contains(&c) || self.hand_tutor.iter().any(|x| x.0 == c) || self.top_tutor.contains(&c)).count() as i32;
+        let score = |h: &Set| -> (i64, i32, i32) {
+            let pool = h.or(deployed);
+            let mut w = 0.0f64;
+            for tops in 0..=1 { w = w.max(self.wins_xc(&pool, &pool, rest, true, lands_out, tops, oracle, perm, &Set::new(), art_bf, bodies, false, (0, 0)).0); }
+            ((w * 1e6) as i64, self.mana_c(&pool, true, lands_out, pool.has(k.led), perm, art_bf, bodies, (0, 0)).0.min(20), tut(h))
+        };
+        while hand.len() > self.hand_max() {
+            let mut bi = 0; let mut bs = (i64::MIN, 0, 0);
+            for i in 0..hand.len() {
+                let mut h = hand.clone(); h.remove(i);
+                let sc = score(&Set::from_ids(&h));
+                if sc > bs { bs = sc; bi = i; }
+            }
+            hand.remove(bi);
+        }
+        Set::from_ids(&hand).or(deployed)
+    }
+    fn sample_core_impl(&self, p: &PositionCore, lib: &[Id], hand_in: &[Id], out: &[Option<Id>], cap: i32, oracle: bool) -> (f64, bool, i32) {
         let k = &self.k;
         let mut hand: Vec<Id> = hand_in.to_vec();
         let mut loss = 8 * p.reanimate as i32 + 2 * p.vamp + 2 * p.seal + p.fetches;   // Imperial Seal: 2 life (the Python had 1)

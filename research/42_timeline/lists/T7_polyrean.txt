@@ -1,0 +1,116 @@
+# Poly Rog - final v2 (research/26_verify_mull, 2026-12-18): research/21's list without Necropotence (P7a), the best list
+# once the mulligans weigh each hand by what it adds to the win rate (research/25; play them by the guide in
+# research/26_verify_mull/README.md section 4). P7a = research/20's P4a with Jeweled Amulet -> Animate Dead, Dispel -> Diabolic
+# Intent, Dwarven Ruins -> Phyrexian Tower, Sulfurous Springs -> Blazemire Verge, Watery Grave -> Shallow Grave.
+# Win rate (simulated, 400,000 games; 3 Blue Farm + removal / 2 Blue Farm + removal / 3 Blue Farm), new mulligans:
+# 33.00 / 44.08 / 39.64; with the opponents' race before our attempt counted 32.16 / 42.48 / 38.58. The hybrid final list
+# (poly_rog_final.txt, with Necropotence) scores 32.59 / 43.33 / 38.52: this list leads by 0.41 +/- 0.04 (0.37 with the
+# race) and in every variant of the Necropotence model except the flat x1 one (-0.26). Under the old mulligans the hybrid led
+# by 0.29. With Ad Nauseam for Ebon Stronghold: -0.25. Swaps of protection for speed (Spell Pierce, Flusterstorm, Commandeer,
+# Force of Negation, Vexing Bauble for a land, Staff or Diabolic Intent): all -0.01 to -0.23, none adopted.
+# Hold Demonic Consultation until Griselbrand has resolved (Grasp an opponent's Thassa's Oracle; cast early it costs ~0.5;
+# research/23). There is no Tainted Pact in this list. No Necropotence: any seven with Griselbrand is a mulligan; from six on
+# he goes to the bottom.
+~~Commanders~~
+1 Silas Renn, Seeker Adept
+1 Rograkh, Son of Rohgahh
+
+~~Mainboard~~
+1 An Offer You Can't Refuse
+1 Ancient Tomb
+1 Animate Dead
+1 Arid Mesa
+1 Badlands
+1 Beseech the Mirror
+1 Blackcleave Cliffs
+1 Blazemire Verge
+1 Blood Crypt
+1 Bloodstained Mire
+1 Brain Freeze
+1 Burnt Offering
+1 Cabal Ritual
+1 Chaos Mutation
+1 Chrome Mox
+1 City of Brass
+1 City of Traitors
+1 Command Tower
+1 Crystal Vein
+1 Culling the Weak
+1 Dark Ritual
+1 Daze
+1 Defense Grid
+1 Deflecting Swat
+1 Peer into the Abyss
+1 Demonic Tutor
+1 Desperate Ritual
+1 Diabolic Intent
+1 Divergent Transformations
+1 Ebon Stronghold
+1 Entomb
+1 Exhume
+1 Exotic Orchard
+1 Fierce Guardianship
+1 Flooded Strand
+1 Forbidden Orchard
+1 Force of Will
+1 Gamble
+1 Gemstone Caverns
+1 Gemstone Mine
+1 Goryo's Vengeance
+1 Grim Monolith
+1 Griselbrand
+1 Imperial Seal
+1 Jeska's Will
+1 Lion's Eye Diamond
+1 Lotus Petal
+1 Lukka, Coppercoat Outcast
+1 Luxury Suite
+1 Mana Confluence
+1 Mana Vault
+1 Marsh Flats
+1 Mental Misstep
+1 Misdirection
+1 Misty Rainforest
+1 Mnemonic Betrayal
+1 Mox Amber
+1 Mox Diamond
+1 Mox Opal
+1 Mystical Tutor
+1 Pact of Negation
+1 Paradise Mantle
+1 Peat Bog
+1 Personal Tutor
+1 Phyrexian Tower
+1 Polluted Delta
+1 Polymorph
+1 Praetor's Grasp
+1 Proteus Staff
+1 Pyretic Ritual
+1 Pyroblast
+1 Rain of Filth
+1 Reality Scramble
+1 Reanimate
+1 Red Elemental Blast
+1 Redirect Lightning
+1 Ricochet Trap
+1 Rite of Flame
+1 Sandstone Needle
+1 Scalding Tarn
+1 Scheming Symmetry
+1 Seething Song
+1 Serum Powder
+1 Shallow Grave
+1 Sol Ring
+1 Springleaf Drum
+1 Starting Town
+1 Steam Vents
+1 Swan Song
+1 Thran Quarry
+1 Transmogrify
+1 Underground Sea
+1 Underworld Breach
+1 Vampiric Tutor
+1 Verdant Catacombs
+1 Volcanic Island
+1 Wishclaw Talisman
+1 Wooded Foothills

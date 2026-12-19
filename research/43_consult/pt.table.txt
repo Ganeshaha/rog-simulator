@@ -1,0 +1,3 @@
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+M2_depl4_pt_bauble   6.8  61.3  90.9 | 29.33  0.00  0.34   0.98 |  81.5  14.5   0.0 |  30.87 +/- 0.11    41.68 +/- 0.13    37.65 +/- 0.12    45.91 +/- 0.13    40.12 +/- 0.13
+M2_depl4_pt_rollick   6.8  61.4  90.8 | 29.21  0.00  0.34   0.98 |  81.4  14.7   0.0 |  30.78 +/- 0.11    41.58 +/- 0.14    37.52 +/- 0.13    45.78 +/- 0.14    39.96 +/- 0.13

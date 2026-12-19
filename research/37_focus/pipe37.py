@@ -49,7 +49,7 @@ TTHREADS = os.environ.get('TTHREADS', '4')
 if not os.path.exists(D + '/list.txt'):
     open(D + '/list.txt', 'w', encoding='utf-8').write(open(deck, encoding='utf-8').read() + ('\n# engine options: %s\n' % ' '.join(extra) if extra else ''))
 
-CONV30 = (['--gris2', '--adn-own', '--necro-gris'] if os.environ.get('CONV30', '1') != '0' else []) + os.environ.get('CONV_EXTRA', '--led-loop').split()   # research/37: + the Lion's Eye Diamond loop (research/34)   # CONV30=0: convert as before
+CONV30 = (['--gris2', '--adn-own', '--necro-gris'] if os.environ.get('CONV30', '1') != '0' else []) + os.environ.get('CONV_EXTRA', '--led-loop --more-tutors --led-breach --breach-escape').split()   # research/37: + the Lion's Eye Diamond loop (research/34)   # CONV30=0: convert as before
 
 def trace(seed):
     out = '%s/convg_%d.json' % (D, seed)

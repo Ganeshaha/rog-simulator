@@ -1,0 +1,5 @@
+convert: 0.59s
+convert: 0.49s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+T4_overnight       5.8  65.2  91.5 | 28.67  2.08  0.24   0.67 |  80.4  16.4  48.5 |  29.59 +/- 0.12    40.31 +/- 0.15    37.01 +/- 0.14    44.65 +/- 0.16    38.97 +/- 0.15
+quick T4_overnight done

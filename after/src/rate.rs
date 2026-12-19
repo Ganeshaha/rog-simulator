@@ -13,6 +13,8 @@ pub const AFTER: f64 = 0.95;
 pub const STUCK: f64 = 0.55;
 pub const SHORT: f64 = 0.35;
 pub const LATE: f64 = 0.08;
+/// research/44_loss_audit: env RATE_STUCK / RATE_SHORT override the judgment values of a Griselbrand that does not win on the spot
+fn env_or(k: &str, d: f64) -> f64 { std::env::var(k).ok().and_then(|v| v.parse().ok()).unwrap_or(d) }
 pub const PODS: [&str; 3] = ["3farm_removal", "2farm_removal", "3farm"];
 /// research/28_field: pods reported after the three above when every list has them (stats / dump files; with --necro-cycle
 /// a cycle table, with --race-before its race): the observed TopDeck tables (`scenarios --field`), and the same with
@@ -195,7 +197,7 @@ impl Lst {
     /// pooled extra tallies; each is G_t itself when the conversions have no such tally (files of before)
     pub fn values_x(&self, cvs: &[&ConvFile], gt: &[f64; 4]) -> ([f64; 4], [f64; 4]) {
         let f = |g: Gris| -> [f64; 4] {
-            let gv = |k: &str| g.get(k).map(|o| o.0 * AFTER + o.1 * STUCK + o.2 * SHORT);
+            let gv = |k: &str| g.get(k).map(|o| o.0 * AFTER + o.1 * env_or("RATE_STUCK", STUCK) + o.2 * env_or("RATE_SHORT", SHORT));
             match gv("all") { None => *gt, Some(all) => [0.0, gv("T1").unwrap_or(all), gv("T2").unwrap_or(all), gv("T3").unwrap_or(all)] }
         };
         (f(pooled_extra(cvs, 0)), f(pooled_extra(cvs, 1)))
@@ -204,7 +206,7 @@ impl Lst {
     /// necro_factor, or with a cycle model that model's value for the pod x necro_factor
     pub fn values(&self, cvs: &[&ConvFile], pod: &str) -> Result<([f64; 4], [f64; 4]), String> {
         let (g, nm): (Gris, Option<f64>) = pooled(cvs);
-        let gv = |k: &str| g.get(k).map(|o| o.0 * AFTER + o.1 * STUCK + o.2 * SHORT);
+        let gv = |k: &str| g.get(k).map(|o| o.0 * AFTER + o.1 * env_or("RATE_STUCK", STUCK) + o.2 * env_or("RATE_SHORT", SHORT));
         let all = gv("all").ok_or(format!("list {}: the conversions have no 'all' Griselbrand outcome", self.label))?;
         let nv = match &self.cycle {
             None => [nm.unwrap_or(0.0) * self.necro_factor; 4],

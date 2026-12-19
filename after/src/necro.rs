@@ -88,14 +88,14 @@ impl Rules {
     /// the extra turn's). It comes out of the big turn's mana; the extra turn untaps as usual. The rituals that paid it are
     /// among the spent ones (every subset is tried).
     /// research/18_overnight: maximum hand size (Necropotence 7, Necrodominance 5)
-    fn hand_max(&self) -> usize { if self.cfg.dominance { 5 } else { 7 } }
+    pub(crate) fn hand_max(&self) -> usize { if self.cfg.dominance { 5 } else { 7 } }
     /// research/18_overnight: the cards that enter Final Fortune's extra turn. The big turn's cards come at the beginning of
     /// its end step; Final Fortune is cast then, and the cleanup step discards down to the maximum hand size (the discards
     /// are exiled). The mana artifacts and Lion's Eye Diamond among the cards kept on the Necropotence turn (`early`) were
     /// put into play in the big turn's main phase and are not in hand. The hand kept: Underworld Breach, Brain Freeze, one
     /// finisher, Lion's Eye Diamond, then the rituals (most net mana first), tutors, one land, free counterspells; or with
     /// `tutors_first` the tutors before the rituals (the better of the two hands is played).
-    fn cap_hand(&self, p2: &Set, early: &Set, tutors_first: bool) -> Set {
+    pub(crate) fn cap_hand(&self, p2: &Set, early: &Set, tutors_first: bool) -> Set {
         let k = &self.k;
         let bf = [k.sol, k.vault, k.monolith, k.chrome, k.diamond, k.amber, k.opal, k.petal, k.led];
         let mut out = Set::new();

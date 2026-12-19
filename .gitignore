@@ -28,3 +28,9 @@ research/27_topdeck/raw/
 research/27_topdeck/field/
 data/images/
 target_*/
+research/44_loss_audit/trace.txt
+research/44_loss_audit/l.txt
+research/44_loss_audit/loss_fixed.txt
+research/44_loss_audit/next.txt
+research/44_loss_audit/*.json
+research/44_loss_audit/server.log

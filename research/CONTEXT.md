@@ -549,3 +549,73 @@ three Talismans −1.18; Curse + Strike on top of the depletion lands (for Redir
 **+0.10 ± 0.05 field quick** (3farm_removal −0.02, 2farm +0.03) → adopted; + Dwarven Ruins for Red Elemental Blast −0.06.
 The tapped lands (all depletion and sac-lands enter tapped, tappedLands=3) add nothing on turn 1; they gain by turns 2-3.
 Main list: 46.90 field / 31.56 / 42.63 (quick); latest measured copy research/37_focus/lists/M2_depl4.txt.
+
+## 21. Stress check of the main list (research/41_adversarial, 2026-12-18 ~4:05 PM; no new games, 13 s)
+Today's quick runs rescored with the opponents' high- and low-interaction tables (scn_*_qhigh / _qlow) and rated with the
+race before our turn. Main list vs the morning list (Tainted Pact list with Staff), field / 3farm_removal: high interaction
++0.25 / +0.11; low +0.62 / +0.50; race +0.38 / +0.22. By step: Flare + Steam Vents +0.12 to +0.19 in every model (robust);
+Lim-Dûl's Vault and the two depletion lands buy speed: +0.1 to +0.35 with low interaction or the race, ~0 (−0.09 to +0.06)
+with high interaction. No step loses beyond noise anywhere. List checks: 100 cards, singleton, deck rules OK.
+
+## 22. Timeline of the lists under today's model (research/42_timeline, rough, paired, 2026-12-18 ~4:05 PM)
+Field win % (field_removal): owner's original 39.7; all-in speed 34.1 (84.8% attempts by T2, but unprotected); fast wins +
+backup (Dec 17) 43.0; first win-rate pick 43.5; overnight Hybrid 44.5; reviewed Hybrid 45.0; final Hybrid 45.3;
+Poly-Reanimator 46.5; + Tainted Pact (with Staff) 46.4; **main list 46.9**. Main − original +7.2 ± 0.2; − Hybrid +1.6 ± 0.2;
+− Tainted Pact list +0.5 ± 0.1. The RogSi Ad Nauseam reference list failed in convert (not rated).
+
+## 23. What Demonic Consultation does after Griselbrand (research/43_consult, rough, paired, 2026-12-18 ~4:10 PM)
+New convert switches `--consult-no-oracle` (Consultation cannot finish Grasp + opponent's Oracle) and `--consult-cost N`
+(its tutor cost). Main list, field: Consultation worth **0.70** vs a blank (3farm_removal 0.42) = Grasp + Oracle finish
+**0.34** + one-mana discount **0.11** + being one more held tutor **0.25**. On-the-spot Griselbrand wins 82.6 → 81.0 (no
+Oracle finish) → 80.5 (as a 2-mana tutor) → 79.7 (none): it decides ~3 games in 100 where Griselbrand resolves. A held
+two-mana tutor in its place keeps 0.25 of 0.70; a replacement must add ≥ 0.45 (≥ 0.28 if the Oracle line is halved).
+**Model gap found and fixed (4:15 PM):** the after-Griselbrand check did not count **Gamble** or **Lim-Dûl's Vault** as tutors
+(they were blanks there). `convert --more-tutors` adds them (Gamble {R} to hand, random discard ignored; Vault {U}{B} to the
+top); now standard in research/37_focus/pipe37.py (CONV_EXTRA default `--led-loop --more-tutors`; runs before it are not
+paired with runs after). Main list +0.34 field with it (47.22 rough). Consultation re-split with it: **0.56** total = Grasp +
+Oracle finish **0.33** + one-mana discount 0.08 + one more held tutor **0.15**. A plain two-mana tutor in its place keeps only 0.15 of the 0.56.
+CONSULT_DEBUG=1 (env, convert) prints each position Consultation decides (2019 sampled, before --more-tutors): they are
+short a piece, not mana. Share of those positions holding each card after the draws: Breach 15%, Lion's Eye Diamond 23%,
+Brain Freeze 17%, Praetor's Grasp 33%, Burnt Offering 27%.
+Personal Tutor → Vexing Bauble −0.97, → Deadly Rollick −1.10 field (rough, before --more-tutors); Personal Tutor's
+telegraph (opponents see the card on top) is not modelled.
+
+## 24. Loss audit after Griselbrand (research/44_loss_audit, 2026-12-18)
+`LOSS_DEBUG=1 rogsim-after convert` prints every position that does not win on the spot (with the mana the model counts).
+Main list, 2000 traced games, one draw each: 1797 Griselbrand positions, 1500 win on the spot (83.5%). Of the ~300 that
+do not: 177 can make under 5 mana from all 35 cards (Griselbrand cast tapped out, no free mana drawn; cannot even cast
+Burnt Offering), 99 make 5-7 (typically one or two short of Grasp + Oracle + Consultation = 6), 24 make 8+ (a piece missing
+and not tutorable). 270 have the pieces in reach ("stuck", valued 0.55), 30 do not ("short", 0.35). Readable sample:
+research/44_loss_audit/positions.txt. The losses this turn look real; the open question is the value of passing with
+Griselbrand and a full hand. `rate` now reads env RATE_STUCK / RATE_SHORT. Consultation (cut, field): 0.56 at 0.55/0.35;
+0.33 at 0.75/0.55; 0.14 at 0.90/0.75. Its Oracle-finish share: 0.33 / 0.19 / 0.07.
+**Same turn (owner, 2026-12-18: the same turn matters, not the next).** Two gaps in the after-Griselbrand check fixed, now
+standard in pipe37 (CONV_EXTRA default `--led-loop --more-tutors --led-breach --breach-escape`):
+- `--led-breach`: Lion's Eye Diamond pays for Underworld Breach (cracked while Breach is on the stack; the discarded hand is
+  escaped later). Before, Breach had to be paid without the Diamond.
+- `--breach-escape`: the tutor that found Breach is escaped for Brain Freeze (before, only Demonic Tutor was).
+Main list, same 5 traces (H_base vs I_base): wins on the spot after Griselbrand **83.7% → 85.2%**; field +0.32. Consultation
+with the fixes (H_base − H_cut): 0.48 field (was 0.52); on the spot 85.2% with it, 83.2% without.
+What is left (15.5% of Griselbrand positions): 7.5% under two mana from all 35 cards (tapped out, no free mana drawn),
+1.8% two to four, 6.2% five or more; 14.0% have the pieces in reach, 1.5% not. Not modelled yet: the graveyard from before
+the attempt (rituals, tutors, Petal, Diamond cast earlier, escapable once Breach is out; the trace gives only its size);
+at most ~1.5% of positions (Breach castable, no Diamond) could gain from it.
+The next-turn code (env NEXT_TURN, `Rules::next_turn` / `pick_hand`) stays but is not used: next turn ~85% assemble before
+the opponents' turn (life is spent by the draws, so no Griselbrand draws next turn).
+**Owner decision (2026-12-18):** Personal Tutor cut for Pyroblast in the main list: too telegraphed in real games (the card
+put on top tells the table the line). Not tested, by the owner's choice; the win-rate header of the list predates it.
+
+## 25. Lands vs interaction (research/45_lands, rough, paired, 2026-12-18 ~5:35 PM)
+Base N = main list with Pyroblast for Personal Tutor (research/37_focus/lists/N0.txt). Field (race before our turn alike):
+Blazemire Verge → Curse of Opulence +0.02 ± 0.04 (tie); → Talisman of Dominance −0.19; Exotic Orchard → Flusterstorm −0.07
+± 0.06 (near tie); + Thran Quarry → Swan Song −0.29; + Forbidden Orchard → Spell Pierce −0.47; + Starting Town → Mystical
+Dispute −0.87. Each land past the first traded for a counter costs ~0.2-0.4 (turn-2 attempts fall 61.3 → 59.0%).
+Kept: the main list as is. Curse and one Flusterstorm-for-a-land are free choices within noise.
+Pending (owner asked to be reminded): a mulligan sweep: when to keep an unprotected turn-1/turn-2 win by hand stage.
+**Owner decision (2026-12-18):** Blazemire Verge → Tarnished Citadel in the main list (and N0.txt); not tested.
+**Owner decision (2026-12-18):** Lim-Dûl's Vault → Deadly Rollick in the main list (Vault mostly set up turn-3 attempts: 52 of 84 casts in 2000 traced games); not tested. Earlier rough screen in Personal Tutor's slot: Rollick −1.10 field (removal of opposing creatures is barely modelled).
+**Two lists (owner, 2026-12-18):** `decks/custom/poly_rog_main.txt` = Main list (owner's): Pyroblast, Tarnished Citadel, Deadly Rollick; `decks/custom/poly_rog_math.txt` = Main list by the numbers (Personal Tutor, Blazemire Verge, Lim-Dûl's Vault). Rough: owner's −0.84 field (turn-2 attempts +0.7, turn 3 −0.9, same-turn after Griselbrand −1.1).
+**Remora + Rhystic (2026-12-18, rough, owner's list):** Exotic Orchard → Mystic Remora, Thran Quarry → Rhystic Study: −0.41 ± 0.10 field (draws 2/1 per cycle), −0.39 ± 0.06 (3/2); 3farm_removal −0.33 / −0.30. Turns 1-3 only: their later value is not counted.
+**Owner's list (2026-12-18):** Blackcleave Cliffs → Mystic Remora, Luxury Suite → Rhystic Study (not tested; the same swap for Exotic Orchard / Thran Quarry was −0.4 field).
+**Vexing Bauble (owner's list O = research/37_focus/lists/O.txt, rough):** Exotic Orchard → Vexing Bauble −0.08 ± 0.12 field, −0.10 ± 0.08 3farm_removal (tie); turn-2 attempts 61.6 → 60.9. Owner's list O: 45.70 field / 30.74 3farm_removal.
+**Owner's list:** Exotic Orchard → Vexing Bauble adopted (test copy research/37_focus/lists/O2.txt = run O_bauble).

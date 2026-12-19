@@ -41,7 +41,7 @@ const SWITCHES: [&str; 7] = ["--extra", "--strict", "--no-intent", "--opal", "--
 fn spec(cmd: &str) -> Option<(Vec<&'static str>, Vec<&'static str>, usize, usize)> {
     let sw = |v: &[&'static str]| -> Vec<&'static str> { let mut o = v.to_vec(); o.extend(SWITCHES); o };
     Some(match cmd {
-        "convert" => (vec!["--with-necro", "--legacy", "--all-variants", "--dominance", "--goryo-exile", "--adn-fix", "--gris2", "--adn-own", "--necro-gris", "--adn-life", "--led-loop"], sw(&["--necro-cap", "--adn-margin", "--led-fuel", "--samples", "--seed", "--out", "--keep", "--threads", "--necro-early", "--necro-main"]), 1, 1),
+        "convert" => (vec!["--with-necro", "--legacy", "--all-variants", "--dominance", "--goryo-exile", "--adn-fix", "--gris2", "--adn-own", "--necro-gris", "--adn-life", "--led-loop", "--led-breach", "--breach-escape", "--consult-no-oracle", "--more-tutors"], sw(&["--necro-cap", "--adn-margin", "--led-fuel", "--consult-cost", "--samples", "--seed", "--out", "--keep", "--threads", "--necro-early", "--necro-main"]), 1, 1),
         "necro" => (vec![], sw(&["--samples", "--seed", "--keep", "--out", "--threads"]), 1, 1),
         "winrate" => (vec![], vec!["--judge", "--necro", "--necro-model", "--after", "--stuck", "--short", "--late", "--out", "--threads"], 2, 2),
         "pipeline" => (vec!["--final", "--sens"], sw(&["--label", "--trace", "--conv", "--stats", "--samples", "--seed", "--out-dir", "--out", "--keep", "--threads"]), 0, 0),
@@ -85,7 +85,8 @@ impl Args {
         c.necro_cap = self.bool("--necro-cap", c.necro_cap); c.dominance = self.has("--dominance"); c.goryo_exile = self.has("--goryo-exile"); c.adn_fix = self.has("--adn-fix");
         c.gris2 = self.has("--gris2"); c.adn_own = self.has("--adn-own"); c.necro_gris = self.has("--necro-gris");
         c.adn_life = self.has("--adn-life"); c.adn_margin = self.num("--adn-margin", c.adn_margin);
-        c.led_loop = self.has("--led-loop"); c.led_fuel = self.num("--led-fuel", c.led_fuel);
+        c.led_loop = self.has("--led-loop"); c.led_breach = self.has("--led-breach"); c.breach_escape = self.has("--breach-escape"); c.led_fuel = self.num("--led-fuel", c.led_fuel);
+        c.consult_cost = self.num("--consult-cost", c.consult_cost); c.consult_no_oracle = self.has("--consult-no-oracle"); c.more_tutors = self.has("--more-tutors");
         c.necro_early = self.num("--necro-early", c.necro_early); c.necro_main = self.bool("--necro-main", c.necro_main);
         c
     }

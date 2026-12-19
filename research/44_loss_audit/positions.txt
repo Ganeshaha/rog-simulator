@@ -1,0 +1,128 @@
+Main list, 2000 traced games, one draw each: 1797 Griselbrand positions, 1500 win on the spot. 25 of the ~300 that do not.
+mana = what the model can make from everything in hand and drawn (second number: with Lion's Eye Diamond cracked). Lands are left out of the drawn list (land drop already used).
+
+#1 LOSS 0.00 pieces true | T2 acts 5 life_paid 1 reanimate false oracle true land_drop true left 0 mana 5/5
+  bf: Mox Amber, Lotus Petal, Underground Sea
+  hand: Mox Diamond, Red Elemental Blast, Shallow Grave
+  drawn non-land (25, +11 lands): Demonic Tutor, Springleaf Drum, Lim-Dûl's Vault, Lukka, Coppercoat Outcast, Fierce Guardianship, Chaos Mutation, Wishclaw Talisman, Rite of Flame, Underworld Breach, Mental Misstep, Paradise Mantle, Tainted Pact, An Offer You Can't Refuse, Goryo's Vengeance, Deflecting Swat, Personal Tutor, Divergent Transformations, Exhume, Polymorph, Misdirection, Reanimate, Desperate Ritual, Animate Dead, Mnemonic Betrayal
+
+#2 LOSS 0.00 pieces true | T2 acts 5 life_paid 2 reanimate false oracle true land_drop false left 0 mana 0/3
+  bf: Badlands
+  hand: Misty Rainforest, Pact of Negation, Praetor's Grasp
+  drawn non-land (21, +14 lands): Mystical Tutor, Shallow Grave, An Offer You Can't Refuse, Desperate Ritual, Entomb, Animate Dead, Tainted Pact, Culling the Weak, Wishclaw Talisman, Gamble, Rain of Filth, Sol Ring, Fierce Guardianship, Daze, Demonic Tutor, Misdirection, Serum Powder, Brain Freeze, Paradise Mantle, Exhume, Lion's Eye Diamond
+
+#3 LOSS 0.00 pieces true | T2 acts 5 life_paid 0 reanimate false oracle true land_drop false left 0 mana 0/0
+  bf: Gemstone Caverns, Saprazzan Skerry, Luxury Suite
+  hand: Demonic Consultation, Pact of Negation, Seething Song
+  drawn non-land (21, +15 lands): Divergent Transformations, Serum Powder, Praetor's Grasp, Misdirection, Red Elemental Blast, Cabal Ritual, Burnt Offering, Lukka, Coppercoat Outcast, Mnemonic Betrayal, Lim-Dûl's Vault, Exhume, Reanimate, Mox Opal, Pyretic Ritual, Underworld Breach, Desperate Ritual, Chaos Mutation, Goryo's Vengeance, Mana Vault, Animate Dead
+
+#4 LOSS 0.00 pieces false | T1 acts 5 life_paid 0 reanimate false oracle true land_drop false left 1 mana 6/9
+  bf: Gemstone Caverns
+  hand: Gemstone Mine, Beseech the Mirror
+  drawn non-land (23, +12 lands): Polymorph, Misdirection, Desperate Ritual, Seething Song, Defense Grid, Rain of Filth, Entomb, Demonic Consultation, Rite of Flame, Pyretic Ritual, Shallow Grave, Underworld Breach, An Offer You Can't Refuse, Mystical Tutor, Divergent Transformations, Fierce Guardianship, Chaos Mutation, Tainted Pact, Lion's Eye Diamond, Brain Freeze, Scheming Symmetry, Lim-Dûl's Vault, Diabolic Intent
+
+#5 LOSS 0.00 pieces true | T3 acts 5 life_paid 4 reanimate false oracle true land_drop false left 2 mana 6/9
+  bf: Blood Crypt, Chrome Mox, Mana Confluence, Svyelunite Temple
+  hand: Lion's Eye Diamond
+  drawn non-land (21, +14 lands): Mystical Tutor, Polymorph, Shallow Grave, Desperate Ritual, Mox Opal, Mnemonic Betrayal, Chaos Mutation, Imperial Seal, Cabal Ritual, Reanimate, Underworld Breach, Wishclaw Talisman, Mox Diamond, Defense Grid, Entomb, Beseech the Mirror, Daze, Paradise Mantle, Exhume, Red Elemental Blast, Fierce Guardianship
+
+#6 LOSS 0.00 pieces true | T2 acts 5 life_paid 3 reanimate false oracle true land_drop false left 0 mana 0/0
+  bf: Underground Sea, Mox Amber
+  hand: Wooded Foothills, Gamble
+  drawn non-land (26, +10 lands): Transmogrify, Lim-Dûl's Vault, Culling the Weak, Brain Freeze, Mystical Tutor, Mox Opal, Underworld Breach, Rain of Filth, Cabal Ritual, Pyretic Ritual, Deflecting Swat, Shallow Grave, Pact of Negation, Mana Vault, Reality Scramble, Goryo's Vengeance, Lukka, Coppercoat Outcast, Animate Dead, Demonic Tutor, Misdirection, Imperial Seal, Force of Will, Fierce Guardianship, Entomb, Exhume
+
+#7 LOSS 0.00 pieces true | T1 acts 5 life_paid 0 reanimate false oracle true land_drop false left 0 mana 5/5
+  bf: Mox Amber, Command Tower, Chrome Mox
+  hand: Wishclaw Talisman
+  drawn non-land (23, +12 lands): Demonic Consultation, Lim-Dûl's Vault, Daze, Mental Misstep, Fierce Guardianship, Mystical Tutor, Lotus Petal, Misdirection, Mnemonic Betrayal, Animate Dead, Praetor's Grasp, Tainted Pact, Reanimate, Sol Ring, Polymorph, Scheming Symmetry, Serum Powder, Defense Grid, Springleaf Drum, Beseech the Mirror, Grim Monolith, Mana Vault, Rain of Filth
+
+#8 LOSS 0.00 pieces true | T2 acts 4 life_paid 9 reanimate true oracle true land_drop false left 0 mana 0/0
+  bf: Gemstone Mine, Underground Sea
+  hand: Divergent Transformations, Lim-Dûl's Vault
+  drawn non-land (18, +11 lands): Fierce Guardianship, Imperial Seal, Daze, Desperate Ritual, Deflecting Swat, Gamble, Tainted Pact, Mana Vault, Chaos Mutation, Animate Dead, Brain Freeze, Lukka, Coppercoat Outcast, Pyretic Ritual, Shallow Grave, An Offer You Can't Refuse, Exhume, Springleaf Drum
+
+#9 LOSS 0.00 pieces true | T2 acts 5 life_paid 0 reanimate false oracle true land_drop false left 0 mana 0/0
+  bf: Exotic Orchard, Sol Ring, Luxury Suite
+  hand: Cabal Ritual, Reality Scramble, Mental Misstep
+  drawn non-land (21, +15 lands): Lukka, Coppercoat Outcast, Paradise Mantle, Jeska's Will, Culling the Weak, Rain of Filth, Force of Will, Springleaf Drum, Imperial Seal, Brain Freeze, Diabolic Intent, Mana Vault, Goryo's Vengeance, Exhume, Pyretic Ritual, Shallow Grave, Lim-Dûl's Vault, Personal Tutor, An Offer You Can't Refuse, Underworld Breach, Animate Dead
+
+#10 LOSS 0.00 pieces true | T2 acts 5 life_paid 1 reanimate false oracle true land_drop false left 0 mana 2/2
+  bf: Mox Diamond, Volcanic Island
+  hand: Diabolic Intent, Pact of Negation, Brain Freeze
+  drawn non-land (23, +13 lands): Personal Tutor, Entomb, Demonic Tutor, Rite of Flame, Force of Will, Tainted Pact, Praetor's Grasp, Flare of Duplication, Serum Powder, Underworld Breach, Chaos Mutation, Mox Opal, Seething Song, An Offer You Can't Refuse, Vampiric Tutor, Daze, Paradise Mantle, Lukka, Coppercoat Outcast, Wishclaw Talisman, Reanimate, Rain of Filth, Fierce Guardianship
+
+#11 LOSS 0.00 pieces true | T2 acts 4 life_paid 11 reanimate true oracle true land_drop false left 0 mana 5/5
+  bf: Mox Amber, Mana Confluence, Blood Crypt
+  hand: Marsh Flats, Pact of Negation
+  drawn non-land (18, +10 lands): Seething Song, Imperial Seal, Mox Diamond, Defense Grid, Springleaf Drum, Daze, Goryo's Vengeance, Mnemonic Betrayal, Brain Freeze, Paradise Mantle, Misdirection, Transmogrify, Grim Monolith, Exhume, Mystical Tutor, Beseech the Mirror, Underworld Breach, Chrome Mox
+
+#12 LOSS 0.00 pieces true | T2 acts 5 life_paid 0 reanimate false oracle true land_drop false left 0 mana 0/0
+  bf: Sandstone Needle, Mox Diamond, Thran Quarry
+  hand: Jeska's Will, Vampiric Tutor, Deflecting Swat, Daze
+  drawn non-land (28, +8 lands): Demonic Tutor, Paradise Mantle, Lukka, Coppercoat Outcast, Rite of Flame, Red Elemental Blast, Polymorph, Springleaf Drum, Mental Misstep, Shallow Grave, Transmogrify, Mystical Tutor, Praetor's Grasp, Mnemonic Betrayal, Personal Tutor, Pyretic Ritual, Entomb, Reality Scramble, Brain Freeze, Tainted Pact, Exhume, Culling the Weak, Force of Will, Demonic Consultation, Grim Monolith, Defense Grid, Animate Dead, Fierce Guardianship
+
+#13 LOSS 0.00 pieces true | T2 acts 5 life_paid 4 reanimate false oracle true land_drop false left 0 mana 0/3
+  bf: Forbidden Orchard, Ancient Tomb
+  hand: Marsh Flats, Divergent Transformations
+  drawn non-land (26, +9 lands): Vampiric Tutor, Cabal Ritual, Diabolic Intent, Daze, Sol Ring, Deflecting Swat, Desperate Ritual, Mox Opal, Scheming Symmetry, Seething Song, Defense Grid, Serum Powder, Tainted Pact, Force of Will, Praetor's Grasp, Dark Ritual, Lion's Eye Diamond, Mental Misstep, Entomb, Shallow Grave, Mana Vault, Flare of Duplication, Red Elemental Blast, Pyretic Ritual, Personal Tutor, Jeska's Will
+
+#14 LOSS 0.00 pieces true | T1 acts 5 life_paid 1 reanimate false oracle true land_drop false left 0 mana 0/0
+  bf: Mana Confluence, Chrome Mox, Mana Vault
+  hand: Beseech the Mirror, Entomb
+  drawn non-land (20, +15 lands): Diabolic Intent, Reanimate, Culling the Weak, Demonic Consultation, Scheming Symmetry, Reality Scramble, Pact of Negation, Animate Dead, Springleaf Drum, Cabal Ritual, Mystical Tutor, Divergent Transformations, Seething Song, Chaos Mutation, Rite of Flame, Praetor's Grasp, Flare of Duplication, Mental Misstep, Exhume, Personal Tutor
+
+#15 LOSS 0.00 pieces true | T2 acts 5 life_paid 0 reanimate false oracle true land_drop false left 0 mana 7/7
+  bf: Forbidden Orchard, Phyrexian Tower
+  hand: Pact of Negation, Mental Misstep
+  drawn non-land (19, +17 lands): Transmogrify, Chrome Mox, Springleaf Drum, Flare of Duplication, Paradise Mantle, Tainted Pact, Rite of Flame, Divergent Transformations, Wishclaw Talisman, Diabolic Intent, Lotus Petal, Demonic Consultation, Red Elemental Blast, Lukka, Coppercoat Outcast, Mana Vault, An Offer You Can't Refuse, Jeska's Will, Exhume
+
+#16 LOSS 0.00 pieces true | T2 acts 4 life_paid 6 reanimate false oracle true land_drop false left 0 mana 0/0
+  bf: Paradise Mantle, Phyrexian Tower, Lion's Eye Diamond, Ancient Tomb
+  hand: 
+  drawn non-land (17, +11 lands): An Offer You Can't Refuse, Mystical Tutor, Pact of Negation, Cabal Ritual, Mental Misstep, Flare of Duplication, Demonic Consultation, Wishclaw Talisman, Fierce Guardianship, Serum Powder, Polymorph, Desperate Ritual, Seething Song, Lim-Dûl's Vault, Jeska's Will, Red Elemental Blast, Personal Tutor
+
+#17 LOSS 0.00 pieces true | T3 acts 4 life_paid 8 reanimate false oracle true land_drop false left 1 mana 4/4
+  bf: Peat Bog, Ancient Tomb, Defense Grid, Mana Confluence
+  hand: Flooded Strand, Imperial Seal, Diabolic Intent, Divergent Transformations, Reanimate
+  drawn non-land (15, +13 lands): Demonic Consultation, Gamble, Pact of Negation, Mnemonic Betrayal, Lotus Petal, Chaos Mutation, Mental Misstep, Entomb, Red Elemental Blast, Beseech the Mirror, Daze, Underworld Breach, Mox Opal, Grim Monolith, Lim-Dûl's Vault
+
+#18 LOSS 0.00 pieces true | T2 acts 5 life_paid 0 reanimate false oracle true land_drop false left 0 mana 5/5
+  bf: Exotic Orchard, Volcanic Island
+  hand: Wishclaw Talisman, Polymorph, Ebon Stronghold, Brain Freeze, Scheming Symmetry
+  drawn non-land (20, +15 lands): Cabal Ritual, Animate Dead, Flare of Duplication, Lim-Dûl's Vault, Rite of Flame, Pyretic Ritual, An Offer You Can't Refuse, Imperial Seal, Mystical Tutor, Daze, Serum Powder, Mox Opal, Demonic Tutor, Springleaf Drum, Deflecting Swat, Force of Will, Diabolic Intent, Mox Amber, Paradise Mantle, Vampiric Tutor
+
+#19 LOSS 0.00 pieces true | T1 acts 5 life_paid 0 reanimate false oracle true land_drop false left 0 mana 0/0
+  bf: Mox Opal, Underground Sea
+  hand: Diabolic Intent, Force of Will, Goryo's Vengeance
+  drawn non-land (19, +17 lands): Misdirection, Cabal Ritual, Red Elemental Blast, Deflecting Swat, Lim-Dûl's Vault, Demonic Consultation, Grim Monolith, Mana Vault, Shallow Grave, Pact of Negation, Underworld Breach, Personal Tutor, Lukka, Coppercoat Outcast, Daze, Fierce Guardianship, Flare of Duplication, Serum Powder, Seething Song
+
+#20 LOSS 0.00 pieces true | T1 acts 5 life_paid 1 reanimate false oracle true land_drop false left 1 mana 6/9
+  bf: Gemstone Caverns, Underground Sea
+  hand: Misty Rainforest
+  drawn non-land (22, +13 lands): Paradise Mantle, Chaos Mutation, Mox Diamond, An Offer You Can't Refuse, Scheming Symmetry, Flare of Duplication, Wishclaw Talisman, Tainted Pact, Mox Opal, Polymorph, Imperial Seal, Springleaf Drum, Mental Misstep, Misdirection, Diabolic Intent, Lion's Eye Diamond, Divergent Transformations, Lotus Petal, Grim Monolith, Exhume, Cabal Ritual, Personal Tutor
+
+#21 LOSS 0.00 pieces true | T2 acts 5 life_paid 1 reanimate false oracle true land_drop false left 0 mana 0/0
+  bf: Underground Sea, Badlands
+  hand: 
+  drawn non-land (24, +11 lands): Underworld Breach, Exhume, Divergent Transformations, Goryo's Vengeance, Mana Vault, Fierce Guardianship, Demonic Tutor, Sol Ring, Dark Ritual, Pyretic Ritual, Daze, Praetor's Grasp, Misdirection, Red Elemental Blast, An Offer You Can't Refuse, Brain Freeze, Pact of Negation, Animate Dead, Demonic Consultation, Burnt Offering, Jeska's Will, Cabal Ritual, Culling the Weak, Seething Song
+
+#22 LOSS 0.00 pieces true | T2 acts 5 life_paid 1 reanimate false oracle true land_drop false left 0 mana 5/5
+  bf: Starting Town, Blackcleave Cliffs, Mana Vault
+  hand: Demonic Consultation, Deflecting Swat, Mental Misstep, Saprazzan Skerry
+  drawn non-land (20, +16 lands): Mystical Tutor, Underworld Breach, Daze, Polymorph, Imperial Seal, Culling the Weak, Personal Tutor, Animate Dead, Transmogrify, Pact of Negation, Cabal Ritual, Paradise Mantle, Praetor's Grasp, Lotus Petal, Mnemonic Betrayal, Lukka, Coppercoat Outcast, Misdirection, An Offer You Can't Refuse, Tainted Pact
+
+#23 LOSS 0.00 pieces true | T2 acts 5 life_paid 4 reanimate false oracle true land_drop false left 0 mana 0/0
+  bf: Saprazzan Skerry, Ancient Tomb
+  hand: Flare of Duplication, Demonic Consultation, Deflecting Swat, Blackcleave Cliffs, Lim-Dûl's Vault, Reanimate
+  drawn non-land (20, +15 lands): Entomb, Goryo's Vengeance, Demonic Tutor, Mana Vault, Serum Powder, Rite of Flame, Defense Grid, Pyretic Ritual, Mox Opal, Scheming Symmetry, Grim Monolith, Shallow Grave, Pact of Negation, Red Elemental Blast, Praetor's Grasp, Seething Song, Divergent Transformations, Misdirection, Transmogrify, Daze
+
+#24 LOSS 0.00 pieces true | T3 acts 4 life_paid 6 reanimate false oracle true land_drop false left 0 mana 0/0
+  bf: Mox Amber, Sandstone Needle, Saprazzan Skerry, Ancient Tomb
+  hand: Fierce Guardianship, Lim-Dûl's Vault, Goryo's Vengeance
+  drawn non-land (20, +9 lands): Brain Freeze, Gamble, Cabal Ritual, Lukka, Coppercoat Outcast, Pyretic Ritual, Defense Grid, Dark Ritual, Sol Ring, Springleaf Drum, An Offer You Can't Refuse, Seething Song, Paradise Mantle, Rite of Flame, Reanimate, Daze, Scheming Symmetry, Mana Vault, Shallow Grave, Culling the Weak
+
+#25 LOSS 0.00 pieces false | T2 acts 4 life_paid 8 reanimate true oracle true land_drop false left 0 mana 7/7
+  bf: Underground Sea, Phyrexian Tower
+  hand: Blood Crypt, Wooded Foothills, Arid Mesa, Misdirection
+  drawn non-land (21, +8 lands): Mental Misstep, Reality Scramble, Transmogrify, Mox Opal, Rain of Filth, Diabolic Intent, Lotus Petal, Daze, Goryo's Vengeance, Paradise Mantle, Lukka, Coppercoat Outcast, Culling the Weak, Flare of Duplication, Underworld Breach, Fierce Guardianship, Pact of Negation, Pyretic Ritual, Praetor's Grasp, Imperial Seal, Serum Powder
+

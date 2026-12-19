@@ -1,0 +1,5 @@
+convert: 0.44s
+convert: 0.39s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+T7_polyrean        7.0  62.6  90.6 | 30.03  0.00  0.27   0.68 |  81.3  14.7   0.0 |  31.42 +/- 0.11    42.31 +/- 0.13    38.28 +/- 0.13    46.49 +/- 0.13    40.79 +/- 0.13
+quick T7_polyrean done

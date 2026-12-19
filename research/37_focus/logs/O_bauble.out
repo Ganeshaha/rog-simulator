@@ -1,0 +1,5 @@
+convert: 0.20s
+convert: 0.18s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+O_bauble           6.5  60.9  89.2 | 28.53  0.00  0.27   0.77 |  84.0  13.0   0.0 |  30.64 +/- 0.12    41.40 +/- 0.15    37.37 +/- 0.14    45.62 +/- 0.15    39.91 +/- 0.14
+quick O_bauble done

@@ -5,6 +5,9 @@ use crate::trace::*;
 use rayon::prelude::*;
 use serde_json::{json, Map, Value};
 
+/// research/44_loss_audit: per (turn, protection cell) the sums of [1 - win on the spot, x next-turn win with Griselbrand's
+/// draws, x without them] (env NEXT_TURN; written as "next_turn")
+pub static NEXT: std::sync::Mutex<std::collections::BTreeMap<(i32, u8), [f64; 3]>> = std::sync::Mutex::new(std::collections::BTreeMap::new());
 /// the outcome of one position over its samples
 #[derive(Clone, Default)]
 pub struct PosRes { pub n: u64, pub wins: f64, pub stuck: f64, pub acts: [u64; 6],
@@ -46,6 +49,14 @@ pub fn run_positions(w: &World, pos: &[Position], samples: usize, cap: i32, orac
                 continue;
             }
             let (win, pc, acts) = w.rules.sample_core(&core, &lib, &hand, &out, cap, oracle);
+            // research/44_loss_audit (env NEXT_TURN=1): a position that does not win on the spot, played on to our next turn
+            if cap == 5 && win < 1.0 && std::env::var("NEXT_TURN").is_ok() {
+                let (a, cell) = w.rules.next_turn(&core, &lib, &hand, &out, acts, oracle, true);
+                let (b, _) = w.rules.next_turn(&core, &lib, &hand, &out, acts, oracle, false);
+                let mut m = NEXT.lock().unwrap();
+                let e = m.entry((core.turn, cell)).or_insert([0.0; 3]);
+                e[0] += 1.0 - win; e[1] += (1.0 - win) * a; e[2] += (1.0 - win) * b;
+            }
             r.n += 1; r.wins += win; r.stuck += (1.0 - win) * (pc as i32 as f64); r.acts[acts as usize] += 1;
         }
         r
@@ -153,6 +164,17 @@ impl ConvertResult {
             let mut g = Map::new();
             for (k, t) in v { g.insert(k.clone(), json!({"n": t.n, "wins": t.wins, "stuck": t.stuck})); }
             o.insert(name.into(), Value::Object(g));
+        }
+        {
+            let m = NEXT.lock().unwrap();
+            if !m.is_empty() {
+                let mut g = Map::new();
+                for ((t, cell), e) in m.iter() {
+                    let te = g.entry(t.to_string()).or_insert_with(|| json!({}));
+                    te[cell.to_string()] = json!(e);
+                }
+                o.insert("next_turn".into(), Value::Object(g));
+            }
         }
         if !self.adn_life.is_empty() {
             let mut g = Map::new();

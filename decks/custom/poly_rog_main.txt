@@ -1,10 +1,15 @@
-# Poly Rog - the main list (research/37-40, 2026-12-18 3:45 PM). Polymorph or reanimate into Griselbrand, no Necropotence,
+# Poly Rog - the main list, owner's version (by-the-numbers version: poly_rog_math.txt) (research/37-40, 2026-12-18 3:45 PM). Polymorph or reanimate into Griselbrand, no Necropotence,
 # Tainted Pact. Changes from poly_rog_final_v3_pact.txt: Proteus Staff -> Lim-Dul's Vault (Staff out by the owner; +0.20 field);
 # Swan Song -> Flare of Duplication and Ricochet Trap -> Steam Vents (+0.14 field); Redirect Lightning -> Saprazzan Skerry and
 # Pyroblast -> Svyelunite Temple (+0.10 +/- 0.05 field, level against Blue Farm). Quick, paired. Packages tried and rejected:
 # treasure (Curse of Opulence, Strike It Rich, Guild Artisan, Talismans) -0.24 to -1.2; Necropotence + Borne + Final Fortune -1.4.
 # Win rate (quick; field / 3 Blue Farm + removal / 2 Blue Farm + removal): 46.90 / 31.56 / 42.63.
 # Simulated with Demonic Consultation held (stand-in Peer into the Abyss).
+# 2026-12-18: Exotic Orchard -> Vexing Bauble (owner; -0.08 +/- 0.12 field, a tie).
+# 2026-12-18: Blackcleave Cliffs -> Mystic Remora, Luxury Suite -> Rhystic Study (owner; similar swap for two other lands: about -0.4 field).
+# 2026-12-18: Lim-Dul's Vault -> Deadly Rollick (owner: the list does not play for turn 3; not simulated).
+# 2026-12-18: Blazemire Verge -> Tarnished Citadel (owner; 3 damage for coloured mana; not simulated).
+# 2026-12-18: Personal Tutor -> Pyroblast (owner: Personal Tutor is too telegraphed in real games; not simulated).
 ~~Commanders~~
 1 Silas Renn, Seeker Adept
 1 Rograkh, Son of Rohgahh
@@ -16,8 +21,8 @@
 1 Arid Mesa
 1 Badlands
 1 Beseech the Mirror
-1 Blackcleave Cliffs
-1 Blazemire Verge
+1 Mystic Remora
+1 Tarnished Citadel
 1 Blood Crypt
 1 Bloodstained Mire
 1 Brain Freeze
@@ -42,7 +47,7 @@
 1 Ebon Stronghold
 1 Entomb
 1 Exhume
-1 Exotic Orchard
+1 Vexing Bauble
 1 Fierce Guardianship
 1 Flooded Strand
 1 Forbidden Orchard
@@ -58,7 +63,7 @@
 1 Lion's Eye Diamond
 1 Lotus Petal
 1 Lukka, Coppercoat Outcast
-1 Luxury Suite
+1 Rhystic Study
 1 Mana Confluence
 1 Mana Vault
 1 Marsh Flats
@@ -73,12 +78,12 @@
 1 Pact of Negation
 1 Paradise Mantle
 1 Peat Bog
-1 Personal Tutor
+1 Pyroblast
 1 Phyrexian Tower
 1 Polluted Delta
 1 Polymorph
 1 Praetor's Grasp
-1 Lim-Dûl's Vault
+1 Deadly Rollick
 1 Pyretic Ritual
 1 Svyelunite Temple
 1 Rain of Filth

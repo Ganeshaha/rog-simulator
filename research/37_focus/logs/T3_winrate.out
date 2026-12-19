@@ -1,0 +1,5 @@
+convert: 0.45s
+convert: 0.47s
+list                T1  byT2  byT3 |  res3  Nres  Bres Breach |  spot stuck  Nmod | 3farm_removal     2farm_removal     3farm             field_removal     field_removal_x
+T3_winrate         5.3  64.7  91.7 | 27.04  2.40  0.20   0.57 |  81.3  16.1  44.2 |  28.32 +/- 0.11    38.93 +/- 0.13    36.81 +/- 0.13    43.71 +/- 0.13    37.95 +/- 0.13
+quick T3_winrate done
